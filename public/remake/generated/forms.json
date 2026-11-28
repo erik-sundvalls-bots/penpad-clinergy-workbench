@@ -31634,9 +31634,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -31652,9 +31649,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -46199,17 +46193,11 @@
       "firstLayer": [
         {
           "caption": "walking distance tolerance",
-          "defaultUnit": "day",
+          "defaultUnit": "metres",
           "feature": "QuantityWalkingDistance",
           "inheritance": "added",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "metres"
           ],
           "values": [
             "WalkingDistanceValue"
@@ -98219,13 +98207,7 @@
           "feature": "QuantityMensesDuration",
           "inheritance": "added",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "day"
           ],
           "values": [
             "MenstrualDurationValue"
@@ -98237,13 +98219,7 @@
           "feature": "QuantityMensesFrequency",
           "inheritance": "added",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "day"
           ],
           "values": [
             "MenstrualFrequencyValue"
@@ -109372,9 +109348,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109390,9 +109363,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109432,9 +109402,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109450,9 +109417,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109492,9 +109456,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109510,9 +109471,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109552,9 +109510,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109570,9 +109525,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109612,9 +109564,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109630,9 +109579,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109672,9 +109618,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109690,9 +109633,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109732,9 +109672,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109750,9 +109687,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109792,9 +109726,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109810,9 +109741,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109852,9 +109780,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109870,9 +109795,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109912,9 +109834,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109930,9 +109849,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109972,9 +109888,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -109990,9 +109903,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110032,9 +109942,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110050,9 +109957,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110092,9 +109996,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110110,9 +110011,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110152,9 +110050,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110170,9 +110065,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110212,9 +110104,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110230,9 +110119,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110272,9 +110158,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110290,9 +110173,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110332,9 +110212,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110350,9 +110227,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110392,9 +110266,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110410,9 +110281,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110452,9 +110320,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110470,9 +110335,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110512,9 +110374,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110530,9 +110389,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110572,9 +110428,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110590,9 +110443,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110632,9 +110482,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110650,9 +110497,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110692,9 +110536,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110710,9 +110551,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110752,9 +110590,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110770,9 +110605,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110812,9 +110644,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110830,9 +110659,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110872,9 +110698,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110890,9 +110713,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110932,9 +110752,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110950,9 +110767,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -110992,9 +110806,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111010,9 +110821,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111052,9 +110860,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111070,9 +110875,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111112,9 +110914,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111130,9 +110929,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111172,9 +110968,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111190,9 +110983,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111232,9 +111022,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111250,9 +111037,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111292,9 +111076,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111310,9 +111091,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111352,9 +111130,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111370,9 +111145,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111412,9 +111184,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111430,9 +111199,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111472,9 +111238,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111490,9 +111253,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111532,9 +111292,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111550,9 +111307,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111592,9 +111346,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111610,9 +111361,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111652,9 +111400,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111670,9 +111415,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111712,9 +111454,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111730,9 +111469,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111773,9 +111509,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111791,9 +111524,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111833,9 +111563,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111851,9 +111578,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111893,9 +111617,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111911,9 +111632,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111953,9 +111671,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -111971,9 +111686,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112013,9 +111725,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112031,9 +111740,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112073,9 +111779,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112091,9 +111794,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112133,9 +111833,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112151,9 +111848,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112193,9 +111887,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112211,9 +111902,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112253,9 +111941,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112271,9 +111956,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112313,9 +111995,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112331,9 +112010,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112373,9 +112049,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112391,9 +112064,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112433,9 +112103,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112451,9 +112118,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112493,9 +112157,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112511,9 +112172,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112553,9 +112211,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112571,9 +112226,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112613,9 +112265,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112631,9 +112280,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112673,9 +112319,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112691,9 +112334,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112733,9 +112373,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112751,9 +112388,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112793,9 +112427,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112811,9 +112442,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112853,9 +112481,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112871,9 +112496,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112913,9 +112535,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112931,9 +112550,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112973,9 +112589,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -112991,9 +112604,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113033,9 +112643,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113051,9 +112658,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113093,9 +112697,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113111,9 +112712,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113153,9 +112751,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113171,9 +112766,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113213,9 +112805,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113231,9 +112820,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113273,9 +112859,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113291,9 +112874,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113333,9 +112913,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113351,9 +112928,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113393,9 +112967,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113411,9 +112982,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113453,9 +113021,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113471,9 +113036,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113513,9 +113075,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113531,9 +113090,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113573,9 +113129,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113591,9 +113144,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113633,9 +113183,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113651,9 +113198,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113693,9 +113237,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113711,9 +113252,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113753,9 +113291,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113771,9 +113306,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113813,9 +113345,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113831,9 +113360,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113873,9 +113399,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113891,9 +113414,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113933,9 +113453,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113951,9 +113468,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -113993,9 +113507,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114011,9 +113522,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114053,9 +113561,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114071,9 +113576,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114113,9 +113615,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114131,9 +113630,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114173,9 +113669,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114191,9 +113684,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114233,9 +113723,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114251,9 +113738,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114293,9 +113777,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114311,9 +113792,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114353,9 +113831,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114371,9 +113846,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114413,9 +113885,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114431,9 +113900,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114473,9 +113939,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114491,9 +113954,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114533,9 +113993,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114551,9 +114008,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114593,9 +114047,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114611,9 +114062,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114653,9 +114101,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114671,9 +114116,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114713,9 +114155,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114731,9 +114170,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114773,9 +114209,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114791,9 +114224,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114833,9 +114263,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114851,9 +114278,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114893,9 +114317,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114911,9 +114332,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114953,9 +114371,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -114971,9 +114386,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115013,9 +114425,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115031,9 +114440,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115073,9 +114479,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115091,9 +114494,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115133,9 +114533,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115151,9 +114548,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115193,9 +114587,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115211,9 +114602,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115253,9 +114641,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115271,9 +114656,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115313,9 +114695,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115331,9 +114710,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115374,9 +114750,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115392,9 +114765,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115434,9 +114804,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115452,9 +114819,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115494,9 +114858,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115512,9 +114873,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115554,9 +114912,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115572,9 +114927,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115614,9 +114966,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115632,9 +114981,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115674,9 +115020,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115692,9 +115035,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115734,9 +115074,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115752,9 +115089,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115794,9 +115128,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115812,9 +115143,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115854,9 +115182,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115872,9 +115197,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115914,9 +115236,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115932,9 +115251,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115974,9 +115290,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -115992,9 +115305,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116034,9 +115344,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116052,9 +115359,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116094,9 +115398,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116112,9 +115413,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116154,9 +115452,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116172,9 +115467,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116214,9 +115506,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116232,9 +115521,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116274,9 +115560,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116292,9 +115575,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116334,9 +115614,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116352,9 +115629,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116394,9 +115668,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116412,9 +115683,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116454,9 +115722,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116472,9 +115737,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116515,9 +115777,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116533,9 +115792,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116575,9 +115831,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116593,9 +115846,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116635,9 +115885,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116653,9 +115900,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116695,9 +115939,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116713,9 +115954,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116755,9 +115993,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116773,9 +116008,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116815,9 +116047,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116833,9 +116062,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116875,9 +116101,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116893,9 +116116,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116936,9 +116156,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116954,9 +116171,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -116996,9 +116210,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117014,9 +116225,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117056,9 +116264,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117074,9 +116279,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117116,9 +116318,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117134,9 +116333,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117176,9 +116372,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117194,9 +116387,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117236,9 +116426,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117254,9 +116441,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117296,9 +116480,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117314,9 +116495,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117356,9 +116534,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117374,9 +116549,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117416,9 +116588,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117434,9 +116603,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117476,9 +116642,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117494,9 +116657,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117537,9 +116697,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117555,9 +116712,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117597,9 +116751,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117615,9 +116766,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117657,9 +116805,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117675,9 +116820,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117717,9 +116859,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117735,9 +116874,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117777,9 +116913,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117795,9 +116928,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117837,9 +116967,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117855,9 +116982,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117897,9 +117021,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117915,9 +117036,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117957,9 +117075,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -117975,9 +117090,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118017,9 +117129,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118035,9 +117144,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118077,9 +117183,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118095,9 +117198,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118137,9 +117237,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118155,9 +117252,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118197,9 +117291,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118215,9 +117306,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118257,9 +117345,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118275,9 +117360,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118317,9 +117399,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118335,9 +117414,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118377,9 +117453,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118395,9 +117468,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118437,9 +117507,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118455,9 +117522,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118497,9 +117561,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118515,9 +117576,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118557,9 +117615,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118575,9 +117630,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118617,9 +117669,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118635,9 +117684,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118677,9 +117723,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118695,9 +117738,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118737,9 +117777,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118755,9 +117792,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118797,9 +117831,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118815,9 +117846,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118857,9 +117885,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118875,9 +117900,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118917,9 +117939,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118935,9 +117954,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118977,9 +117993,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -118995,9 +118008,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119037,9 +118047,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119055,9 +118062,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119097,9 +118101,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119115,9 +118116,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119157,9 +118155,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119175,9 +118170,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119217,9 +118209,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119235,9 +118224,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119277,9 +118263,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119295,9 +118278,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119337,9 +118317,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119355,9 +118332,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119397,9 +118371,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119415,9 +118386,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119457,9 +118425,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119475,9 +118440,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119517,9 +118479,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119535,9 +118494,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119577,9 +118533,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119595,9 +118548,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119637,9 +118587,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119655,9 +118602,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119697,9 +118641,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119715,9 +118656,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119757,9 +118695,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119775,9 +118710,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119817,9 +118749,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119835,9 +118764,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119878,9 +118804,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119896,9 +118819,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119938,9 +118858,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119956,9 +118873,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -119998,9 +118912,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120016,9 +118927,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120058,9 +118966,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120076,9 +118981,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120118,9 +119020,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120136,9 +119035,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120179,9 +119075,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120197,9 +119090,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120239,9 +119129,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120257,9 +119144,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120299,9 +119183,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120317,9 +119198,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120359,9 +119237,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120377,9 +119252,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120419,9 +119291,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120437,9 +119306,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120479,9 +119345,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120497,9 +119360,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120539,9 +119399,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120557,9 +119414,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120599,9 +119453,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120617,9 +119468,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120659,9 +119507,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120677,9 +119522,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120719,9 +119561,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120737,9 +119576,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120779,9 +119615,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120797,9 +119630,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120839,9 +119669,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120857,9 +119684,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120899,9 +119723,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120917,9 +119738,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120959,9 +119777,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -120977,9 +119792,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121019,9 +119831,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121037,9 +119846,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121079,9 +119885,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121097,9 +119900,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121139,9 +119939,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121157,9 +119954,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121199,9 +119993,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121217,9 +120008,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121259,9 +120047,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121277,9 +120062,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121319,9 +120101,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121337,9 +120116,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121379,9 +120155,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121397,9 +120170,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121439,9 +120209,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121457,9 +120224,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121499,9 +120263,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121517,9 +120278,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121559,9 +120317,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121577,9 +120332,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121620,9 +120372,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121638,9 +120387,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121681,9 +120427,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121699,9 +120442,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121741,9 +120481,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121759,9 +120496,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121801,9 +120535,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121819,9 +120550,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121861,9 +120589,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121879,9 +120604,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121921,9 +120643,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121939,9 +120658,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121981,9 +120697,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -121999,9 +120712,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122041,9 +120751,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122059,9 +120766,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122101,9 +120805,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122119,9 +120820,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122161,9 +120859,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122179,9 +120874,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122221,9 +120913,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122239,9 +120928,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122281,9 +120967,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122299,9 +120982,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122341,9 +121021,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122359,9 +121036,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122401,9 +121075,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122419,9 +121090,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122461,9 +121129,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122479,9 +121144,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122521,9 +121183,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122539,9 +121198,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122581,9 +121237,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122599,9 +121252,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122641,9 +121291,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122659,9 +121306,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122701,9 +121345,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122719,9 +121360,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122761,9 +121399,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122779,9 +121414,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122821,9 +121453,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122839,9 +121468,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122881,9 +121507,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122899,9 +121522,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122941,9 +121561,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -122959,9 +121576,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123002,9 +121616,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123020,9 +121631,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123062,9 +121670,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123080,9 +121685,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123122,9 +121724,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123140,9 +121739,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123182,9 +121778,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123200,9 +121793,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123242,9 +121832,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123260,9 +121847,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123302,9 +121886,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123320,9 +121901,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123362,9 +121940,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123380,9 +121955,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123422,9 +121994,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123440,9 +122009,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123482,9 +122048,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123500,9 +122063,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123542,9 +122102,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123560,9 +122117,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123603,9 +122157,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123621,9 +122172,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123663,9 +122211,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123681,9 +122226,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123723,9 +122265,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123741,9 +122280,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123784,9 +122320,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123802,9 +122335,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123844,9 +122374,6 @@
           "feature": "QuantityStartTime",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -123862,9 +122389,6 @@
           "feature": "QuantityLengthOfHistory",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -125680,9 +124204,6 @@
           "defaultUnit": "day",
           "feature": "QuantityStartTime",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",
@@ -125697,9 +124218,6 @@
           "defaultUnit": "day",
           "feature": "QuantityLengthOfHistory",
           "units": [
-            "second",
-            "minute",
-            "hour",
             "day",
             "week",
             "month",

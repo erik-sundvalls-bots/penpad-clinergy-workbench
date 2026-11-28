@@ -7765,5 +7765,80 @@
       "qualifiers": []
     },
     "expected": "Thumb swelling present"
+  },
+  {
+    "id": "ExerciseToleranceSymptom-2m",
+    "finding": {
+      "topic": "ExerciseToleranceSymptom",
+      "qualifiers": [
+        {
+          "descriptor": "QuantityWalkingDistance",
+          "value": "WalkingDistanceValue",
+          "number": 2,
+          "unit": "metres"
+        }
+      ]
+    },
+    "expected": "Exercise tolerance 2 metres"
+  },
+  {
+    "id": "MenstrualDataSymptom-duration-2d",
+    "finding": {
+      "topic": "MenstrualDataSymptom",
+      "qualifiers": [
+        {
+          "descriptor": "QuantityMensesDuration",
+          "value": "MenstrualDurationValue",
+          "number": 2,
+          "unit": "day"
+        }
+      ]
+    },
+    "expected": "Menstrual bleeding for 2 days"
+  },
+  {
+    "id": "MenstrualDataSymptom-cycle-2d",
+    "finding": {
+      "topic": "MenstrualDataSymptom",
+      "qualifiers": [
+        {
+          "descriptor": "QuantityMensesFrequency",
+          "value": "MenstrualFrequencyValue",
+          "number": 2,
+          "unit": "day"
+        }
+      ]
+    },
+    "expected": "Menstrual bleeding every 2 days"
+  },
+  {
+    "id": "ContraceptiveHistory-ago-2w",
+    "finding": {
+      "topic": "ContraceptiveHistory",
+      "qualifiers": [
+        {
+          "descriptor": "QuantityStartTime",
+          "value": "PastHistoryValue",
+          "number": 2,
+          "unit": "week"
+        }
+      ]
+    },
+    "expected": "Contraceptive history 2 weeks ago"
+  },
+  {
+    "id": "ContraceptiveHistory-for-3m",
+    "finding": {
+      "topic": "ContraceptiveHistory",
+      "qualifiers": [
+        {
+          "descriptor": "QuantityLengthOfHistory",
+          "value": "PastHistoryValue",
+          "number": 3,
+          "unit": "month"
+        }
+      ]
+    },
+    "expected": "Contraceptive history for 3 months"
   }
 ]
