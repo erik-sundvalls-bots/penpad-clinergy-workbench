@@ -64,23 +64,5 @@
     </g>
 
     <!-- Leader lines & crisp labels -->
-    <g stroke="#2B3A4A" stroke-width="0.85" fill="none">
-      <line x1="94" y1="43" x2="58" y2="43"/>
-      <line x1="94" y1="130" x2="57" y2="130"/>
-      <line x1="94" y1="172" x2="60" y2="172"/>
-      <polyline points="94,196 68,196 47,204"/>
-      <polyline points="94,221 72,221 56,244"/>
-      <polyline points="94,242 74,242 62,255"/>
-      <line x1="94" y1="264" x2="66" y2="264"/>
-    </g>
-    <g font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#2B3A4A">
-      <text x="98" y="46">femoral artery</text>
-      <text x="98" y="133">popliteal artery</text>
-      <text x="98" y="175">anterior tibial artery</text>
-      <text x="98" y="199">posterior tibial artery</text>
-      <text x="98" y="224">dorsalis pedis artery</text>
-      <text x="98" y="245">plantar arch</text>
-      <text x="98" y="267">foot digital arteries</text>
-    </g>
   </g>
 </svg>

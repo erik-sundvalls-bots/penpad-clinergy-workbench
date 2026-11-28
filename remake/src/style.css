@@ -114,6 +114,8 @@ button { cursor: pointer; }
 .sysbar { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 6px; }
 .sysbar .icon-btn { padding: 1px; width: 36px; height: 36px; display: grid; place-items: center; }
 .sysbar img { width: 32px; height: 32px; image-rendering: auto; }
+.sysbar .icon-btn.has-caption { width: auto; padding: 1px 7px 1px 2px; display: flex; align-items: center; gap: 4px; }
+.sysbar .sys-caption { font-size: 0.8rem; font-weight: 600; }
 .graphic-wrap { position: relative; width: 240px; height: 330px; background: #e8e2d4; border: 1px solid var(--line); user-select: none; }
 .graphic-wrap img.main { width: 240px; height: 330px; display: block; pointer-events: none; }
 .graphic-wrap img.inset {
@@ -122,6 +124,32 @@ button { cursor: pointer; }
   background: #f4f1ea;
   border: 1px solid #2c4a38;
 }
+/* Name badges + leader lines drawn from the pack's label data (docs/image-pack.md, "Labels"). */
+.img-labels { position: absolute; transform-origin: 0 0; pointer-events: none; }
+.img-labels .img-leaders { position: absolute; left: 0; top: 0; overflow: visible; }
+.img-labels .leader line { stroke: #2b3a4a; stroke-width: 0.85; }
+.img-labels .leader circle { fill: #2b3a4a; }
+.img-label {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 0 4px 0 9px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 600 9.2px/1 "DejaVu Sans", Arial, sans-serif;
+  color: #2b3a4a;
+  background: #f4f7fa;
+  border: 0.9px solid #c5d2df;
+  border-radius: 3.5px;
+  box-shadow: inset 3.5px 0 0 var(--tone, #7b8794);
+}
+.img-label.wrap { display: flex; align-items: center; white-space: normal; line-height: 1.1; text-overflow: clip; }
+.img-label.center { padding: 0 4px; text-align: center; box-shadow: none; }
+.img-label.tone-artery { --tone: #c43c3c; }
+.img-label.tone-vein { --tone: #3a63a8; }
+.img-label.tone-nerve { --tone: #c9a227; }
+.img-label.tone-heart { --tone: #c43c3c; }
+.img-label.tone-plain { background: none; border: 0; box-shadow: none; padding: 0; color: #5c564c; text-align: center; font-weight: 500; }
 .hot-hl {
   position: absolute;
   pointer-events: none;

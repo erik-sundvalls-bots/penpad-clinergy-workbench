@@ -163,7 +163,23 @@
   "Check coverage with “npm run i18n:coverage -- your-pack.json --missing”. It reports which keys are still missing. A missing key is not an error at runtime: that string stays in English.": "Kontrollera täckningen med ”npm run i18n:coverage -- your-pack.json --missing”. Kommandot visar vilka nycklar som fortfarande saknas. En saknad nyckel är inte ett fel när paketet används: den texten förblir på engelska.",
   "Upload the finished .json in this window (drop or choose a file) and press Use this language.": "Ladda upp den färdiga .json-filen i det här fönstret (släpp eller välj en fil) och tryck på Använd det här språket.",
   "To update a pack after the remake gains new keys, download the pack you are using (or a fresh English template), merge in any new keys, translate them, and upload the file again. Uploading a pack with the same id replaces the previous copy in this browser.": "När återskapandet har fått nya nycklar uppdaterar du ett paket genom att ladda ner paketet du använder (eller en ny engelsk mall), föra in de nya nycklarna, översätta dem och ladda upp filen igen. Om du laddar upp ett paket med samma id ersätts den tidigare kopian i den här webbläsaren.",
-  "The format is documented in the language pack guide.": "Formatet beskrivs i vägledningen för språkpaket."
+  "The format is documented in the language pack guide.": "Formatet beskrivs i vägledningen för språkpaket.",
+  "All": "Alla",
+  "Cardiovascular": "Hjärta–kärl",
+  "Dermatological": "Hud",
+  "Digestive": "Matsmältning",
+  "Ear, nose and throat": "Öron, näsa och hals",
+  "Endocrine": "Endokrina systemet",
+  "Female urogenital": "Kvinnligt urogenitalt",
+  "General": "Allmänt",
+  "Lymphoreticular": "Lymfatiska systemet",
+  "Male urogenital": "Manligt urogenitalt",
+  "Muscular": "Muskler",
+  "Nervous system": "Nervsystemet",
+  "Ophthalmic": "Ögon",
+  "Psyche": "Psyke",
+  "Respiratory": "Andning",
+  "Skeletal": "Skelett"
  },
  "terms": {
   "1st and 2nd heart sounds": {

@@ -55,18 +55,5 @@
       <!-- Short Saphenous Vein (posterior-lateral calf: x=40..44) -->
       <path d="M 51,134 C 45,152 40,180 40,214 C 40,234 38,248 36,260" stroke-width="1.9"/>
     </g>
-
-    <g stroke="#2B3A4A" stroke-width="0.85" fill="none">
-      <line x1="90" y1="80" x2="54" y2="80"/>
-      <line x1="90" y1="104" x2="65" y2="104"/>
-      <line x1="90" y1="129" x2="51" y2="129"/>
-      <line x1="90" y1="170" x2="41" y2="170"/>
-    </g>
-    <g font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#2B3A4A">
-      <text x="94" y="83">femoral vein</text>
-      <text x="94" y="107">long saphenous vein</text>
-      <text x="94" y="132">popliteal vein</text>
-      <text x="94" y="173">short saphenous vein</text>
-    </g>
   </g>
 </svg>

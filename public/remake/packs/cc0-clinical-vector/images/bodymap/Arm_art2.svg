@@ -66,23 +66,5 @@
     </g>
 
     <!-- Leader lines & crisp labels inside exact left-column boxes -->
-    <g stroke="#2B3A4A" stroke-width="0.85" fill="none">
-      <line x1="72" y1="43" x2="138" y2="43"/>
-      <line x1="88" y1="81" x2="154" y2="81"/>
-      <line x1="92" y1="111" x2="161" y2="111"/>
-      <polyline points="82,139 112,139 182,162"/>
-      <polyline points="78,166 112,166 172,174"/>
-      <polyline points="92,196 142,196 186,210"/>
-      <line x1="126" y1="226" x2="182" y2="226"/>
-    </g>
-    <g font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#2B3A4A">
-      <text x="6" y="40">subclavian</text><text x="16" y="51">artery</text>
-      <text x="6" y="84">axillary artery</text>
-      <text x="6" y="114">brachial artery</text>
-      <text x="6" y="142">radial artery</text>
-      <text x="6" y="169">ulnar artery</text>
-      <text x="6" y="199">palmar arches</text>
-      <text x="6" y="229">hand digital arteries</text>
-    </g>
   </g>
 </svg>

@@ -150,6 +150,8 @@ const pack = {
     insetRect: "left,top,width,height",
   },
   canvas: { width: 240, height: 330 },
+  // The outline placeholders carry their own caption text and no name badges: the remake draws no labels on them.
+  bakedLabels: true,
   defaultMaps: { male: "MaleSurfaceAnatomy", female: "FemaleSurfaceAnatomy" },
   images,
   maps,
