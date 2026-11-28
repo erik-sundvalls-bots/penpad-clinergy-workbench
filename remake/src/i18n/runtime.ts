@@ -6,6 +6,7 @@ import type { Gender, LanguagePack, SentenceSection, TermEntry, TermForms } from
 
 let active: LanguagePack | null = null;
 let termIndex = new Map<string, TermForms>();
+const indexCache = new WeakMap<LanguagePack, Map<string, TermForms>>();
 
 export function formsOf(entry: TermEntry): TermForms {
   return typeof entry === "string" ? { s: entry } : entry;
@@ -18,7 +19,30 @@ export function setLanguagePack(pack: LanguagePack | null): void {
   active = pack && pack.language.toLowerCase().split("-")[0] === "en" && !Object.keys(pack.ui).length && !Object.keys(pack.terms).length ? null : pack;
   termIndex = new Map();
   if (!active) return;
+  const cached = indexCache.get(active);
+  if (cached) {
+    termIndex = cached;
+    return;
+  }
   for (const [key, entry] of Object.entries(active.terms)) termIndex.set(lower(key), formsOf(entry));
+  indexCache.set(active, termIndex);
+}
+
+/**
+ * Run `fn` with another language active (null = English), then put the previous
+ * one back. Used to write the same finding in the extra languages; it never
+ * touches what the screen is showing.
+ */
+export function withLanguagePack<T>(pack: LanguagePack | null, fn: () => T): T {
+  const previous = active;
+  const previousIndex = termIndex;
+  setLanguagePack(pack);
+  try {
+    return fn();
+  } finally {
+    active = previous;
+    termIndex = previousIndex;
+  }
 }
 
 export function activeLanguagePack(): LanguagePack | null {

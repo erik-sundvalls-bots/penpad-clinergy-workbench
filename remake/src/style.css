@@ -389,3 +389,10 @@ body, #app { background: var(--desktop); }
   line-height: 1.4;
 }
 .win-exam { min-width: 28rem; max-width: 36rem; }
+
+/* Extra languages: the same summary stacked under the main language. */
+.summary-extra { margin-top: 0.7rem; padding-top: 0.4rem; border-top: 1px dashed var(--line); }
+.summary-extra-title { margin: 0 0 0.25rem; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: #5c564c; }
+.rec-extra { margin-top: 0.15rem; font-size: 0.85rem; color: #5c564c; }
+.rec-extra-name { font-weight: 600; }
+.extra-lang-row { display: block; margin: 0.2rem 0; }
