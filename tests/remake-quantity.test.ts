@@ -7,7 +7,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { renderSentence } from "../remake/src/sentence/render.ts";
-import { getSentenceKnowledge, formOf, conceptDisplay } from "../remake/src/knowledge-data.ts";
+import { getSentenceKnowledge, formOf, examOf, allFormNames, allExamDefinitions, conceptDisplay } from "../remake/src/knowledge-data.ts";
 import {
   emptyFormState,
   featureLabel,
@@ -56,12 +56,59 @@ describe("quantity captions and unit defaults", () => {
     expect(ids("MenstrualFrequencyValue", "QuantityMensesFrequency")).toEqual(["day"]);
     expect(ids("PastHistoryValue", "QuantityStartTime")).toEqual(["day", "week", "month", "year"]);
     expect(ids("TemporalValue", "QuantityDuration")).toContain("second");
+    const length = ["millimetres", "centimetres", "metres"];
+    expect(ids("LumpSizeValue", "QuantityWidth")).toEqual(length);
+    expect(ids("LumpSizeValue", "QuantityLongitude")).toEqual(length);
+    expect(ids("MoleSizeValue", "QuantityWidth")).toEqual(length);
+    expect(ids("PupilWidthValue", "QuantityWidth")).toEqual(length);
+    expect(ids("BladderHeightValue", "QuantityHeight")).toEqual(length);
+    expect(ids("CountValue", "QuantityCount")).toEqual([]);
+    expect(quantitySpec("QuantityWidth", ["LumpSizeValue"]).defaultUnit).toBe("centimetres");
+    expect(quantitySpec("QuantityCount", ["CountValue"]).defaultUnit).toBe("");
     for (const topic of ["ExerciseToleranceSymptom", "MenstrualDataSymptom"]) {
       const form = formOf(topic)!;
       for (const row of form.firstLayer) {
         if (row.feature === "QuantityWalkingDistance" || row.feature === "QuantityMensesDuration") expect(row.units).not.toContain("week");
       }
     }
+    for (const [topic, feature] of [
+      ["AbdominalLumpSymptom", "QuantityWidth"],
+      ["AbdominalLumpSymptom", "QuantityLongitude"],
+      ["AbdominalLumpSymptom", "QuantityCount"],
+      ["DistendedBladderSign", "QuantityHeight"],
+      ["LeftPupilSign", "QuantityWidth"],
+      ["SkinLEsionSign", "QuantityWidth"],
+    ] as const) {
+      const form = formOf(topic)!;
+      const row = [...form.firstLayer, ...form.moreLayer].find((r) => r.feature === feature);
+      expect(row?.units ?? [], `${topic}.${feature}`).not.toContain("week");
+      expect(row?.units ?? [], `${topic}.${feature}`).not.toContain("day");
+    }
+  });
+
+  it("does not offer temporal units on any non-temporal quantity row in the catalogues", () => {
+    const temporal = new Set(["second", "minute", "hour", "day", "week", "month", "year"]);
+    const allowed = new Set(["TemporalValue", "PastHistoryValue", "MenstrualDurationValue", "MenstrualFrequencyValue"]);
+    const bad: string[] = [];
+    for (const name of allFormNames()) {
+      const form = formOf(name);
+      if (!form) continue;
+      for (const row of [...form.firstLayer, ...form.moreLayer]) {
+        const values = (row.values ?? []).filter((v): v is string => typeof v === "string");
+        if (!(row.units ?? []).some((u) => temporal.has(u))) continue;
+        if (values.some((v) => allowed.has(v))) continue;
+        bad.push(`${name}.${row.feature} values=${values.join(",")} units=${(row.units ?? []).join(",")}`);
+      }
+    }
+    expect(bad, bad.join("\n")).toEqual([]);
+  });
+
+  it("renders a unitless count and a lump width in length units", () => {
+    const form = formOf("AbdominalLumpSymptom")!;
+    const count = findingsFromForm(form, setQuantity(emptyFormState(form), "QuantityCount", "CountValue", 3, undefined))[0];
+    expect(renderSentence(count, getSentenceKnowledge())).toBe("Abdominal lump 3 in number");
+    const width = findingsFromForm(form, setQuantity(emptyFormState(form), "QuantityWidth", "LumpSizeValue", 3, "centimetres"))[0];
+    expect(renderSentence(width, getSentenceKnowledge())).toBe("Abdominal lump 3 cm wide");
   });
 
   it("treats blood pressure as a many-valued quantity, not a pair of 'value' chips", () => {

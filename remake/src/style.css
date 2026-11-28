@@ -338,6 +338,18 @@ body, #app { background: var(--desktop); }
 .pack-flags { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
 .pack-credits { margin: 6px 0 0; }
 
+.lang-help {
+  margin: 10px 0 8px;
+  padding: 8px 12px 10px;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+}
+.lang-help h3 { margin: 0 0 6px; }
+.lang-help p { margin: 0 0 6px; }
+.lang-help ol { margin: 4px 0 8px 1.25rem; padding: 0; }
+.lang-help li { margin: 0 0 6px; }
+.lang-help a { color: var(--accent, #0a6); }
+
 .exam-row .lab { text-transform: none; }
 .exam-sign { margin: 8px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #eee8dc; }
 .exam-sign .name { font-weight: 600; margin-bottom: 4px; text-transform: capitalize; }

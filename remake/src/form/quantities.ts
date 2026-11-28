@@ -68,8 +68,15 @@ const VALUE_UNIT_FAMILY: Record<string, string> = {
   LengthValue: "length",
   DistanceValue: "length",
   BodyHeightValue: "length",
-  QuantityWidth: "length",
   CircumferenceValue: "length",
+  // DistanceValue subtypes (extract: hasUnit LengthUnit). Same clinical
+  // subset as the other length rows (mm, cm, metres).
+  LumpSizeValue: "length",
+  MoleSizeValue: "length",
+  PupilWidthValue: "length",
+  BladderHeightValue: "length",
+  // CountValue has a magnitude but no hasUnit in the extract.
+  CountValue: "count",
   FlowRateValue: "flow",
 };
 
@@ -113,6 +120,8 @@ const FAMILY_UNITS: Record<string, UnitOption[]> = {
     { id: "litresPerMinute", display: "litres per minute" },
     { id: "mlsPerDay", display: "mls per day" },
   ],
+  /** Dimensionless counts ("3 in number"); no unit picker. */
+  count: [],
 };
 
 const FAMILY_DEFAULT: Record<string, string> = {
@@ -126,6 +135,7 @@ const FAMILY_DEFAULT: Record<string, string> = {
   mass: "kilograms",
   length: "centimetres",
   flow: "litresPerMinute",
+  count: "",
 };
 
 export function familyForValue(value: string | undefined, feature?: string): string | null {
@@ -133,6 +143,10 @@ export function familyForValue(value: string | undefined, feature?: string): str
   if (feature && (feature === "QuantityDuration" || feature === "QuantityStartTime" || feature === "QuantityLengthOfHistory" || feature === "QuantityTimeOcc" || feature === "QuantityMensesDuration" || feature === "QuantityMensesFrequency" || /Duration|Time|History/.test(feature))) {
     return "temporal";
   }
+  if (feature === "QuantityWidth" || feature === "QuantityLongitude" || feature === "QuantityHeight" || feature === "QuantityCircumference") {
+    return "length";
+  }
+  if (feature === "QuantityCount") return "count";
   if (value && /RateValue$/.test(value)) return "frequency";
   if (value && /BPValue$|PressureValue$/.test(value)) return "pressure";
   if (value && /Temperature/.test(value)) return "temperature";
@@ -143,10 +157,12 @@ export function familyForValue(value: string | undefined, feature?: string): str
 
 export function quantitySpec(feature: string | undefined, values: unknown[]): QuantitySpec {
   const tokens = values.filter((v): v is string => typeof v === "string");
-  const family = familyForValue(tokens[0], feature) ?? "temporal";
-  const units = FAMILY_UNITS[family] ?? FAMILY_UNITS.temporal;
-  const defaultUnit = FAMILY_DEFAULT[family] ?? "day";
+  const family = familyForValue(tokens[0], feature);
   const caption = featureCaption(feature);
+  // Unknown non-temporal quantities stay unitless rather than offering the duration list.
+  if (!family) return { caption, units: [], defaultUnit: "", temporal: false };
+  const units = FAMILY_UNITS[family] ?? [];
+  const defaultUnit = FAMILY_DEFAULT[family] ?? "";
   return { caption, units, defaultUnit, temporal: family === "temporal" || family === "pastHistory" || family === "days" };
 }
 

@@ -123,17 +123,8 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]

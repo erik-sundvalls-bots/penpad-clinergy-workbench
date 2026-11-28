@@ -25,7 +25,11 @@ example. It is fetched only when chosen, so English users never download it.
 - Mast bar or window menu → **Language…** → drop or choose a `.json` file, or pick
   a listed pack and press **Use**. **Remove** deletes an uploaded pack.
 - **Download English template** writes a pack with every key set to its English
-  text, ready to translate.
+  text, ready to translate. **Download current pack** writes the language that
+  is in use (the English template, if English is selected).
+- The Language window also describes how to create or update a pack: translate
+  the values (English text is the key), check coverage, upload the file, and
+  merge new keys later. Anything a pack leaves out stays in English.
 - `?lang=sv` (or any stored pack id) selects a language at start-up; `?lang=en`
   forces English. The last choice is remembered in `localStorage`
   (`penpad-remake-language`).

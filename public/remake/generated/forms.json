@@ -1254,17 +1254,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -1272,17 +1268,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -1582,18 +1574,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -1609,17 +1592,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -1627,17 +1606,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -2047,18 +2022,9 @@
       "firstLayer": [
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "added",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -7393,18 +7359,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -7420,17 +7377,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -7438,17 +7391,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -9858,18 +9807,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -9885,17 +9825,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -9903,17 +9839,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -13290,18 +13222,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -13317,17 +13240,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -13335,17 +13254,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -15057,18 +14972,9 @@
       "firstLayer": [
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -15893,18 +15799,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -18148,18 +18045,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -18175,17 +18063,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -18193,17 +18077,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -23674,18 +23554,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -23701,17 +23572,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -23719,17 +23586,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -24802,17 +24665,8 @@
       "firstLayer": [
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -25014,18 +24868,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -25041,17 +24886,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -25059,17 +24900,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -37462,16 +37299,12 @@
       "firstLayer": [
         {
           "caption": "height",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityHeight",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "BladderHeightValue"
@@ -38366,18 +38199,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -38393,17 +38217,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -38411,17 +38231,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -38875,18 +38691,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -38902,17 +38709,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -38920,17 +38723,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -43225,18 +43024,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -43252,17 +43042,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -43270,17 +43056,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -45003,18 +44785,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -45030,17 +44803,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -45048,17 +44817,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -47065,18 +46830,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -47092,17 +46848,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -47110,17 +46862,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -47608,18 +47356,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -47635,17 +47374,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -47653,17 +47388,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -51961,18 +51692,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -51988,17 +51710,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -52006,17 +51724,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -53763,18 +53477,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -53790,17 +53495,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -53808,17 +53509,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -55691,18 +55388,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -55718,17 +55406,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -55736,17 +55420,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -56783,18 +56463,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -56810,17 +56481,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -56828,17 +56495,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -57355,18 +57018,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -57382,17 +57036,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -57400,17 +57050,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -57658,18 +57304,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -57685,17 +57322,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -57703,17 +57336,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -58378,17 +58007,8 @@
       "firstLayer": [
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -59120,18 +58740,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -59147,17 +58758,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -59165,17 +58772,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -60697,18 +60300,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -60724,17 +60318,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -60742,17 +60332,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -62741,18 +62327,9 @@
       "moreLayer": [
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -65063,35 +64640,22 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -66633,18 +66197,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -66660,17 +66215,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -66678,17 +66229,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -67760,18 +67307,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -67787,17 +67325,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -67805,17 +67339,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -68576,18 +68106,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -68603,17 +68124,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -68621,17 +68138,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -70064,17 +69577,8 @@
       "firstLayer": [
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -70904,18 +70408,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -70931,17 +70426,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -70949,17 +70440,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -73314,18 +72801,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -73341,17 +72819,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -73359,17 +72833,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -78813,18 +78283,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -78840,17 +78301,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -78858,17 +78315,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -79892,18 +79345,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -82986,18 +82430,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -83013,17 +82448,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -83031,17 +82462,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -84158,18 +83585,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -84185,17 +83603,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -84203,17 +83617,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -87003,18 +86413,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -87030,17 +86431,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -87048,17 +86445,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -87594,18 +86987,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -87621,17 +87005,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -87639,17 +87019,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -88125,18 +87501,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -88152,17 +87519,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -88170,17 +87533,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -88603,17 +87962,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "PupilWidthValue"
@@ -90369,18 +89724,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -90396,17 +89742,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -90414,17 +89756,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -91273,18 +90611,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -91300,17 +90629,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -91318,17 +90643,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -92494,18 +91815,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -92521,17 +91833,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -92539,17 +91847,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -99160,18 +98464,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -99187,17 +98482,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -99205,17 +98496,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -100965,18 +100252,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -100992,17 +100270,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -101010,17 +100284,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -101529,18 +100799,9 @@
       "moreLayer": [
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -103213,18 +102474,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -103240,17 +102492,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -103258,17 +102506,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -105082,18 +104326,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -105109,17 +104344,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -105127,17 +104358,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -106276,18 +105503,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -106303,17 +105521,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -106321,17 +105535,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -122650,18 +121860,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -122677,17 +121878,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -122695,17 +121892,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -122976,18 +122169,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -123003,17 +122187,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -123021,17 +122201,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -124724,18 +123900,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -124751,17 +123918,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -124769,17 +123932,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -126198,18 +125357,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -126225,17 +125375,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -126243,17 +125389,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -134019,17 +133161,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -134037,17 +133175,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -135274,18 +134408,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -135301,17 +134426,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -135319,17 +134440,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -137155,17 +136272,8 @@
       "firstLayer": [
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -137978,18 +137086,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -138005,17 +137104,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -138023,17 +137118,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -138587,18 +137678,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -138614,17 +137696,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -138632,17 +137710,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -139136,18 +138210,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -139163,17 +138228,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -139181,17 +138242,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -139632,17 +138689,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "PupilWidthValue"
@@ -140617,18 +139670,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -140644,17 +139688,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -140662,17 +139702,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -142654,18 +141690,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -142681,17 +141708,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -142699,17 +141722,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -143886,17 +142905,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -143904,17 +142919,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -144195,18 +143206,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -144222,17 +143224,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -144240,17 +143238,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -145175,18 +144169,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -145202,17 +144187,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -145220,17 +144201,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -148524,17 +147501,13 @@
       "moreLayer": [
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "MoleSizeValue"
@@ -148542,17 +147515,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "MoleSizeValue"
@@ -150766,18 +149735,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -150793,17 +149753,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -150811,17 +149767,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -154840,18 +153792,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -154867,17 +153810,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -154885,17 +153824,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -158170,18 +157105,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -158197,17 +157123,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -158215,17 +157137,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -159941,18 +158859,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -159968,17 +158877,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -159986,17 +158891,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -160379,18 +159280,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -160917,18 +159809,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -160944,17 +159827,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -160962,17 +159841,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -163144,18 +162019,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -163171,17 +162037,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -163189,17 +162051,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -163427,18 +162285,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -163454,17 +162303,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -163472,17 +162317,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -163944,18 +162785,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -163971,17 +162803,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -163989,17 +162817,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -164530,18 +163354,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -164557,17 +163372,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -164575,17 +163386,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -167155,18 +165962,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -167182,17 +165980,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -167200,17 +165994,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -171199,18 +169989,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -171226,17 +170007,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -171244,17 +170021,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -172531,18 +171304,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -172558,17 +171322,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -172576,17 +171336,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -175525,18 +174281,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -175552,17 +174299,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -175570,17 +174313,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -177297,18 +176036,9 @@
         },
         {
           "caption": "number",
-          "defaultUnit": "day",
           "feature": "QuantityCount",
           "inheritance": "same-as-ancestor",
-          "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
-          ],
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -177324,17 +176054,13 @@
         },
         {
           "caption": "width",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
@@ -177342,17 +176068,13 @@
         },
         {
           "caption": "length",
-          "defaultUnit": "day",
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
           "inheritance": "same-as-ancestor",
           "units": [
-            "second",
-            "minute",
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year"
+            "millimetres",
+            "centimetres",
+            "metres"
           ],
           "values": [
             "LumpSizeValue"
