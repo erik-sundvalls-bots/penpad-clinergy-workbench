@@ -63,9 +63,5 @@
       <!-- Radial nerve (lateral course: x=74 -> x=94) -->
       <path d="M 68,72 C 76,98 83,130 90,164 C 93,182 97,196 101,212" stroke-width="1.9"/>
     </g>
-    <polyline points="124,77 98,77 73,77" stroke="#2B3A4A" stroke-width="0.85" fill="none"/><text x="128" y="80" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#2B3A4A">axillary nerve</text>
-<polyline points="124,127 98,127 62,127" stroke="#2B3A4A" stroke-width="0.85" fill="none"/><text x="128" y="130" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#2B3A4A">ulnar nerve</text>
-<polyline points="124,156 98,156 88,166" stroke="#2B3A4A" stroke-width="0.85" fill="none"/><text x="128" y="159" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#2B3A4A">radial nerve</text>
-<polyline points="124,182 98,182 81,178" stroke="#2B3A4A" stroke-width="0.85" fill="none"/><text x="128" y="185" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#2B3A4A">median nerve</text>
   </g>
 </svg>

@@ -69,23 +69,5 @@
     </g>
 
     <!-- Leader lines & crisp labels inside right-column boxes -->
-    <g stroke="#2B3A4A" stroke-width="0.85" fill="none">
-      <polyline points="124,38 92,38 78,54"/>
-      <polyline points="124,63 72,63 58,74"/>
-      <line x1="124" y1="88" x2="67" y2="88"/>
-      <line x1="124" y1="113" x2="73" y2="113"/>
-      <line x1="124" y1="141" x2="58" y2="141"/>
-      <line x1="124" y1="175" x2="51" y2="175"/>
-      <polyline points="124,203 72,203 38,186"/>
-    </g>
-    <g font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#2B3A4A">
-      <text x="128" y="41">axillary vein</text>
-      <text x="128" y="66">cephalic vein</text>
-      <text x="128" y="91">brachial vein</text>
-      <text x="128" y="116">basilic vein</text>
-      <text x="128" y="140">median cubital</text><text x="148" y="151">vein</text>
-      <text x="128" y="178">median vein</text>
-      <text x="128" y="206">cephalic vein</text>
-    </g>
   </g>
 </svg>

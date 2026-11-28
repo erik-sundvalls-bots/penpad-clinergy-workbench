@@ -19,6 +19,7 @@
     "width": 240,
     "height": 330
   },
+  "bakedLabels": true,
   "defaultMaps": {
     "male": "MaleSurfaceAnatomy",
     "female": "FemaleSurfaceAnatomy"

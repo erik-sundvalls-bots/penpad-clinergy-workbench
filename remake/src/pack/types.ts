@@ -29,6 +29,38 @@ export interface PackImage {
   role?: "bodymap" | "inset" | "button" | "other";
   /** Override the pack-level pixelRatio for this file (1, 2 or 4). */
   pixelRatio?: PixelRatio;
+  /**
+   * Overrides the pack-level `bakedLabels` for this picture. True: the picture
+   * carries its own text, so the remake draws no labels or leader lines on it.
+   */
+  bakedLabels?: boolean;
+}
+
+/** A name badge drawn by the remake on top of a picture, optionally with a leader line. */
+export interface PackLabel {
+  /**
+   * English text; the active language pack translates it (terms). Optional when
+   * `concept` is set: the label then shows that concept's (translated) display.
+   */
+  text?: string;
+  concept?: string;
+  /** Badge rectangle on the picture: [left, top, width, height] in the picture’s 1× pixels. */
+  rect: Rect;
+  /** Where the leader line ends: [x, y] on the same picture. Leave out for a plain caption. */
+  target?: [number, number];
+  /** Text alignment in the badge (default "left"). */
+  align?: "left" | "center";
+  /** Accent colour class: artery | vein | nerve | heart | neutral (default neutral). */
+  tone?: string;
+}
+
+export interface PackImageLabels {
+  /**
+   * The picture still shows the badge text itself (not yet replaced by a
+   * text-free version): draw the leader lines only, no badges.
+   */
+  textBaked?: boolean;
+  items: PackLabel[];
 }
 
 export interface PackSublocation {
@@ -90,6 +122,13 @@ export interface ImagePack {
    * Canvas, hotspots and inset rects stay in 1× space. 1, 2 or 4; default 1.
    */
   pixelRatio?: PixelRatio;
+  /**
+   * Pack-level default: the pictures carry their own text (the 1998 originals do).
+   * The remake then draws no labels on them, whatever `labels` says. Default false.
+   */
+  bakedLabels?: boolean;
+  /** Labels the remake draws, keyed by image id. Text comes from the active language. */
+  labels?: Record<string, PackImageLabels>;
   defaultMaps: { male: string; female: string };
   images: Record<string, PackImage>;
   maps: Record<string, PackMap>;

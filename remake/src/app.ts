@@ -12,7 +12,8 @@ import {
 } from "./knowledge-data.ts";
 import { hitTest, insetForConcept, regionsOf, type Hotspot } from "./selector/hit.ts";
 import { DEFAULT_SYSTEM, mapNameForSelector, tsFlagForKind } from "./selector/anatomy-map.ts";
-import { imageUrl, setActivePack } from "./images/source.ts";
+import { getActivePack, imageSize, imageUrl, setActivePack } from "./images/source.ts";
+import { labelOverlay } from "./images/labels.ts";
 import {
   installPackFromUrl,
   installPackZip,
@@ -1184,6 +1185,31 @@ function selectorView(): HTMLElement {
   return panel;
 }
 
+/** Caption/tooltip for a body-system filter button, from the pack's option label (translatable). */
+function systemLabel(label: string): string {
+  switch (label.trim().toLowerCase()) {
+    case "all": return t("All");
+    case "general": return t("General");
+    case "cvs": return t("Cardiovascular");
+    case "respiratory": return t("Respiratory");
+    case "digestive": return t("Digestive");
+    case "male urogenital":
+    case "maleurogenital": return t("Male urogenital");
+    case "female urogenital":
+    case "femaleurogenital": return t("Female urogenital");
+    case "muscular": return t("Muscular");
+    case "skeletal": return t("Skeletal");
+    case "nervous": return t("Nervous system");
+    case "ophthalmic": return t("Ophthalmic");
+    case "ear nose throat": return t("Ear, nose and throat");
+    case "endocrine": return t("Endocrine");
+    case "lymphoreticular": return t("Lymphoreticular");
+    case "dermatological": return t("Dermatological");
+    case "psyche": return t("Psyche");
+    default: return label;
+  }
+}
+
 function systemBar(): HTMLElement {
   const bar = el("div", { class: "sysbar" });
   const sex = patient().sex === "female" ? "F" : "M";
@@ -1192,14 +1218,20 @@ function systemBar(): HTMLElement {
   const options = selector.options.filter((o) => o.sex === sex);
   for (const opt of options) {
     const id = state.system === opt.system ? opt.buttonIds[1] ?? opt.buttonIds[0] : opt.buttonIds[0];
-    const b = el("button", { class: "icon-btn", type: "button", title: opt.label }) as HTMLButtonElement;
+    const caption = systemLabel(opt.label);
+    const b = el("button", { class: "icon-btn", type: "button", title: caption }) as HTMLButtonElement;
     if (state.system === opt.system) b.classList.add("on");
     const img = document.createElement("img");
-    img.alt = opt.label;
+    img.alt = caption;
     img.width = 32;
     img.height = 32;
     applySrc(img, id);
     b.append(img);
+    // The first button means "no body-system filter": say so in words, not only with an icon.
+    if (opt.system === "FunctionalSystem") {
+      b.classList.add("has-caption");
+      b.append(el("span", { class: "sys-caption" }, caption));
+    }
     b.addEventListener("click", () => {
       const prevMap = currentMapName();
       state.system = opt.system;
@@ -1244,6 +1276,22 @@ function graphic(): HTMLElement {
     inset.style.height = `${height}px`;
     applySrc(inset, state.openInset.insetImageId);
     wrap.append(inset);
+  }
+
+  // Name badges and leader lines come from the pack's label data, not from the pictures.
+  const activePack = getActivePack();
+  if (activePack) {
+    const mainSize = imageSize(graphicId);
+    const mainLabels = mainSize ? labelOverlay(activePack, graphicId, { left: 0, top: 0, scale: cw / mainSize.width }) : null;
+    if (mainLabels) wrap.append(mainLabels);
+    if (state.openInset?.insetRect && state.openInset.insetImageId) {
+      const [left, top, width] = state.openInset.insetRect;
+      const insetSize = imageSize(state.openInset.insetImageId);
+      const insetLabels = insetSize
+        ? labelOverlay(activePack, state.openInset.insetImageId, { left, top, scale: width / insetSize.width })
+        : null;
+      if (insetLabels) wrap.append(insetLabels);
+    }
   }
 
   if (state.hover) {

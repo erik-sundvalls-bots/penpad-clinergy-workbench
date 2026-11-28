@@ -61,6 +61,9 @@ canvas: { width: 240, height: 330 }    # selector graphic size in 1× pixels
 # Optional. Files’ native pixels = width/height × pixelRatio. 1, 2 or 4; default 1.
 # Canvas, hotspots and inset rects always stay in 1× space. One pack per ratio is fine.
 pixelRatio: 1
+# Optional. true = the pictures carry their own text (the 1998 originals do), so the
+# remake draws no labels on them. Default false. See "Labels" below.
+# bakedLabels: true
 defaultMaps:
   male: MaleSurfaceAnatomy
   female: FemaleSurfaceAnatomy
@@ -72,6 +75,7 @@ images:
     height: 330
     role: bodymap                      # optional: bodymap | inset | button | other
     # pixelRatio: 4                    # optional per-image override of the pack default
+    # bakedLabels: true                # optional per-image override of the pack default
   B_fhnd:
     path: images/bodymap/B_fhnd.svg
     width: 96
@@ -136,6 +140,68 @@ selectors:
   SVGs have no native raster size and are not size-checked. Shipping one
   pack per ratio (a 2× pack and a 4× pack) is the usual arrangement.
 - JSON is accepted (`pack.json`) with the same fields. YAML is the usual form.
+
+## Labels (name badges and leader lines)
+
+A picture should not have its words painted into it. A pack can ship pictures
+**without text** and list the labels separately; the remake draws each label as
+a badge with a **leader line** to its target, in the language the user chose.
+Changing the language, restyling or hiding the badges then never needs a new
+picture.
+
+```yaml
+labels:                       # optional; keyed by image id
+  Arm_art2:
+    # textBaked: true         # picture still shows its badge text: draw leader lines only
+    items:
+      - concept: AxillaryArtery      # the badge text is this concept's display name,
+        rect: [4, 69, 100, 18]       # translated by the language pack  (or: text: "axillary artery")
+        target: [138, 81]            # where the leader line ends (omit for a plain caption)
+        align: left                  # optional: left (default) | center
+        tone: artery                 # optional accent: artery | vein | nerve | heart | neutral
+```
+
+- `rect` is `[left, top, width, height]` and `target` is `[x, y]`, both in the
+  picture’s logical 1× pixels (the same space as hotspots; they scale with the
+  inset). A badge at least 24 px tall wraps its text over several lines.
+- The leader leaves the badge edge that faces `target` and ends in a small dot.
+  A `target` inside the badge draws no line, so every badge needs a target
+  outside it. The built-in packs have a test for that.
+- Text comes from `concept` (its display name, as shown everywhere else) or
+  from `text` (an English phrase). Both go through the active language pack, so
+  a language pack that translates the concept names translates the badges. A
+  `text` phrase the language pack lacks is shown in English.
+- The layer is drawn above the picture and never takes pointer events, so the
+  hotspots underneath behave as before.
+- **Pictures that keep their text.** `bakedLabels: true` (pack-wide, with a
+  per-image `bakedLabels` override) tells the remake that the picture already
+  shows its words: **nothing is drawn on it**, whatever `labels` says. A pack
+  loaded with `?images=local` (the 1998 originals) is treated this way no matter
+  what its file says, so the originals are never overlaid.
+- **Interim mode.** `textBaked: true` on one picture’s labels draws only the
+  leader lines, over a picture that still shows its badges. Use it until a
+  text-free picture is available. Remove `textBaked` (and replace the file)
+  when it is.
+- Label data is optional and additive: a pack without `labels` behaves exactly
+  as before.
+
+### Status of the built-in packs
+
+| Pack | Labels |
+| --- | --- |
+| `cc0-clinical-vector` | Arm and leg arteries, veins and nerves and the neck (`Arm_art2`, `Armvein2`, `Armnrv2`, `Leg_art2`, `Legvein2`, `Legnrv2`, `Neckcvs2`) are text-free, with badges and leader lines drawn by the remake. The other pictures that still carry text are flagged `bakedLabels: true`. |
+| `cc0-davinci-2x` | Leader lines drawn over the baked badges (`textBaked: true`) for `Heart`, `Abdcvs`, `Neckcvs2`, `Armvein2`, `Arm_art2`, `Legvein2`, `Leg_art2`, `Armnrv2`, `Legnrv2`. `Thoraxcv` and `Crannerv` are flagged `bakedLabels: true`: their badges cover the whole picture, so a leader would have nothing to point at. Text-free versions of all eleven are still needed (see below). |
+| `cc0-placeholders` | `bakedLabels: true`: the outlines carry only their own placeholder caption. |
+
+Text-free Da Vinci pictures still needed (the badge text and titles are in the
+image): `Abdcvs`, `Arm_art2`, `Armnrv2`, `Armvein2`, `Crannerv`, `Heart`,
+`Leg_art2`, `Legnrv2`, `Legvein2`, `Neckcvs2`, `Thoraxcv`. The unused pictures
+`Cvsaa`, `Cvsav`, `Cvsla`, `Cvslv`, `Neckcvs`, `Nsarm` and `Nsleg` also carry
+text. For `Thoraxcv` and `Crannerv` the clean version should also show the
+anatomy (great vessels, brain base) clearly enough to point at; today it is
+a faint background behind full-width badges. Where the leader targets are
+estimates (for example the shoulder and the abdominal and heart pictures)
+they are meant to be replaced by coordinates from the new artwork.
 
 ## How the remake uses a pack
 

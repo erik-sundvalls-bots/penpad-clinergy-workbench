@@ -62,6 +62,36 @@ export function validatePack(raw: unknown, pathsInArchive?: Iterable<string>): P
       if (isRecord(rec) && rec.pixelRatio !== undefined && !isPixelRatio(rec.pixelRatio)) {
         add(`images.${id}.pixelRatio`, "pixelRatio must be 1, 2 or 4 when set");
       }
+      if (isRecord(rec) && rec.bakedLabels !== undefined && typeof rec.bakedLabels !== "boolean") {
+        add(`images.${id}.bakedLabels`, "must be true or false when set");
+      }
+    }
+  }
+  if (raw.bakedLabels !== undefined && typeof raw.bakedLabels !== "boolean") {
+    add("bakedLabels", "must be true or false when set");
+  }
+  if (raw.labels !== undefined) {
+    if (!isRecord(raw.labels)) add("labels", "must be an object keyed by image id");
+    else {
+      for (const [id, entry] of Object.entries(raw.labels)) {
+        const lp = `labels.${id}`;
+        if (!imageIds.has(id)) add(lp, `unknown image id ${JSON.stringify(id)}`);
+        if (!isRecord(entry) || !Array.isArray(entry.items)) { add(lp, "must be { items: [...] }"); continue; }
+        if (entry.textBaked !== undefined && typeof entry.textBaked !== "boolean") add(`${lp}.textBaked`, "must be true or false when set");
+        entry.items.forEach((item, i) => {
+          const ip = `${lp}.items[${i}]`;
+          if (!isRecord(item)) { add(ip, "must be an object"); return; }
+          if (!num4(item.rect)) add(`${ip}.rect`, "must be [left, top, width, height]");
+          const hasText = typeof item.text === "string" && item.text.length > 0;
+          const hasConcept = typeof item.concept === "string" && item.concept.length > 0;
+          if (!hasText && !hasConcept) add(ip, "needs text or concept");
+          if (item.target !== undefined && !(Array.isArray(item.target) && item.target.length === 2 && item.target.every((n) => typeof n === "number" && Number.isFinite(n)))) {
+            add(`${ip}.target`, "must be [x, y]");
+          }
+          if (item.align !== undefined && item.align !== "left" && item.align !== "center") add(`${ip}.align`, 'must be "left" or "center"');
+          if (item.tone !== undefined && typeof item.tone !== "string") add(`${ip}.tone`, "must be a string");
+        });
+      }
     }
   }
   if (!isRecord(raw.maps) || !Object.keys(raw.maps).length) {
