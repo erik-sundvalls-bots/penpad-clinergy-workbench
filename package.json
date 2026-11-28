@@ -9,7 +9,10 @@
     "post:cdr": "npx vite-node scripts/post-thumb-cases.ts",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "generate:forms": "npx vite-node scripts/generate-remake-forms.ts",
-    "check:forms-catalog": "npx vite-node scripts/check-generated-forms.ts"
+    "check:forms-catalog": "npx vite-node scripts/check-generated-forms.ts",
+    "i18n:scan": "npx vite-node scripts/language-pack.ts scan",
+    "i18n:template": "npx vite-node scripts/language-pack.ts template",
+    "i18n:coverage": "npx vite-node scripts/language-pack.ts coverage"
   },
   "dependencies": {
     "fflate": "^0.8.3",

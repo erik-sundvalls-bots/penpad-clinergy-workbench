@@ -26,6 +26,8 @@ import { conceptDisplay, examOf, formOf } from "../knowledge-data.ts";
 import { renderSentence } from "../sentence/render.ts";
 import { getSentenceKnowledge } from "../knowledge-data.ts";
 import type { Finding } from "../sentence/types.ts";
+import { t, tr } from "../i18n/runtime.ts";
+import { makeLocaliser, sentenceTemplate } from "../sentence/localize.ts";
 
 const RANGE_NOUN = "range";
 
@@ -45,9 +47,24 @@ export function examSidesFor(entry: FormExam, definition: ExamDefinition | null)
 }
 
 export function sideLabel(side: ExamSideKey): string {
-  if (side === "left") return "Left";
-  if (side === "right") return "Right";
+  if (side === "left") return tr("Left");
+  if (side === "right") return tr("Right");
   return "";
+}
+
+/** "no <sign>" with the agreeing form of "no" in languages that need one. */
+function absentPhrase(name: string): string {
+  const loc = makeLocaliser();
+  if (!loc) return `no ${name}`;
+  return `${loc.word("no", loc.genderOf(name))} ${name}`;
+}
+
+function presentPhrase(name: string): string {
+  return sentenceTemplate("signPresent", "{name} present").replace("{name}", name);
+}
+
+function signName(form: RemakeForm, sign: string): string {
+  return tr((form.display || conceptDisplay(sign)).toLowerCase());
 }
 
 function uncapitalise(text: string): string {
@@ -58,6 +75,12 @@ function uncapitalise(text: string): string {
 function rangePhrase(value: string): string {
   const key = value.replace(/Range$/i, "");
   const adjective = key.replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase();
+  const loc = makeLocaliser();
+  if (loc) {
+    if (/\brange\b/i.test(adjective)) return tr(adjective);
+    const noun = loc.noun(RANGE_NOUN);
+    return `${loc.adjective(adjective, loc.genderOf(RANGE_NOUN))} ${noun.text}`.trim();
+  }
   if (/\brange\b/i.test(adjective)) return adjective;
   return `${adjective} ${RANGE_NOUN}`.trim();
 }
@@ -77,11 +100,12 @@ function movementPhrase(sign: string, state: FormState | undefined, form: Remake
     const selected = state.features[key]?.values ?? [];
     if ((row.feature ?? "").startsWith("RelativeRange") && selected[0]) range = rangePhrase(selected[0]);
     if (row.criterialLink === "ConseqPainOnMovement" && selected[0]) {
-      pain = PAIN_PHRASE[selected[0]] ?? selected[0].replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase();
+      const english = PAIN_PHRASE[selected[0]] ?? selected[0].replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase();
+      pain = makeLocaliser()?.word(english, "c") ?? english;
     }
   }
   if (!range && !pain) return null;
-  const name = (form.display || conceptDisplay(sign)).replace(/ sign$/i, "").toLowerCase();
+  const name = tr((form.display || conceptDisplay(sign)).replace(/ sign$/i, "").toLowerCase());
   const bits = [range, pain].filter((x): x is string => !!x);
   return `${name} ${bits.join(", ")}`;
 }
@@ -94,9 +118,9 @@ function signSentence(sign: string, state: FormState, form: RemakeForm, laterali
   if (!isFormDirty(state) && !state.summary) return null;
   // Compact presence/absence when no qualifiers are set.
   if (state.summary && !hasFeatureValues(state)) {
-    const name = (form.display || conceptDisplay(sign)).toLowerCase();
-    if (state.summary === "presence") return `${name} present`;
-    if (state.summary === "absence") return `no ${name}`;
+    const name = signName(form, sign);
+    if (state.summary === "presence") return presentPhrase(name);
+    if (state.summary === "absence") return absentPhrase(name);
   }
   // Drop the locative: the On Examination site label already names the place
   // ("Right kidney: tender, medium size, … lump present").
@@ -111,9 +135,9 @@ function signSentence(sign: string, state: FormState, form: RemakeForm, laterali
   const nested = findingsFromForm(form, localized, { includeExams: false });
   const finding = nested[0];
   if (!finding) {
-    const name = (form.display || conceptDisplay(sign)).toLowerCase();
-    if (state.summary === "presence") return `${name} present`;
-    if (state.summary === "absence") return `no ${name}`;
+    const name = signName(form, sign);
+    if (state.summary === "presence") return presentPhrase(name);
+    if (state.summary === "absence") return absentPhrase(name);
     return null;
   }
   const rendered = renderSentence(finding, getSentenceKnowledge());
@@ -127,7 +151,7 @@ function sideState(formState: FormState, exam: string, side: ExamSideKey): ExamS
 function siteName(definition: ExamDefinition): string {
   // Prefer the exam display (original site label, e.g. "Right kidney") over the
   // concept display, which is often uncapitalised.
-  return definition.display || (definition.baseLocation && conceptDisplay(definition.baseLocation)) || definition.name;
+  return tr(definition.display || (definition.baseLocation && conceptDisplay(definition.baseLocation)) || definition.name);
 }
 
 function lateralityOf(side: ExamSideKey): Finding["laterality"] {
@@ -136,9 +160,9 @@ function lateralityOf(side: ExamSideKey): Finding["laterality"] {
 
 function statusPhrases(status: string | undefined): string[] {
   if (!status) return [];
-  if (status === "normal") return ["normal"];
-  if (status === "notExamined") return ["not examined"];
-  return [status.replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase()];
+  if (status === "normal") return [tr("normal")];
+  if (status === "notExamined") return [tr("not examined")];
+  return [tr(status.replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase())];
 }
 
 function signPhrases(
@@ -167,7 +191,7 @@ function signPhrases(
 }
 
 function formatExamLine(label: string, parts: string[], indent: string, joinWith: string): string {
-  const statusOnly = parts.length > 0 && parts.every((b) => b === "normal" || b === "not examined");
+  const statusOnly = parts.length > 0 && parts.every((b) => b === tr("normal") || b === tr("not examined"));
   if (statusOnly) return `${indent}${label} ${parts.join(", ")}`;
   return `${indent}${label}: ${parts.join(joinWith)}`;
 }
@@ -224,7 +248,7 @@ export function onExamination(form: RemakeForm, formState: FormState): string {
     }
   }
   if (!lines.length) return "";
-  return ["On Examination", ...lines.map(capitaliseLine)].join("\n");
+  return [t("On Examination"), ...lines.map(capitaliseLine)].join("\n");
 }
 
 function capitaliseLine(line: string): string {

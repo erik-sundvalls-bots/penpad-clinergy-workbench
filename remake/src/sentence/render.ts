@@ -58,20 +58,27 @@
  *   display or lexicon noun ("presence" → "present").
  */
 import type { Finding, Qualifier, Rendered, SentenceKnowledge } from "./types.ts";
+import { plainParts, seg, type Seg, type SentenceParts } from "./segments.ts";
+import { activeSentenceLanguage, localiseParts, type SentenceLanguage } from "./localize.ts";
 
-export function renderSentence(finding: Finding, knowledge: SentenceKnowledge): string {
-  return renderSentenceReport(finding, knowledge).sentence;
+/**
+ * `lang` undefined: the active language pack, if any. `null`: English.
+ */
+export function renderSentence(finding: Finding, knowledge: SentenceKnowledge, lang?: SentenceLanguage | null): string {
+  return renderSentenceReport(finding, knowledge, lang).sentence;
 }
 
-export function renderSentenceReport(finding: Finding, knowledge: SentenceKnowledge): Rendered {
+export function renderSentenceReport(finding: Finding, knowledge: SentenceKnowledge, lang?: SentenceLanguage | null): Rendered {
   const missing: string[] = [];
   const qualifiers = foldBloodPressure(qualifiersOf(finding, knowledge, missing), knowledge, missing);
   const phrases = qualifiers.flatMap((q, index) => phraseOf(q, index, knowledge, missing));
-  const before = phrases.filter((p) => p.before).sort(closerLast).map((p) => p.text);
-  const after = phrases.filter((p) => !p.before).sort(closerFirst).map((p) => p.text);
+  const before = phrases.filter((p) => p.before).sort(closerLast).map((p) => p.segs);
+  const after = phrases.filter((p) => !p.before).sort(closerFirst).map((p) => p.segs);
   const head = headOf(finding, knowledge, missing);
-  const parts = [before.join(", "), head, after.join(", ")].filter((p) => p.length > 0);
-  return { sentence: capitalise(parts.join(" ")), missing: [...new Set(missing)] };
+  const parts: SentenceParts = { before, head, after };
+  const language = lang === undefined ? activeSentenceLanguage() : lang;
+  const text = language ? localiseParts(parts, language, missing) : plainParts(parts);
+  return { sentence: capitalise(text), missing: [...new Set(missing)] };
 }
 
 export function findingsFromParsed(doc: unknown): Finding[] {
@@ -112,7 +119,7 @@ export function pluralizeEn(word: string, n: number): string {
 }
 
 interface BuiltPhrase {
-  text: string;
+  segs: Seg[];
   before: boolean;
   precedence: number;
   valuePrecedence: number;
@@ -155,106 +162,102 @@ function summaryDescriptor(finding: Finding, knowledge: SentenceKnowledge): stri
 function phraseOf(q: Qualifier, index: number, knowledge: SentenceKnowledge, missing: string[]): BuiltPhrase[] {
   const descriptor = knowledge.descriptors[q.descriptor];
   const rule = descriptor?.rules.find((r) => ruleValueMatches(r.value, q.value));
+  const built = (segs: Seg[], before: boolean, valuePrecedence: number): BuiltPhrase[] => [{
+    segs,
+    before,
+    precedence: descriptor?.precedence ?? 0,
+    valuePrecedence,
+    index,
+  }];
   if (!rule) {
     if (q.number == null && q.unit && /^\d/.test(q.unit.trim())) {
-      return [{
-        text: q.unit,
-        before: false,
-        precedence: descriptor?.precedence ?? 0,
-        valuePrecedence: knowledge.valuePrecedences[q.value] ?? 0,
-        index,
-      }];
+      return built([seg("raw", q.unit)], false, knowledge.valuePrecedences[q.value] ?? 0);
     }
     missing.push(`rules:${q.descriptor}.${q.value}`);
-    const text = q.number != null
-      ? [String(q.number), unitWord(q.unit ?? q.value, q.number, knowledge, missing)].join(" ")
-      : adjectiveWord(q.value, knowledge, missing);
-    return [{
-      text,
-      before: false,
-      precedence: descriptor?.precedence ?? 0,
-      valuePrecedence: knowledge.valuePrecedences[q.value] ?? 0,
-      index,
-    }];
+    const segs = q.number != null
+      ? [seg("num", String(q.number)), unitSeg(q.unit ?? q.value, q.number, knowledge, missing)]
+      : [adjectiveSeg(q.value, knowledge, missing)];
+    return built(segs, false, knowledge.valuePrecedences[q.value] ?? 0);
   }
   if (q.number == null && q.unit && /\d/.test(q.unit) && (q.value === "BloodPressureValue" || q.descriptor === "hasManyValuedQuantity")) {
-    return [{
-      text: q.unit,
-      before: isBefore(rule.position),
-      precedence: descriptor?.precedence ?? 0,
-      valuePrecedence: rule.valuePrecedence ?? knowledge.valuePrecedences[q.value] ?? 0,
-      index,
-    }];
+    return built([seg("raw", q.unit)], isBefore(rule.position), rule.valuePrecedence ?? knowledge.valuePrecedences[q.value] ?? 0);
   }
   const consequence = CONSEQUENCE_PHRASES[q.descriptor]?.[q.value];
   const prefix = DESCRIPTOR_PHRASE_PREFIX[q.descriptor];
   const descKind = descriptorKind(rule.descriptorForm);
-  const valueWord = wordForValue(rule.valueForm, q.value, knowledge, missing);
-  const descWord = q.number != null
-    ? numericDescriptorWord(q.descriptor, descKind, knowledge, missing)
-    : wordForDescriptor(descKind, q.descriptor, knowledge, missing);
-  const text = q.number != null
-    ? numericPhrase(rule.order, descWord, q.number, unitWord(q.unit ?? q.value, q.number, knowledge, missing))
-    : consequence
-      ? consequence
-      : PARENTHETICAL_DESCRIPTORS.has(q.descriptor)
-      ? `(${parentheticalValue(q.value, knowledge, missing)})`
-      : prefix
-        ? joinWords([prefix, valueWord])
-        : dropRedundantAbsence(joinWords(valueFirst(rule.order) ? [valueWord, descWord] : [descWord, valueWord]), valueWord, descWord);
-  if (!text) return [];
-  return [{
-    text,
-    before: isBefore(rule.position),
-    precedence: descriptor?.precedence ?? 0,
-    valuePrecedence: rule.valuePrecedence ?? knowledge.valuePrecedences[q.value] ?? 0,
-    index,
-  }];
+  const valueSeg = segForValue(rule.valueForm, q.value, knowledge, missing);
+  const descSeg = q.number != null
+    ? numericDescriptorSeg(q.descriptor, descKind, knowledge, missing)
+    : segForDescriptor(descKind, q.descriptor, knowledge, missing);
+  let segs: Seg[];
+  if (q.number != null) {
+    segs = numericSegs(rule.order, descSeg, q.number, unitSeg(q.unit ?? q.value, q.number, knowledge, missing));
+  } else if (consequence) {
+    segs = [seg("word", consequence)];
+  } else if (PARENTHETICAL_DESCRIPTORS.has(q.descriptor)) {
+    const en = parentheticalValue(q.value, knowledge, missing);
+    segs = [seg("noun", en, { pre: "(", post: ")" })];
+  } else if (prefix) {
+    segs = [seg("word", prefix), valueSeg];
+  } else if (valueSeg.en === "no" && descSeg && /^(non|not)\b/i.test(descSeg.en)) {
+    segs = [descSeg];
+  } else {
+    segs = valueFirst(rule.order) ? [valueSeg, ...(descSeg ? [descSeg] : [])] : [...(descSeg ? [descSeg] : []), valueSeg];
+  }
+  if (!segs.some((x) => x.en.length)) return [];
+  return built(segs, isBefore(rule.position), rule.valuePrecedence ?? knowledge.valuePrecedences[q.value] ?? 0);
 }
 
-function wordForValue(valueForm: string, value: string, knowledge: SentenceKnowledge, missing: string[]): string {
+function segForValue(valueForm: string, value: string, knowledge: SentenceKnowledge, missing: string[]): Seg {
   const engineWord = ENGINE_VALUE_WORDS[value];
-  if (engineWord) return engineWord;
+  if (engineWord) return seg("word", engineWord);
   switch (valueKind(valueForm)) {
-    case "adverb":
-      return adverbWord(value, knowledge, missing);
+    case "adverb": {
+      const en = adverbWord(value, knowledge, missing);
+      return seg("adv", en, { key: displayOf(value, knowledge, []) });
+    }
     case "noun":
-      return nounWord(value, knowledge, missing);
+      return seg("noun", nounWord(value, knowledge, missing));
     case "adjective":
     default:
-      return adjectiveWord(value, knowledge, missing);
+      return adjectiveSeg(value, knowledge, missing);
   }
 }
 
-function wordForDescriptor(
+function adjectiveSeg(name: string, knowledge: SentenceKnowledge, missing: string[]): Seg {
+  return seg("adj", adjectiveWord(name, knowledge, missing));
+}
+
+function segForDescriptor(
   kind: "none" | "noun" | "adj" | "negative",
   descriptor: string,
   knowledge: SentenceKnowledge,
   missing: string[],
-): string | null {
+): Seg | null {
   if (kind === "none") return null;
-  if (kind === "noun") return nounWord(descriptor, knowledge, missing);
+  if (kind === "noun") return seg("noun", nounWord(descriptor, knowledge, missing));
   if (kind === "negative") {
     const word = knowledge.lexicon.descriptors[descriptor]?.negative;
-    if (word) return word;
+    if (word) return seg("word", word);
     missing.push(`lexicon:${descriptor}.negative`);
-    return humanize(descriptor);
+    return seg("word", humanize(descriptor));
   }
-  return adjectiveWord(descriptor, knowledge, missing);
+  return seg("adj", adjectiveWord(descriptor, knowledge, missing));
 }
 
-function numericDescriptorWord(
+function numericDescriptorSeg(
   descriptor: string,
   kind: "none" | "noun" | "adj" | "negative",
   knowledge: SentenceKnowledge,
   missing: string[],
-): string | null {
+): Seg | null {
   if (kind === "none") return null;
   const lex = knowledge.lexicon.descriptors[descriptor];
-  if (kind === "adj" && lex?.adjective) return lex.adjective;
-  if (lex?.noun) return lex.noun;
-  if (lex?.adjective) return lex.adjective;
-  return wordForDescriptor(kind, descriptor, knowledge, missing);
+  if (kind === "adj" && lex?.adjective) return seg("word", lex.adjective);
+  if (lex?.noun) return seg("word", lex.noun);
+  if (lex?.adjective) return seg("word", lex.adjective);
+  const fallback = segForDescriptor(kind, descriptor, knowledge, missing);
+  return fallback ? { ...fallback, k: "word" } : null;
 }
 
 function foldBloodPressure(qualifiers: Qualifier[], knowledge: SentenceKnowledge, missing: string[]): Qualifier[] {
@@ -273,9 +276,10 @@ function foldBloodPressure(qualifiers: Qualifier[], knowledge: SentenceKnowledge
   ];
 }
 
-function numericPhrase(order: string, descriptorWord: string | null, n: number, unit: string): string {
-  const num = String(n);
-  return valueFirst(order) ? joinWords([num, unit, descriptorWord]) : joinWords([descriptorWord, num, unit]);
+function numericSegs(order: string, descriptor: Seg | null, n: number, unit: Seg): Seg[] {
+  const num = seg("num", String(n));
+  const desc = descriptor ? [descriptor] : [];
+  return valueFirst(order) ? [num, unit, ...desc] : [...desc, num, unit];
 }
 
 function uniqueLocative(finding: Finding, knowledge: SentenceKnowledge) {
@@ -462,10 +466,12 @@ function hasLocativePrep(finding: Finding, knowledge: SentenceKnowledge): boolea
   return links.length === 1;
 }
 
-function headOf(finding: Finding, knowledge: SentenceKnowledge, missing: string[]): string {
+function headOf(finding: Finding, knowledge: SentenceKnowledge, missing: string[]): Seg[] {
   const location = resolveLocation(finding, knowledge);
   const located: Finding = location && location !== finding.location ? { ...finding, location } : finding;
   const topicNoun = nounWord(finding.topic, knowledge, missing);
+  const head = (en: string, extra: Partial<Seg> = {}): Seg => seg("head", en, { key: en, ...extra });
+  const side = (lat: string): Seg[] => (lat ? [seg("side", lat)] : []);
 
   if (finding.subLocation) {
     const headName = grammaticalHead(located, knowledge);
@@ -480,23 +486,23 @@ function headOf(finding: Finding, knowledge: SentenceKnowledge, missing: string[
     const namedDiseaseDefault = isNamedDiseaseWithoutSite(located, knowledge) && !finding.laterality;
     const keepParent = Boolean(located.location) && !parentAlreadyNamed && !namedDiseaseDefault
       && (Boolean(finding.laterality) || isRelativeSublocation(subWord));
+    const lead = [head(noun), seg("prep", prep, { key: noun }), seg("site", subWord)];
     if (keepParent && located.location) {
-      const lat = finding.laterality ?? "";
-      return joinWords([noun, prep, subWord, "of", lat, locWord]);
+      return [...lead, seg("word", "of"), ...side(finding.laterality ?? ""), seg("site", locWord)];
     }
-    return joinWords([noun, prep, subWord]);
+    return lead;
   }
 
-  if (!shouldExpandHead(located, knowledge)) return topicNoun;
+  if (!shouldExpandHead(located, knowledge)) return [head(topicNoun)];
 
   const headName = grammaticalHead(located, knowledge);
   const rewritten = headName !== finding.topic;
   const canAttach = hasLocativePrep(located, knowledge) && Boolean(located.location);
   if (finding.laterality && !rewritten && !canAttach) {
     // "cold arm" → "cold left arm" when the locative table has no preposition.
-    return insertLaterality(topicNoun, finding.laterality);
+    return [head(insertLaterality(topicNoun, finding.laterality), { key: topicNoun, side: finding.laterality })];
   }
-  if (!located.location) return rewritten ? nounWord(headName, knowledge, missing) : topicNoun;
+  if (!located.location) return [head(rewritten ? nounWord(headName, knowledge, missing) : topicNoun)];
   const noun = headName.startsWith("=") ? headName.slice(1) : nounWord(headName, knowledge, missing);
   const prep = locativePreposition(located, knowledge, missing);
   const lat = finding.laterality ?? "";
@@ -505,15 +511,21 @@ function headOf(finding: Finding, knowledge: SentenceKnowledge, missing: string[
   const short = shortSitePrefix(noun, locWord);
   // "strain of sole" + locative "sole of foot" → "strain of left sole of foot".
   if (lat && short && !trailing) {
-    return joinWords([short.prefix, lat, locWord]);
+    return [head(joinWords([short.prefix, lat, locWord]), { key: noun, side: finding.laterality })];
   }
   // Insert laterality in front of a site already in the topic ("clicking of knee",
   // "cold lower leg", "cold arm" vs locative "upper arm"). A single-word site that
   // is the whole conventional name ("gritty eye") keeps the topic and appends.
   if (lat && trailing && shouldInsertBeforeTrailingSite(noun, locWord, trailing, prep, finding, knowledge)) {
-    return joinWords([trimSiteSuffix(noun, trailing), lat, trailing]);
+    return [head(joinWords([trimSiteSuffix(noun, trailing), lat, trailing]), { key: noun, side: finding.laterality })];
   }
-  return joinWords([noun, prep, lat, locWord]);
+  const redundant = Boolean(trailing);
+  return [
+    head(noun),
+    seg("prep", prep, { key: noun, redundant }),
+    ...side(lat),
+    seg("site", locWord, { redundant }),
+  ];
 }
 
 function shouldInsertBeforeTrailingSite(
@@ -613,6 +625,11 @@ function unitWord(name: string, n: number, knowledge: SentenceKnowledge, missing
   const display = displayOf(name, knowledge, missing);
   if (/\s/.test(display) || /^(mmHg|mm|cm|kg|mls|metres)$/i.test(display)) return display;
   return pluralizeEn(display, n);
+}
+
+function unitSeg(name: string, n: number, knowledge: SentenceKnowledge, missing: string[]): Seg {
+  const display = displayOf(name, knowledge, missing);
+  return seg("unit", unitWord(name, n, knowledge, missing), { key: display, n });
 }
 
 function adverbFallback(display: string): string {
@@ -727,12 +744,6 @@ function closerFirst(a: BuiltPhrase, b: BuiltPhrase): number {
 
 const capitalise = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 const joinWords = (parts: (string | null | undefined)[]) => parts.filter((p) => p && p.length).join(" ");
-
-/** Lexicon adjective may already be "non itching"; do not also append value "no". */
-function dropRedundantAbsence(text: string, valueWord: string, descWord: string | null): string {
-  if (valueWord === "no" && descWord && /^(non|not)\b/i.test(descWord)) return descWord;
-  return text;
-}
 
 function qualifierFrom(raw: unknown): Qualifier {
   const q = asRecord(raw);

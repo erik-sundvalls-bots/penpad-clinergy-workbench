@@ -1,6 +1,7 @@
 import type { FormLink, RemakeForm } from "../knowledge-data.ts";
 import { formOf } from "../knowledge-data.ts";
 import { emptyFormState, isFormDirty, type FormState, type LinkSelection } from "./engine.ts";
+import { t, tr } from "../i18n/runtime.ts";
 
 export type PopupParent = "main" | number;
 
@@ -120,8 +121,9 @@ export function updateTopPopup(popups: FormPopup[], formState: FormState): FormP
 }
 
 export function popupTitle(form: RemakeForm): string {
-  const name = form.display[0].toUpperCase() + form.display.slice(1);
-  return `More on ${name}`;
+  const shown = tr(form.display);
+  const name = shown[0].toUpperCase() + shown.slice(1);
+  return t("More on {name}", { name });
 }
 
 export function linkHasAcceptedForm(state: FormState, bag: "associated" | "diagnoses", key: string): boolean {

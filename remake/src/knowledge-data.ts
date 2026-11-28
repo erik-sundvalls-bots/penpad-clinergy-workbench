@@ -15,6 +15,7 @@ import { applyFormFieldLayout, VACCINATION_STATUS_OPTIONS, VACCINATION_STATUS_SU
 import examSignForms from "./form/exam-sign-forms.json";
 
 import { sentenceKnowledgeFromGenerated, type GeneratedSentenceKnowledge } from "./sentence/generate.ts";
+import { t } from "./i18n/runtime.ts";
 
 export interface MapSublocation {
   label: string | null;
@@ -175,6 +176,15 @@ export function setGeneratedExams(catalog: GeneratedExamsCatalog | null): void {
   formLayoutCache = {};
 }
 
+/** Every topic or sign that has a form definition (for tooling such as the language-pack template). */
+export function allFormNames(): string[] {
+  return [...new Set([...Object.keys(generatedForms), ...Object.keys(generatedSignForms)])].sort();
+}
+
+export function allExamDefinitions(): ExamDefinition[] {
+  return Object.values(generatedExams);
+}
+
 export function examOf(name: string): ExamDefinition | null {
   return generatedExams[name] ?? null;
 }
@@ -249,6 +259,19 @@ function categoryOf(kind: SelectorKind): string | null {
     case "PMH": return "pastmedicalhistory";
     case "INT": return "procedure";
     default: return null;
+  }
+}
+
+/** Selector window title in the active language. */
+export function selectorTitle(kind: SelectorKind): string {
+  switch (kind) {
+    case "QDE": return t("Quick data entry — common topics");
+    case "SYM": return t("Symptom selector");
+    case "DIS": return t("Disease selector");
+    case "CHK": return t("Health-check selector");
+    case "FH": return t("Family-history selector");
+    case "PMH": return t("Past-history selector");
+    case "INT": return t("Intervention selector");
   }
 }
 

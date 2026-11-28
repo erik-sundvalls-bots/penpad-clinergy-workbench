@@ -1,0 +1,130 @@
+/**
+ * penpad-language-pack/v1 — user-interface strings, clinical vocabulary and
+ * sentence phrasing for one language. See docs/language-pack.md.
+ *
+ * Keys are the English strings the remake shows, so an empty pack is English
+ * and a missing key falls back to English.
+ */
+
+export const LANGUAGE_PACK_SCHEMA = "penpad-language-pack/v1" as const;
+export type LanguagePackSchema = typeof LANGUAGE_PACK_SCHEMA;
+
+export interface LanguageLicense {
+  name: string;
+  url?: string;
+  spdx?: string;
+  notice?: string;
+}
+
+/** Grammatical gender: common (en), neuter (ett) or plural. */
+export type Gender = "c" | "n" | "p";
+
+/** A clinical term: a plain string, or a noun with its other forms. */
+export type TermEntry =
+  | string
+  | {
+      /** Base (indefinite singular) form. */
+      s: string;
+      /** Definite singular, used for a site named without a side ("i tummen"). */
+      d?: string;
+      /** Plural, used after a number other than one (units). */
+      pl?: string;
+      /** Gender of this noun, for agreement of adjectives and "no". */
+      g?: Gender;
+    };
+
+export interface TermForms {
+  s: string;
+  d?: string;
+  pl?: string;
+  g?: Gender;
+}
+
+/** Word forms by gender, for adjectives and for "no". */
+export interface GenderForms {
+  c?: string;
+  n?: string;
+  p?: string;
+  /** Adverb form, when it is not the neuter form. */
+  adv?: string;
+}
+
+/** A word placed around a number group, e.g. ago -> "för 2 veckor sedan". */
+export interface WrapForms {
+  pre?: string;
+  post?: string;
+  /** Used instead of `pre` and the number when the number is one ("varje dag"). */
+  one?: string;
+  /** Write the number as an ordinal and the unit in the singular ("var 2:a dag"). */
+  ordinal?: boolean;
+}
+
+export type WordEntry = string | GenderForms | WrapForms;
+
+export interface OrdinalRule {
+  /** Suffix used when the last digit is in `lastDigits` (not 11, 12). */
+  suffix: string;
+  lastDigits: number[];
+  /** Suffix for every other number. */
+  otherSuffix: string;
+}
+
+export interface SentenceSection {
+  /** Function words and fixed phrases the generator emits, keyed by the English text. */
+  words?: Record<string, WordEntry>;
+  /** Unit nouns keyed by the English unit ("second"); separate from `terms` because "second" is also an ordinal. */
+  units?: Record<string, TermEntry>;
+  /** Adjective forms keyed by the English adjective; overrides the rule-based forms. */
+  adjectives?: Record<string, GenderForms>;
+  /** Preposition that replaces the locative "of" after this English head noun. */
+  prepositionByHead?: Record<string, string>;
+  /** How "of" is rendered in a locative when no head is listed above. */
+  defaultOf?: string;
+  /** Neuter nouns: translated head words ending with one of these are neuter. */
+  neuterSuffixes?: string[];
+  /** Suffix added to a common-gender adjective to get the neuter form (and adverb). */
+  neuterSuffix?: string;
+  /** Suffix added to a common-gender adjective to get the plural form. */
+  pluralSuffix?: string;
+  /** Adjectives ending in one of these never inflect. */
+  invariantSuffixes?: string[];
+  /** Adjectives ending in one of these keep the same neuter form. */
+  neuterSameSuffixes?: string[];
+  /** "every 2 days" style ordinal numbers (var 2:a dag). */
+  ordinal?: OrdinalRule;
+  /** Layout strings. {term} {side} {n} {unit} are replaced. */
+  templates?: {
+    /** Side added after a topic that cannot take a locative. */
+    sideAfter?: string;
+    /** Heading of the examination block. */
+    onExamination?: string;
+    /** "{site}: {parts}" lines of the examination block. */
+    examinationLine?: string;
+    /** Compact presence of a sign on examination: "{name} present". */
+    signPresent?: string;
+  };
+}
+
+export interface LanguagePack {
+  schema: LanguagePackSchema;
+  /** Stable id, also the storage key (for example "sv"). */
+  id: string;
+  /** Name of the language in that language ("Svenska"). */
+  name: string;
+  /** BCP 47 tag ("sv"). */
+  language: string;
+  version: string;
+  license: LanguageLicense;
+  attribution?: string;
+  description?: string;
+  /** Interface strings keyed by the English text used in the app. */
+  ui: Record<string, string>;
+  /** Form, examination and finding vocabulary keyed by the English display text. */
+  terms: Record<string, TermEntry>;
+  sentence?: SentenceSection;
+}
+
+export interface LanguageIssue {
+  path: string;
+  message: string;
+}

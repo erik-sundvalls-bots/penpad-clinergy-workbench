@@ -2,7 +2,7 @@
 
 End-to-end notes for the body-map remake: how catalogues are built from extract inputs, how forms and exam trees are laid out, how summary sentences are rendered, and how black-box conformance is checked. Wording was aligned to the original 1998 program by behavioural comparison only; this repository does not contain that program's binaries, images, or source.
 
-Related: [remake form generator](remake-form-generator.md), [form-difference harness](form-difference-harness.md). Live remake: the `/remake/` page of this project.
+Related: [remake form generator](remake-form-generator.md), [form-difference harness](form-difference-harness.md), [language packs](language-pack.md) (translated UI, terms and sentence phrasing; English stays the default). Live remake: the `/remake/` page of this project.
 
 ## Extraction inputs
 
