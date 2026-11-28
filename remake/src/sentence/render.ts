@@ -249,11 +249,11 @@ function numericDescriptorWord(
   knowledge: SentenceKnowledge,
   missing: string[],
 ): string | null {
+  if (kind === "none") return null;
   const lex = knowledge.lexicon.descriptors[descriptor];
   if (kind === "adj" && lex?.adjective) return lex.adjective;
   if (lex?.noun) return lex.noun;
   if (lex?.adjective) return lex.adjective;
-  if (kind === "none") return null;
   return wordForDescriptor(kind, descriptor, knowledge, missing);
 }
 
@@ -611,7 +611,7 @@ function adverbWord(name: string, knowledge: SentenceKnowledge, missing: string[
 
 function unitWord(name: string, n: number, knowledge: SentenceKnowledge, missing: string[]): string {
   const display = displayOf(name, knowledge, missing);
-  if (/\s/.test(display) || /^(mmHg|mm|cm|kg|mls)$/i.test(display)) return display;
+  if (/\s/.test(display) || /^(mmHg|mm|cm|kg|mls|metres)$/i.test(display)) return display;
   return pluralizeEn(display, n);
 }
 

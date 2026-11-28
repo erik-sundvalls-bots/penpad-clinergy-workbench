@@ -48,6 +48,22 @@ describe("quantity captions and unit defaults", () => {
     expect(quantitySpec("hasManyValuedQuantity", ["SystolicBPValue", "DiastolicBPValue"]).units.map((u) => u.display)).toContain("mmHg");
   });
 
+  it("limits units to what the original accepts (oracle sweep)", () => {
+    const ids = (value: string, feature = "hasQuantity") => quantitySpec(feature, [value]).units.map((u) => u.id);
+    expect(ids("WalkingDistanceValue", "QuantityWalkingDistance")).toEqual(["metres"]);
+    expect(quantitySpec("QuantityWalkingDistance", ["WalkingDistanceValue"]).defaultUnit).toBe("metres");
+    expect(ids("MenstrualDurationValue", "QuantityMensesDuration")).toEqual(["day"]);
+    expect(ids("MenstrualFrequencyValue", "QuantityMensesFrequency")).toEqual(["day"]);
+    expect(ids("PastHistoryValue", "QuantityStartTime")).toEqual(["day", "week", "month", "year"]);
+    expect(ids("TemporalValue", "QuantityDuration")).toContain("second");
+    for (const topic of ["ExerciseToleranceSymptom", "MenstrualDataSymptom"]) {
+      const form = formOf(topic)!;
+      for (const row of form.firstLayer) {
+        if (row.feature === "QuantityWalkingDistance" || row.feature === "QuantityMensesDuration") expect(row.units).not.toContain("week");
+      }
+    }
+  });
+
   it("treats blood pressure as a many-valued quantity, not a pair of 'value' chips", () => {
     const form = formOf("BloodPressureSign")!;
     const row = form.firstLayer.find((r) => r.feature === "hasManyValuedQuantity")!;

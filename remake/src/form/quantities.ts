@@ -49,7 +49,12 @@ export interface QuantitySpec {
 
 const VALUE_UNIT_FAMILY: Record<string, string> = {
   TemporalValue: "temporal",
-  PastHistoryValue: "temporal",
+  PastHistoryValue: "pastHistory",
+  // Unit lists below were read off the original's behaviour with a black-box
+  // sweep (a unit outside the field's list leaves the sentence unchanged).
+  MenstrualDurationValue: "days",
+  MenstrualFrequencyValue: "days",
+  WalkingDistanceValue: "walkingDistance",
   FrequencyValue: "frequency",
   PulseRateValue: "frequency",
   HeartRateValue: "frequency",
@@ -70,6 +75,14 @@ const VALUE_UNIT_FAMILY: Record<string, string> = {
 
 const FAMILY_UNITS: Record<string, UnitOption[]> = {
   temporal: TEMPORAL_UNITS.map((id) => ({ id, display: TEMPORAL_UNIT_LABEL[id] ?? `${id}s` })),
+  /** Past-history rows ("2 weeks ago", "for 3 months") do not offer sub-day units. */
+  pastHistory: TEMPORAL_UNITS.filter((id) => id !== "second" && id !== "minute" && id !== "hour").map((id) => ({
+    id,
+    display: TEMPORAL_UNIT_LABEL[id] ?? `${id}s`,
+  })),
+  /** Menses duration and cycle length are counted in days only. */
+  days: [{ id: "day", display: "days" }],
+  walkingDistance: [{ id: "metres", display: "metres" }],
   frequency: [
     { id: "perMinute", display: "per minute" },
     { id: "perSecond", display: "per second" },
@@ -104,6 +117,9 @@ const FAMILY_UNITS: Record<string, UnitOption[]> = {
 
 const FAMILY_DEFAULT: Record<string, string> = {
   temporal: "day",
+  pastHistory: "day",
+  days: "day",
+  walkingDistance: "metres",
   frequency: "perMinute",
   pressure: "millimetresOfMercury",
   temperature: "Celsius",
@@ -131,7 +147,7 @@ export function quantitySpec(feature: string | undefined, values: unknown[]): Qu
   const units = FAMILY_UNITS[family] ?? FAMILY_UNITS.temporal;
   const defaultUnit = FAMILY_DEFAULT[family] ?? "day";
   const caption = featureCaption(feature);
-  return { caption, units, defaultUnit, temporal: family === "temporal" };
+  return { caption, units, defaultUnit, temporal: family === "temporal" || family === "pastHistory" || family === "days" };
 }
 
 export function featureCaption(feature: string | undefined): string {
