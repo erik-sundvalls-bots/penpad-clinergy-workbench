@@ -3,7 +3,7 @@
  * The English structure decides what the sentence says (head, site, side,
  * qualifier order); the pack supplies words, noun forms and agreement.
  */
-import { activeLanguagePack, genderOfNoun, pluralOf, termForms } from "../i18n/runtime.ts";
+import { activeLanguagePack, formsOf, genderOfNoun, pluralOf, termForms } from "../i18n/runtime.ts";
 import type { Gender, GenderForms, LanguagePack, SentenceSection, TermForms, WordEntry, WrapForms } from "../i18n/types.ts";
 import type { Seg, SentenceParts } from "./segments.ts";
 
@@ -119,6 +119,11 @@ export class Localiser {
     return { text: en, forms: null };
   }
 
+  private isAdjective(en: string): boolean {
+    const adjectives = this.sentence.adjectives;
+    return !!adjectives && (en in adjectives || en.toLowerCase() in adjectives);
+  }
+
   genderOf(en: string): Gender {
     const { text, forms } = this.noun(en);
     return genderOfNoun(forms, text);
@@ -133,7 +138,8 @@ export class Localiser {
 
   private unit(s: Seg, singular = false): string {
     const key = s.key ?? s.en;
-    const forms = termForms(key);
+    const own = this.sentence.units?.[key] ?? this.sentence.units?.[key.toLowerCase()];
+    const forms = own !== undefined ? formsOf(own) : termForms(key);
     if (forms) return singular ? forms.s : pluralOf(forms, s.n ?? 2);
     const entry = this.entry(key);
     if (typeof entry === "string") return entry;
@@ -187,7 +193,9 @@ export class Localiser {
   /** One qualifier phrase, agreeing with a noun inside it or else with the head. */
   phrase(segs: Seg[], headGender: Gender): string {
     const nounSeg = segs.find((s) => s.k === "noun");
-    const gender = nounSeg ? this.genderOf(nounSeg.key ?? nounSeg.en) : headGender;
+    // A lone value word that the pack lists as an adjective ("severe") agrees with the head noun.
+    const adjectiveOnly = segs.length === 1 && nounSeg !== undefined && this.isAdjective(nounSeg.key ?? nounSeg.en);
+    const gender = nounSeg && !adjectiveOnly ? this.genderOf(nounSeg.key ?? nounSeg.en) : headGender;
     const out: string[] = [];
     for (let i = 0; i < segs.length; i++) {
       const s = segs[i];
@@ -200,6 +208,11 @@ export class Localiser {
           text = this.adverb(s.en, s.key ?? s.en);
           break;
         case "noun":
+          if (adjectiveOnly) {
+            text = this.adjective(s.key ?? s.en, gender);
+            break;
+          }
+        // falls through
         case "head":
         case "site":
           text = this.noun(s.key ?? s.en).text;

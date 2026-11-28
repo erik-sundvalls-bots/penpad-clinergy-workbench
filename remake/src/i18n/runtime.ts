@@ -7,7 +7,7 @@ import type { Gender, LanguagePack, SentenceSection, TermEntry, TermForms } from
 let active: LanguagePack | null = null;
 let termIndex = new Map<string, TermForms>();
 
-function formsOf(entry: TermEntry): TermForms {
+export function formsOf(entry: TermEntry): TermForms {
   return typeof entry === "string" ? { s: entry } : entry;
 }
 
@@ -74,7 +74,8 @@ export function tr(term: string): string {
   const locative = /^(.+?)\s+(in|on|of|at|from|to)\s+(.+)$/i.exec(term);
   if (locative) {
     const head = termIndex.get(lower(locative[1]));
-    const site = tr(locative[3]);
+    const siteForms = termIndex.get(lower(locative[3]));
+    const site = siteForms ? siteForms.d ?? siteForms.s : tr(locative[3]);
     if (head && site !== locative[3]) {
       return matchCase(term, `${head.s} ${prepositionFor(locative[2].toLowerCase(), locative[1])} ${site}`);
     }

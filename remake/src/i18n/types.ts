@@ -72,6 +72,8 @@ export interface OrdinalRule {
 export interface SentenceSection {
   /** Function words and fixed phrases the generator emits, keyed by the English text. */
   words?: Record<string, WordEntry>;
+  /** Unit nouns keyed by the English unit ("second"); separate from `terms` because "second" is also an ordinal. */
+  units?: Record<string, TermEntry>;
   /** Adjective forms keyed by the English adjective; overrides the rule-based forms. */
   adjectives?: Record<string, GenderForms>;
   /** Preposition that replaces the locative "of" after this English head noun. */

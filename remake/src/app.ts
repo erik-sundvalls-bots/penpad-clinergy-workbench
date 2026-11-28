@@ -362,7 +362,7 @@ function windowFrame(opts: WindowOpts): HTMLElement {
   if (opts.close) {
     const x = btn("×", opts.close);
     x.classList.add("win-close");
-    x.setAttribute("aria-label", "Close");
+    x.setAttribute("aria-label", t("Close"));
     title.append(x);
   }
   if (!opts.inert) makeDraggable(win, title);
@@ -1408,6 +1408,15 @@ function formView(): HTMLElement {
 }
 
 
+/** Chip label for a link's summary value (present / absence / possible / excluded). */
+function summaryChipLabel(value: string): string {
+  if (value === "presence") return t("present");
+  if (value === "absence") return t("absence");
+  if (value === "possible") return t("possible");
+  if (value === "excluded") return t("excluded");
+  return value;
+}
+
 function statusLabel(value: string): string {
   if (value === "presence") return t("present");
   if (value === "absence") return t("absent");
@@ -1730,7 +1739,7 @@ function formFields(form: RemakeForm, fs: FormState, commit: (next: FormState) =
     desc.append(featureRow(form, fs, row, commit));
   }
   if (hasMoreLayer(form)) {
-    const more = btn(fs.moreOpen ? "<< hide" : ">> more", () => {
+    const more = btn(fs.moreOpen ? t("<< hide") : t(">> more"), () => {
       commit({ ...fs, moreOpen: !fs.moreOpen });
     });
     desc.append(more);
@@ -1914,7 +1923,7 @@ function linkSection(title: string, bag: "associated" | "diagnoses", links: Form
     row.append(el("span", { class: "lab" }, ll(link, fs.location ?? null)));
     const cur = fs[bag][link.item]?.summary;
     for (const s of summaries) {
-      const b = btn(s === "presence" ? "present" : s, () => {
+      const b = btn(summaryChipLabel(s), () => {
         commit(setLinkSummary(fs, bag, link.item, cur === s ? undefined : s));
       });
       if (cur === s) b.classList.add("on");

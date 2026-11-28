@@ -1,0 +1,6030 @@
+{
+ "schema": "penpad-language-pack/v1",
+ "id": "sv",
+ "name": "Svenska",
+ "language": "sv",
+ "version": "1.0.0",
+ "license": {
+  "name": "CC0 1.0 Universal (public domain dedication)",
+  "spdx": "CC0-1.0",
+  "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "attribution": "Översättning av Grok Bot för Erik Sundvall. Fritt att använda, ändra och förbättra.",
+ "description": "Svenska för gränssnitt, formulär- och undersökningstexter och meningsgenerering. Kliniska termer följer vanlig svensk journalspråkspraxis; saknade termer faller tillbaka till engelska.",
+ "ui": {
+  " · {sex} · born {born} (year only, age about {age}) · {id}": " · {sex} · född {born} (endast år, ålder ca {age}) · {id}",
+  "(stub)": "(ej utbyggd)",
+  "About / credits": "Om / tack",
+  "About and credits": "Om och tack",
+  "Accept": "Godkänn",
+  "Artwork and click-area coordinates come from an image pack. The packs listed below stay in this browser until you remove them.": "Bilder och klickytornas koordinater kommer från ett bildpaket. Paketen nedan finns kvar i den här webbläsaren tills du tar bort dem.",
+  "Artwork in the public build defaults to a built-in CC0 Leonardo-style anatomical folio pack (made with Google Antigravity; newly created, dedicated to the public domain, not copied or traced from the 1998 bitmaps). A CC0 clinical vector pack and a simpler CC0 outline pack are also shipped and can be chosen in the Image pack window. You can upload further pack zips; they stay in this browser’s IndexedDB until you remove them. A pack produced locally from the 1998 demo (via the extractor’s --image-pack option) must never be committed or published. Developers can also load an unpacked pack from remake/local-originals/ with ?images=local, or pass ?pack= with the URL of a pack zip.": "Som standard använder den publika versionen ett inbyggt CC0-bildpaket i stil med Leonardos anatomiska studier (framtaget med Google Antigravity, nyskapat och överlåtet till public domain, inte kopierat eller spårat från bitmapparna från 1998). Ett kliniskt CC0-vektorpaket och ett enklare CC0-konturpaket följer också med och kan väljas i fönstret Bildpaket. Du kan ladda upp fler paket som zip-filer; de ligger kvar i webbläsarens IndexedDB tills du tar bort dem. Ett paket som skapats lokalt från demon från 1998 (med extraktorns flagga --image-pack) får aldrig checkas in eller publiceras. Utvecklare kan också läsa in ett uppackat paket från remake/local-originals/ med ?images=local, eller ange ?pack= med webbadressen till en paketfil.",
+  "Associated symptoms and signs": "Associerade symtom och tecken",
+  "Back to host": "Tillbaka till värdsystemet",
+  "Both sides are selected, so the remake writes one sentence per side (the generator has no “both” token).": "Båda sidor är valda, så återskapandet skriver en mening per sida (generatorn har ingen ”båda”-symbol).",
+  "Built-in pack": "Inbyggt paket",
+  "Cancel": "Avbryt",
+  "Choose .json…": "Välj .json…",
+  "Choose .zip…": "Välj .zip…",
+  "Choose the language of the screens and of the generated sentences. Anything a language pack does not translate stays in English.": "Välj språk för skärmarna och för de genererade meningarna. Det som ett språkpaket inte översätter förblir på engelska.",
+  "Clear": "Rensa",
+  "Clear the values in this examination window only. The parent form is left alone.": "Rensa bara värdena i det här undersökningsfönstret. Det överordnade formuläret påverkas inte.",
+  "Clear the values in this more… window only. The parent form is left alone.": "Rensa bara värdena i det här fönstret ”mer…”. Det överordnade formuläret påverkas inte.",
+  "Clear the values on this form only. Saved records and the other patient's data are left alone. This is not Reset demo.": "Rensa bara värdena i det här formuläret. Sparade anteckningar och den andra patientens uppgifter påverkas inte. Det här är inte ”Återställ demo”.",
+  "Click a region to zoom. Click empty space for none.": "Klicka på ett område för att zooma. Klicka på tom yta för ingen plats.",
+  "Close": "Stäng",
+  "Comment": "Kommentar",
+  "Data entry": "Datainmatning",
+  "Descriptors": "Beskrivare",
+  "Diagnoses": "Diagnoser",
+  "Disease selector": "Sjukdomsval",
+  "Download English template": "Ladda ner engelsk mall",
+  "Drop a language pack .json here": "Släpp en språkpaketsfil (.json) här",
+  "Drop a pack .zip here": "Släpp en paketfil (.zip) här",
+  "Examination definition not loaded.": "Undersökningsdefinitionen är inte inläst.",
+  "Examinations": "Undersökningar",
+  "Experimental workbench": "Experimentell arbetsbänk",
+  "Family-history selector": "Val av hereditet",
+  "Fictitious patients from the TermViz V8 demo. No full birth date or personal identifier was published there, so none is invented here.": "Fiktiva patienter från demon TermViz V8. Där publicerades varken fullständigt födelsedatum eller personnummer, så inget sådant har hittats på här.",
+  "Form": "Formulär",
+  "Form and rule data derived from the original 1998 program is © 1997–8 Semantic Technologies Ltd / Victoria University of Manchester. This page is part of the PEN&PAD revival.": "Formulär- och regeldata som härrör från originalprogrammet från 1998 är © 1997–8 Semantic Technologies Ltd / Victoria University of Manchester. Den här sidan är en del av återupplivandet av PEN&PAD.",
+  "Form not in this slice": "Formuläret finns inte i den här delmängden",
+  "Forms are loaded from the generated catalogue. A topic with no definition yet shows as a stub.": "Formulären läses in från den genererade katalogen. Ett ämne som ännu saknar definition visas som ej utbyggt.",
+  "Health-check selector": "Val av hälsokontroll",
+  "Host system — mock-up": "Värdsystem – attrapp",
+  "Ideas this work draws on": "Idéer som arbetet bygger på",
+  "Image pack": "Bildpaket",
+  "Image pack…": "Bildpaket…",
+  "Independent recreation · mouse and keyboard · not the original 1998 program": "Fristående återskapande · mus och tangentbord · inte originalprogrammet från 1998",
+  "Inset: {name}": "Detaljbild: {name}",
+  "Installed languages": "Installerade språk",
+  "Installed packs": "Installerade paket",
+  "Intervention selector": "Val av åtgärd",
+  "It is not the original 1998 program and does not use its name. Logic is reimplemented from extracted rule and form data (YAML produced by the extractor project). No original source code is copied. The English summary sentences are produced by a new original-equivalent generator written from those rules and checked against five walkthrough sentences.": "Det är inte originalprogrammet från 1998 och använder inte dess namn. Logiken är återskapad från utvunna regel- och formulärdata (YAML som producerats av extraktorprojektet). Ingen originalkällkod har kopierats. De engelska sammanfattningsmeningarna skapas av en ny, originalekvivalent generator som skrivits utifrån de reglerna och kontrollerats mot fem exempelmeningar från en genomgång.",
+  "Language": "Språk",
+  "Language…": "Språk…",
+  "Licence: {name}": "Licens: {name}",
+  "Load from URL": "Läs in från webbadress",
+  "Loading image pack…": "Läser in bildpaket…",
+  "Loading language list…": "Läser in språklistan…",
+  "Loading pack list…": "Läser in paketlistan…",
+  "Local dev pack": "Lokalt utvecklingspaket",
+  "Local dev pack “{name}” is loaded from remake/local-originals/ (gitignored, ?images=local). This is for private machines only — original 1998 images must never be committed or published.": "Det lokala utvecklingspaketet ”{name}” läses från remake/local-originals/ (ignoreras av git, ?images=local). Det är bara avsett för privata datorer – originalbilder från 1998 får aldrig checkas in eller publiceras.",
+  "Location: none": "Plats: ingen",
+  "Location: {name}": "Plats: {name}",
+  "Missing form": "Formulär saknas",
+  "More on {name}": "Mer om {name}",
+  "No entries yet. Launch SYM and record a finding, then Accept.": "Inga anteckningar ännu. Starta SYM, registrera ett fynd och välj sedan Godkänn.",
+  "No pack.yaml was found under remake/local-originals/, so the built-in CC0 pack is shown. Unzip a local image pack into that folder (gitignored) and reload with ?images=local. Original 1998 images must never be committed or published.": "Ingen pack.yaml hittades under remake/local-originals/, så det inbyggda CC0-paketet visas. Packa upp ett lokalt bildpaket i den mappen (ignoreras av git) och ladda om med ?images=local. Originalbilder från 1998 får aldrig checkas in eller publiceras.",
+  "No packs were found.": "Inga paket hittades.",
+  "No topics match this location, system, or search.": "Inga ämnen passar den här platsen, det här organsystemet eller sökningen.",
+  "None (clear location)": "Ingen (rensa plats)",
+  "Nothing entered yet.": "Inget inmatat ännu.",
+  "OK": "OK",
+  "On Examination": "Vid undersökning",
+  "Or load a pack zip from a URL:": "Eller läs in en paketfil (zip) från en webbadress:",
+  "Other": "Övrigt",
+  "PEN&PAD research at the University of Manchester (Alan Rector and colleagues).": "PEN&PAD-forskningen vid University of Manchester (Alan Rector och kollegor).",
+  "PEN&PAD-style body-map remake": "Återskapande av en kroppskarta i PEN&PAD-stil",
+  "Pack zip URL": "Webbadress till paketfil (zip)",
+  "Past-history selector": "Val av tidigare sjukdomar",
+  "Patient:": "Patient:",
+  "Please choose a .zip image pack.": "Välj ett bildpaket i .zip-format.",
+  "Quick data entry — common topics": "Snabb datainmatning – vanliga ämnen",
+  "Record": "Anteckning",
+  "Remove": "Ta bort",
+  "Remove this language?": "Ta bort det här språket?",
+  "Remove this pack?": "Ta bort det här paketet?",
+  "Reset": "Återställ",
+  "Reset demo": "Återställ demo",
+  "Reset demo?": "Återställ demon?",
+  "Reset form": "Återställ formulär",
+  "Reset this form?": "Återställa det här formuläret?",
+  "Reset this window?": "Återställa det här fönstret?",
+  "Revert to built-in pack": "Gå tillbaka till inbyggt paket",
+  "Search topics (keyboard)": "Sök ämnen (tangentbord)",
+  "Signs": "Tecken",
+  "Status": "Status",
+  "Summary": "Sammanfattning",
+  "Symptom selector": "Symtomval",
+  "That pack address is empty.": "Paketadressen är tom.",
+  "The 1998 clinical-forms demonstration system (Semantic Technologies Ltd / Victoria University of Manchester).": "Demonstrationssystemet för kliniska formulär från 1998 (Semantic Technologies Ltd / Victoria University of Manchester).",
+  "This clears every saved record for Lars and Eva in this browser (localStorage). It does not change a form you are mid-edit — use Reset on the form for that.": "Detta rensar alla sparade anteckningar för Lars och Eva i den här webbläsaren (localStorage). Ett formulär som du håller på att fylla i påverkas inte – använd Återställ på formuläret för det.",
+  "This is the PEN&PAD-style body-map remake: an independent recreation of a 1990s primary-care data-entry experience, so people can try the interaction in a web browser without installing the original software.": "Det här är ett återskapande av en kroppskarta i PEN&PAD-stil: ett fristående återskapande av hur datainmatning inom primärvården fungerade på 1990-talet, så att man kan prova samspelet i en webbläsare utan att installera originalprogrammet.",
+  "This is the language in use.": "Det här är språket som används.",
+  "This is the pack in use.": "Det här är paketet som används.",
+  "This selector has no body map in the 1998 layout (list only).": "Det här valet har ingen kroppskarta i 1998 års utförande (endast lista).",
+  "Topics": "Ämnen",
+  "Uploaded pack": "Uppladdat paket",
+  "Use this language": "Använd det här språket",
+  "Use this pack": "Använd det här paketet",
+  "Using uploaded image pack “{name}” (stored in this browser’s IndexedDB).": "Använder det uppladdade bildpaketet ”{name}” (lagrat i webbläsarens IndexedDB).",
+  "What this remake is — and is not": "Vad det här återskapandet är – och inte är",
+  "Window menu": "Fönstermeny",
+  "Working…": "Arbetar…",
+  "absent": "frånvarande",
+  "active": "aktivt",
+  "built-in": "inbyggt",
+  "female": "kvinna",
+  "https://…/pack.zip": "https://…/paket.zip",
+  "local dev": "lokalt utvecklingspaket",
+  "male": "man",
+  "mildly painful": "lätt smärtsam",
+  "moderately painful": "måttligt smärtsam",
+  "more…": "mer…",
+  "no": "nej",
+  "not examined": "ej undersökt",
+  "not painful": "inte smärtsam",
+  "or choose a file from your computer": "eller välj en fil från din dator",
+  "present": "förekommande",
+  "severely painful": "svårt smärtsam",
+  "uploaded": "uppladdat",
+  "yes": "ja",
+  "{id} (missing in this pack)": "{id} (saknas i det här paketet)",
+  "{id} v{version} · {n} pictures": "{id} v{version} · {n} bilder",
+  "{name} examination": "Undersökning av {name}",
+  "{name}: male full-body preview": "{name}: förhandsvisning, man, hela kroppen",
+  "{n} topics": "{n} ämnen",
+  "{n} topics at {place}": "{n} ämnen vid {place}",
+  "{sex} surface anatomy": "Ytanatomi, {sex}",
+  "“{name}” is in the topic catalogue, but no form definition is loaded for it.": "”{name}” finns i ämneskatalogen, men ingen formulärdefinition är inläst för det.",
+  "“{name}” will be deleted from this browser’s storage. The built-in languages are not deleted.": "”{name}” tas bort från den här webbläsarens lagring. De inbyggda språken tas inte bort.",
+  "“{name}” will be deleted from this browser’s storage. The built-in packs are not deleted.": "”{name}” tas bort från den här webbläsarens lagring. De inbyggda paketen tas inte bort.",
+  "<< hide": "<< dölj",
+  ">> more": ">> mer",
+  "absence": "frånvaro",
+  "excluded": "utesluten",
+  "possible": "möjlig"
+ },
+ "terms": {
+  "1st and 2nd heart sounds": {
+   "s": "första och andra hjärtljudet",
+   "g": "n"
+  },
+  "24 hour ECG": {
+   "s": "24-timmars-EKG",
+   "g": "n"
+  },
+  "A": "A",
+  "A&E referral": "remiss till akutmottagning",
+  "abdomen": {
+   "s": "buk",
+   "d": "buken"
+  },
+  "abdomen strain": "buköveransträngning",
+  "abdomen swelling": "svullen buk",
+  "abdomen X-ray": "röntgen buk",
+  "abdominal aorta": {
+   "s": "bukaorta",
+   "d": "bukaortan"
+  },
+  "abdominal aortic pulsation": "pulsation i bukaorta",
+  "abdominal appearance": "bukens utseende",
+  "abdominal circumference": {
+   "s": "bukomfång",
+   "g": "n"
+  },
+  "abdominal colic": "bukkolik",
+  "abdominal cramp": "bukkramp",
+  "abdominal distension": "utspänd buk",
+  "abdominal fluid thrill": "vätskevåg i buken",
+  "abdominal guarding": {
+   "s": "bukförsvar",
+   "g": "n"
+  },
+  "abdominal lump": "knöl i buken",
+  "abdominal movement": "bukrörelse",
+  "abdominal organ": {
+   "s": "bukorgan",
+   "g": "n"
+  },
+  "abdominal organs": {
+   "s": "bukorgan",
+   "d": "bukorganen",
+   "g": "p"
+  },
+  "abdominal pain": "buksmärta",
+  "abdominal palpation": "palpation av buken",
+  "abdominal percussion": "perkussion av buken",
+  "abdominal reflex": "bukreflex",
+  "abdominal respiratory movement": "andningsrörelse i buken",
+  "abdominal scar": {
+   "s": "ärr på buken",
+   "g": "n"
+  },
+  "abdominal tenderness": "ömhet i buken",
+  "abdominal ultrasound": "ultraljud buk",
+  "abducens nerve": {
+   "s": "abducensnerv",
+   "d": "abducensnerven"
+  },
+  "abduction": "abduktion",
+  "abnormal": "onormal",
+  "abnormal movement": "onormal rörelse",
+  "abnormal texture": "onormal konsistens",
+  "abnormality Status": "avvikelsestatus",
+  "abscess": "abscess",
+  "absences": {
+   "s": "frånvaroattacker",
+   "g": "p"
+  },
+  "absent": "frånvarande",
+  "absent testis": "saknad testikel",
+  "absolute colour": "absolut färg",
+  "acanthosis nigricans": "acanthosis nigricans",
+  "accessory muscle use": "användning av hjälpandningsmuskler",
+  "accessory nerve": {
+   "s": "accessoriusnerv",
+   "d": "accessoriusnerven"
+  },
+  "accidentally": "av misstag",
+  "Achilles tendon": "hälsena",
+  "aching": "värkande",
+  "acoustic neuroma": {
+   "s": "akustikusneurinom",
+   "g": "n"
+  },
+  "acquired": "förvärvad",
+  "acquisition": {
+   "s": "förvärv",
+   "g": "n"
+  },
+  "acromegalic hand": "akromegal hand",
+  "acromegaly": "akromegali",
+  "acromio clavicular joint dislocation": "luxation av akromioklavikularleden",
+  "action": "handling",
+  "active": "aktiv",
+  "activity": "aktivitet",
+  "activity trend": "aktivitetstrend",
+  "acute": "akut",
+  "acute appendicitis": "akut blindtarmsinflammation",
+  "acute bronchitis": "akut bronkit",
+  "acute conjunctivitis": "akut konjunktivit",
+  "acute epiglottitis": "akut epiglottit",
+  "acute gingivitis": "akut gingivit",
+  "acute glaucoma": {
+   "s": "akut glaukom",
+   "g": "n"
+  },
+  "acute glomerulonephritis": "akut glomerulonefrit",
+  "acute hepatitis": "akut hepatit",
+  "acute iritis": "akut irit",
+  "acute labyrinthitis": "akut labyrintit",
+  "acute laryngitis": "akut laryngit",
+  "acute non suppurative otitis media": "akut icke-varig mediaotit",
+  "acute otitis externa": "akut extern otit",
+  "acute pharyngitis": "akut faryngit",
+  "acute prostatitis": "akut prostatit",
+  "acute pulmonary oedema": {
+   "s": "akut lungödem",
+   "g": "n"
+  },
+  "acute rhinitis": "akut rinit",
+  "acute serous otitis media": "akut serös mediaotit",
+  "acute sinusitis": "akut sinuit",
+  "acute suppurative otitis media": "akut varig mediaotit",
+  "acute tracheitis": "akut trakeit",
+  "acute urinary retention": "akut urinretention",
+  "added chest sound": {
+   "s": "biljud över lungorna",
+   "g": "n"
+  },
+  "added heart sounds": {
+   "s": "extra hjärtljud",
+   "g": "n"
+  },
+  "Addison's disease": "Addisons sjukdom",
+  "adduction": "adduktion",
+  "adenoma of nipple": {
+   "s": "adenom i bröstvårtan",
+   "g": "n"
+  },
+  "adnexae": {
+   "s": "adnexa",
+   "d": "adnexen",
+   "g": "p"
+  },
+  "adrenal function test": {
+   "s": "binjurefunktionstest",
+   "g": "n"
+  },
+  "adrenal gland": {
+   "s": "binjure",
+   "d": "binjuren"
+  },
+  "aerophagic": "aerofagisk",
+  "aerophagy": "aerofagi",
+  "affecting": "som påverkar",
+  "aggravated by": "förvärras av",
+  "agitation": "agitation",
+  "ago": "sedan",
+  "AIDS": "aids",
+  "ala nasi": "näsvinge",
+  "alcohol": "alkohol",
+  "alcohol abuse": {
+   "s": "alkoholmissbruk",
+   "g": "n"
+  },
+  "alcohol advice": "alkoholrådgivning",
+  "alcohol U/day now": "alkohol, enheter/dag nu",
+  "alcohol U/day previously": "alkohol, enheter/dag tidigare",
+  "alcoholic cirrhosis": "alkoholcirros",
+  "allergic conjunctivitis": "allergisk konjunktivit",
+  "allergic eczema": {
+   "s": "allergiskt eksem",
+   "g": "n"
+  },
+  "allergic rhinitis": "allergisk rinit",
+  "allergy profile": "allergiprofil",
+  "alopecia areata": "alopecia areata",
+  "altered": "förändrad",
+  "alternating": "växlande",
+  "altitudinal": "höjdbundet",
+  "alveoli": {
+   "s": "alveoler",
+   "d": "alveolerna",
+   "g": "p"
+  },
+  "amblyopia": "amblyopi",
+  "amenorrhoea": "amenorré",
+  "amount": "mängd",
+  "amphoric": "amforisk",
+  "anal": "anal",
+  "anal discharge": "flytning från anus",
+  "anal fissure": "analfissur",
+  "anal lump": "knöl vid anus",
+  "anal pain": "analsmärta",
+  "anal strain": {
+   "s": "analbesvär",
+   "g": "n"
+  },
+  "anal stricture": "analstriktur",
+  "analgesic": {
+   "s": "smärtstillande medel",
+   "g": "n"
+  },
+  "anaphylactic shock": "anafylaktisk chock",
+  "anarthria": "anartri",
+  "angina pectoris": "angina pectoris",
+  "angio neurotic oedema": {
+   "s": "angioneurotiskt ödem",
+   "g": "n"
+  },
+  "animal": {
+   "s": "djur",
+   "g": "n"
+  },
+  "ankle": {
+   "s": "fotled",
+   "d": "fotleden"
+  },
+  "ankle dislocation": "luxation i fotleden",
+  "ankle fracture": "fotledsfraktur",
+  "ankle joint": {
+   "s": "fotled",
+   "d": "fotleden"
+  },
+  "ankle pain": "smärta i fotleden",
+  "ankle sprain": "fotledsdistorsion",
+  "ankle strain": "överansträngning av fotleden",
+  "ankle swelling": "svullen fotled",
+  "ankle X-ray": "röntgen fotled",
+  "ankylosing spondylitis": "ankyloserande spondylit",
+  "anorchism": "anorkism",
+  "anorexia nervosa": "anorexia nervosa",
+  "anovulation": "anovulation",
+  "ant acid": {
+   "s": "antacida",
+   "g": "p"
+  },
+  "antacid": "antacida",
+  "antecubital fossa": {
+   "s": "armveck",
+   "g": "n"
+  },
+  "anteflexed": "anteflekterad",
+  "anterior aspect": "framsida",
+  "anterior cervical nodes": {
+   "s": "främre halskörtlar",
+   "g": "p"
+  },
+  "anterior rib": {
+   "s": "främre revben",
+   "d": "främre revbenet",
+   "g": "n"
+  },
+  "anterior rib fracture": "fraktur på främre revben",
+  "anterior rib lump": "knöl på främre revben",
+  "anterior rib pain": "smärta i främre revben",
+  "anterior rib region": {
+   "s": "främre revbensregion",
+   "d": "främre revbensregionen"
+  },
+  "anterior ribs region": {
+   "s": "främre revbensregion",
+   "d": "främre revbensregionen"
+  },
+  "anterior ribs strain": "överansträngning av främre revben",
+  "anterior synechia": {
+   "s": "främre synekier",
+   "g": "p"
+  },
+  "anterior taste bud": "främre smaklök",
+  "anterior tibial artery": {
+   "s": "främre skenbensartär",
+   "d": "främre skenbensartären"
+  },
+  "anterior triangle": "främre halstriangeln",
+  "anterior vaginal wall prolapse": "framfall av främre slidväggen",
+  "anterior wall": "framvägg",
+  "anteverted": "anteverterad",
+  "anthrax vaccination": "vaccination mot mjältbrand",
+  "anti hypertensive": {
+   "s": "blodtryckssänkande medel",
+   "g": "n"
+  },
+  "anticoagulant therapy": "antikoagulantiabehandling",
+  "anus": {
+   "s": "anus",
+   "d": "anus"
+  },
+  "anxiety": "ångest",
+  "anxiousness": "oro",
+  "aorta": {
+   "s": "aorta",
+   "d": "aortan"
+  },
+  "aortic aneurysm": {
+   "s": "aortaaneurysm",
+   "g": "n"
+  },
+  "aortic bruit": {
+   "s": "aortablåsljud",
+   "g": "n"
+  },
+  "aortic incompetence": "aortainsufficiens",
+  "aortic pulsation": "aortapulsation",
+  "aortic stenosis": "aortastenos",
+  "aorto iliac bifurcation": {
+   "s": "aortabifurkation",
+   "d": "aortabifurkationen"
+  },
+  "apex": "apex",
+  "apex beat": {
+   "s": "apexslag",
+   "g": "n"
+  },
+  "aphasia": "afasi",
+  "aphonia": "afoni",
+  "aphthous ulceration": "aftös sårbildning",
+  "appearance": {
+   "s": "utseende",
+   "g": "n"
+  },
+  "appendix abscess": "appendixabscess",
+  "apraxia": "apraxi",
+  "apyrexial": "feberfri",
+  "arc eye": "ljusbågsskada i ögat",
+  "arcus senilis": "arcus senilis",
+  "area": {
+   "s": "område",
+   "g": "n"
+  },
+  "areola": "areola",
+  "arm": {
+   "s": "arm",
+   "d": "armen"
+  },
+  "arm artery": {
+   "s": "armartär",
+   "d": "armartären"
+  },
+  "arm fracture": "armfraktur",
+  "arm nerve": {
+   "s": "armnerv",
+   "d": "armnerven"
+  },
+  "arm pain": "armsmärta",
+  "arm strain": "överansträngning av armen",
+  "arm vein": {
+   "s": "armven",
+   "d": "armvenen"
+  },
+  "arrhythmia": "arytmi",
+  "arterial thrombosis": "arteriell trombos",
+  "arteries": {
+   "s": "artärer",
+   "g": "p"
+  },
+  "arteriosclerosis": "arterioskleros",
+  "arthritic": "artritisk",
+  "articular": "ledrelaterad",
+  "ascites": "ascites",
+  "aspiration of cyst": "punktion av cysta",
+  "aspiration procedure claim": {
+   "s": "ersättningsanspråk för punktion",
+   "g": "n"
+  },
+  "asthma": "astma",
+  "asthma check": "astmakontroll",
+  "asthma exam": "astmaundersökning",
+  "asthma management plan": "astmabehandlingsplan",
+  "at night": "på natten",
+  "ataxic": "ataktisk",
+  "atopic eczema": {
+   "s": "atopiskt eksem",
+   "g": "n"
+  },
+  "atrophic vaginitis": "atrofisk vaginit",
+  "atypical pneumonia": "atypisk pneumoni",
+  "audiology": "audiologi",
+  "auditory canal": {
+   "s": "hörselgång",
+   "d": "hörselgången"
+  },
+  "auditory canal foreign body": "främmande kropp i hörselgången",
+  "aunt": "faster/moster",
+  "aural bleeding": "örblödning",
+  "auto immune profile": "autoimmunprofil",
+  "average": "genomsnittlig",
+  "axilla": {
+   "s": "armhåla",
+   "d": "armhålan"
+  },
+  "axillary artery": {
+   "s": "axillarisartär",
+   "d": "axillarisartären"
+  },
+  "axillary lump": "knöl i armhålan",
+  "axillary nerve": {
+   "s": "axillarisnerv",
+   "d": "axillarisnerven"
+  },
+  "axillary nodes": {
+   "s": "armhålskörtlar",
+   "g": "p"
+  },
+  "axillary pain": "smärta i armhålan",
+  "axillary vein": {
+   "s": "axillarisven",
+   "d": "axillarisvenen"
+  },
+  "B": "B",
+  "back": {
+   "s": "rygg",
+   "d": "ryggen"
+  },
+  "back movement": "ryggrörelse",
+  "back pain": "ryggsmärta",
+  "back strain": "ryggöveransträngning",
+  "bacterium": "bakterie",
+  "bad breath": "dålig andedräkt",
+  "balance": "balans",
+  "balanitis": "balanit",
+  "barium enema": {
+   "s": "bariumlavemang",
+   "g": "n"
+  },
+  "barium meal": "bariumpassage",
+  "barium swallow": {
+   "s": "bariumsvalg",
+   "g": "n"
+  },
+  "barrel": "tunnformad",
+  "bartholinitis": "bartholinit",
+  "basal cell carcinoma": "basalcellscancer",
+  "basilic vein": {
+   "s": "basilikaven",
+   "d": "basilikavenen"
+  },
+  "BCG vaccination": "BCG-vaccination",
+  "Behcet's syndrome": "Behçets syndrom",
+  "bending over to standing": "från framåtböjd till stående",
+  "benign essential tremor": "benign essentiell tremor",
+  "benign positional vertigo": "benign lägesyrsel",
+  "benign prostatic hypertrophy": "benign prostatahyperplasi",
+  "benign tumour": "benign tumör",
+  "bent over position": "framåtböjd ställning",
+  "bereavement counselling": "sorgrådgivning",
+  "better": "bättre",
+  "bifid uvula": "kluven uvula",
+  "bile": "galla",
+  "biliary colic": "gallkolik",
+  "biochemistry": "klinisk kemi",
+  "bite": {
+   "s": "bett",
+   "g": "n"
+  },
+  "bitten nail": {
+   "s": "avbitna naglar",
+   "g": "p"
+  },
+  "black": "svart",
+  "bladder": {
+   "s": "urinblåsa",
+   "d": "urinblåsan"
+  },
+  "bladder calculus": "blåssten",
+  "bladder distension": "utspänd urinblåsa",
+  "bladder height value": "blåsans höjd",
+  "bladder instability": "instabil urinblåsa",
+  "bladder tumour": "blåstumör",
+  "bleeding": "blödning",
+  "bleeding due to IUD": "blödning orsakad av spiral",
+  "bleeding gum": {
+   "s": "blödande tandkött",
+   "g": "n"
+  },
+  "bleeding haemorrhoid": "blödande hemorrojd",
+  "bleeding haemorrhoids": {
+   "s": "blödande hemorrojder",
+   "g": "p"
+  },
+  "blepharitis": "blefarit",
+  "blepharospasm": "blefarospasm",
+  "blink rate": "blinkfrekvens",
+  "blister": "blåsa",
+  "blistered": "blåsbildande",
+  "blocked nose": "täppt näsa",
+  "blood": {
+   "s": "blod",
+   "g": "n"
+  },
+  "blood group and antibody screen": "blodgrupp och antikroppsscreening",
+  "blood loss anaemia": "blödningsanemi",
+  "blood pressure": {
+   "s": "blodtryck",
+   "g": "n"
+  },
+  "blood test result": {
+   "s": "blodprovssvar",
+   "g": "n"
+  },
+  "bloody": "blodig",
+  "blue": "blå",
+  "blurring": "dimsyn",
+  "bodily weakness": "kroppslig svaghet",
+  "body as a whole": {
+   "s": "hela kroppen",
+   "d": "hela kroppen"
+  },
+  "body height": "kroppslängd",
+  "body height value": "kroppslängd",
+  "body mass value": "kroppsvikt",
+  "body measurement": {
+   "s": "kroppsmått",
+   "g": "n"
+  },
+  "body weight": "kroppsvikt",
+  "bone cyst": "bencysta",
+  "bone densitometry": "bentäthetsmätning",
+  "bone profile": "benprofil",
+  "booster": "boosterdos",
+  "borborygmi": {
+   "s": "kurrningar",
+   "g": "p"
+  },
+  "borderline": "gränsfall",
+  "Bornholm disease": "Bornholmssjukan",
+  "bounding": "bultande",
+  "bovine": "bovin",
+  "bowel gas": {
+   "s": "tarmgaser",
+   "g": "p"
+  },
+  "bowel sounds": {
+   "s": "tarmljud",
+   "g": "p"
+  },
+  "brachial artery": {
+   "s": "överarmsartär",
+   "d": "överarmsartären"
+  },
+  "brachial plexus injury": "skada på plexus brachialis",
+  "brachial vein": {
+   "s": "överarmsven",
+   "d": "överarmsvenen"
+  },
+  "brain": {
+   "s": "hjärna",
+   "d": "hjärnan"
+  },
+  "breast": {
+   "s": "bröst",
+   "d": "bröstet",
+   "g": "n"
+  },
+  "breast abscess": "bröstabscess",
+  "breast carcinoma": "bröstcancer",
+  "breast check advice": "råd om bröstundersökning",
+  "breast lump": "knöl i bröstet",
+  "breast pain": "bröstsmärta",
+  "breast swelling": {
+   "s": "svullet bröst",
+   "g": "n"
+  },
+  "breast tenderness": "ömhet i brösten",
+  "breath holding": "andhållning",
+  "breath sounds": {
+   "s": "andningsljud",
+   "g": "p"
+  },
+  "breathing": "andning",
+  "bridge": "bro",
+  "brief depressive reaction": "kortvarig depressiv reaktion",
+  "brief psychotherapy": "korttidspsykoterapi",
+  "brisk": "livlig",
+  "bronchial": "bronkial",
+  "bronchial carcinoma": "bronkcancer",
+  "bronchiectasis": "bronkiektasier",
+  "bronchioles": {
+   "s": "bronkioler",
+   "d": "bronkiolerna",
+   "g": "p"
+  },
+  "bronchiolitis": "bronkiolit",
+  "bronchopneumonia": "bronkopneumoni",
+  "bronchus": {
+   "s": "bronk",
+   "d": "bronken"
+  },
+  "brother": "bror",
+  "brown": "brun",
+  "bruise": {
+   "s": "blåmärke",
+   "g": "n"
+  },
+  "bruit": {
+   "s": "blåsljud",
+   "g": "n"
+  },
+  "buccal plaque": "beläggning på kindens insida",
+  "Buerger's disease": "Buergers sjukdom",
+  "bulging": "utbuktande",
+  "bulimia": "bulimi",
+  "bulky": "skrymmande",
+  "bullous": "bullös",
+  "bumping": "stötande",
+  "burn": "brännskada",
+  "burning": "brännande",
+  "bursitis": "bursit",
+  "buttock": {
+   "s": "skinka",
+   "d": "skinkan"
+  },
+  "buttock muscles": {
+   "s": "skinkmuskler",
+   "d": "skinkmusklerna",
+   "g": "p"
+  },
+  "buttock pain": "smärta i skinkan",
+  "buttock strain": "överansträngning av skinkan",
+  "C": "C",
+  "caecum": {
+   "s": "blindtarm",
+   "d": "blindtarmen"
+  },
+  "calcaneus": {
+   "s": "hälben",
+   "d": "hälbenet",
+   "g": "n"
+  },
+  "calcaneus fracture": "hälbensfraktur",
+  "calf": {
+   "s": "vad",
+   "d": "vaden"
+  },
+  "calf strain": "överansträngning av vaden",
+  "calf tenderness": "ömhet i vaden",
+  "cap": "hätta",
+  "caput medusae": {
+   "s": "caput medusae",
+   "g": "n"
+  },
+  "carcinoid syndrome": {
+   "s": "karcinoidsyndrom",
+   "g": "n"
+  },
+  "carcinoma of colon": "tjocktarmscancer",
+  "cardiac dullness": "hjärtdämpning",
+  "cardiac enzymes": {
+   "s": "hjärtenzymer",
+   "g": "p"
+  },
+  "cardiac failure": "hjärtsvikt",
+  "cardiac impulse": "hjärtimpuls",
+  "cardiac muscle": {
+   "s": "hjärtmuskel",
+   "d": "hjärtmuskeln"
+  },
+  "cardiac phase position": "hjärtcykelns fas",
+  "cardiac system": {
+   "s": "hjärtsystem",
+   "g": "n"
+  },
+  "cardiac thrill": "hjärtvibration",
+  "cardiomyopathy": "kardiomyopati",
+  "cardiovascular system": {
+   "s": "kardiovaskulära systemet",
+   "g": "n"
+  },
+  "carotid artery": {
+   "s": "halsartär",
+   "d": "halsartären"
+  },
+  "carotid bruit": {
+   "s": "carotisblåsljud",
+   "g": "n"
+  },
+  "carotid sinus hypersensitivity": "överkänslighet i carotissinus",
+  "carpal fracture": "handrotsfraktur",
+  "carpal tunnel syndrome": {
+   "s": "karpaltunnelsyndrom",
+   "g": "n"
+  },
+  "carpopedal spasm": "karpopedal spasm",
+  "carpus": {
+   "s": "handrot",
+   "d": "handroten"
+  },
+  "CAT scan": "datortomografi",
+  "cataract": "katarakt",
+  "catarrh": "katarr",
+  "caused by": "orsakad av",
+  "causes": {
+   "s": "orsaker",
+   "g": "p"
+  },
+  "cautery": "kauterisering",
+  "cautery procedure claim": {
+   "s": "ersättningsanspråk för kauterisering",
+   "g": "n"
+  },
+  "cell marker profile": "cellmarkörprofil",
+  "cellulitis": "cellulit",
+  "celsius": "celsius",
+  "central": "central",
+  "centrality": "centralitet",
+  "cephalic vein": {
+   "s": "cephalicaven",
+   "d": "cephalicavenen"
+  },
+  "cerebellar ataxia": "cerebellär ataxi",
+  "cerebellar disease": "cerebellär sjukdom",
+  "cerebellar stroke": "cerebellär stroke",
+  "cerebral tumour": "hjärntumör",
+  "certification": {
+   "s": "intygande",
+   "g": "n"
+  },
+  "cervical carcinoma in situ": "cervixcancer in situ",
+  "cervical dysplasia": "cervixdysplasi",
+  "cervical erosion": "cervixerosion",
+  "cervical excitation": "cervixömhet vid rörelse",
+  "cervical joint": "halsryggsled",
+  "cervical joints": {
+   "s": "halsryggens leder",
+   "d": "halsryggens leder",
+   "g": "p"
+  },
+  "cervical nerve root lesion": "skada på nackrot",
+  "cervical nodes": {
+   "s": "halskörtlar",
+   "g": "p"
+  },
+  "cervical os": "yttre modermun",
+  "cervical region": {
+   "s": "halsregion",
+   "d": "halsregionen"
+  },
+  "cervical smear test": {
+   "s": "cellprov från livmoderhalsen",
+   "g": "n"
+  },
+  "cervical spine": {
+   "s": "halsrygg",
+   "d": "halsryggen"
+  },
+  "cervical spine fracture": "halskotfraktur",
+  "cervical spine pain": "nacksmärta",
+  "cervical spondylosis": "cervikal spondylos",
+  "cervical strain": "nackdistorsion",
+  "cervical tenderness": "ömhet i nacken",
+  "cervical-spine X-ray": "röntgen halsrygg",
+  "cervix": {
+   "s": "livmoderhals",
+   "d": "livmoderhalsen"
+  },
+  "chalazion": {
+   "s": "hagelkorn",
+   "g": "n"
+  },
+  "change": "förändring",
+  "change in bowel habit": {
+   "s": "förändrade tarmvanor",
+   "g": "p"
+  },
+  "change in colour": "färgförändring",
+  "change in level": "nivåförändring",
+  "change in size": "storleksförändring",
+  "change in temperature": "temperaturförändring",
+  "change of appearance": {
+   "s": "förändrat utseende",
+   "g": "n"
+  },
+  "change of treatment": "ändrad behandling",
+  "chaotic": "kaotisk",
+  "character": "karaktär",
+  "chat to patient": {
+   "s": "samtal med patienten",
+   "g": "n"
+  },
+  "cheek": {
+   "s": "kind",
+   "d": "kinden"
+  },
+  "cheek lump": "knöl på kinden",
+  "cheek pain": "smärta i kinden",
+  "cheesy": "ostliknande",
+  "chemosis": "kemos",
+  "chest": {
+   "s": "bröstkorg",
+   "d": "bröstkorgen"
+  },
+  "chest circumference": {
+   "s": "bröstomfång",
+   "g": "n"
+  },
+  "chest expansion": "bröstkorgsexpansion",
+  "chest inspection / palpation": "inspektion/palpation av bröstkorgen",
+  "chest pain": "bröstsmärta",
+  "chest percussion": "perkussion av bröstkorgen",
+  "chest strain": "bröstöveransträngning",
+  "chest tightness": {
+   "s": "tryck över bröstet",
+   "g": "n"
+  },
+  "chest X-ray": "lungröntgen",
+  "chickenpox": {
+   "s": "vattkoppor",
+   "g": "p"
+  },
+  "chilblains": {
+   "s": "frostknölar",
+   "g": "p"
+  },
+  "children": {
+   "s": "barn",
+   "g": "n"
+  },
+  "chin": {
+   "s": "haka",
+   "d": "hakan"
+  },
+  "chin lump": "knöl på hakan",
+  "chin pain": "smärta i hakan",
+  "chlamydial infection lower GU tract": "klamydiainfektion i nedre urogenitalvägarna",
+  "chocolate": "choklad",
+  "cholecystitis": "kolecystit",
+  "cholera vaccination": "vaccination mot kolera",
+  "chorea": "chorea",
+  "choreiform movement": "choreiform rörelse",
+  "chronic": "kronisk",
+  "chronic bronchitis": "kronisk bronkit",
+  "chronic conjunctivitis": "kronisk konjunktivit",
+  "chronic gingivitis": "kronisk gingivit",
+  "chronic glaucoma": {
+   "s": "kroniskt glaukom",
+   "g": "n"
+  },
+  "chronic hepatitis": "kronisk hepatit",
+  "chronic mucoid otitis media": "kronisk mukoid mediaotit",
+  "chronic obstructive pulmonary disease": "kroniskt obstruktiv lungsjukdom (KOL)",
+  "chronic otitis externa": "kronisk extern otit",
+  "chronic prostatitis": "kronisk prostatit",
+  "chronic renal failure": "kronisk njursvikt",
+  "chronic rhinitis": "kronisk rinit",
+  "chronic salpingitis": "kronisk salpingit",
+  "chronic serous otitis media": "kronisk serös mediaotit",
+  "chronic sinusitis": "kronisk sinuit",
+  "chronic suppurative otitis media": "kronisk varig mediaotit",
+  "chronic vulvitis": "kronisk vulvit",
+  "chronicity": "kronicitet",
+  "cigarettes/day now": "cigaretter/dag nu",
+  "cigarettes/day previously": "cigaretter/dag tidigare",
+  "circular": "cirkulär",
+  "circulatory system": {
+   "s": "cirkulationssystem",
+   "g": "n"
+  },
+  "circumference": {
+   "s": "omfång",
+   "g": "n"
+  },
+  "circumference value": {
+   "s": "omfång",
+   "g": "n"
+  },
+  "cirrhosis": "cirros",
+  "clarity": "klarhet",
+  "clasp knife": {
+   "s": "fällknivsfenomen",
+   "g": "n"
+  },
+  "classical migraine": "klassisk migrän",
+  "clavicle": {
+   "s": "nyckelben",
+   "d": "nyckelbenet",
+   "g": "n"
+  },
+  "clavicle fracture": "nyckelbensfraktur",
+  "clavicular pain": "smärta i nyckelbenet",
+  "clavicular region": {
+   "s": "nyckelbensregion",
+   "d": "nyckelbensregionen"
+  },
+  "clean": "ren",
+  "cleanliness": "renhet",
+  "clear": "klar",
+  "cleft palate": "kluven gom",
+  "click": {
+   "s": "klick",
+   "g": "n"
+  },
+  "clicking of knee": {
+   "s": "knäklick",
+   "g": "n"
+  },
+  "clinical test": "klinisk test",
+  "clitoris": {
+   "s": "klitoris",
+   "d": "klitoris"
+  },
+  "closed": "sluten",
+  "clotted blood": {
+   "s": "levrat blod",
+   "g": "n"
+  },
+  "clotting defect": "koagulationsrubbning",
+  "clouding": "grumling",
+  "clubbing": {
+   "s": "trumpinnefingrar",
+   "g": "p"
+  },
+  "cluster headache": "klusterhuvudvärk",
+  "cm": "cm",
+  "coagulation screen": "koagulationsscreening",
+  "coarse": "grov",
+  "coccydynia": "koccygodyni",
+  "coccygeal": "koccygeal",
+  "coccygeal pain": "smärta i svanskotan",
+  "coccygeal region": {
+   "s": "svanskotsregion",
+   "d": "svanskotsregionen"
+  },
+  "coccygeal region muscle group": {
+   "s": "svanskotsregionens muskelgrupp",
+   "d": "svanskotsregionens muskelgrupp"
+  },
+  "coccyx": {
+   "s": "svanskota",
+   "d": "svanskotan"
+  },
+  "coccyx fracture": "svanskotsfraktur",
+  "coccyx X-ray": "röntgen svanskota",
+  "COCP": {
+   "s": "kombinerade p-piller",
+   "g": "p"
+  },
+  "coeliac disease": "celiaki",
+  "coffee grounds": "kaffesumpsliknande",
+  "cog wheel": {
+   "s": "kugghjulsfenomen",
+   "g": "n"
+  },
+  "coherent": "sammanhängande",
+  "coital failure": {
+   "s": "samlagssvårigheter",
+   "g": "p"
+  },
+  "cold": "kall",
+  "cold air": "kall luft",
+  "cold arm": "kall arm",
+  "cold finger": {
+   "s": "kallt finger",
+   "g": "n"
+  },
+  "cold foot": "kall fot",
+  "cold forearm": "kall underarm",
+  "cold hand": "kall hand",
+  "cold leg": {
+   "s": "kallt ben",
+   "g": "n"
+  },
+  "cold lower leg": {
+   "s": "kallt underben",
+   "g": "n"
+  },
+  "cold substance": "kall substans",
+  "cold thumb": "kall tumme",
+  "cold to hot air": "från kall till varm luft",
+  "cold toe": "kall tå",
+  "collapse": "kollaps",
+  "collapsing": "kollapsande",
+  "colon": {
+   "s": "tjocktarm",
+   "d": "tjocktarmen"
+  },
+  "colonoscopy": "koloskopi",
+  "colour": "färg",
+  "comes on after": "kommer efter",
+  "comfort eating": {
+   "s": "tröstätande",
+   "g": "n"
+  },
+  "comminuted": "splittrad",
+  "common migraine": "vanlig migrän",
+  "common peroneal nerve": {
+   "s": "peroneusnerv",
+   "d": "peroneusnerven"
+  },
+  "communication": "kommunikation",
+  "complement test": {
+   "s": "komplementtest",
+   "g": "n"
+  },
+  "completeness": "fullständighet",
+  "complexion": "hy",
+  "concave": "konkav",
+  "concerned about appearance": "orolig för utseendet",
+  "condom": "kondom",
+  "conduction pathway": {
+   "s": "retledningssystem",
+   "d": "retledningssystemet",
+   "g": "n"
+  },
+  "confusion": "förvirring",
+  "congenital": "medfödd",
+  "congenital heart disease": {
+   "s": "medfött hjärtfel",
+   "g": "n"
+  },
+  "congested sinus": "täppt bihåla",
+  "congestive cardiac failure": "kongestiv hjärtsvikt",
+  "conjunctiva": {
+   "s": "bindehinna",
+   "d": "bindehinnan"
+  },
+  "conjunctival discharge": {
+   "s": "sekret från bindehinnan",
+   "g": "n"
+  },
+  "conjunctivitis": "konjunktivit",
+  "consensual light reaction": "konsensuell ljusreaktion",
+  "consistency": "konsistens",
+  "constipation": "förstoppning",
+  "contact eczema": {
+   "s": "kontakteksem",
+   "g": "n"
+  },
+  "containing foreign body": "innehåller främmande kropp",
+  "containing no foreign body": "innehåller ingen främmande kropp",
+  "contains": "innehåller",
+  "content Rectal": {
+   "s": "rektalt innehåll",
+   "g": "n"
+  },
+  "content Speech": {
+   "s": "talets innehåll",
+   "g": "n"
+  },
+  "contents": {
+   "s": "innehåll",
+   "g": "n"
+  },
+  "continuous": "kontinuerlig",
+  "continuously": "kontinuerligt",
+  "contraception counselling": "preventivmedelsrådgivning",
+  "contraception exam": "undersökning inför preventivmedel",
+  "contraceptive check": "preventivmedelskontroll",
+  "contraceptive history": "preventivmedelsanamnes",
+  "contraceptive procedure": {
+   "s": "preventivmedelsingrepp",
+   "g": "n"
+  },
+  "convergent": "konvergent",
+  "convex": "konvex",
+  "convulsion": "kramp",
+  "coordinated": "koordinerad",
+  "coordination": "koordination",
+  "copious": "rikligt",
+  "cord compression": "ryggmärgskompression",
+  "cornea": {
+   "s": "hornhinna",
+   "d": "hornhinnan"
+  },
+  "corneal margin": "hornhinnekant",
+  "corneal opacity": "hornhinneoklarhet",
+  "corneal reflex": "hornhinnereflex",
+  "corneal sensation": "hornhinnekänsel",
+  "corneal ulcer": {
+   "s": "hornhinnesår",
+   "g": "n"
+  },
+  "coronary arteriosclerosis": "koronarskleros",
+  "coronary artery": {
+   "s": "kranskärl",
+   "d": "kranskärlet",
+   "g": "n"
+  },
+  "coronary thrombosis": "kranskärlstrombos",
+  "coryza": "snuva",
+  "costochondral joint": "kostokondral led",
+  "costochondritis": "kostokondrit",
+  "cough": "hosta",
+  "cough syncope": "hostsynkope",
+  "counselling": "rådgivning",
+  "count trend": "antalstrend",
+  "count value": {
+   "s": "antal",
+   "g": "n"
+  },
+  "counts fingers": "räknar fingrar",
+  "cracked lip": {
+   "s": "spruckna läppar",
+   "g": "p"
+  },
+  "cracked nipple": {
+   "s": "spruckna bröstvårtor",
+   "g": "p"
+  },
+  "crackles": {
+   "s": "rassel",
+   "g": "n"
+  },
+  "cramp": "kramp",
+  "cranial nerve": {
+   "s": "kranialnerv",
+   "d": "kranialnerven"
+  },
+  "cranial nerves": {
+   "s": "kranialnerver",
+   "g": "p"
+  },
+  "cranium": {
+   "s": "kranium",
+   "d": "kraniet",
+   "g": "n"
+  },
+  "cream": "grädde",
+  "creamy": "krämig",
+  "cremasteric reflex": "cremasterreflex",
+  "Crohn's disease": "Crohns sjukdom",
+  "croup": "krupp",
+  "croupy": "kruppliknande",
+  "crushing": "krossande",
+  "crusted": "krustig",
+  "crusty": "skorpig",
+  "crying": "gråt",
+  "cryotherapy": "kryoterapi",
+  "cup to disc ratio": "cup/disc-kvot",
+  "current method": "nuvarande metod",
+  "curving": "böjd",
+  "Cushing's disease": "Cushings sjukdom",
+  "cutaneous abscess": "hudabscess",
+  "cyanosis": "cyanos",
+  "cycle length": "cykellängd",
+  "cyclical mastalgia": "cyklisk mastalgi",
+  "cystitis": "cystit",
+  "dacrocystitis": "dakryocystit",
+  "dandruff": {
+   "s": "mjäll",
+   "g": "n"
+  },
+  "dark": "mörk",
+  "dark urine": "mörk urin",
+  "darker": "mörkare",
+  "daughter": "dotter",
+  "day": "dag",
+  "days": "dagar",
+  "decrease in dosage of medication": "sänkt läkemedelsdos",
+  "decreased": "minskad",
+  "decreasing": "minskande",
+  "deep": "djup",
+  "deep vein thrombosis": "djup ventrombos",
+  "deformity": "deformitet",
+  "degree": "grad",
+  "dehydration": "uttorkning",
+  "delayed": "försenad",
+  "delayed period": "försenad menstruation",
+  "delayed union": "fördröjd läkning",
+  "delusion": "vanföreställning",
+  "dementia": "demens",
+  "dendritic": "dendritisk",
+  "dendritic ulcer": {
+   "s": "dendritiskt sår",
+   "g": "n"
+  },
+  "dental abscess": "tandabscess",
+  "dental caries": "karies",
+  "depot": "depå",
+  "depot injection": "depåinjektion",
+  "depressed": "nedstämd",
+  "depressed mood": "nedstämdhet",
+  "depression": "depression",
+  "depth": {
+   "s": "djup",
+   "g": "n"
+  },
+  "dermatomyositis": "dermatomyosit",
+  "dermoid cyst": "dermoidcysta",
+  "detectability": "påvisbarhet",
+  "developmental": "utvecklingsrelaterad",
+  "deviated": "avvikande",
+  "deviation of": "avvikelse av",
+  "diabetes check": "diabeteskontroll",
+  "diabetes insipidus": "diabetes insipidus",
+  "diabetes mellitus": "diabetes mellitus",
+  "diabetic retinopathy": "diabetesretinopati",
+  "diaphragm": {
+   "s": "diafragma",
+   "g": "n"
+  },
+  "diaphragmatic": "diafragmal",
+  "diarrhoea": "diarré",
+  "diastolic": "diastolisk",
+  "diastolic blood pressure": {
+   "s": "diastoliskt blodtryck",
+   "g": "n"
+  },
+  "diastolic BP": {
+   "s": "diastoliskt blodtryck",
+   "g": "n"
+  },
+  "dietary advice": {
+   "s": "kostråd",
+   "g": "n"
+  },
+  "dietary anaemia": "kostrelaterad anemi",
+  "dietary indiscretion": "kostförseelse",
+  "difficulty": "svårighet",
+  "difficulty walking": {
+   "s": "gångsvårigheter",
+   "g": "p"
+  },
+  "diffuse": "diffus",
+  "digested blood": {
+   "s": "smält blod",
+   "g": "n"
+  },
+  "diphtheria vaccination": "vaccination mot difteri",
+  "diplopia": {
+   "s": "dubbelseende",
+   "g": "n"
+  },
+  "direct": "direkt",
+  "direct light reaction": "direkt ljusreaktion",
+  "direction": "riktning",
+  "dirty": "smutsig",
+  "discharge": {
+   "s": "sekret",
+   "g": "n"
+  },
+  "discolouration": "missfärgning",
+  "displaced": "förskjuten",
+  "displaced urethral meatus": "förskjuten urinrörsmynning",
+  "displacement": "förskjutning",
+  "distal I-P joint": {
+   "s": "distala IP-leden",
+   "g": "n"
+  },
+  "distal phalanx": "distala falangen",
+  "distance value": {
+   "s": "avstånd",
+   "g": "n"
+  },
+  "distension": "utspändhet",
+  "distribution": "utbredning",
+  "district nurse referral": "remiss till distriktssköterska",
+  "disturbed sleep": "störd sömn",
+  "disturbed sleep wake cycle": "störd sömn-vakenrytm",
+  "diurnal variation": "dygnsvariation",
+  "divergent": "divergent",
+  "diverticulitis": "divertikulit",
+  "dizziness": "yrsel",
+  "doppler studies": {
+   "s": "dopplerundersökningar",
+   "g": "p"
+  },
+  "dorsal aspect": "ryggsida",
+  "dorsal hand lump": "knöl på handryggen",
+  "dorsal hand pain": "smärta i handryggen",
+  "dorsal surface of penis": "penisryggens yta",
+  "dorsalis pedis artery": {
+   "s": "fotryggsartär",
+   "d": "fotryggsartären"
+  },
+  "dorsalis pedis pulse": "puls i fotryggsartären",
+  "dorsiflexion": "dorsalflexion",
+  "dorsum": {
+   "s": "ryggsida",
+   "d": "ryggsidan"
+  },
+  "dorsum of foot": {
+   "s": "fotrygg",
+   "d": "fotryggen"
+  },
+  "dorsum of foot lump": "knöl på fotryggen",
+  "dorsum of foot pain": "smärta i fotryggen",
+  "double plateau": "dubbel platå",
+  "double vision": {
+   "s": "dubbelseende",
+   "g": "n"
+  },
+  "downwards": "nedåt",
+  "drinking": "dryckeskonsumtion",
+  "drinking Level": "alkoholkonsumtionsnivå",
+  "drug abuse": {
+   "s": "narkotikamissbruk",
+   "g": "n"
+  },
+  "drug eruption": {
+   "s": "läkemedelsutslag",
+   "g": "n"
+  },
+  "drug interaction warning": "varning för läkemedelsinteraktion",
+  "drug side effect": "läkemedelsbiverkning",
+  "drug side effect warning": "varning för läkemedelsbiverkning",
+  "drug stopped as cured": "läkemedel avslutat på grund av tillfrisknande",
+  "drug stopped as ineffective": "läkemedel avslutat på grund av utebliven effekt",
+  "drug stopped due to allergy": "läkemedel avslutat på grund av allergi",
+  "drug stopped due to side effect": "läkemedel avslutat på grund av biverkning",
+  "drum perforation": "trumhinneperforation",
+  "dry": "torr",
+  "dry eye": {
+   "s": "torra ögon",
+   "g": "p"
+  },
+  "dryness": "torrhet",
+  "DT + polio vaccination": "dT- och poliovaccination",
+  "DT vaccination": "dT-vaccination",
+  "DTP + polio vaccination": "DTP- och poliovaccination",
+  "DTP vaccination": "DTP-vaccination",
+  "duct ectasia": "gångektasi",
+  "due to": "på grund av",
+  "dull": "dov",
+  "duodenal ulcer": {
+   "s": "duodenalsår",
+   "g": "n"
+  },
+  "duodenitis": "duodenit",
+  "duodenum": {
+   "s": "tolvfingertarm",
+   "d": "tolvfingertarmen"
+  },
+  "Dupuytren's contracture": "Dupuytrens kontraktur",
+  "Dupuytren's of hand": "Dupuytrens kontraktur i handen",
+  "duration": "varaktighet",
+  "during day": "under dagen",
+  "dust": {
+   "s": "damm",
+   "g": "n"
+  },
+  "dysarthria": "dysartri",
+  "dysdiadochokinesia": "dysdiadokokinesi",
+  "dysfunctional uterine bleeding": "dysfunktionell livmoderblödning",
+  "dysmenorrhoea": "dysmenorré",
+  "dysmotility like": "dysmotilitetsliknande",
+  "dysmotility syndrome": {
+   "s": "dysmotilitetssyndrom",
+   "g": "n"
+  },
+  "dyspareunia": "dyspareuni",
+  "dyspepsia": "dyspepsi",
+  "dysphagia": "dysfagi",
+  "dysphasia": "dysfasi",
+  "dysphonia": "dysfoni",
+  "dyspnoea": "dyspné",
+  "dyspraxia": "dyspraxi",
+  "dysuria": "dysuri",
+  "ear": {
+   "s": "öra",
+   "d": "örat",
+   "g": "n"
+  },
+  "ear discharge": "öronflytning",
+  "ear foreign body": "främmande kropp i örat",
+  "ear swab C+S": "örsvabbprov för odling och resistens",
+  "ear swelling": {
+   "s": "svullet öra",
+   "g": "n"
+  },
+  "ear syringing": "öronspolning",
+  "ear wax": {
+   "s": "öronvax",
+   "g": "n"
+  },
+  "earache": "öronvärk",
+  "early": "tidig",
+  "early morning wakening": {
+   "s": "tidigt morgonuppvaknande",
+   "g": "n"
+  },
+  "eating": {
+   "s": "ätande",
+   "g": "n"
+  },
+  "ECG": {
+   "s": "EKG",
+   "g": "n"
+  },
+  "echocardiogram": "ekokardiografi",
+  "echolalia": "ekolali",
+  "ectopic pregnancy": {
+   "s": "utomkvedshavandeskap",
+   "g": "n"
+  },
+  "ectropion": "ektropion",
+  "eczema": {
+   "s": "eksem",
+   "g": "n"
+  },
+  "EEG": {
+   "s": "EEG",
+   "g": "n"
+  },
+  "effect of down gaze": "effekt av blick nedåt",
+  "effect of left gaze": "effekt av blick åt vänster",
+  "effect of right gaze": "effekt av blick åt höger",
+  "effect of up gaze": "effekt av blick uppåt",
+  "effective": "effektiv",
+  "effectiveness": "effekt",
+  "ejection click": {
+   "s": "ejektionsklick",
+   "g": "n"
+  },
+  "elbow": {
+   "s": "armbåge",
+   "d": "armbågen"
+  },
+  "elbow dislocation": "luxation i armbågsleden",
+  "elbow fracture": "armbågsfraktur",
+  "elbow joint": {
+   "s": "armbågsled",
+   "d": "armbågsleden"
+  },
+  "elbow lump": "knöl på armbågen",
+  "elbow movement": "armbågsrörelse",
+  "elbow pain": "armbågssmärta",
+  "elbow sprain": "armbågsdistorsion",
+  "elbow strain": "överansträngning av armbågen",
+  "elbow swelling": "svullen armbåge",
+  "elbow X-ray": "röntgen armbåge",
+  "elevated": "förhöjd",
+  "emphysema": {
+   "s": "emfysem",
+   "g": "n"
+  },
+  "empty": "tom",
+  "endocardium": {
+   "s": "endokardium",
+   "d": "endokardiet",
+   "g": "n"
+  },
+  "endogenous": "endogen",
+  "endometriosis": "endometrios",
+  "endoscopy": "endoskopi",
+  "enophthalmos": "enoftalmus",
+  "ENT System": {
+   "s": "öron-näsa-hals-systemet",
+   "g": "n"
+  },
+  "enteritis": "enterit",
+  "entropion": "entropion",
+  "enuresis": "enures",
+  "epididymal cyst": "bitestikelcysta",
+  "epididymis": {
+   "s": "bitestikel",
+   "d": "bitestikeln"
+  },
+  "epididymitis": "epididymit",
+  "epigastric pain": "epigastriell smärta",
+  "epigastric strain": "epigastrisk överansträngning",
+  "epigastrium": {
+   "s": "epigastrium",
+   "d": "epigastriet",
+   "g": "n"
+  },
+  "epigastrium lump": "knöl i epigastriet",
+  "epiglottis": {
+   "s": "struplock",
+   "d": "struplocket",
+   "g": "n"
+  },
+  "epilepsy": "epilepsi",
+  "episcleritis": "episklerit",
+  "epistaxis": {
+   "s": "näsblod",
+   "g": "n"
+  },
+  "erythema": {
+   "s": "erytem",
+   "g": "n"
+  },
+  "erythema infectiosum": "femte sjukan",
+  "erythema multiforme": "erythema multiforme",
+  "erythematous": "erytematös",
+  "estimated temperature": "uppskattad temperatur",
+  "Eustachian tube dysfunction": "dysfunktion i örontrumpeten",
+  "eversion": "eversion",
+  "every": "var",
+  "examination": "undersökning",
+  "excessive sleep": "överdriven sömn",
+  "excision of lesion": "excision av förändring",
+  "excision procedure claim": {
+   "s": "ersättningsanspråk för excision",
+   "g": "n"
+  },
+  "excoriated skin": "skavd hud",
+  "exercise advice": {
+   "s": "motionsråd",
+   "g": "n"
+  },
+  "exercise ECG": {
+   "s": "arbets-EKG",
+   "g": "n"
+  },
+  "exercise tolerance": "arbetsförmåga",
+  "exertion": "ansträngning",
+  "exophthalmos": "exoftalmus",
+  "exostosis": "exostos",
+  "expansile": "expansiv",
+  "expansion": "expansion",
+  "expected peak flow rate": {
+   "s": "förväntat PEF-värde",
+   "g": "n"
+  },
+  "expected Process Activity Level": "förväntad aktivitetsnivå",
+  "expiratory": "exspiratorisk",
+  "expressive": "uttrycksfull",
+  "extension": "extension",
+  "external": "extern",
+  "external jugular vein": {
+   "s": "yttre halsven",
+   "d": "yttre halsvenen"
+  },
+  "external rotation": "utåtrotation",
+  "extrasystoles": {
+   "s": "extraslag",
+   "g": "p"
+  },
+  "extreme": "extrem",
+  "eye": {
+   "s": "öga",
+   "d": "ögat",
+   "g": "n"
+  },
+  "eye as a whole": {
+   "s": "hela ögat",
+   "d": "hela ögat",
+   "g": "n"
+  },
+  "eye contact": "ögonkontakt",
+  "eye discharge": {
+   "s": "ögonsekret",
+   "g": "n"
+  },
+  "eye foreign body": "främmande kropp i ögat",
+  "eye lump": "knöl på ögat",
+  "eye movement": "ögonrörelse",
+  "eye muscles": {
+   "s": "ögonmuskler",
+   "d": "ögonmusklerna",
+   "g": "p"
+  },
+  "eye pain": "ögonsmärta",
+  "eye strain": "ögonansträngning",
+  "eye swab C+S": "ögonsvabbprov för odling och resistens",
+  "eyelid": {
+   "s": "ögonlock",
+   "d": "ögonlocket",
+   "g": "n"
+  },
+  "eyelid lump": "knöl på ögonlocket",
+  "eyelid movement": "ögonlocksrörelse",
+  "eyelid swelling": {
+   "s": "svullet ögonlock",
+   "g": "n"
+  },
+  "face": {
+   "s": "ansikte",
+   "d": "ansiktet",
+   "g": "n"
+  },
+  "facial lump": "knöl i ansiktet",
+  "facial muscle": "ansiktsmuskel",
+  "facial muscles": {
+   "s": "ansiktsmuskler",
+   "d": "ansiktsmusklerna",
+   "g": "p"
+  },
+  "facial nerve": {
+   "s": "ansiktsnerv",
+   "d": "ansiktsnerven"
+  },
+  "facial oedema": {
+   "s": "ansiktsödem",
+   "g": "n"
+  },
+  "facial pain": "ansiktssmärta",
+  "facial sensation": "ansiktskänsel",
+  "facial strain": "ansiktsansträngning",
+  "faecal consistency": "avföringens konsistens",
+  "faecal impaction": {
+   "s": "avföringsstopp",
+   "g": "n"
+  },
+  "faecal incontinence": "avföringsinkontinens",
+  "faecal occult blood": {
+   "s": "ockult blod i avföringen",
+   "g": "n"
+  },
+  "faeces": "avföring",
+  "fahrenheit": "fahrenheit",
+  "failure of erection": "erektionssvikt",
+  "faintness": "svimningskänsla",
+  "Fallopian tube": {
+   "s": "äggledare",
+   "d": "äggledaren"
+  },
+  "family history of disease": "sjukdom i släkten",
+  "far acuity": "synskärpa på långt håll",
+  "fasciculation": "fascikulation",
+  "fast": "snabb",
+  "fasting": "fastande",
+  "fasting lipids": {
+   "s": "blodfetter i fastande tillstånd",
+   "g": "p"
+  },
+  "fat": {
+   "s": "fett",
+   "g": "n"
+  },
+  "father": "far",
+  "fatigue": "trötthet",
+  "febrile convulsion": "feberkramp",
+  "female external genitalia": {
+   "s": "yttre kvinnliga könsorgan",
+   "d": "yttre kvinnliga könsorgan",
+   "g": "p"
+  },
+  "female hormone test": {
+   "s": "kvinnligt hormonprov",
+   "g": "n"
+  },
+  "female urethral lump": "knöl vid kvinnligt urinrör",
+  "female urethral meatus": "kvinnlig urinrörsmynning",
+  "femoral aneurysm": {
+   "s": "femoralisaneurysm",
+   "g": "n"
+  },
+  "femoral artery": {
+   "s": "lårbensartär",
+   "d": "lårbensartären"
+  },
+  "femoral bruit": {
+   "s": "femoralisblåsljud",
+   "g": "n"
+  },
+  "femoral hernia": "femoralhernia",
+  "femoral vein": {
+   "s": "lårbensven",
+   "d": "lårbensvenen"
+  },
+  "femur": {
+   "s": "lårben",
+   "d": "lårbenet",
+   "g": "n"
+  },
+  "femur fracture": "lårbensfraktur",
+  "ferritin level": "ferritinnivå",
+  "fetal movements": {
+   "s": "fosterrörelser",
+   "g": "p"
+  },
+  "fetid": "illaluktande",
+  "fetus": {
+   "s": "foster",
+   "g": "n"
+  },
+  "FEV1": "FEV1",
+  "fever": "feber",
+  "FH of alcoholism": "hereditet för alkoholism",
+  "FH of alopecia": "hereditet för alopeci",
+  "FH of anaemia": "hereditet för anemi",
+  "FH of anencephaly": "hereditet för anencefali",
+  "FH of anxiety state": "hereditet för ångesttillstånd",
+  "FH of asthma": "hereditet för astma",
+  "FH of atherosclerosis": "hereditet för ateroskleros",
+  "FH of baldness": "hereditet för skallighet",
+  "FH of biliary disease": "hereditet för gallsjukdom",
+  "FH of blood disorder": "hereditet för blodsjukdom",
+  "FH of breast disease": "hereditet för bröstsjukdom",
+  "FH of breast neoplasm": "hereditet för bröstcancer",
+  "FH of cataract": "hereditet för katarakt",
+  "FH of cholinesterase deficiency": "hereditet för kolinesterasbrist",
+  "FH of chromosomal anomaly": "hereditet för kromosomavvikelse",
+  "FH of CNS disorder": "hereditet för sjukdom i centrala nervsystemet",
+  "FH of COAD": "hereditet för kroniskt obstruktiv lungsjukdom",
+  "FH of colitis": "hereditet för kolit",
+  "FH of congenital anomaly": "hereditet för medfödd missbildning",
+  "FH of congenital CVS anomaly": "hereditet för medfödd hjärt-kärlmissbildning",
+  "FH of congenital GIT anomaly": "hereditet för medfödd missbildning i mag-tarmkanalen",
+  "FH of congenital GU anomaly": "hereditet för medfödd missbildning i urinvägar och könsorgan",
+  "FH of congenital heart disease": "hereditet för medfött hjärtfel",
+  "FH of congenital orthopaedic anomaly": "hereditet för medfödd ortopedisk missbildning",
+  "FH of congenital RS anomaly": "hereditet för medfödd missbildning i andningsorganen",
+  "FH of Crohn's disease": "hereditet för Crohns sjukdom",
+  "FH of CVS disorder": "hereditet för hjärt-kärlsjukdom",
+  "FH of cystic fibrosis": "hereditet för cystisk fibros",
+  "FH of deafness": "hereditet för dövhet",
+  "FH of depression": "hereditet för depression",
+  "FH of diabetes in pregnancy": "hereditet för graviditetsdiabetes",
+  "FH of diabetes mellitus": "hereditet för diabetes mellitus",
+  "FH of disseminated sclerosis": "hereditet för multipel skleros",
+  "FH of drug addiction": "hereditet för narkotikamissbruk",
+  "FH of ear disorder": "hereditet för öronsjukdom",
+  "FH of early menarche": "hereditet för tidig menarche",
+  "FH of early menopause": "hereditet för tidig menopaus",
+  "FH of eczema": "hereditet för eksem",
+  "FH of endocrine disorder": "hereditet för endokrin sjukdom",
+  "FH of ENT neoplasm": "hereditet för tumör i öron, näsa eller hals",
+  "FH of epilepsy": "hereditet för epilepsi",
+  "FH of eye disorder": "hereditet för ögonsjukdom",
+  "FH of female genital organ neoplasm": "hereditet för tumör i kvinnliga könsorgan",
+  "FH of female infertility": "hereditet för kvinnlig infertilitet",
+  "FH of gastrointestinal disease": "hereditet för mag-tarmsjukdom",
+  "FH of genitourinary disease": "hereditet för sjukdom i urinvägar och könsorgan",
+  "FH of GI tract neoplasm": "hereditet för tumör i mag-tarmkanalen",
+  "FH of glaucoma": "hereditet för glaukom",
+  "FH of gonorrhoea": "hereditet för gonorré",
+  "FH of gout": "hereditet för gikt",
+  "FH of haemophilia": "hereditet för hemofili",
+  "FH of hay fever": "hereditet för hösnuva",
+  "FH of hemiplegia": "hereditet för hemiplegi",
+  "FH of hepatitis": "hereditet för hepatit",
+  "FH of hereditary spherocytosis": "hereditet för hereditär sferocytos",
+  "FH of hirsutism": "hereditet för hirsutism",
+  "FH of Huntington's chorea": "hereditet för Huntingtons sjukdom",
+  "FH of hypertension": "hereditet för hypertoni",
+  "FH of infantile cerebral palsy": "hereditet för cerebral pares",
+  "FH of infectious disease": "hereditet för infektionssjukdom",
+  "FH of intrathoracic neoplasm": "hereditet för tumör i bröstkorgen",
+  "FH of ischaemic heart disease over 60": "hereditet för ischemisk hjärtsjukdom efter 60 års ålder",
+  "FH of ischaemic heart disease under 60": "hereditet för ischemisk hjärtsjukdom före 60 års ålder",
+  "FH of late menarche": "hereditet för sen menarche",
+  "FH of late menopause": "hereditet för sen menopaus",
+  "FH of leukaemia": "hereditet för leukemi",
+  "FH of liver disease": "hereditet för leversjukdom",
+  "FH of low vision": "hereditet för nedsatt syn",
+  "FH of lymphatic neoplasm": "hereditet för lymfom",
+  "FH of male genital organ neoplasm": "hereditet för tumör i manliga könsorgan",
+  "FH of male infertility": "hereditet för manlig infertilitet",
+  "FH of manic depressive state": "hereditet för bipolär sjukdom",
+  "FH of menstrual disorder": "hereditet för menstruationsstörning",
+  "FH of mental disorder": "hereditet för psykisk sjukdom",
+  "FH of mental handicap": "hereditet för intellektuell funktionsnedsättning",
+  "FH of metabolic disorder": "hereditet för ämnesomsättningssjukdom",
+  "FH of migraine": "hereditet för migrän",
+  "FH of motor neurone disease": "hereditet för motorneuronsjukdom",
+  "FH of multiple pregnancy": "hereditet för flerbördsgraviditet",
+  "FH of multiple sclerosis": "hereditet för multipel skleros",
+  "FH of muscular dystrophy": "hereditet för muskeldystrofi",
+  "FH of musculoskeletal disease": "hereditet för sjukdom i rörelseapparaten",
+  "FH of myocardial infarction": "hereditet för hjärtinfarkt",
+  "FH of neoplasm": "hereditet för tumörsjukdom",
+  "FH of nutritional deficiency": "hereditet för näringsbrist",
+  "FH of obesity": "hereditet för fetma",
+  "FH of obstetric problem": "hereditet för obstetriskt problem",
+  "FH of occupational lung disease": "hereditet för yrkesrelaterad lungsjukdom",
+  "FH of osteoarthritis": "hereditet för artros",
+  "FH of osteoporosis": "hereditet för osteoporos",
+  "FH of otosclerosis": "hereditet för otoskleros",
+  "FH of paraplegia": "hereditet för paraplegi",
+  "FH of Parkinsonism": "hereditet för parkinsonism",
+  "FH of peptic ulcer": "hereditet för magsår",
+  "FH of polycystic kidney": "hereditet för polycystisk njursjukdom",
+  "FH of porphyria": "hereditet för porfyri",
+  "FH of psoriasis": "hereditet för psoriasis",
+  "FH of puerperal depression": "hereditet för förlossningsdepression",
+  "FH of raised blood lipids": "hereditet för förhöjda blodfetter",
+  "FH of raised BP in pregnancy": "hereditet för högt blodtryck under graviditet",
+  "FH of respiratory disease": "hereditet för luftvägssjukdom",
+  "FH of respiratory neoplasm": "hereditet för tumör i luftvägarna",
+  "FH of rheumatoid arthritis": "hereditet för reumatoid artrit",
+  "FH of schizophrenia": "hereditet för schizofreni",
+  "FH of scleroderma": "hereditet för sklerodermi",
+  "FH of senile dementia": "hereditet för senil demens",
+  "FH of sickle cell anaemia": "hereditet för sicklecellanemi",
+  "FH of sickle cell trait": "hereditet för sicklecellanlag",
+  "FH of skin disease": "hereditet för hudsjukdom",
+  "FH of skin neoplasm": "hereditet för hudtumör",
+  "FH of spina bifida": "hereditet för ryggmärgsbråck",
+  "FH of squint": "hereditet för skelning",
+  "FH of stroke": "hereditet för stroke",
+  "FH of suicide": "hereditet för suicid",
+  "FH of syphilis": "hereditet för syfilis",
+  "FH of thalassaemia": "hereditet för talassemi",
+  "FH of thyroid disorder": "hereditet för sköldkörtelsjukdom",
+  "FH of transient ischaemic attack": "hereditet för transitorisk ischemisk attack",
+  "FH of tuberculosis": "hereditet för tuberkulos",
+  "FH of twin pregnancy": "hereditet för tvillinggraviditet",
+  "FH of urinary organ neoplasm": "hereditet för tumör i urinvägarna",
+  "fibroadenosis": "fibroadenos",
+  "fibroids": {
+   "s": "myom",
+   "g": "n"
+  },
+  "fibrosing alveolitis": "fibroserande alveolit",
+  "fibrositis": "fibrosit",
+  "fibula": {
+   "s": "vadben",
+   "d": "vadbenet",
+   "g": "n"
+  },
+  "fibula fracture": "vadbensfraktur",
+  "fifth toe": {
+   "s": "femte tån",
+   "d": "femte tån"
+  },
+  "fifth toe fracture": "fraktur på femte tån",
+  "fifth toe joint": {
+   "s": "led i femte tån",
+   "d": "leden i femte tån"
+  },
+  "fifth toe joint dislocation": "luxation i leden i femte tån",
+  "fifth toe lump": "knöl på femte tån",
+  "fifth toe pain": "smärta i femte tån",
+  "fifth toe sprain": "distorsion av femte tån",
+  "fifth toe strain": "överansträngning av femte tån",
+  "fifth toe swelling": "svullen femte tå",
+  "fine": "fin",
+  "finger": {
+   "s": "finger",
+   "d": "fingret",
+   "g": "n"
+  },
+  "finger clubbing": {
+   "s": "trumpinnefingrar",
+   "g": "p"
+  },
+  "finger joint": {
+   "s": "fingerled",
+   "d": "fingerleden"
+  },
+  "finger joint lump": "knöl på fingerled",
+  "finger joint pain": "smärta i fingerled",
+  "finger joint swelling": "svullen fingerled",
+  "finger lump": "knöl på finger",
+  "finger movement": "fingerrörelse",
+  "finger nail": {
+   "s": "fingernagel",
+   "d": "fingernageln"
+  },
+  "finger nail lump": "knöl på fingernagel",
+  "finger nail pain": "smärta i fingernagel",
+  "finger pain": "fingersmärta",
+  "firm": "fast",
+  "first": "första",
+  "first endogenous depression": "första endogena depression",
+  "first heart sound": {
+   "s": "första hjärtljudet",
+   "g": "n"
+  },
+  "fishy": "fisklik",
+  "fistula": "fistel",
+  "fitting of contraceptive diaphragm": "provning av pessar",
+  "fixed": "fixerad",
+  "flashing": "blixtrande",
+  "flatulence": "gasbildning",
+  "flexion": "flexion",
+  "flexion extension position": "flexions-extensionsposition",
+  "flexion position": "flexionsposition",
+  "flexural": "flexural",
+  "floater": "glaskroppsgrumling",
+  "floor": {
+   "s": "golv",
+   "g": "n"
+  },
+  "flow rate value": "flödeshastighet",
+  "flu like illness": "influensaliknande sjukdom",
+  "fluctuant": "fluktuerande",
+  "fluid loss": "vätskeförlust",
+  "fluid thrill": "vätskevåg",
+  "fluttering": "fladdrande",
+  "folate level": "folatnivå",
+  "food": "mat",
+  "food appetite increase": "ökad aptit",
+  "food poisoning": "matförgiftning",
+  "foot": {
+   "s": "fot",
+   "d": "foten"
+  },
+  "foot digital artery": {
+   "s": "tåartär",
+   "d": "tåartären"
+  },
+  "foot fracture": "fotfraktur",
+  "foot joint": "fotled",
+  "foot lump": "knöl på foten",
+  "foot movement": "fotrörelse",
+  "foot pain": "fotsmärta",
+  "foot sprain": "fotdistorsion",
+  "foot strain": "fotöveransträngning",
+  "foot swelling": "svullen fot",
+  "foot X-ray": "röntgen fot",
+  "for": "i",
+  "forearm": {
+   "s": "underarm",
+   "d": "underarmen"
+  },
+  "forearm movement": "underarmsrörelse",
+  "forearm pain": "underarmssmärta",
+  "forearm strain": "överansträngning av underarmen",
+  "forehead": "panna",
+  "foreign body": "främmande kropp",
+  "fourth": "fjärde",
+  "fourth heart sound": {
+   "s": "fjärde hjärtljudet",
+   "g": "n"
+  },
+  "fourth toe": {
+   "s": "fjärde tån",
+   "d": "fjärde tån"
+  },
+  "fourth toe fracture": "fraktur på fjärde tån",
+  "fourth toe joint": {
+   "s": "led i fjärde tån",
+   "d": "leden i fjärde tån"
+  },
+  "fourth toe joint dislocation": "luxation i leden i fjärde tån",
+  "fourth toe lump": "knöl på fjärde tån",
+  "fourth toe pain": "smärta i fjärde tån",
+  "fourth toe sprain": "distorsion av fjärde tån",
+  "fourth toe strain": "överansträngning av fjärde tån",
+  "fourth toe swelling": "svullen fjärde tå",
+  "FP 1001 claim": {
+   "s": "ersättningsanspråk FP 1001",
+   "g": "n"
+  },
+  "FP 1002 claim": {
+   "s": "ersättningsanspråk FP 1002",
+   "g": "n"
+  },
+  "fracture type": "frakturtyp",
+  "frequency": "frekvens",
+  "frequency trend": "frekvenstrend",
+  "frequency value": "frekvens",
+  "frequent": "frekvent",
+  "frequent infections": {
+   "s": "täta infektioner",
+   "g": "p"
+  },
+  "fresh blood": {
+   "s": "färskt blod",
+   "g": "n"
+  },
+  "friction": "friktion",
+  "from": "från",
+  "front": "framsida",
+  "front of eye": {
+   "s": "främre ögat",
+   "d": "främre ögat",
+   "g": "n"
+  },
+  "frontal lobe": {
+   "s": "pannlob",
+   "d": "pannloben"
+  },
+  "frontal region": "pannregion",
+  "frontal sinus": {
+   "s": "pannhåla",
+   "d": "pannhålan"
+  },
+  "frothy": "skummande",
+  "full": "full",
+  "full blood count": {
+   "s": "blodstatus",
+   "g": "n"
+  },
+  "fullness": "fyllnadskänsla",
+  "fundus": {
+   "s": "fundus",
+   "d": "fundus"
+  },
+  "fundus oculi": "ögonbotten",
+  "fungus": "svamp",
+  "funnel": "tratt",
+  "furunculosis": "furunkulos",
+  "FVC": "FVC",
+  "gait": "gång",
+  "galactocele": "galaktocele",
+  "gall bladder": "gallblåsa",
+  "gallbladder": {
+   "s": "gallblåsa",
+   "d": "gallblåsan"
+  },
+  "gallstones": {
+   "s": "gallstenar",
+   "g": "p"
+  },
+  "gammaglobulin injection": "gammaglobulininjektion",
+  "ganglion": {
+   "s": "ganglion",
+   "g": "n"
+  },
+  "gardnerella vaginalis": "Gardnerella vaginalis",
+  "gastric carcinoma": "magcancer",
+  "gastric ulcer": {
+   "s": "magsår",
+   "g": "n"
+  },
+  "gastritis": "gastrit",
+  "gastroenteritis": "gastroenterit",
+  "gastroscopy": "gastroskopi",
+  "general appearance": {
+   "s": "allmänt utseende",
+   "g": "n"
+  },
+  "general inspection": "allmän inspektion",
+  "generalised": "generaliserad",
+  "generalised aching": "generaliserad värk",
+  "generalised arteriosclerosis": "generaliserad arterioskleros",
+  "generalised blistering": "generaliserad blåsbildning",
+  "generalised bruising": {
+   "s": "generaliserade blåmärken",
+   "g": "p"
+  },
+  "generalised deformity": "generaliserad deformitet",
+  "generalised hirsutism": "generaliserad hirsutism",
+  "generalised hyperhidrosis": "generaliserad hyperhidros",
+  "generalised itching": "generaliserad klåda",
+  "generalised joint pain": "generaliserad ledvärk",
+  "generalised joint stiffness": "generaliserad ledstelhet",
+  "generalised lymphadenopathy": "generaliserad lymfadenopati",
+  "generalised muscular atrophy": "generaliserad muskelatrofi",
+  "generalised muscular spasm": {
+   "s": "generaliserade muskelspasmer",
+   "g": "p"
+  },
+  "generalised osteoarthritis": "generaliserad artros",
+  "generalised pallor": "generaliserad blekhet",
+  "generalised rheumatoid arthritis": "generaliserad reumatoid artrit",
+  "generalised sweating": "generaliserad svettning",
+  "generalised tic": {
+   "s": "generaliserade tics",
+   "g": "p"
+  },
+  "generalised tremor": "generaliserad tremor",
+  "genital ulcer": {
+   "s": "genitalsår",
+   "g": "n"
+  },
+  "genitalia": {
+   "s": "könsorgan",
+   "d": "könsorganen",
+   "g": "p"
+  },
+  "genitourinary system": {
+   "s": "urogenitalsystemet",
+   "g": "n"
+  },
+  "getting": "blir",
+  "gingival cyst": "gingivacysta",
+  "gingival fibroma": {
+   "s": "gingivafibrom",
+   "g": "n"
+  },
+  "glabellar reflex": "glabellarreflex",
+  "glandular fever": "körtelfeber",
+  "glans penis": "glans penis",
+  "global": "global",
+  "globe": {
+   "s": "ögonglob",
+   "d": "ögongloben"
+  },
+  "globus hystericus": "globus hystericus",
+  "glomus tumour": "glomustumör",
+  "glossitis": "glossit",
+  "glossodynia": "glossodyni",
+  "glossopharyngeal nerve": {
+   "s": "glossofaryngeusnerv",
+   "d": "glossofaryngeusnerven"
+  },
+  "glucose tolerance test": "glukosbelastning",
+  "goitre": "struma",
+  "golfer's elbow": "golfararmbåge",
+  "gonorrhoea": "gonorré",
+  "good": "bra",
+  "gout": "gikt",
+  "grade": "grad",
+  "gradual": "gradvis",
+  "grams": {
+   "s": "gram",
+   "g": "n"
+  },
+  "grand mal epilepsy": "grand mal-epilepsi",
+  "grandfather": "farfar/morfar",
+  "grandmother": "farmor/mormor",
+  "great": "stor",
+  "great toe": {
+   "s": "stortå",
+   "d": "stortån"
+  },
+  "great toe fracture": "fraktur på stortån",
+  "great toe joint": {
+   "s": "stortåled",
+   "d": "stortåleden"
+  },
+  "great toe joint dislocation": "luxation i stortåleden",
+  "great toe lump": "knöl på stortån",
+  "great toe pain": "smärta i stortån",
+  "great toe sprain": "distorsion av stortån",
+  "great toe strain": "överansträngning av stortån",
+  "great toe swelling": "svullen stortå",
+  "green": "grön",
+  "greenstick": "greenstick-fraktur",
+  "grey": "grå",
+  "gritty eye": "sandkornskänsla i ögat",
+  "groin": {
+   "s": "ljumske",
+   "d": "ljumsken"
+  },
+  "groin lump": "knöl i ljumsken",
+  "groin pain": "ljumsksmärta",
+  "groin strain": {
+   "s": "ljumskbesvär",
+   "g": "n"
+  },
+  "growth hormone deficiency": "tillväxthormonbrist",
+  "grunting": "grymtande",
+  "guarding": {
+   "s": "försvar",
+   "g": "n"
+  },
+  "Guillain-Barre syndrome": "Guillain–Barrés syndrom",
+  "gum": {
+   "s": "tandkött",
+   "d": "tandköttet",
+   "g": "n"
+  },
+  "gum hyperplasia": "tandköttshyperplasi",
+  "gum lump": "knöl i tandköttet",
+  "gum pain": "smärta i tandköttet",
+  "gum recession": "tandköttsrecession",
+  "gum swelling": {
+   "s": "svullet tandkött",
+   "g": "n"
+  },
+  "haemangioma": {
+   "s": "hemangiom",
+   "g": "n"
+  },
+  "haematemesis": "hematemes",
+  "haematology": "hematologi",
+  "haematuria": "hematuri",
+  "haemolytic anaemia": "hemolytisk anemi",
+  "haemoptysis": "hemoptys",
+  "haemorrhoid": "hemorrojd",
+  "haemorrhoids": {
+   "s": "hemorrojder",
+   "g": "p"
+  },
+  "hair": {
+   "s": "hår",
+   "g": "n"
+  },
+  "hair loss": {
+   "s": "håravfall",
+   "g": "n"
+  },
+  "hallucination": "hallucination",
+  "hallux valgus": "hallux valgus",
+  "halo": "ljusring",
+  "hand": {
+   "s": "hand",
+   "d": "handen"
+  },
+  "hand digital artery": {
+   "s": "fingerartär",
+   "d": "fingerartären"
+  },
+  "hand fracture": "handfraktur",
+  "hand joint": "handled",
+  "hand lump": "knöl på handen",
+  "hand movement": "handrörelse",
+  "hand movements": {
+   "s": "handrörelser",
+   "g": "p"
+  },
+  "hand pain": "handsmärta",
+  "hand sprain": "handdistorsion",
+  "hand strain": "handöveransträngning",
+  "hand swelling": "svullen hand",
+  "hand X-ray": "röntgen hand",
+  "hand, foot and mouth disease": "hand-, fot- och munsjuka",
+  "hard": "hård",
+  "hard palate": {
+   "s": "hårda gommen",
+   "d": "hårda gommen"
+  },
+  "harsh": "hård",
+  "has complexion": "har hy",
+  "has original site": "har ursprungsplats",
+  "has relieving factor": "har lindrande faktor",
+  "hay fever": "hösnuva",
+  "HbA1C": "HbA1c",
+  "head": {
+   "s": "huvud",
+   "d": "huvudet",
+   "g": "n"
+  },
+  "head circumference": {
+   "s": "huvudomfång",
+   "g": "n"
+  },
+  "head injury": "huvudskada",
+  "headache": "huvudvärk",
+  "healed": "läkt",
+  "healing state": "läkningsstatus",
+  "health": "hälsa",
+  "health advice": {
+   "s": "hälsoråd",
+   "g": "n"
+  },
+  "health visitor referral": "remiss till barnavårdscentral",
+  "hearing": "hörsel",
+  "hearing disturbance": "hörselstörning",
+  "heart": {
+   "s": "hjärta",
+   "d": "hjärtat",
+   "g": "n"
+  },
+  "heart beat": {
+   "s": "hjärtslag",
+   "g": "n"
+  },
+  "heart disease prevention check": "kontroll för att förebygga hjärtsjukdom",
+  "heart murmur": {
+   "s": "hjärtblåsljud",
+   "g": "n"
+  },
+  "heart rate": "hjärtfrekvens",
+  "heart rate value": "hjärtfrekvens",
+  "heart valve": {
+   "s": "hjärtklaff",
+   "d": "hjärtklaffen"
+  },
+  "heartburn": "halsbränna",
+  "heat": "värme",
+  "heat intolerance": "värmeintolerans",
+  "heavy": "tung",
+  "heel": {
+   "s": "häl",
+   "d": "hälen"
+  },
+  "heel lump": "knöl på hälen",
+  "heel pain": "hälsmärta",
+  "height": "längd",
+  "hemiballismus": "hemibalism",
+  "hemiparetic": "hemiparetisk",
+  "hemiplegic": "hemiplegisk",
+  "hepatic failure": "leversvikt",
+  "hepatic vessels": {
+   "s": "leverkärl",
+   "d": "leverkärlen",
+   "g": "p"
+  },
+  "hepatitis A junior vaccination": "hepatit A-vaccination för barn",
+  "hepatitis A vaccination": "hepatit A-vaccination",
+  "hepatitis A+B vaccination": "hepatit A- och B-vaccination",
+  "hepatitis B vaccination": "hepatit B-vaccination",
+  "hepatomegaly": "hepatomegali",
+  "Herberden's node": "Heberdens knuta",
+  "hereditary spherocytosis": "hereditär sferocytos",
+  "herpangina": "herpangina",
+  "herpes simplex": "herpes simplex",
+  "herpes zoster": "herpes zoster",
+  "hiatus hernia": "hiatushernia",
+  "Hib vaccination": "Hib-vaccination",
+  "high": "hög",
+  "high pitched": "högfrekvent",
+  "high stepping": "stegrande",
+  "hip": {
+   "s": "höft",
+   "d": "höften"
+  },
+  "hip dislocation": "höftluxation",
+  "hip fracture": "höftfraktur",
+  "hip joint": {
+   "s": "höftled",
+   "d": "höftleden"
+  },
+  "hip movement": "höftrörelse",
+  "hip pain": "höftsmärta",
+  "hip sprain": "höftdistorsion",
+  "hip strain": "höftöveransträngning",
+  "hip X-ray": "röntgen höft",
+  "hissing": "väsande",
+  "hoarse voice": "hes röst",
+  "Hodgkin's disease": "Hodgkins lymfom",
+  "Homan's sign": {
+   "s": "Homans tecken",
+   "g": "n"
+  },
+  "horizontal position": {
+   "s": "horisontellt läge",
+   "g": "n"
+  },
+  "hormone implant": {
+   "s": "hormonimplantat",
+   "g": "n"
+  },
+  "hospital admission": "sjukhusinläggning",
+  "hostile cervical mucus": {
+   "s": "ogynnsamt cervixslem",
+   "g": "n"
+  },
+  "hot": "het",
+  "hot air": "varm luft",
+  "hot flushes": {
+   "s": "vallningar",
+   "g": "p"
+  },
+  "hot substance": "het substans",
+  "hot to cold air": "från varm till kall luft",
+  "hour": "timme",
+  "hours": "timmar",
+  "how long ago?": "hur länge sedan?",
+  "HRT Check": "kontroll av hormonbehandling",
+  "HRT exam": "undersökning vid hormonbehandling",
+  "humerus": {
+   "s": "överarmsben",
+   "d": "överarmsbenet",
+   "g": "n"
+  },
+  "humerus fracture": "överarmsfraktur",
+  "humming": "surrande",
+  "hydrocele": "hydrocele",
+  "hymen": {
+   "s": "mödomshinna",
+   "d": "mödomshinnan"
+  },
+  "hyperacidity": "hyperaciditet",
+  "hyperhidrosis": "hyperhidros",
+  "hyperlipidaemia": "hyperlipidemi",
+  "hyperresonant": "hyperresonant",
+  "hypertension": "hypertoni",
+  "hypertension check": "hypertonikontroll",
+  "hypertension exam": "hypertoniundersökning",
+  "hypertensive retinopathy": "hypertensiv retinopati",
+  "hyperthyroidism": "hypertyreos",
+  "hyperventilating": "hyperventilerar",
+  "hyperventilation": "hyperventilation",
+  "hypocalcaemia": "hypokalcemi",
+  "hypoglossal nerve": {
+   "s": "hypoglossusnerv",
+   "d": "hypoglossusnerven"
+  },
+  "hypoglycaemia": "hypoglykemi",
+  "hypomania": "hypomani",
+  "hypoproteinaemia": "hypoproteinemi",
+  "hypotension": "hypotoni",
+  "hypothyroidism": "hypotyreos",
+  "hypovolaemia": "hypovolemi",
+  "I-P joint": {
+   "s": "IP-led",
+   "d": "IP-leden"
+  },
+  "idiopathic": "idiopatisk",
+  "ill defined": "oskarpt avgränsad",
+  "immobility": "orörlighet",
+  "immune deficiency profile": "immunbristprofil",
+  "immunoglobulins": {
+   "s": "immunglobuliner",
+   "g": "p"
+  },
+  "immunology": "immunologi",
+  "immunosuppression": "immunsuppression",
+  "impacted": "inkilad",
+  "impacted wisdom tooth": "inkilad visdomstand",
+  "imperforate anus": "analatresi",
+  "impetigo": {
+   "s": "svinkoppor",
+   "g": "p"
+  },
+  "impotence": "impotens",
+  "in evening": "på kvällen",
+  "in morning": "på morgonen",
+  "in number": "i antal",
+  "incision and drainage": {
+   "s": "incision och dränage",
+   "g": "n"
+  },
+  "incision procedure claim": {
+   "s": "ersättningsanspråk för incision",
+   "g": "n"
+  },
+  "incisional hernia": {
+   "s": "ärrbråck",
+   "g": "n"
+  },
+  "incoherent": "osammanhängande",
+  "incompetent valve": "insufficient klaff",
+  "incompetent venous valve": "insufficient venklaff",
+  "increase in dosage of medication": "ökad läkemedelsdos",
+  "increased": "ökad",
+  "increased flow": {
+   "s": "ökat flöde",
+   "g": "n"
+  },
+  "increased food intake": {
+   "s": "ökat matintag",
+   "g": "n"
+  },
+  "increasing": "ökande",
+  "index finger": {
+   "s": "pekfinger",
+   "d": "pekfingret",
+   "g": "n"
+  },
+  "index finger fracture": "fraktur på pekfinger",
+  "index finger joint": {
+   "s": "pekfingerled",
+   "d": "pekfingerleden"
+  },
+  "index finger joint dislocation": "luxation i pekfingerled",
+  "index finger lump": "knöl på pekfinger",
+  "index finger pain": "smärta i pekfinger",
+  "index finger sprain": "distorsion av pekfinger",
+  "index finger strain": "överansträngning av pekfinger",
+  "index finger swelling": {
+   "s": "svullet pekfinger",
+   "g": "n"
+  },
+  "indigestion": {
+   "s": "matsmältningsbesvär",
+   "g": "p"
+  },
+  "indirect": "indirekt",
+  "ineffective": "verkningslös",
+  "infarcted haemorrhoid": "infarcerad hemorrojd",
+  "infected": "infekterad",
+  "infection": "infektion",
+  "inferior vena cava": {
+   "s": "nedre hålvenen",
+   "d": "nedre hålvenen"
+  },
+  "infertility counselling": "infertilitetsrådgivning",
+  "inflamed": "inflammerad",
+  "inflammation": "inflammation",
+  "inflammation lesion": "inflammatorisk förändring",
+  "influenza": "influensa",
+  "influenza vaccination": "influensavaccination",
+  "information": "information",
+  "infrequent": "sällsynt",
+  "ingrowing toe nail": "inväxande tånagel",
+  "inguinal hernia": {
+   "s": "ljumskbråck",
+   "g": "n"
+  },
+  "inguinal nodes": {
+   "s": "ljumskkörtlar",
+   "g": "p"
+  },
+  "inhaled foreign body": "inandad främmande kropp",
+  "inhaler technique": "inhalationsteknik",
+  "inhaler technique advice": "råd om inhalationsteknik",
+  "injection": "injektion",
+  "injection of cortisone": "kortisoninjektion",
+  "injection of depo provera": "injektion av Depo-Provera",
+  "injection of gold": "guldinjektion",
+  "injection of testosterone": "testosteroninjektion",
+  "injection of vitamin B12": "injektion av vitamin B12",
+  "injection procedure claim": {
+   "s": "ersättningsanspråk för injektion",
+   "g": "n"
+  },
+  "inner ear": {
+   "s": "innerörat",
+   "d": "innerörat",
+   "g": "n"
+  },
+  "INR": "INR",
+  "insect bite": {
+   "s": "insektsbett",
+   "g": "n"
+  },
+  "insertion of anti androgen implant": "insättning av antiandrogenimplantat",
+  "insertion of IUCD": "insättning av spiral",
+  "insertion of norplant": "insättning av Norplant",
+  "insertion of oestrogen implant": "insättning av östrogenimplantat",
+  "insertion of ring pessary": "insättning av ringpessar",
+  "insertion of testosterone implant": "insättning av testosteronimplantat",
+  "inside of cheek": {
+   "s": "kindens insida",
+   "d": "kindens insida"
+  },
+  "insomnia": "sömnlöshet",
+  "inspiratory": "inspiratorisk",
+  "insulin dependent diabetes mellitus": "insulinberoende diabetes mellitus",
+  "intercostal recession": {
+   "s": "interkostala indragningar",
+   "g": "p"
+  },
+  "intermenstrual bleeding": "mellanblödning",
+  "intermittent": "intermittent",
+  "intermittent apnoea": {
+   "s": "intermittenta andningsuppehåll",
+   "g": "p"
+  },
+  "intermittent claudication": "fönstertittarsjuka",
+  "internal": "intern",
+  "internal jugular vein": {
+   "s": "inre halsven",
+   "d": "inre halsvenen"
+  },
+  "internal rotation": "inåtrotation",
+  "interphalangeal joint": "interfalangealled",
+  "intestinal obstruction": "tarmobstruktion",
+  "intussusception": "invagination",
+  "inversion": "inversion",
+  "inverted nipple": "indragen bröstvårta",
+  "involuntary blinking": "ofrivillig blinkning",
+  "involuntary movement": "ofrivillig rörelse",
+  "IOS claim": {
+   "s": "ersättningsanspråk IOS",
+   "g": "n"
+  },
+  "iris": {
+   "s": "iris",
+   "d": "iris"
+  },
+  "iritis": "irit",
+  "irregular": "oregelbunden",
+  "irregular periods": {
+   "s": "oregelbundna menstruationer",
+   "g": "p"
+  },
+  "irregularly irregular": "oregelbundet oregelbunden",
+  "irritability": "irritabilitet",
+  "irritable bowel syndrome": {
+   "s": "irritabelt tarmsyndrom",
+   "g": "n"
+  },
+  "is with reference to": "avser",
+  "ischaemia": "ischemi",
+  "ischaemic heart disease": "ischemisk hjärtsjukdom",
+  "isotope scan": "isotopundersökning",
+  "itching": "klåda",
+  "itchy": "kliande",
+  "IUCD": "spiral",
+  "IVP": "urografi",
+  "jaundice": "gulsot",
+  "jaw": {
+   "s": "käke",
+   "d": "käken"
+  },
+  "jaw jerk": "käkreflex",
+  "jaw lump": "knöl på käken",
+  "jaw muscle": "käkmuskel",
+  "jaw muscles": {
+   "s": "käkmuskler",
+   "d": "käkmusklerna",
+   "g": "p"
+  },
+  "jaw pain": "käksmärta",
+  "jaw strain": "käköveransträngning",
+  "jellylike": "geléliknande",
+  "jerking": "ryckande",
+  "joint aspiration": "ledpunktion",
+  "joint clicking": {
+   "s": "ledknäppningar",
+   "g": "p"
+  },
+  "joint locking": "ledlåsning",
+  "joint stability": "ledstabilitet",
+  "joint stiffness": "ledstelhet",
+  "joint swelling": "ledsvullnad",
+  "jugular nodes": {
+   "s": "jugulära lymfkörtlar",
+   "g": "p"
+  },
+  "JVP": {
+   "s": "halsvenstryck",
+   "g": "n"
+  },
+  "JVP on inspiration": {
+   "s": "halsvenstryck vid inandning",
+   "g": "n"
+  },
+  "Kayser-Fleischer ring": "Kayser–Fleischers ring",
+  "kelvin": "kelvin",
+  "keratinised": "keratiniserad",
+  "keratoacanthoma": "keratoakantom",
+  "Kernig's sign": {
+   "s": "Kernigs tecken",
+   "g": "n"
+  },
+  "ketotic": "ketotisk",
+  "kg": "kg",
+  "kidney": {
+   "s": "njure",
+   "d": "njuren"
+  },
+  "kinked": "knäckt",
+  "knee": {
+   "s": "knä",
+   "d": "knät",
+   "g": "n"
+  },
+  "knee dislocation": "knäluxation",
+  "knee joint": {
+   "s": "knäled",
+   "d": "knäleden"
+  },
+  "knee lump": "knöl på knät",
+  "knee movement": "knärörelse",
+  "knee pain": "knäsmärta",
+  "knee sprain": "knädistorsion",
+  "knee strain": "knäöveransträngning",
+  "knee swelling": {
+   "s": "svullet knä",
+   "g": "n"
+  },
+  "knee X-ray": "röntgen knä",
+  "koilonychia": {
+   "s": "skedformade naglar",
+   "g": "p"
+  },
+  "kyphoscoliotic": "kyfoskoliotisk",
+  "kyphotic": "kyfotisk",
+  "labia majora": {
+   "s": "stora blygdläppar",
+   "g": "p"
+  },
+  "labia minora": {
+   "s": "små blygdläppar",
+   "g": "p"
+  },
+  "lack of sleep": "sömnbrist",
+  "large": "stor",
+  "large adenoids": "stor körtel i svalget",
+  "large body": "stor kropp",
+  "large breast": {
+   "s": "stort bröst",
+   "g": "n"
+  },
+  "large ear": {
+   "s": "stort öra",
+   "g": "n"
+  },
+  "large foot": "stor fot",
+  "large hand": "stor hand",
+  "large head": {
+   "s": "stort huvud",
+   "g": "n"
+  },
+  "large jaw": "stor käke",
+  "large lip": "stor läpp",
+  "large mouth": "stor mun",
+  "large nipple": "stor bröstvårta",
+  "large nose": "stor näsa",
+  "large penis": "stor penis",
+  "large testis": "stor testikel",
+  "large tongue": "stor tunga",
+  "large tonsils": {
+   "s": "stora halsmandlar",
+   "g": "p"
+  },
+  "larger": "större",
+  "larynx": {
+   "s": "struphuvud",
+   "d": "struphuvudet",
+   "g": "n"
+  },
+  "lasting how long?": "hur länge varade det?",
+  "late": "sen",
+  "lateral": "lateral",
+  "lateral aspect": "utsida",
+  "lateral deviation": "sidoavvikelse",
+  "lateral malleolus": {
+   "s": "yttre fotknöl",
+   "d": "yttre fotknölen"
+  },
+  "lateral malleolus fracture": "fraktur på yttre fotknölen",
+  "laterality": "sida",
+  "laughing": "skrattande",
+  "lead pipe": "blyrörsrigiditet",
+  "left": "vänster",
+  "left achilles reflex": "vänster hälsenereflex",
+  "left apex": "vänster apex",
+  "left arm": "vänster arm",
+  "left base": "vänster bas",
+  "left biceps reflex": "vänster bicepsreflex",
+  "left cheek": "vänster kind",
+  "left chest": "vänster sida av bröstkorgen",
+  "left epididymis": "vänster bitestikel",
+  "left flank": {
+   "s": "vänster flank",
+   "d": "vänster flank"
+  },
+  "left flank lump": "knöl i vänster flank",
+  "left flank pain": "smärta i vänster flank",
+  "left flank strain": "överansträngning av vänster flank",
+  "left front": "vänster framsida",
+  "left hearing": "vänster hörsel",
+  "left hypochondrium": {
+   "s": "vänster hypokondrium",
+   "d": "vänster hypokondrium",
+   "g": "n"
+  },
+  "left hypochondrium lump": "knöl i vänster hypokondrium",
+  "left hypochondrium pain": "smärta i vänster hypokondrium",
+  "left hypochondrium strain": "överansträngning av vänster hypokondrium",
+  "left iliac fossa": {
+   "s": "vänster fossa iliaca",
+   "d": "vänster fossa iliaca"
+  },
+  "left iliac fossa lump": "knöl i vänster fossa iliaca",
+  "left iliac fossa pain": "smärta i vänster fossa iliaca",
+  "left iliac fossa strain": "överansträngning av vänster fossa iliaca",
+  "left kidney": {
+   "s": "vänster njure",
+   "d": "vänster njure"
+  },
+  "left lateral flexion": "vänster sidoböjning",
+  "left lateral wall": "vänster lateralvägg",
+  "left leg": {
+   "s": "vänster ben",
+   "g": "n"
+  },
+  "left mid-zone": "vänster mellanzon",
+  "left nostril": "vänster näsborre",
+  "left olfaction": {
+   "s": "vänster luktsinne",
+   "g": "n"
+  },
+  "left patellar reflex": "vänster patellarreflex",
+  "left plantar reflex": "vänster plantarreflex",
+  "left pupil": "vänster pupill",
+  "left Rinne's test": {
+   "s": "vänster Rinnes test",
+   "g": "n"
+  },
+  "left rotation": "vänsterrotation",
+  "left side": "vänster sida",
+  "left side of face": "vänster sida av ansiktet",
+  "left side of head": "vänster sida av huvudet",
+  "left sided": "vänstersidig",
+  "left straight leg raise": "vänster lyft med sträckt ben",
+  "left supinator reflex": "vänster supinatorreflex",
+  "left testis": "vänster testikel",
+  "left triceps reflex": "vänster tricepsreflex",
+  "left vas deferens": "vänster sädesledare",
+  "left ventricular failure": "vänstersidig hjärtsvikt",
+  "left vision": "vänster syn",
+  "left visual field defect": "synfältsdefekt åt vänster",
+  "leg": {
+   "s": "ben",
+   "d": "benet",
+   "g": "n"
+  },
+  "leg artery": {
+   "s": "benartär",
+   "d": "benartären"
+  },
+  "leg cramp": "benkramp",
+  "leg fracture": "benfraktur",
+  "leg nerve": {
+   "s": "bennerv",
+   "d": "bennerven"
+  },
+  "leg pain": "bensmärta",
+  "leg strain": "benöveransträngning",
+  "leg swelling": {
+   "s": "svullet ben",
+   "g": "n"
+  },
+  "leg vein": {
+   "s": "benven",
+   "d": "benvenen"
+  },
+  "length": "längd",
+  "lens": {
+   "s": "lins",
+   "d": "linsen"
+  },
+  "lethargy": "slöhet",
+  "leuconychia": "leukonyki",
+  "leukaemia": "leukemi",
+  "level": "nivå",
+  "level louder level": "nivå, högre nivå",
+  "lichen planus": "lichen planus",
+  "lichen sclerosis": "lichen sclerosus",
+  "lichenified skin": "lichenifierad hud",
+  "lid lag": "ögonlocksefterblivelse",
+  "light": "ljus",
+  "light headedness": "ostadighetskänsla",
+  "light touch sense": "känsel för lätt beröring",
+  "light-headedness": "ostadighetskänsla",
+  "lighter": "ljusare",
+  "limited": "begränsad",
+  "linear": "linjär",
+  "lip": {
+   "s": "läpp",
+   "d": "läppen"
+  },
+  "lip lump": "knöl på läppen",
+  "lip pain": "smärta i läppen",
+  "lip swelling": "svullen läpp",
+  "lipoma": {
+   "s": "lipom",
+   "g": "n"
+  },
+  "liquid": "flytande",
+  "liquid blood": {
+   "s": "flytande blod",
+   "g": "n"
+  },
+  "litres per minute": "liter per minut",
+  "little finger": {
+   "s": "lillfinger",
+   "d": "lillfingret",
+   "g": "n"
+  },
+  "little finger fracture": "fraktur på lillfinger",
+  "little finger joint": {
+   "s": "lillfingerled",
+   "d": "lillfingerleden"
+  },
+  "little finger joint dislocation": "luxation i lillfingerled",
+  "little finger lump": "knöl på lillfinger",
+  "little finger pain": "smärta i lillfinger",
+  "little finger sprain": "distorsion av lillfinger",
+  "little finger strain": "överansträngning av lillfinger",
+  "little finger swelling": {
+   "s": "svullet lillfinger",
+   "g": "n"
+  },
+  "liver": {
+   "s": "lever",
+   "d": "levern"
+  },
+  "liver function test": {
+   "s": "leverfunktionstest",
+   "g": "n"
+  },
+  "liver metastases": {
+   "s": "levermetastaser",
+   "g": "p"
+  },
+  "liver palm": "leverhand",
+  "liver ultrasound": "ultraljud lever",
+  "lobar pneumonia": "lobär pneumoni",
+  "localised": "lokaliserad",
+  "locking of knee": "knälåsning",
+  "loin": {
+   "s": "ländrygg",
+   "d": "länden"
+  },
+  "loin lump": "knöl i ländryggen",
+  "loin pain": "smärta i länden",
+  "loin strain": "överansträngning av länden",
+  "long": "lång",
+  "long saphenous vein": {
+   "s": "stora hudvenen i benet",
+   "d": "stora hudvenen i benet"
+  },
+  "long term memory": {
+   "s": "långtidsminne",
+   "g": "n"
+  },
+  "longitudinal": "longitudinell",
+  "looking down": "blick nedåt",
+  "looking left": "blick åt vänster",
+  "looking right": "blick åt höger",
+  "looking up": "blick uppåt",
+  "looks": "ser ut",
+  "loss of appetite": "aptitlöshet",
+  "loss of balance": "balansförlust",
+  "loss of hearing": "hörselnedsättning",
+  "loss of libido": "minskad libido",
+  "loss of memory": "minnesförlust",
+  "loss of smell": "luktförlust",
+  "loss of taste": "smakförlust",
+  "loss of vision": "synförlust",
+  "loud": "hög",
+  "louder hearing": "starkare hörsel",
+  "loudest sound position": "plats för starkaste ljudet",
+  "loudness": "ljudstyrka",
+  "low": "låg",
+  "low back region": {
+   "s": "nedre ryggen",
+   "d": "nedre ryggen"
+  },
+  "low pitched": "lågfrekvent",
+  "low sperm count": "låg spermiekoncentration",
+  "lower": "nedre",
+  "lower airway": {
+   "s": "nedre luftvägar",
+   "d": "nedre luftvägarna",
+   "g": "p"
+  },
+  "lower back": "nedre delen av ryggen",
+  "lower eyelid": {
+   "s": "nedre ögonlock",
+   "d": "nedre ögonlocket",
+   "g": "n"
+  },
+  "lower inner quadrant": "nedre inre kvadranten",
+  "lower leg": {
+   "s": "underben",
+   "d": "underbenet",
+   "g": "n"
+  },
+  "lower leg pain": "smärta i underbenet",
+  "lower lip": "underläpp",
+  "lower outer quadrant": "nedre yttre kvadranten",
+  "lower respiratory tract infection": "nedre luftvägsinfektion",
+  "lumbar": "lumbal",
+  "lumbar joint": "ländryggsled",
+  "lumbar joints": {
+   "s": "ländryggens leder",
+   "d": "ländryggens leder",
+   "g": "p"
+  },
+  "lumbar nerve root lesion": "skada på ländryggsnervrot",
+  "lumbar region": {
+   "s": "ländregion",
+   "d": "ländregionen"
+  },
+  "lumbar spine": {
+   "s": "ländrygg",
+   "d": "ländryggen"
+  },
+  "lumbar spine fracture": "ländkotfraktur",
+  "lumbar spine pain": "smärta i ländryggen",
+  "lumbar strain": "ländryggsdistorsion",
+  "lumbar-spine X-ray": "röntgen ländrygg",
+  "lumbosacral-spine X-ray": "röntgen ländrygg och korsben",
+  "lump": "knöl",
+  "lump size value": "knölens storlek",
+  "lung": {
+   "s": "lunga",
+   "d": "lungan"
+  },
+  "lying flat": "liggande plant",
+  "lying to standing": "från liggande till stående",
+  "lymphadenitis": "lymfadenit",
+  "lymphadenopathy": "lymfadenopati",
+  "lymphatic system": {
+   "s": "lymfsystem",
+   "g": "n"
+  },
+  "lymphoedema": {
+   "s": "lymfödem",
+   "g": "n"
+  },
+  "lymphoma": {
+   "s": "lymfom",
+   "g": "n"
+  },
+  "macerated skin": "maceration av huden",
+  "macular": "makulär",
+  "malaise": "sjukdomskänsla",
+  "male external genitalia": {
+   "s": "yttre manliga könsorgan",
+   "g": "p"
+  },
+  "male hormone test": {
+   "s": "manligt hormonprov",
+   "g": "n"
+  },
+  "male pattern baldness": "manlig skallighet",
+  "malignant tumour": "malign tumör",
+  "Mallory-Weiss syndrome": {
+   "s": "Mallory–Weiss syndrom",
+   "g": "n"
+  },
+  "malocclusion": {
+   "s": "felbett",
+   "g": "n"
+  },
+  "mammography": "mammografi",
+  "mandible": {
+   "s": "underkäke",
+   "d": "underkäken"
+  },
+  "mandible fracture": "underkäksfraktur",
+  "manic depression": "bipolär sjukdom",
+  "margin": "kant",
+  "margin definition": "kantens avgränsning",
+  "margin regularity": "kantens regelbundenhet",
+  "marked": "uttalad",
+  "mastitis": "mastit",
+  "mastitis of puberty": "pubertetsmastit",
+  "maternity certificate": {
+   "s": "mödraintyg",
+   "g": "n"
+  },
+  "maxilla": {
+   "s": "överkäke",
+   "d": "överkäken"
+  },
+  "maxilla fracture": "överkäksfraktur",
+  "maxillary sinus": {
+   "s": "käkhåla",
+   "d": "käkhålan"
+  },
+  "MCP joint": {
+   "s": "MCP-led",
+   "d": "MCP-leden"
+  },
+  "measles": "mässling",
+  "measles vaccination": "vaccination mot mässling",
+  "med3 certificate": {
+   "s": "läkarintyg Med3",
+   "g": "n"
+  },
+  "med4 certificate": {
+   "s": "läkarintyg Med4",
+   "g": "n"
+  },
+  "med5 certificate": {
+   "s": "läkarintyg Med5",
+   "g": "n"
+  },
+  "medial": "medial",
+  "medial aspect": "insida",
+  "medial malleolus": {
+   "s": "inre fotknöl",
+   "d": "inre fotknölen"
+  },
+  "medial malleolus fracture": "fraktur på inre fotknölen",
+  "median cubital vein": {
+   "s": "armvecksven",
+   "d": "armvecksvenen"
+  },
+  "median nerve": {
+   "s": "medianusnerv",
+   "d": "medianusnerven"
+  },
+  "median vein": {
+   "s": "medianven",
+   "d": "medianvenen"
+  },
+  "medication dose adjusted": "läkemedelsdos justerad",
+  "medium": "medelstor",
+  "meibomian abscess": "meibomsk abscess",
+  "meibomian cyst": {
+   "s": "hagelkorn",
+   "g": "n"
+  },
+  "melaena": "melena",
+  "melanoma": {
+   "s": "melanom",
+   "g": "n"
+  },
+  "Meniere's disease": "Ménières sjukdom",
+  "meningitis": "meningit",
+  "meningococcal vaccination": "vaccination mot meningokocker",
+  "menopause": "menopaus",
+  "menorrhagia": "menorragi",
+  "menses duration": "menstruationens längd",
+  "menstrual bleeding": "menstruationsblödning",
+  "menstrual duration value": "menstruationens längd",
+  "menstrual frequency value": "menstruationens frekvens",
+  "menstruation": "menstruation",
+  "mental": "mental",
+  "mental state": {
+   "s": "mentalt tillstånd",
+   "g": "n"
+  },
+  "mesenteric vessels": {
+   "s": "tarmkärl",
+   "d": "tarmkärlen",
+   "g": "p"
+  },
+  "metacarpal": {
+   "s": "mellanhandsben",
+   "d": "mellanhandsbenet",
+   "g": "n"
+  },
+  "metacarpal fracture": "mellanhandsbensfraktur",
+  "metastatic lesion": "metastas",
+  "metatarsal": {
+   "s": "mellanfotsben",
+   "d": "mellanfotsbenet",
+   "g": "n"
+  },
+  "metatarsal fracture": "mellanfotsbensfraktur",
+  "method": "metod",
+  "metres": "meter",
+  "microaneurysm": {
+   "s": "mikroaneurysm",
+   "g": "n"
+  },
+  "microbiology": "mikrobiologi",
+  "micturition": "vattenkastning",
+  "mid": "mellan-",
+  "mid cycle pain": "smärta mitt i menstruationscykeln",
+  "middle ear": {
+   "s": "mellanörat",
+   "d": "mellanörat",
+   "g": "n"
+  },
+  "middle ear effusion": "vätska i mellanörat",
+  "middle finger": {
+   "s": "långfinger",
+   "d": "långfingret",
+   "g": "n"
+  },
+  "middle finger fracture": "fraktur på långfinger",
+  "middle finger joint": {
+   "s": "långfingerled",
+   "d": "långfingerleden"
+  },
+  "middle finger joint dislocation": "luxation i långfingerled",
+  "middle finger lump": "knöl på långfinger",
+  "middle finger pain": "smärta i långfinger",
+  "middle finger sprain": "distorsion av långfinger",
+  "middle finger strain": "överansträngning av långfinger",
+  "middle finger swelling": {
+   "s": "svullet långfinger",
+   "g": "n"
+  },
+  "middle phalanx": "mellanfalang",
+  "midline": "mittlinje",
+  "migraine": "migrän",
+  "mild": "lätt",
+  "mildly": "lätt",
+  "milligrams": {
+   "s": "milligram",
+   "g": "n"
+  },
+  "minimal": "minimal",
+  "minor surgery procedure": {
+   "s": "mindre kirurgiskt ingrepp",
+   "g": "n"
+  },
+  "minor surgery procedure claim": {
+   "s": "ersättningsanspråk för mindre kirurgiskt ingrepp",
+   "g": "n"
+  },
+  "minute": "minut",
+  "minutes": "minuter",
+  "mitral incompetence": "mitralisinsufficiens",
+  "mitral stenosis": "mitralisstenos",
+  "mls per day": "ml per dag",
+  "mm": "mm",
+  "mmHg": "mmHg",
+  "MMR vaccination": "MPR-vaccination",
+  "mobile": "rörlig",
+  "mobility": "rörlighet",
+  "moderate": "måttlig",
+  "moderately": "måttligt",
+  "moist": "fuktig",
+  "mole size value": "födelsemärkets storlek",
+  "money": {
+   "s": "pengar",
+   "g": "p"
+  },
+  "monorchism": "monorkism",
+  "month": "månad",
+  "months": "månader",
+  "mood": "sinnesstämning",
+  "mother": "mor",
+  "motion sickness": "åksjuka",
+  "motor function": "motorik",
+  "motor neurone disease": "motorneuronsjukdom",
+  "mouth": {
+   "s": "mun",
+   "d": "munnen"
+  },
+  "mouth dryness": "muntorrhet",
+  "mouth lump": "knöl i munnen",
+  "mouth pain": "smärta i munnen",
+  "mouth strain": "munöveransträngning",
+  "mouth ulcer": {
+   "s": "munsår",
+   "g": "n"
+  },
+  "movement": "rörelse",
+  "MSU C+S": "urinprov (mittstråle) för odling och resistens",
+  "MTP joint": {
+   "s": "MTP-led",
+   "d": "MTP-leden"
+  },
+  "mucoid": "slemmig",
+  "mucous retention cyst": "slemretentionscysta",
+  "multiple sclerosis": "multipel skleros",
+  "mumps": "påssjuka",
+  "Murphy's sign": {
+   "s": "Murphys tecken",
+   "g": "n"
+  },
+  "muscle power": "muskelstyrka",
+  "muscle tone": "muskeltonus",
+  "muscle twitch": "muskelryckning",
+  "muscular atrophy": "muskelatrofi",
+  "muscular spasm": "muskelspasm",
+  "muscular weakness": "muskelsvaghet",
+  "musculoskeletal system": "rörelseapparaten",
+  "myalgia": "myalgi",
+  "myasthenia gravis": "myasthenia gravis",
+  "myocardial infarction": "hjärtinfarkt",
+  "n10": "n10",
+  "n5": "n5",
+  "n6": "n6",
+  "n8": "n8",
+  "nail clubbing": {
+   "s": "trumpinnefingrar",
+   "g": "p"
+  },
+  "nape": "nacke",
+  "nasal": "nasal",
+  "nasal bone": {
+   "s": "näsben",
+   "d": "näsbenet",
+   "g": "n"
+  },
+  "nasal discharge": "näsflytning",
+  "nasal foreign body": "främmande kropp i näsan",
+  "nasal fracture": "näsfraktur",
+  "nasal polyps": {
+   "s": "näspolyper",
+   "g": "p"
+  },
+  "nasal septum": "nässkiljevägg",
+  "nasopharynx": {
+   "s": "nasofarynx",
+   "d": "nasofarynx"
+  },
+  "nausea": {
+   "s": "illamående",
+   "g": "n"
+  },
+  "near acuity": "synskärpa på nära håll",
+  "neck": {
+   "s": "hals",
+   "d": "halsen"
+  },
+  "neck lump": "knöl på halsen",
+  "neck movement": "halsrörelse",
+  "neck muscles": {
+   "s": "halsmuskler",
+   "d": "halsmusklerna",
+   "g": "p"
+  },
+  "neck pain": "nacksmärta",
+  "neck stiffness": "nackstelhet",
+  "neck strain": {
+   "s": "nackbesvär",
+   "g": "n"
+  },
+  "nervous system": {
+   "s": "nervsystem",
+   "g": "n"
+  },
+  "neurofibroma": {
+   "s": "neurofibrom",
+   "g": "n"
+  },
+  "neurosis": "neuros",
+  "neurotic reactive depression": "neurotisk reaktiv depression",
+  "neutropenia": "neutropeni",
+  "new patient check": "kontroll av ny patient",
+  "new patient registration claim": {
+   "s": "ersättningsanspråk för registrering av ny patient",
+   "g": "n"
+  },
+  "nicotine stain": "nikotinfläck",
+  "nil": "inget",
+  "nipple": {
+   "s": "bröstvårta",
+   "d": "bröstvårtan"
+  },
+  "nipple bleeding": "blödning från bröstvårtan",
+  "nipple discharge": "flytning från bröstvårtan",
+  "nipple lump": "knöl i bröstvårtan",
+  "nipple pain": "smärta i bröstvårtan",
+  "NMR scan": "magnetkameraundersökning",
+  "no movement": "ingen rörelse",
+  "nocturia": "nokturi",
+  "nocturnal cramps": {
+   "s": "nattkramper",
+   "g": "p"
+  },
+  "nodular": "nodulär",
+  "noise damage": "bullerskada",
+  "non bleeding": "icke-blödande",
+  "non blistered": "utan blåsbildning",
+  "non erythematous": "icke-erytematös",
+  "non inflamed": "icke-inflammerad",
+  "non itching": "icke-kliande",
+  "non menstrual bleeding": "blödning utanför menstruation",
+  "non normal skin texture": "avvikande hudstruktur",
+  "non organic psychosis": "icke-organisk psykos",
+  "non reducible": "icke-reponibel",
+  "non strangulated": "icke-strangulerad",
+  "non swollen": "icke-svullen",
+  "non tender": "icke-öm",
+  "non thrombosed": "icke-trombosierad",
+  "non united": "utan läkning",
+  "non-healed": "oläkt",
+  "non-Hodgkin's lymphoma": {
+   "s": "non-Hodgkin-lymfom",
+   "g": "n"
+  },
+  "non-infected": "icke-infekterad",
+  "non-insulin dependent diabetes mellitus": "icke-insulinberoende diabetes mellitus",
+  "none": "ingen",
+  "normal": "normal",
+  "normality": "normalitet",
+  "nose": {
+   "s": "näsa",
+   "d": "näsan"
+  },
+  "nose lump": "knöl på näsan",
+  "nose pain": "smärta i näsan",
+  "nose swab C+S": "nässvabbprov för odling och resistens",
+  "nose swelling": "svullen näsa",
+  "not examined": "ej undersökt",
+  "not sore": "ej öm",
+  "nothing": "ingenting",
+  "null": {
+   "s": "ospecificerad plats",
+   "d": "ospecificerad plats"
+  },
+  "number": {
+   "s": "antal",
+   "g": "n"
+  },
+  "numbness": "domning",
+  "nystagmus": "nystagmus",
+  "nystagmus pattern": {
+   "s": "nystagmusmönster",
+   "g": "n"
+  },
+  "obesity": "fetma",
+  "oblique": "sned",
+  "obstetric mastitis": "puerperal mastit",
+  "occasional": "tillfällig",
+  "occipital lobe": {
+   "s": "nackloben",
+   "d": "nackloben"
+  },
+  "occipital nodes": {
+   "s": "nackkörtlar",
+   "g": "p"
+  },
+  "occipital region": "nackregion",
+  "occluded": "ockluderad",
+  "occupational therapy referral": "remiss till arbetsterapeut",
+  "occurrence": "förekomst",
+  "occurring": "förekommande",
+  "ocular nerve palsy": "ögonmuskelpares",
+  "oculomotor nerve": {
+   "s": "okulomotoriusnerv",
+   "d": "okulomotoriusnerven"
+  },
+  "odour": "lukt",
+  "odourless": "luktfri",
+  "oedematous": "ödematös",
+  "oesophageal carcinoma": "esofaguscancer",
+  "oesophageal reflux": "reflux från matstrupen",
+  "oesophageal stricture": "esofagusstriktur",
+  "oesophageal varices": {
+   "s": "esofagusvaricer",
+   "g": "p"
+  },
+  "oesophagitis": "esofagit",
+  "oesophagus": {
+   "s": "matstrupe",
+   "d": "matstrupen"
+  },
+  "offensive": "illaluktande",
+  "olecranon": {
+   "s": "olekranon",
+   "g": "n"
+  },
+  "olecranon bursitis": "olekranonbursit",
+  "olfaction": {
+   "s": "luktsinne",
+   "g": "n"
+  },
+  "olfactory nerve": {
+   "s": "luktnerv",
+   "d": "luktnerven"
+  },
+  "oligomenorrhoea": "oligomenorré",
+  "oliguria": "oliguri",
+  "onset": "debut",
+  "opaque": "ogenomskinlig",
+  "open": "öppen",
+  "opening snap": "öppningston",
+  "ophthalmoscopy finding": {
+   "s": "fynd vid ögonbottenundersökning",
+   "g": "n"
+  },
+  "optic disc": "synnervspapill",
+  "optic nerve": {
+   "s": "synnerv",
+   "d": "synnerven"
+  },
+  "optic neuritis": "optikusneurit",
+  "oral bleeding": "blödning i munnen",
+  "oral candidiasis": "oral candidos",
+  "oral hygiene": "munhygien",
+  "oral moisture": "munfuktighet",
+  "oral muscles": {
+   "s": "munmuskler",
+   "d": "munmusklerna",
+   "g": "p"
+  },
+  "orbit": {
+   "s": "ögonhåla",
+   "d": "ögonhålan"
+  },
+  "orbital fracture": "orbitafraktur",
+  "orchitis": "orkit",
+  "order": "ordning",
+  "ordinal heart sound": {
+   "s": "hjärtljud, ordningstal",
+   "g": "n"
+  },
+  "organic psychosis": "organisk psykos",
+  "original site": {
+   "s": "ursprungsställe",
+   "g": "n"
+  },
+  "oropharynx": {
+   "s": "orofarynx",
+   "d": "orofarynx"
+  },
+  "Osgood-Schlatter disease": "Osgood–Schlatters sjukdom",
+  "osteoarthritis": "artros",
+  "osteoporosis": "osteoporos",
+  "osteoporotic collapse": "osteoporotisk kotkompression",
+  "other imaging": "annan bilddiagnostik",
+  "other procedure claim": {
+   "s": "ersättningsanspråk för annat ingrepp",
+   "g": "n"
+  },
+  "otosclerosis": "otoskleros",
+  "out patient referral": "remiss till öppenvård",
+  "outer ear": {
+   "s": "yttre örat",
+   "d": "yttre örat",
+   "g": "n"
+  },
+  "outlet": {
+   "s": "utlopp",
+   "g": "n"
+  },
+  "ovarian cyst": "äggstockscysta",
+  "ovarian tumour": "äggstockstumör",
+  "ovary": {
+   "s": "äggstock",
+   "d": "äggstocken"
+  },
+  "overuse injury": "överbelastningsskada",
+  "pain": "smärta",
+  "pain on movement": "smärta vid rörelse",
+  "pain sense": {
+   "s": "smärtsinne",
+   "g": "n"
+  },
+  "painful": "smärtsam",
+  "painful erection": "smärtsam erektion",
+  "painless": "smärtfri",
+  "palate lump": "knöl i gommen",
+  "pale": "blek",
+  "palilalia": "palilali",
+  "pallor": "blekhet",
+  "palm": {
+   "s": "handflata",
+   "d": "handflatan"
+  },
+  "palm lump": "knöl i handflatan",
+  "palm pain": "smärta i handflatan",
+  "palm strain": "överansträngning av handflatan",
+  "palmar arch": {
+   "s": "handflatans artärbåge",
+   "d": "handflatans artärbåge"
+  },
+  "palpitations": "hjärtklappning",
+  "pan": "pan",
+  "pancreas": {
+   "s": "bukspottkörtel",
+   "d": "bukspottkörteln"
+  },
+  "pancreatic carcinoma": "bukspottkörtelcancer",
+  "pancreatitis": "pankreatit",
+  "papilloma": {
+   "s": "papillom",
+   "g": "n"
+  },
+  "papular": "papulös",
+  "paradoxical": "paradoxal",
+  "paradoxical movement": "paradoxal rörelse",
+  "paraesthesia": "parestesi",
+  "paraphimosis": "parafimos",
+  "parietal lobe": {
+   "s": "hjässlob",
+   "d": "hjässloben"
+  },
+  "parietal region": "hjässregion",
+  "Parkinson's disease": "Parkinsons sjukdom",
+  "Parkinsonian": "parkinsonistisk",
+  "paronychia": "nagelbandsinflammation",
+  "parotid tumour": "parotistumör",
+  "parotitis": "parotit",
+  "paroxysmal atrial tachycardia": "paroxysmal supraventrikulär takykardi",
+  "partial": "partiell",
+  "partially": "delvis",
+  "partially full": "delvis full",
+  "partially healed": "delvis läkt",
+  "partially occluded": "delvis ockluderad",
+  "partner": "partner",
+  "past history value": "tidigare sjukdomshistoria",
+  "past medical history": {
+   "s": "tidigare sjukdomar",
+   "g": "p"
+  },
+  "patency": "öppenhet",
+  "patent": "öppen",
+  "pathological heart valve": "patologisk hjärtklaff",
+  "patient advice leaflet": {
+   "s": "patientinformationsblad",
+   "g": "n"
+  },
+  "pattern": {
+   "s": "mönster",
+   "g": "n"
+  },
+  "Paul Bunnell": {
+   "s": "Paul–Bunnells test",
+   "g": "n"
+  },
+  "peak flow rate": {
+   "s": "PEF-värde",
+   "g": "n"
+  },
+  "pediculosis": "pediculos",
+  "pelvic abscess": "bäckenabscess",
+  "pelvic inflammatory disease": "underlivsinflammation",
+  "pelvic lump": "knöl i bäckenet",
+  "pelvic organs": {
+   "s": "bäckenorgan",
+   "d": "bäckenorganen",
+   "g": "p"
+  },
+  "pelvic pain": "bäckensmärta",
+  "pelvic region": {
+   "s": "bäckenregion",
+   "d": "bäckenregionen"
+  },
+  "pelvic ultrasound": "ultraljud bäcken",
+  "pelvic X-ray": "röntgen bäcken",
+  "pelvis": {
+   "s": "bäcken",
+   "d": "bäckenet",
+   "g": "n"
+  },
+  "pelvis fracture": "bäckenfraktur",
+  "pendular": "pendlande",
+  "penis": {
+   "s": "penis",
+   "d": "penis"
+  },
+  "penis pain": "smärta i penis",
+  "penis swelling": "svullen penis",
+  "peptic ulcer": {
+   "s": "magsår",
+   "g": "n"
+  },
+  "per day": "per dag",
+  "per hour": "per timme",
+  "per minute": "per minut",
+  "per month": "per månad",
+  "per night": "per natt",
+  "per second": "per sekund",
+  "per week": "per vecka",
+  "per year": "per år",
+  "perceives light": "uppfattar ljus",
+  "percussion": "perkussion",
+  "percussion and palpation": "perkussion och palpation",
+  "percussion note": {
+   "s": "perkussionsljud",
+   "g": "n"
+  },
+  "percussion Note Quality": "perkussionsljudets kvalitet",
+  "perforated tympanic membrane": "perforerad trumhinna",
+  "pericardial effusion": "perikardiell vätska",
+  "pericardial rub": {
+   "s": "perikardiellt gnidningsljud",
+   "g": "n"
+  },
+  "pericarditis": "perikardit",
+  "pericardium": {
+   "s": "hjärtsäck",
+   "d": "hjärtsäcken"
+  },
+  "perineal": "perineal",
+  "perineal lump": "knöl i mellangården",
+  "perineal pain": "smärta i mellangården",
+  "perineal strain": "överansträngning av mellangården",
+  "perineum": {
+   "s": "mellangård",
+   "d": "mellangården"
+  },
+  "periorbital oedema": {
+   "s": "periorbitalt ödem",
+   "g": "n"
+  },
+  "peripheral": "perifer",
+  "peripheral pulse": "perifer puls",
+  "peripheral skin": "perifer hud",
+  "peristalsis": "peristaltik",
+  "peristaltic movements": {
+   "s": "peristaltiska rörelser",
+   "g": "p"
+  },
+  "peritoneal fluid": "vätska i bukhålan",
+  "persistent": "ihållande",
+  "personality disorder": "personlighetsstörning",
+  "pertussis vaccination": "vaccination mot kikhosta",
+  "petit mal epilepsy": "petit mal-epilepsi",
+  "phase": "fas",
+  "phimosis": "fimos",
+  "photophobia": "ljuskänslighet",
+  "physical": "fysisk",
+  "physical Presence": "fysisk närvaro",
+  "physiotherapy referral": "remiss till sjukgymnast",
+  "piercing": "genomträngande",
+  "pigeon": "duva",
+  "pilar cyst": "trichilemmal cysta",
+  "pilonidal abscess": "pilonidalabscess",
+  "pilonidal sinus": "pilonidalcysta",
+  "pingueculum": "pinguecula",
+  "pink": "rosa",
+  "pitted nail": "grop-nagel",
+  "pitting ankle oedema": {
+   "s": "gropbildande ödem vid fotleden",
+   "g": "n"
+  },
+  "pituitary function test": {
+   "s": "hypofysfunktionstest",
+   "g": "n"
+  },
+  "pituitary gland": {
+   "s": "hypofys",
+   "d": "hypofysen"
+  },
+  "pityriasis capitis": {
+   "s": "mjäll",
+   "g": "n"
+  },
+  "plain X-ray": "vanlig röntgen",
+  "plant": "växt",
+  "plantar arch": {
+   "s": "fotsulans artärbåge",
+   "d": "fotsulans artärbåge"
+  },
+  "plantar fasciitis": "plantarfasciit",
+  "plantarflexion": "plantarflexion",
+  "plaque": {
+   "s": "plack",
+   "g": "n"
+  },
+  "plasma viscosity": "plasmaviskositet",
+  "plethora": "rödbrusighet",
+  "pleura": {
+   "s": "lungsäck",
+   "d": "lungsäcken"
+  },
+  "pleural effusion": "pleuravätska",
+  "pleural rub": {
+   "s": "pleuralt gnidningsljud",
+   "g": "n"
+  },
+  "pleurisy": "pleurit",
+  "Plummer - Vinson syndrome": {
+   "s": "Plummer–Vinsons syndrom",
+   "g": "n"
+  },
+  "PMH of abdominal hernia": "tidigare bukbråck",
+  "PMH of abnormal uterine bleeding": "tidigare onormal livmoderblödning",
+  "PMH of alcoholism": "tidigare alkoholism",
+  "PMH of amenorrhoea": "tidigare amenorré",
+  "PMH of anaemia": "tidigare anemi",
+  "PMH of anaesthetic allergy": "tidigare allergi mot narkosmedel",
+  "PMH of analgesic allergy": "tidigare allergi mot smärtstillande medel",
+  "PMH of angina pectoris": "tidigare angina pectoris",
+  "PMH of anorexia nervosa": "tidigare anorexia nervosa",
+  "PMH of ante partum haemorrhage": "tidigare blödning före förlossning",
+  "PMH of antibiotic allergy": "tidigare antibiotikaallergi",
+  "PMH of anticoagulant therapy": "tidigare antikoagulantiabehandling",
+  "PMH of anticonvulsant therapy": "tidigare behandling med antiepileptika",
+  "PMH of anxiety state": "tidigare ångesttillstånd",
+  "PMH of aortic aneurysm": "tidigare aortaaneurysm",
+  "PMH of appendicitis": "tidigare blindtarmsinflammation",
+  "PMH of arthrodesis": "tidigare ledfusion",
+  "PMH of asthma": "tidigare astma",
+  "PMH of attempted suicide": "tidigare suicidförsök",
+  "PMH of back problem": "tidigare ryggproblem",
+  "PMH of behaviour problem": "tidigare beteendeproblem",
+  "PMH of Bell's palsy": "tidigare Bells pares",
+  "PMH of biliary disease": "tidigare gallsjukdom",
+  "PMH of birth asphyxia": "tidigare förlossningsasfyxi",
+  "PMH of birth trauma": "tidigare förlossningsskada",
+  "PMH of bleeding disorder": "tidigare blödarsjukdom",
+  "PMH of blood disorder": "tidigare blodsjukdom",
+  "PMH of breast problem": "tidigare bröstproblem",
+  "PMH of Caesarean section": "tidigare kejsarsnitt",
+  "PMH of cardiac anomaly": "tidigare hjärtmissbildning",
+  "PMH of cardiac pacemaker": "tidigare pacemaker",
+  "PMH of cardiac surgery": "tidigare hjärtkirurgi",
+  "PMH of cardiovascular disease": "tidigare hjärt-kärlsjukdom",
+  "PMH of cataract": "tidigare katarakt",
+  "PMH of cephalosporin allergy": "tidigare allergi mot cefalosporiner",
+  "PMH of chemotherapy": "tidigare cytostatikabehandling",
+  "PMH of chickenpox": "tidigare vattkoppor",
+  "PMH of chloramphenicol allergy": "tidigare allergi mot kloramfenikol",
+  "PMH of chronic ear infection": "tidigare kronisk öroninfektion",
+  "PMH of chronic skin ulcer": "tidigare kroniskt hudsår",
+  "PMH of cleft lip": "tidigare läppspalt",
+  "PMH of cleft palate": "tidigare gomspalt",
+  "PMH of CNS disorder": "tidigare sjukdom i centrala nervsystemet",
+  "PMH of COAD": "tidigare kroniskt obstruktiv lungsjukdom",
+  "PMH of coagulation defect": "tidigare koagulationsrubbning",
+  "PMH of colitis": "tidigare kolit",
+  "PMH of condom usage": "tidigare kondomanvändning",
+  "PMH of congenital anomaly": "tidigare medfödd missbildning",
+  "PMH of congenital dislocation of hip": "tidigare medfödd höftluxation",
+  "PMH of corneal ulcer": "tidigare hornhinnesår",
+  "PMH of cotrimoxazole allergy": "tidigare allergi mot trimetoprim-sulfa",
+  "PMH of CSF drainage device": "tidigare shunt för hjärnvätska",
+  "PMH of deep vein thrombosis": "tidigare djup ventrombos",
+  "PMH of dementia": "tidigare demens",
+  "PMH of depression": "tidigare depression",
+  "PMH of diabetes mellitus": "tidigare diabetes mellitus",
+  "PMH of diaphragm usage": "tidigare användning av pessar",
+  "PMH of drug allergy": "tidigare läkemedelsallergi",
+  "PMH of drug dependency": "tidigare läkemedelsberoende",
+  "PMH of dysmenorrhoea": "tidigare dysmenorré",
+  "PMH of dyspareunia": "tidigare dyspareuni",
+  "PMH of ear disorder": "tidigare öronsjukdom",
+  "PMH of eclampsia": "tidigare eklampsi",
+  "PMH of eczema": "tidigare eksem",
+  "PMH of encephalitis": "tidigare encefalit",
+  "PMH of endocrine disorder": "tidigare endokrin sjukdom",
+  "PMH of epilepsy": "tidigare epilepsi",
+  "PMH of erythromycin allergy": "tidigare allergi mot erytromycin",
+  "PMH of eye disorder": "tidigare ögonsjukdom",
+  "PMH of failed blood donor test": "tidigare underkänt blodgivarprov",
+  "PMH of female infertility": "tidigare kvinnlig infertilitet",
+  "PMH of food allergy": "tidigare födoämnesallergi",
+  "PMH of gastrointestinal disease": "tidigare mag-tarmsjukdom",
+  "PMH of genital prolapse": "tidigare underlivsframfall",
+  "PMH of gentamycin allergy": "tidigare allergi mot gentamicin",
+  "PMH of GI bleed": "tidigare mag-tarmblödning",
+  "PMH of GIT anastomosis": "tidigare tarmanastomos",
+  "PMH of glaucoma": "tidigare glaukom",
+  "PMH of gout": "tidigare gikt",
+  "PMH of gynaecological problem": "tidigare gynekologiskt problem",
+  "PMH of haematemesis": "tidigare hematemes",
+  "PMH of haematuria": "tidigare hematuri",
+  "PMH of haemolytic anaemia": "tidigare hemolytisk anemi",
+  "PMH of haemolytic disease": "tidigare hemolytisk sjukdom",
+  "PMH of hay fever": "tidigare hösnuva",
+  "PMH of head injury": "tidigare huvudskada",
+  "PMH of hearing problem": "tidigare hörselproblem",
+  "PMH of heart disease": "tidigare hjärtsjukdom",
+  "PMH of heart failure": "tidigare hjärtsvikt",
+  "PMH of heavy periods": "tidigare rikliga menstruationer",
+  "PMH of high risk medication": "tidigare behandling med högriskläkemedel",
+  "PMH of hormone replacement": "tidigare hormonbehandling",
+  "PMH of hypertension": "tidigare hypertoni",
+  "PMH of hyperthyroidism": "tidigare hypertyreos",
+  "PMH of hypothyroidism": "tidigare hypotyreos",
+  "PMH of hysterectomy": "tidigare hysterektomi",
+  "PMH of hysterotomy": "tidigare hysterotomi",
+  "PMH of immunosuppressive therapy": "tidigare immunsuppressiv behandling",
+  "PMH of infectious disease": "tidigare infektionssjukdom",
+  "PMH of injury": "tidigare skada",
+  "PMH of insulin therapy": "tidigare insulinbehandling",
+  "PMH of inter menstrual bleeding": "tidigare mellanblödning",
+  "PMH of intestinal bypass": "tidigare tarmbypass",
+  "PMH of iron deficiency anaemia": "tidigare järnbristanemi",
+  "PMH of IUCD usage": "tidigare användning av spiral",
+  "PMH of jaundice": "tidigare gulsot",
+  "PMH of kidney infection": "tidigare njurinfektion",
+  "PMH of knee problem": "tidigare knäproblem",
+  "PMH of leukaemia": "tidigare leukemi",
+  "PMH of limb amputation": "tidigare amputation av extremitet",
+  "PMH of liver disease": "tidigare leversjukdom",
+  "PMH of long labour": "tidigare långdragen förlossning",
+  "PMH of lower GIT neoplasm": "tidigare tumör i nedre mag-tarmkanalen",
+  "PMH of lower limb amputation": "tidigare amputation av underextremitet",
+  "PMH of lymphatic neoplasm": "tidigare lymfom",
+  "PMH of major abdominal surgery": "tidigare större bukkirurgi",
+  "PMH of major orthopaedic surgery": "tidigare större ortopedisk kirurgi",
+  "PMH of major vascular surgery": "tidigare större kärlkirurgi",
+  "PMH of malaria": "tidigare malaria",
+  "PMH of male genital disorder": "tidigare sjukdom i manliga könsorgan",
+  "PMH of male infertility": "tidigare manlig infertilitet",
+  "PMH of male sexual function problem": "tidigare problem med manlig sexualfunktion",
+  "PMH of malignant melanoma": "tidigare malignt melanom",
+  "PMH of malignant neoplasm": "tidigare malign tumör",
+  "PMH of manual removal of placenta": "tidigare manuellt avlägsnande av moderkaka",
+  "PMH of measles": "tidigare mässling",
+  "PMH of melaena": "tidigare melena",
+  "PMH of Meniere's disease": "tidigare Ménières sjukdom",
+  "PMH of meningitis": "tidigare meningit",
+  "PMH of menorrhagia": "tidigare menorragi",
+  "PMH of menstrual disorder": "tidigare menstruationsstörning",
+  "PMH of metabolic disorder": "tidigare ämnesomsättningssjukdom",
+  "PMH of metronidazole allergy": "tidigare allergi mot metronidazol",
+  "PMH of migraine": "tidigare migrän",
+  "PMH of multiple allergies": "tidigare multipla allergier",
+  "PMH of mumps": "tidigare påssjuka",
+  "PMH of musculoskeletal disease": "tidigare sjukdom i rörelseapparaten",
+  "PMH of myocardial infarct over 60": "tidigare hjärtinfarkt efter 60 års ålder",
+  "PMH of myocardial infarct under 60": "tidigare hjärtinfarkt före 60 års ålder",
+  "PMH of myomectomy": "tidigare myomektomi",
+  "PMH of nalidixic acid allergy": "tidigare allergi mot nalidixinsyra",
+  "PMH of neomycin allergy": "tidigare allergi mot neomycin",
+  "PMH of neoplasm of bladder": "tidigare tumör i urinblåsan",
+  "PMH of neoplasm of breast": "tidigare bröstcancer",
+  "PMH of neoplasm of bronchus": "tidigare tumör i bronkerna",
+  "PMH of neoplasm of ENT system": "tidigare tumör i öron, näsa eller hals",
+  "PMH of neoplasm of female genital tract": "tidigare tumör i kvinnliga könsorgan",
+  "PMH of neoplasm of GI tract": "tidigare tumör i mag-tarmkanalen",
+  "PMH of neoplasm of intrathoracic organ": "tidigare tumör i bröstkorgens organ",
+  "PMH of neoplasm of lung": "tidigare lungcancer",
+  "PMH of neoplasm of male genital tract": "tidigare tumör i manliga könsorgan",
+  "PMH of neoplasm of skin": "tidigare hudtumör",
+  "PMH of neoplasm of trachea": "tidigare tumör i luftstrupen",
+  "PMH of neoplasm of urinary system": "tidigare tumör i urinvägarna",
+  "PMH of nephritis": "tidigare nefrit",
+  "PMH of nitrofurantoin allergy": "tidigare allergi mot nitrofurantoin",
+  "PMH of non drug allergy": "tidigare allergi som inte avser läkemedel",
+  "PMH of nutritional disorder": "tidigare nutritionsstörning",
+  "PMH of obesity": "tidigare fetma",
+  "PMH of obstetric problem": "tidigare obstetriskt problem",
+  "PMH of oral contraceptive usage": "tidigare användning av p-piller",
+  "PMH of osteoarthritis": "tidigare artros",
+  "PMH of painful periods": "tidigare smärtsamma menstruationer",
+  "PMH of pelvic infection": "tidigare underlivsinfektion",
+  "PMH of pelvic inflammatory disease": "tidigare underlivsinflammation",
+  "PMH of penicillin allergy": "tidigare penicillinallergi",
+  "PMH of peptic ulcer": "tidigare magsår",
+  "PMH of perinatal cerebral irritation": "tidigare perinatal hjärnirritation",
+  "PMH of perinatal convulsion": "tidigare perinatal kramp",
+  "PMH of perinatal death": "tidigare perinatalt dödsfall",
+  "PMH of perinatal fetal loss": "tidigare perinatal fosterförlust",
+  "PMH of perinatal fit": "tidigare perinatalt krampanfall",
+  "PMH of perinatal problem": "tidigare perinatalt problem",
+  "PMH of period problem": "tidigare menstruationsproblem",
+  "PMH of pertussis": "tidigare kikhosta",
+  "PMH of plant allergy": "tidigare växtallergi",
+  "PMH of pneumonectomy": "tidigare pneumonektomi",
+  "PMH of pneumonia": "tidigare lunginflammation",
+  "PMH of pneumothorax": "tidigare pneumotorax",
+  "PMH of poliomyelitis": "tidigare polio",
+  "PMH of polymenorrhoea": "tidigare polymenorré",
+  "PMH of post coital bleeding": "tidigare blödning efter samlag",
+  "PMH of post menopausal bleeding": "tidigare blödning efter klimakteriet",
+  "PMH of post surgical state": "tidigare postoperativt tillstånd",
+  "PMH of postpartum haemorrhage": "tidigare blödning efter förlossning",
+  "PMH of previous forceps delivery": "tidigare tångförlossning",
+  "PMH of procidentia": "tidigare totalt livmoderframfall",
+  "PMH of prolonged labour": "tidigare utdragen förlossning",
+  "PMH of prostatism": "tidigare prostatism",
+  "PMH of psoriasis": "tidigare psoriasis",
+  "PMH of psychiatric disorder": "tidigare psykisk sjukdom",
+  "PMH of psychological trauma": "tidigare psykiskt trauma",
+  "PMH of pulmonary embolus": "tidigare lungemboli",
+  "PMH of purpura": "tidigare purpura",
+  "PMH of raised blood lipids": "tidigare förhöjda blodfetter",
+  "PMH of recurrent cystitis": "tidigare återkommande blåskatarr",
+  "PMH of recurrent vaginal discharge": "tidigare återkommande flytningar",
+  "PMH of renal dialysis": "tidigare njurdialys",
+  "PMH of renal disease": "tidigare njursjukdom",
+  "PMH of respiratory disease": "tidigare luftvägssjukdom",
+  "PMH of retinal detachment": "tidigare näthinneavlossning",
+  "PMH of rheumatic fever": "tidigare akut reumatisk feber",
+  "PMH of rheumatoid arthritis": "tidigare reumatoid artrit",
+  "PMH of rubella": "tidigare röda hund",
+  "PMH of scarlatina": "tidigare scharlakansfeber",
+  "PMH of schizophrenia": "tidigare schizofreni",
+  "PMH of serum allergy": "tidigare serumallergi",
+  "PMH of severe pre-eclampsia": "tidigare svår havandeskapsförgiftning",
+  "PMH of sexual problem female": "tidigare kvinnligt sexuellt problem",
+  "PMH of significant knee disorder": "tidigare betydande knäsjukdom",
+  "PMH of skin disorder": "tidigare hudsjukdom",
+  "PMH of spinal surgery": "tidigare ryggkirurgi",
+  "PMH of sterilisation female": "tidigare kvinnlig sterilisering",
+  "PMH of steroid therapy": "tidigare steroidbehandling",
+  "PMH of stress incontinence": "tidigare ansträngningsinkontinens",
+  "PMH of stroke": "tidigare stroke",
+  "PMH of subarachnoid haemorrhage": "tidigare subaraknoidalblödning",
+  "PMH of sulphonamide allergy": "tidigare allergi mot sulfonamider",
+  "PMH of surgery": "tidigare operation",
+  "PMH of tetracycline allergy": "tidigare allergi mot tetracyklin",
+  "PMH of thromboembolism": "tidigare tromboembolism",
+  "PMH of thyroid disorder": "tidigare sköldkörtelsjukdom",
+  "PMH of TIA": "tidigare TIA",
+  "PMH of trigeminal neuralgia": "tidigare trigeminusneuralgi",
+  "PMH of trimethoprim allergy": "tidigare allergi mot trimetoprim",
+  "PMH of tubal ligation": "tidigare tubarligering",
+  "PMH of tuberculosis": "tidigare tuberkulos",
+  "PMH of unprotected intercourse": "tidigare oskyddat samlag",
+  "PMH of upper GIT neoplasm": "tidigare tumör i övre mag-tarmkanalen",
+  "PMH of upper limb amputation": "tidigare amputation av överextremitet",
+  "PMH of urethral stricture": "tidigare urinrörsstriktur",
+  "PMH of urinary anomaly": "tidigare missbildning i urinvägarna",
+  "PMH of urinary stone": "tidigare urinvägssten",
+  "PMH of vaccine allergy": "tidigare vaccinallergi",
+  "PMH of varicose veins": "tidigare åderbråck",
+  "PMH of vasectomy": "tidigare vasektomi",
+  "PMH of venereal disease": "tidigare könssjukdom",
+  "PMH of ventricular fibrillation": "tidigare kammarflimmer",
+  "PMH of vertigo": "tidigare yrsel",
+  "PMH of viral illness": "tidigare virussjukdom",
+  "PMH of visual disturbance": "tidigare synstörning",
+  "PMH of vitamin B12 deficiency anaemia": "tidigare B12-brist med anemi",
+  "pneumococcal vaccination": "pneumokockvaccination",
+  "pneumonia": "lunginflammation",
+  "pneumothorax": "pneumotorax",
+  "polio": "polio",
+  "polio vaccination": "poliovaccination",
+  "pollen": {
+   "s": "pollen",
+   "g": "n"
+  },
+  "polycystic ovaries": {
+   "s": "polycystiska ovarier",
+   "g": "p"
+  },
+  "polydipsia": "polydipsi",
+  "polymenorrhagia": "polymenorragi",
+  "polymenorrhoea": "polymenorré",
+  "polymyalgia": "polymyalgi",
+  "polymyositis": "polymyosit",
+  "polyuria": "polyuri",
+  "poor": "dålig",
+  "poor stream of urine": "svag urinstråle",
+  "POP": {
+   "s": "minipiller",
+   "g": "p"
+  },
+  "popliteal artery": {
+   "s": "knäveckets artär",
+   "d": "knäveckets artär"
+  },
+  "popliteal fossa": "knävecket",
+  "popliteal pulse": "puls i knävecket",
+  "popliteal vein": {
+   "s": "knäveckets ven",
+   "d": "knäveckets ven"
+  },
+  "position": {
+   "s": "läge",
+   "g": "n"
+  },
+  "post coital bleeding": "blödning efter samlag",
+  "post herpetic neuralgia": "postherpetisk neuralgi",
+  "post menopausal bleeding": "blödning efter klimakteriet",
+  "post nasal discharge": {
+   "s": "sekret i bakre svalget",
+   "g": "n"
+  },
+  "post-coital": "efter samlag",
+  "posterior rib": {
+   "s": "bakre revben",
+   "d": "bakre revbenet",
+   "g": "n"
+  },
+  "posterior rib fracture": "fraktur på bakre revben",
+  "posterior rib pain": "smärta i bakre revben",
+  "posterior rib region": {
+   "s": "bakre revbensregion",
+   "d": "bakre revbensregionen"
+  },
+  "posterior ribs region": {
+   "s": "bakre revbensregion",
+   "d": "bakre revbensregionen"
+  },
+  "posterior ribs strain": "överansträngning av bakre revben",
+  "posterior synechia": {
+   "s": "bakre synekier",
+   "g": "p"
+  },
+  "posterior taste bud": "bakre smaklök",
+  "posterior tibial artery": {
+   "s": "bakre skenbensartär",
+   "d": "bakre skenbensartären"
+  },
+  "posterior tibial pulse": "puls i bakre skenbensartären",
+  "posterior triangle": "bakre halstriangeln",
+  "posterior vaginal wall prolapse": "framfall av bakre slidväggen",
+  "posterior wall": "bakvägg",
+  "posthitis": "posthit",
+  "postnatal depression": "förlossningsdepression",
+  "postural hypotension": "ortostatisk hypotoni",
+  "posture": "hållning",
+  "pounding": "bultande",
+  "pregnancy": "graviditet",
+  "pregnancy test": {
+   "s": "graviditetstest",
+   "g": "n"
+  },
+  "premature menopause": "tidig menopaus",
+  "premenstrual syndrome": {
+   "s": "premenstruellt syndrom",
+   "g": "n"
+  },
+  "prepatellar bursitis": "prepatellar bursit",
+  "prepuce": "förhud",
+  "presbyacusis": "åldersrelaterad hörselnedsättning",
+  "present": "förekommande",
+  "pressing": "tryckande",
+  "pressure value": "trycknivå",
+  "presystolic": "presystolisk",
+  "priapism": "priapism",
+  "primary": "primär",
+  "primary biliary cirrhosis": "primär biliär cirros",
+  "primary dysmenorrhoea": "primär dysmenorré",
+  "primary polycythaemia": "polycytemia vera",
+  "primary syphilis": "primär syfilis",
+  "private certificate": {
+   "s": "privat intyg",
+   "g": "n"
+  },
+  "proctitis": "proktit",
+  "productive": "produktiv",
+  "productive character": "produktivitetens karaktär",
+  "products of conception": {
+   "s": "graviditetsprodukter",
+   "g": "p"
+  },
+  "progress": {
+   "s": "förlopp",
+   "g": "n"
+  },
+  "prolapse": {
+   "s": "framfall",
+   "g": "n"
+  },
+  "prolapsed intervertebral disc": {
+   "s": "diskbråck",
+   "g": "n"
+  },
+  "prolonged standing": "långvarigt stående",
+  "pronated": "pronerad",
+  "pronation": "pronation",
+  "prostate": {
+   "s": "prostata",
+   "d": "prostatan"
+  },
+  "prostate gland": "prostata",
+  "prostatic carcinoma": "prostatacancer",
+  "prostrate position": {
+   "s": "framstupa läge",
+   "g": "n"
+  },
+  "proximal I-P joint": {
+   "s": "proximala IP-leden",
+   "g": "n"
+  },
+  "proximal phalanx": "proximala falangen",
+  "psoriasis": "psoriasis",
+  "psychogenic polydipsia": "psykogen polydipsi",
+  "psychosexual problem": {
+   "s": "psykosexuellt problem",
+   "g": "n"
+  },
+  "psychotic reactive depression": "psykotisk reaktiv depression",
+  "pterygium": {
+   "s": "pterygium",
+   "g": "n"
+  },
+  "ptosis": "ptos",
+  "pulled elbow": "hoppande armbåge",
+  "pulmonary embolus": "lungemboli",
+  "pulmonary fibrosis": "lungfibros",
+  "pulmonary vessels": {
+   "s": "lungkärl",
+   "d": "lungkärlen",
+   "g": "p"
+  },
+  "pulsation character": "pulsationens karaktär",
+  "pulse character": "pulsens karaktär",
+  "pulse rate": "pulsfrekvens",
+  "pulse rate value": "pulsfrekvens",
+  "pulse volume": "pulsvolym",
+  "pupil width value": "pupillbredd",
+  "pupillary reaction": "pupillreaktion",
+  "purple": "lila",
+  "purpuric": "purpurisk",
+  "pursed lips": {
+   "s": "hoptryckta läppar",
+   "g": "p"
+  },
+  "purulent": "varig",
+  "pus": {
+   "s": "var",
+   "g": "n"
+  },
+  "pustular": "pustulös",
+  "pyelonephritis": "pyelonefrit",
+  "pyogenic granuloma": {
+   "s": "granuloma pyogenicum",
+   "g": "n"
+  },
+  "pyrexia": "feber",
+  "pyrexial": "febrig",
+  "quality": "kvalitet",
+  "quality Skin": "hudkvalitet",
+  "quiet": "tyst",
+  "quinsy": "peritonsillärabscess",
+  "rabies vaccination": "vaccination mot rabies",
+  "radial artery": {
+   "s": "radialisartär",
+   "d": "radialisartären"
+  },
+  "radial aspect": "radial sida",
+  "radial nerve": {
+   "s": "radialisnerv",
+   "d": "radialisnerven"
+  },
+  "radial pulse": "radialispuls",
+  "radiates to": "strålar mot",
+  "radiation": "utstrålning",
+  "radius": {
+   "s": "strålben",
+   "d": "strålbenet",
+   "g": "n"
+  },
+  "radius fracture": "strålbensfraktur",
+  "raised": "upphöjd",
+  "random blood glucose": {
+   "s": "slumpmässigt blodsocker",
+   "g": "n"
+  },
+  "range": {
+   "s": "rörelseomfång",
+   "g": "n"
+  },
+  "rapid": "snabb",
+  "rapid up stroke": "snabb uppslagsfas",
+  "rash": {
+   "s": "utslag",
+   "g": "n"
+  },
+  "rate": "frekvens",
+  "rattling": "skrammelande",
+  "Raynaud's disease": "Raynauds sjukdom",
+  "reaction to accommodation": "reaktion vid ackommodation",
+  "reactive": "reaktiv",
+  "receptive": "receptiv",
+  "rectal bleeding": "blödning från ändtarmen",
+  "rectal blood": {
+   "s": "blod från ändtarmen",
+   "g": "n"
+  },
+  "rectal carcinoma": "ändtarmscancer",
+  "rectal discharge": "flytning från ändtarmen",
+  "rectal foreign body": "främmande kropp i ändtarmen",
+  "rectal fullness": "fyllnadskänsla i ändtarmen",
+  "rectal lump": "knöl i ändtarmen",
+  "rectal mass": "resistens i ändtarmen",
+  "rectal pain": "smärta i ändtarmen",
+  "rectum": {
+   "s": "ändtarm",
+   "d": "ändtarmen"
+  },
+  "recurrent endogenous depression": "återkommande endogen depression",
+  "red": "röd",
+  "red eye": {
+   "s": "rött öga",
+   "g": "n"
+  },
+  "reduced": "nedsatt",
+  "reducibility": "reponibilitet",
+  "reducible": "reponibel",
+  "referral": "remiss",
+  "reflex movement": "reflexrörelse",
+  "reflux like": "refluxliknande",
+  "regional": "regional",
+  "regular": "regelbunden",
+  "regularity": "regelbundenhet",
+  "regularly irregular": "regelbundet oregelbunden",
+  "relation": {
+   "s": "samband",
+   "g": "n"
+  },
+  "relationship counselling": "relationsrådgivning",
+  "relative volume": "relativ volym",
+  "relieved by": "lindras av",
+  "removal of clips": "borttagning av klamrar",
+  "removal of foreign body": "avlägsnande av främmande kropp",
+  "removal of IUCD": "borttagning av spiral",
+  "removal of sutures": "borttagning av stygn",
+  "renal calculus": "njursten",
+  "renal carcinoma": "njurcancer",
+  "renal colic": "njurkolik",
+  "renal function test": {
+   "s": "njurfunktionstest",
+   "g": "n"
+  },
+  "renal tumour": "njurtumör",
+  "renal ultrasound": "ultraljud njurar",
+  "renal vessels": {
+   "s": "njurkärl",
+   "d": "njurkärlen",
+   "g": "p"
+  },
+  "resonant": "resonant",
+  "respiratory movement": "andningsrörelse",
+  "respiratory rate": "andningsfrekvens",
+  "respiratory rate value": "andningsfrekvens",
+  "respiratory sound": {
+   "s": "andningsljud",
+   "g": "n"
+  },
+  "respiratory system": {
+   "s": "andningsorgan",
+   "g": "p"
+  },
+  "rest": "vila",
+  "retention cyst of nipple": "retentionscysta i bröstvårtan",
+  "retina": {
+   "s": "näthinna",
+   "d": "näthinnan"
+  },
+  "retinal artery": "näthinneartär",
+  "retinal artery occlusion": "näthinneartärocklusion",
+  "retinal artery thrombosis": "näthinneartärtrombos",
+  "retinal detachment": "näthinneavlossning",
+  "retinal exudate": {
+   "s": "näthinneexsudat",
+   "g": "n"
+  },
+  "retinal haemorrhage": "näthinneblödning",
+  "retinal vein occlusion": "venocklusion i näthinnan",
+  "retracted": "indragen",
+  "retracted nipple": "indragen bröstvårta",
+  "retroflexed": "retroflekterad",
+  "retroverted": "retroverterad",
+  "reversed": "omvänd",
+  "rheumatoid arthritis": "reumatoid artrit",
+  "rheumatoid nodule": "reumatisk knuta",
+  "rhinitis medicamentosa": "rhinitis medicamentosa",
+  "rhinorrhoea": "rinnande näsa",
+  "rhythm method": "säkra perioden-metoden",
+  "ridged nail": "räfflad nagel",
+  "right": "höger",
+  "right achilles reflex": "höger hälsenereflex",
+  "right apex": "höger apex",
+  "right arm": "höger arm",
+  "right base": "höger bas",
+  "right biceps reflex": "höger bicepsreflex",
+  "right cheek": "höger kind",
+  "right chest": "höger sida av bröstkorgen",
+  "right epididymis": "höger bitestikel",
+  "right flank": {
+   "s": "höger flank",
+   "d": "höger flank"
+  },
+  "right flank lump": "knöl i höger flank",
+  "right flank pain": "smärta i höger flank",
+  "right flank strain": "överansträngning av höger flank",
+  "right front": "höger framsida",
+  "right hearing": "höger hörsel",
+  "right hypochondrium": {
+   "s": "höger hypokondrium",
+   "d": "höger hypokondrium",
+   "g": "n"
+  },
+  "right hypochondrium lump": "knöl i höger hypokondrium",
+  "right hypochondrium pain": "smärta i höger hypokondrium",
+  "right hypochondrium strain": "överansträngning av höger hypokondrium",
+  "right iliac fossa": {
+   "s": "höger fossa iliaca",
+   "d": "höger fossa iliaca"
+  },
+  "right iliac fossa lump": "knöl i höger fossa iliaca",
+  "right iliac fossa pain": "smärta i höger fossa iliaca",
+  "right iliac fossa strain": "överansträngning av höger fossa iliaca",
+  "right kidney": {
+   "s": "höger njure",
+   "d": "höger njure"
+  },
+  "right lateral flexion": "höger sidoböjning",
+  "right lateral wall": "höger lateralvägg",
+  "right leg": {
+   "s": "höger ben",
+   "g": "n"
+  },
+  "right mid-zone": "höger mellanzon",
+  "right nostril": "höger näsborre",
+  "right olfaction": {
+   "s": "höger luktsinne",
+   "g": "n"
+  },
+  "right patellar reflex": "höger patellarreflex",
+  "right plantar reflex": "höger plantarreflex",
+  "right pupil": "höger pupill",
+  "right Rinne's test": {
+   "s": "höger Rinnes test",
+   "g": "n"
+  },
+  "right rotation": "högerrotation",
+  "right side": "höger sida",
+  "right side of face": "höger sida av ansiktet",
+  "right side of head": "höger sida av huvudet",
+  "right sided": "högersidig",
+  "right straight leg raise": "höger lyft med sträckt ben",
+  "right supinator reflex": "höger supinatorreflex",
+  "right testis": "höger testikel",
+  "right triceps reflex": "höger tricepsreflex",
+  "right vas deferens": "höger sädesledare",
+  "right vision": "höger syn",
+  "right visual field defect": "synfältsdefekt åt höger",
+  "rigid": "rigid",
+  "rigidity": "rigiditet",
+  "rigor": "skakfrossa",
+  "ring finger": {
+   "s": "ringfinger",
+   "d": "ringfingret",
+   "g": "n"
+  },
+  "ring finger fracture": "fraktur på ringfinger",
+  "ring finger joint": {
+   "s": "ringfingerled",
+   "d": "ringfingerleden"
+  },
+  "ring finger joint dislocation": "luxation i ringfingerled",
+  "ring finger lump": "knöl på ringfinger",
+  "ring finger muscles": {
+   "s": "ringfingrets muskler",
+   "d": "ringfingrets muskler",
+   "g": "p"
+  },
+  "ring finger pain": "smärta i ringfinger",
+  "ring finger sprain": "distorsion av ringfinger",
+  "ring finger strain": "överansträngning av ringfinger",
+  "ring finger swelling": {
+   "s": "svullet ringfinger",
+   "g": "n"
+  },
+  "roof": {
+   "s": "tak",
+   "g": "n"
+  },
+  "roof of mouth": {
+   "s": "gom",
+   "d": "gommen"
+  },
+  "rosacea": "rosacea",
+  "rotation of self": "rotation av en själv",
+  "rotation of surroundings": "rotation av omgivningen",
+  "rotation position": {
+   "s": "rotationsläge",
+   "g": "n"
+  },
+  "rotation Position Joint": "rotationsläge i led",
+  "rotatory": "roterande",
+  "rough": "sträv",
+  "rubella": "röda hund",
+  "rubella vaccination": "vaccination mot röda hund",
+  "ruptured prostatic vein": "sprucken prostataven",
+  "sacral": "sakral",
+  "sacral region": {
+   "s": "korsbensregion",
+   "d": "korsbensregionen"
+  },
+  "sacral spine pain": "smärta i korsryggen",
+  "sacral strain": "korsryggsdistorsion",
+  "sacrum": {
+   "s": "korsben",
+   "d": "korsbenet",
+   "g": "n"
+  },
+  "sacrum fracture": "korsbensfraktur",
+  "safe": "säker",
+  "safety": "säkerhet",
+  "salivary gland": {
+   "s": "spottkörtel",
+   "d": "spottkörteln"
+  },
+  "salpingitis": "salpingit",
+  "same": "samma",
+  "saphena varix": "saphena magna-varix",
+  "sarcoidosis": "sarkoidos",
+  "scabies": "skabb",
+  "scalp": {
+   "s": "hårbotten",
+   "d": "hårbotten"
+  },
+  "scalp lump": "knöl i hårbotten",
+  "scalp pain": "smärta i hårbotten",
+  "scaly": "fjällande",
+  "scaphoid fracture": "skafoideumfraktur",
+  "scapula": {
+   "s": "skulderblad",
+   "d": "skulderbladet",
+   "g": "n"
+  },
+  "scapula fracture": "skulderbladsfraktur",
+  "scapular pain": "smärta i skulderbladet",
+  "scapular region": {
+   "s": "skulderbladsregion",
+   "d": "skulderbladsregionen"
+  },
+  "scapular strain": "överansträngning av skulderbladet",
+  "scar": {
+   "s": "ärr",
+   "g": "n"
+  },
+  "scarlet fever": "scharlakansfeber",
+  "schizophrenia": "schizofreni",
+  "sciatic nerve": {
+   "s": "ischiasnerv",
+   "d": "ischiasnerven"
+  },
+  "sciatica": "ischias",
+  "sclera": {
+   "s": "senhinna",
+   "d": "senhinnan"
+  },
+  "scleral conjunctiva": {
+   "s": "bindehinna över ögonvitan",
+   "d": "bindehinnan över ögonvitan"
+  },
+  "scleral margin": "senhinnekant",
+  "sclerotherapy": "skleroterapi",
+  "scoliotic": "skoliotisk",
+  "scrotal lump": "knöl i pungen",
+  "scrotal pain": "smärta i pungen",
+  "scrotum": {
+   "s": "pung",
+   "d": "pungen"
+  },
+  "scrotum swelling": "svullen pung",
+  "sebaceous cyst": "fettkörtelcysta",
+  "seborrhoeic eczema": {
+   "s": "seborroiskt eksem",
+   "g": "n"
+  },
+  "second": "andra",
+  "second heart sound": {
+   "s": "andra hjärtljudet",
+   "g": "n"
+  },
+  "second toe": {
+   "s": "andra tån",
+   "d": "andra tån"
+  },
+  "second toe fracture": "fraktur på andra tån",
+  "second toe joint": {
+   "s": "led i andra tån",
+   "d": "leden i andra tån"
+  },
+  "second toe joint dislocation": "luxation i leden i andra tån",
+  "second toe lump": "knöl på andra tån",
+  "second toe pain": "smärta i andra tån",
+  "second toe sprain": "distorsion av andra tån",
+  "second toe strain": "överansträngning av andra tån",
+  "second toe swelling": "svullen andra tå",
+  "secondary": "sekundär",
+  "secondary polycythaemia": "sekundär polycytemi",
+  "secondary syphilis of mouth": "sekundär syfilis i munnen",
+  "seconds": "sekunder",
+  "segmental": "segmentell",
+  "self esteem": "självkänsla",
+  "seminoma": {
+   "s": "seminom",
+   "g": "n"
+  },
+  "senile dementia": "senil demens",
+  "senile macular degeneration": "åldersrelaterad makuladegeneration",
+  "sensation": "känsel",
+  "sensitivity": "känslighet",
+  "sensitivity to cold": "köldkänslighet",
+  "sensory ataxia": "sensorisk ataxi",
+  "sensory loss": {
+   "s": "känselbortfall",
+   "g": "n"
+  },
+  "septal defect": "septumdefekt",
+  "septicaemia": "sepsis",
+  "seronegative arthritis": "seronegativ artrit",
+  "serpiginous": "serpiginös",
+  "serum cholesterol": {
+   "s": "serumkolesterol",
+   "g": "n"
+  },
+  "severe": "svår",
+  "severe haemorrhage": "kraftig blödning",
+  "severely": "svårt",
+  "severity": "svårighetsgrad",
+  "shaft of penis": {
+   "s": "penisskaft",
+   "g": "n"
+  },
+  "shallow": "ytlig",
+  "shape": "form",
+  "shifting abdominal dullness": "växlande bukdämpning",
+  "shifting dullness": "växlande dämpning",
+  "shin": {
+   "s": "skenben",
+   "g": "n"
+  },
+  "short frenulum": {
+   "s": "kort tungband",
+   "g": "n"
+  },
+  "short saphenous vein": {
+   "s": "lilla hudvenen i benet",
+   "d": "lilla hudvenen i benet"
+  },
+  "short term memory": {
+   "s": "korttidsminne",
+   "g": "n"
+  },
+  "shoulder": {
+   "s": "axel",
+   "d": "axeln"
+  },
+  "shoulder dislocation": "axelluxation",
+  "shoulder fracture": "axelfraktur",
+  "shoulder joint": {
+   "s": "axelled",
+   "d": "axelleden"
+  },
+  "shoulder movement": "axelrörelse",
+  "shoulder pain": "axelsmärta",
+  "shoulder sprain": "axeldistorsion",
+  "shoulder strain": "axelöveransträngning",
+  "shoulder X-ray": "röntgen axel",
+  "shrieking": "skrikande",
+  "shuffling": "släpande",
+  "sialoadenitis": "sialoadenit",
+  "sialolithiasis": "sialolitiasis",
+  "sickle and thalassaemia screen": "screening för sicklecellanemi och talassemi",
+  "sickle cell anaemia": "sicklecellanemi",
+  "sighing": "suckande",
+  "sigmoid volvulus": "sigmoideumvolvulus",
+  "sigmoidoscopy": "sigmoideoskopi",
+  "silver": {
+   "s": "silver",
+   "g": "n"
+  },
+  "simple faint": "vanlig svimning",
+  "singing": "sjungande",
+  "single": "enkel",
+  "sinus": {
+   "s": "bihåla",
+   "d": "bihålan"
+  },
+  "sinus pain": "bihålesmärta",
+  "sinus tachycardia": "sinustakykardi",
+  "sinus X-ray": "röntgen bihålor",
+  "sister": "syster",
+  "sitting position": {
+   "s": "sittande läge",
+   "g": "n"
+  },
+  "sitting upright": "sittande upprätt",
+  "size": "storlek",
+  "skin": "hud",
+  "skin discolouration": "hudmissfärgning",
+  "skin lesion": "hudförändring",
+  "skin quality": "hudkvalitet",
+  "skin striae": {
+   "s": "hudstrimmor",
+   "g": "p"
+  },
+  "skin swab C+S": "hudsvabbprov för odling och resistens",
+  "skin wart": "hudvårta",
+  "skull fracture": "skallfraktur",
+  "skull X-ray": "röntgen skalle",
+  "sleep": "sömn",
+  "sleep cycle pattern": {
+   "s": "sömnmönster",
+   "g": "n"
+  },
+  "slight": "liten",
+  "slightly raised": "lätt upphöjd",
+  "slow": "långsam",
+  "slow rising": "långsamt stigande",
+  "sluggish": "trög",
+  "small": "liten",
+  "small body": "liten kropp",
+  "small breast": {
+   "s": "litet bröst",
+   "g": "n"
+  },
+  "small ear": {
+   "s": "litet öra",
+   "g": "n"
+  },
+  "small foot": "liten fot",
+  "small hand": "liten hand",
+  "small head": {
+   "s": "litet huvud",
+   "g": "n"
+  },
+  "small intestine": {
+   "s": "tunntarm",
+   "d": "tunntarmen"
+  },
+  "small jaw": "liten käke",
+  "small lip": "liten läpp",
+  "small mouth": "liten mun",
+  "small nipple": "liten bröstvårta",
+  "small nose": "liten näsa",
+  "small penis": "liten penis",
+  "small testis": "liten testikel",
+  "small tongue": "liten tunga",
+  "smaller": "mindre",
+  "smart": "sveda",
+  "smear test result": {
+   "s": "svar på cellprov",
+   "g": "n"
+  },
+  "smoke": "rök",
+  "smoking": "rökning",
+  "smoking advice": {
+   "s": "rökavvänjningsråd",
+   "g": "n"
+  },
+  "smoking Level": "rökningsnivå",
+  "smooth": "slät",
+  "sneezing": {
+   "s": "nysningar",
+   "g": "p"
+  },
+  "snoring": "snarkning",
+  "snout reflex": "nosreflex",
+  "soft": "mjuk",
+  "soft palate": "mjuka gommen",
+  "soft tissue injury": "mjukdelsskada",
+  "solar keratosis": "aktinisk keratos",
+  "sole of foot": {
+   "s": "fotsula",
+   "d": "fotsulan"
+  },
+  "sole of foot lump": "knöl på fotsulan",
+  "sole of foot pain": "smärta i fotsulan",
+  "solid": "fast",
+  "solitary breast cyst": "solitär bröstcysta",
+  "son": "son",
+  "sore": "öm",
+  "sore throat": {
+   "s": "halsont",
+   "g": "n"
+  },
+  "soreness": "ömhet",
+  "sound": {
+   "s": "ljud",
+   "g": "n"
+  },
+  "sound character": "ljudets karaktär",
+  "sound Character Bowel": "tarmljudets karaktär",
+  "sound loudest": "plats för starkaste ljudet",
+  "spasm": "spasm",
+  "specific Sublocation": "specifik underplats",
+  "speech": {
+   "s": "tal",
+   "g": "n"
+  },
+  "speech disturbance": "talstörning",
+  "spinal column": {
+   "s": "ryggrad",
+   "d": "ryggraden"
+  },
+  "spinal column fracture": "kotpelarfraktur",
+  "spinal cord": {
+   "s": "ryggmärg",
+   "d": "ryggmärgen"
+  },
+  "spinal injury": "ryggradsskada",
+  "spiral": "spiralformad",
+  "spirometry": "spirometri",
+  "spleen": {
+   "s": "mjälte",
+   "d": "mjälten"
+  },
+  "splenic vessels": {
+   "s": "mjältkärl",
+   "d": "mjältkärlen",
+   "g": "p"
+  },
+  "splenomegaly": "splenomegali",
+  "splinter haemorrhage": "splinterblödning",
+  "splitting": "uppdelning",
+  "splitting of": "uppdelning av",
+  "sponge": "svamp",
+  "spontaneous": "spontan",
+  "spontaneous abortion": "spontan abort",
+  "sports injury clinic referral": "remiss till idrottsskademottagning",
+  "sputum": "upphostning",
+  "sputum AFBs": "sputumprov för syrafasta stavar",
+  "sputum C+S": "sputumodling och resistens",
+  "sputum produced": "upphostning förekommer",
+  "squamous carcinoma": "skivepitelcancer",
+  "squeak": {
+   "s": "pip",
+   "g": "n"
+  },
+  "squint": "skelning",
+  "stable": "stabil",
+  "stage": {
+   "s": "stadium",
+   "g": "n"
+  },
+  "stammer": "stamning",
+  "starting of new medication": "start av ny medicin",
+  "state": {
+   "s": "tillstånd",
+   "g": "n"
+  },
+  "STD counselling": "rådgivning om könssjukdomar",
+  "steatorrhoea": "steatorré",
+  "sterilisation": "sterilisering",
+  "sterilisation counselling": "steriliseringsrådgivning",
+  "sternal pain": "smärta i bröstbenet",
+  "sternal region": {
+   "s": "bröstbensregion",
+   "d": "bröstbensregionen"
+  },
+  "sternoclavicular joint": "sternoklavikularled",
+  "sternum": {
+   "s": "bröstben",
+   "d": "bröstbenet",
+   "g": "n"
+  },
+  "sternum fracture": "bröstbensfraktur",
+  "stertorous": "snarkande",
+  "Stevens-Johnson syndrome": {
+   "s": "Stevens–Johnsons syndrom",
+   "g": "n"
+  },
+  "sticky eye": {
+   "s": "kladdigt öga",
+   "g": "n"
+  },
+  "Stokes-Adams attacks": {
+   "s": "Adams–Stokes anfall",
+   "g": "p"
+  },
+  "stomach": {
+   "s": "magsäck",
+   "d": "magsäcken"
+  },
+  "stony dull": "stendöv",
+  "stool C+S": "avföringsodling",
+  "stopping of medication": "utsättning av medicin",
+  "straight": "rak",
+  "straight leg raise": "lyft med sträckt ben",
+  "strain of sole": "överansträngning av fotsulan",
+  "strangulated": "strangulerad",
+  "strangulated haemorrhoids": {
+   "s": "strangulerade hemorrojder",
+   "g": "p"
+  },
+  "strangury": "stranguri",
+  "strength": "styrka",
+  "stress incontinence": "ansträngningsinkontinens",
+  "stress reaction": "stressreaktion",
+  "stridor": "stridor",
+  "stridulent": "stridorös",
+  "stringy": "trådig",
+  "stroke": "stroke",
+  "strong": "stark",
+  "stye": "vagel",
+  "sub acute": "subakut",
+  "sub ungual haematoma": {
+   "s": "subungualt hematom",
+   "g": "n"
+  },
+  "subacute bacterial endocarditis": "subakut bakteriell endokardit",
+  "subarachnoid haemorrhage": "subaraknoidalblödning",
+  "subclavian artery": {
+   "s": "nyckelbensartär",
+   "d": "nyckelbensartären"
+  },
+  "subconjunctival bleed": "blödning under bindehinnan",
+  "subconjunctival haemorrhage": "subkonjunktival blödning",
+  "subcostal recession": {
+   "s": "subkostala indragningar",
+   "g": "p"
+  },
+  "subcutaneous infection": "subkutan infektion",
+  "Sublocation": "underplats",
+  "submandibular nodes": {
+   "s": "submandibulära lymfkörtlar",
+   "g": "p"
+  },
+  "submandibular region": "submandibulär region",
+  "sudden": "plötslig",
+  "sunburn": "solbränna",
+  "superficial": "ytlig",
+  "superficial leg vein": "ytlig benven",
+  "superficial thrombophlebitis": "ytlig tromboflebit",
+  "superior vena cava": {
+   "s": "övre hålvenen",
+   "d": "övre hålvenen"
+  },
+  "supinated": "supinerad",
+  "supination": "supination",
+  "supine position": {
+   "s": "ryggläge",
+   "g": "n"
+  },
+  "supraclavicular fossa": {
+   "s": "fossa supraclavicularis",
+   "d": "fossa supraclavicularis"
+  },
+  "supraclavicular nodes": {
+   "s": "supraklavikulära lymfkörtlar",
+   "g": "p"
+  },
+  "suprapubic lump": "knöl ovanför blygdbenet",
+  "suprapubic pain": "smärta ovanför blygdbenet",
+  "suprapubic region": {
+   "s": "suprapubisk region",
+   "d": "suprapubiska regionen"
+  },
+  "suprapubic strain": "överansträngning ovanför blygdbenet",
+  "suprasternal recession": {
+   "s": "suprasternala indragningar",
+   "g": "p"
+  },
+  "sural nerve": {
+   "s": "suralisnerv",
+   "d": "suralisnerven"
+  },
+  "suturing": "suturering",
+  "sweating": "svettning",
+  "swelling": "svullnad",
+  "switch of medication": {
+   "s": "byte av medicin",
+   "g": "n"
+  },
+  "swollen": "svullen",
+  "syncope": "synkope",
+  "synovitis": "synovit",
+  "syphilis": "syfilis",
+  "syringomyelia": "syringomyeli",
+  "systemic lupus erythematosus": "systemisk lupus erythematosus",
+  "systolic": "systolisk",
+  "systolic blood pressure": {
+   "s": "systoliskt blodtryck",
+   "g": "n"
+  },
+  "systolic BP": {
+   "s": "systoliskt blodtryck",
+   "g": "n"
+  },
+  "tail": "svans",
+  "tardive dyskinesia": "tardiv dyskinesi",
+  "tarsal conjunctiva": {
+   "s": "bindehinna på ögonlocket",
+   "d": "bindehinnan på ögonlocket"
+  },
+  "tarsal fracture": "fotrotsfraktur",
+  "tarsus": {
+   "s": "fotrot",
+   "d": "fotroten"
+  },
+  "teeth": {
+   "s": "tänder",
+   "d": "tänderna",
+   "g": "p"
+  },
+  "teething pain": "tandsmärta vid tandsprickning",
+  "teething syndrome": {
+   "s": "tandsprickningsbesvär",
+   "g": "p"
+  },
+  "telogen effluvium": {
+   "s": "telogent effluvium",
+   "g": "n"
+  },
+  "temperature": "temperatur",
+  "temperature sense": {
+   "s": "temperatursinne",
+   "g": "n"
+  },
+  "temperature value": "temperatur",
+  "temporal": "temporal",
+  "temporal arteritis": "temporalisarterit",
+  "temporal lobe": {
+   "s": "tinninglob",
+   "d": "tinningloben"
+  },
+  "temporal region": "tinningregion",
+  "temporal value": {
+   "s": "tidsvärde",
+   "g": "n"
+  },
+  "temporomandibular joint": {
+   "s": "käkled",
+   "d": "käkleden"
+  },
+  "tender": "öm",
+  "tenderness": "ömhet",
+  "tendinitis": "tendinit",
+  "tendon reflexes": {
+   "s": "senreflexer",
+   "g": "p"
+  },
+  "tennis elbow": "tennisarmbåge",
+  "tenosynovitis": "tenosynovit",
+  "tenovaginitis": "tenovaginit",
+  "tension headache": "spänningshuvudvärk",
+  "teratoma": {
+   "s": "teratom",
+   "g": "n"
+  },
+  "testicular check advice": "råd om testikelundersökning",
+  "testicular maldescent": "testikelretention",
+  "testicular torsion": "testikeltorsion",
+  "testis": {
+   "s": "testikel",
+   "d": "testikeln"
+  },
+  "tetanus": "stelkramp",
+  "tetanus vaccination": "vaccination mot stelkramp",
+  "tetany": "tetani",
+  "texture": "struktur",
+  "thenar eminence": "tenar",
+  "thigh": {
+   "s": "lår",
+   "d": "låret",
+   "g": "n"
+  },
+  "thigh pain": "lårsmärta",
+  "thigh strain": "låröveransträngning",
+  "third": "tredje",
+  "third heart sound": {
+   "s": "tredje hjärtljudet",
+   "g": "n"
+  },
+  "third toe": {
+   "s": "tredje tån",
+   "d": "tredje tån"
+  },
+  "third toe fracture": "fraktur på tredje tån",
+  "third toe joint": {
+   "s": "led i tredje tån",
+   "d": "leden i tredje tån"
+  },
+  "third toe joint dislocation": "luxation i leden i tredje tån",
+  "third toe lump": "knöl på tredje tån",
+  "third toe pain": "smärta i tredje tån",
+  "third toe sprain": "distorsion av tredje tån",
+  "third toe strain": "överansträngning av tredje tån",
+  "third toe swelling": "svullen tredje tå",
+  "thoracic": "torakal",
+  "thoracic aorta": {
+   "s": "bröstaorta",
+   "d": "bröstaortan"
+  },
+  "thoracic nerve root lesion": "skada på bröstryggens nervrot",
+  "thoracic region": {
+   "s": "bröstregion",
+   "d": "bröstregionen"
+  },
+  "thoracic spine": {
+   "s": "bröstrygg",
+   "d": "bröstryggen"
+  },
+  "thoracic spine fracture": "bröstkotfraktur",
+  "thoracic spine pain": "smärta i bröstryggen",
+  "thoracic strain": "bröstryggsdistorsion",
+  "thoracic-spine X-ray": "röntgen bröstrygg",
+  "thorax": {
+   "s": "bröstkorg",
+   "d": "bröstkorgen"
+  },
+  "thready": "trådsmal",
+  "three month colic": "tremånadskolik",
+  "throat": {
+   "s": "hals",
+   "d": "halsen"
+  },
+  "throat foreign body": "främmande kropp i halsen",
+  "throat lump": "knöl i halsen",
+  "throat pain": "halssmärta",
+  "throat swab C+S": "halsprov för odling och resistens",
+  "throbbing": "bultande",
+  "thrombosed": "trombosierad",
+  "thrombosed haemorrhoid": "trombosierad hemorrojd",
+  "thrombosed haemorrhoids": {
+   "s": "trombosierade hemorrojder",
+   "g": "p"
+  },
+  "thrombosis": "trombos",
+  "thumb": {
+   "s": "tumme",
+   "d": "tummen"
+  },
+  "thumb fracture": "tumfraktur",
+  "thumb joint": {
+   "s": "tumled",
+   "d": "tumleden"
+  },
+  "thumb joint dislocation": "luxation i tumled",
+  "thumb lump": "knöl på tummen",
+  "thumb movement": "tumrörelse",
+  "thumb nail": "tumnagel",
+  "thumb pain": "tumsmärta",
+  "thumb sprain": "tumdistorsion",
+  "thumb strain": "tumöveransträngning",
+  "thumb swelling": "svullen tumme",
+  "thyroid adenoma": {
+   "s": "sköldkörteladenom",
+   "g": "n"
+  },
+  "thyroid carcinoma": "sköldkörtelcancer",
+  "thyroid function test": {
+   "s": "sköldkörtelfunktionstest",
+   "g": "n"
+  },
+  "thyroid gland": {
+   "s": "sköldkörtel",
+   "d": "sköldkörteln"
+  },
+  "thyroiditis": "tyreoidit",
+  "tibia": {
+   "s": "skenben",
+   "d": "skenbenet",
+   "g": "n"
+  },
+  "tibia fracture": "skenbensfraktur",
+  "tibial nerve": {
+   "s": "tibialisnerv",
+   "d": "tibialisnerven"
+  },
+  "tic": "tics",
+  "tidy": "välvårdad",
+  "tight foreskin": "trång förhud",
+  "time since occurrence": "tid sedan förekomst",
+  "tinea capitis": "tinea capitis",
+  "tinea of nail": "nagelsvamp",
+  "tinkling": "klingande",
+  "tinnitus": "tinnitus",
+  "tiredness": "trötthet",
+  "TMJ dysfunction": "käkledsdysfunktion",
+  "toe": {
+   "s": "tå",
+   "d": "tån"
+  },
+  "toe joint": {
+   "s": "tåled",
+   "d": "tåleden"
+  },
+  "toe lump": "knöl på tån",
+  "toe movement": "tårörelse",
+  "toe nail": {
+   "s": "tånagel",
+   "d": "tånageln"
+  },
+  "toe nail lump": "knöl på tånagel",
+  "toe nail pain": "smärta i tånagel",
+  "toe pain": "tåsmärta",
+  "tone": "tonus",
+  "tongue": {
+   "s": "tunga",
+   "d": "tungan"
+  },
+  "tongue lump": "knöl på tungan",
+  "tongue movement": "tungrörelse",
+  "tongue pain": "tungsmärta",
+  "tongue swelling": "svullen tunga",
+  "tonsil": "halsmandel",
+  "tonsil lump": "knöl på halsmandeln",
+  "tonsillar retention cyst": "retentionscysta i halsmandeln",
+  "tonsillitis": "tonsillit",
+  "tonsils": {
+   "s": "halsmandlar",
+   "d": "halsmandlarna",
+   "g": "p"
+  },
+  "tooth": {
+   "s": "tand",
+   "d": "tanden"
+  },
+  "tooth decay": "tandröta",
+  "toothache": "tandvärk",
+  "torn frenulum": {
+   "s": "sprucket tungband",
+   "g": "n"
+  },
+  "torn knee cartilage": "knäskada med meniskskada",
+  "torticollis": "torticollis",
+  "tortuous": "slingrig",
+  "total": "total",
+  "totally": "totalt",
+  "trachea": {
+   "s": "luftstrupe",
+   "d": "luftstrupen"
+  },
+  "transient ischaemic attack": "transitorisk ischemisk attack",
+  "translucency": "genomskinlighet",
+  "translucent": "genomskinlig",
+  "transmitted": "överförd",
+  "transparent": "genomskinlig",
+  "transverse": "transversell",
+  "trauma": {
+   "s": "trauma",
+   "g": "n"
+  },
+  "trauma type": "traumatyp",
+  "traumatic": "traumatisk",
+  "traumatic shock": "traumatisk chock",
+  "traumatically": "traumatiskt",
+  "tremor": "tremor",
+  "trend": "trend",
+  "trigeminal nerve": {
+   "s": "trigeminusnerv",
+   "d": "trigeminusnerven"
+  },
+  "trigeminal neuralgia": "trigeminusneuralgi",
+  "trochlear nerve": {
+   "s": "trochlearisnerv",
+   "d": "trochlearisnerven"
+  },
+  "trunk": "bål",
+  "tubal obstruction": "äggledarobstruktion",
+  "tuberculosis": "tuberkulos",
+  "tympanic membrane": {
+   "s": "trumhinna",
+   "d": "trumhinnan"
+  },
+  "tympanitic": "tympanitisk",
+  "type": "typ",
+  "typhoid vaccination": "vaccination mot tyfoidfeber",
+  "typhoid+paratyphoid vaccination": "vaccination mot tyfoid- och paratyfoidfeber",
+  "ulcer": {
+   "s": "sår",
+   "g": "n"
+  },
+  "ulcer like": "sårliknande",
+  "ulcerated": "sårbildande",
+  "ulcerative colitis": "ulcerös kolit",
+  "ulna": {
+   "s": "armbågsben",
+   "d": "armbågsbenet",
+   "g": "n"
+  },
+  "ulna fracture": "armbågsbensfraktur",
+  "ulnar artery": {
+   "s": "ulnarisartär",
+   "d": "ulnarisartären"
+  },
+  "ulnar aspect": "ulnar sida",
+  "ulnar nerve": {
+   "s": "ulnarisnerv",
+   "d": "ulnarisnerven"
+  },
+  "umbilical bleeding": "blödning från naveln",
+  "umbilical discharge": "flytning från naveln",
+  "umbilical hernia": {
+   "s": "navelbråck",
+   "g": "n"
+  },
+  "umbilical lump": "knöl vid naveln",
+  "umbilical pain": "smärta vid naveln",
+  "umbilical region": {
+   "s": "navelregion",
+   "d": "navelregionen"
+  },
+  "umbilical strain": "överansträngning vid naveln",
+  "unable to conceive": "kan inte bli gravid",
+  "unchanged": "oförändrad",
+  "unchanging": "oförändrad",
+  "uncle": "farbror/morbror",
+  "uncoordinated": "okoordinerad",
+  "uncoordinated movement": "okoordinerad rörelse",
+  "under 1": "under 1",
+  "unequal": "ojämn",
+  "uneven": "ojämn",
+  "union": "läkning",
+  "united": "läkt",
+  "unkempt": "ovårdad",
+  "unsafe": "osäker",
+  "unstable": "instabil",
+  "unsteadiness": "ostadighet",
+  "unwell": "sjukdomskänsla",
+  "upper": "övre",
+  "upper airway": {
+   "s": "övre luftvägar",
+   "d": "övre luftvägarna",
+   "g": "p"
+  },
+  "upper arm": {
+   "s": "överarm",
+   "d": "överarmen"
+  },
+  "upper arm pain": "smärta i överarmen",
+  "upper arm strain": "överansträngning av överarmen",
+  "upper eyelid": {
+   "s": "övre ögonlock",
+   "d": "övre ögonlocket",
+   "g": "n"
+  },
+  "upper inner quadrant": "övre inre kvadranten",
+  "upper lip": "överläpp",
+  "upper outer quadrant": "övre yttre kvadranten",
+  "upper respiratory tract infection": "övre luftvägsinfektion",
+  "upwards": "uppåt",
+  "uraemia": "uremi",
+  "ureter": {
+   "s": "urinledare",
+   "d": "urinledaren"
+  },
+  "ureteric calculus": "uretärsten",
+  "ureteric colic": "uretärkolik",
+  "urethra": {
+   "s": "urinrör",
+   "d": "urinröret",
+   "g": "n"
+  },
+  "urethral bleeding": "blödning från urinröret",
+  "urethral caruncle": "urinrörskarunkel",
+  "urethral discharge": "flytning från urinröret",
+  "urethral foreign body": "främmande kropp i urinröret",
+  "urethral meatus": {
+   "s": "urinrörsmynning",
+   "d": "urinrörsmynningen"
+  },
+  "urethral pain": "smärta i urinröret",
+  "urethral stricture": "urinrörsstriktur",
+  "urethral syndrome": {
+   "s": "uretralsyndrom",
+   "g": "n"
+  },
+  "urethritis": "uretrit",
+  "urinalysis": "urinanalys",
+  "urinary albumin": "albumin i urinen",
+  "urinary bilirubin": "bilirubin i urinen",
+  "urinary blood": {
+   "s": "blod i urinen",
+   "g": "n"
+  },
+  "urinary frequency": {
+   "s": "täta urinträngningar",
+   "g": "p"
+  },
+  "urinary glucose": "glukos i urinen",
+  "urinary hesitancy": {
+   "s": "svårigheter att komma igång med vattenkastningen",
+   "g": "p"
+  },
+  "urinary incontinence": "urininkontinens",
+  "urinary ketones": {
+   "s": "ketoner i urinen",
+   "g": "p"
+  },
+  "urinary leucocytes": {
+   "s": "leukocyter i urinen",
+   "g": "p"
+  },
+  "urinary nitrites": {
+   "s": "nitrit i urinen",
+   "g": "n"
+  },
+  "urinary retention": "urinretention",
+  "urinary retention with overflow": "urinretention med överflödesinkontinens",
+  "urinary tract infection": "urinvägsinfektion",
+  "urinary urgency": {
+   "s": "urinträngningar",
+   "g": "p"
+  },
+  "urinary urobilinogen": "urobilinogen i urinen",
+  "urine": "urin",
+  "urodynamics": "urodynamik",
+  "uterine adnexa": {
+   "s": "livmoderbihang",
+   "g": "n"
+  },
+  "uterine carcinoma": "livmodercancer",
+  "uterine polyp": "livmoderpolyp",
+  "uterine prolapse": {
+   "s": "livmoderframfall",
+   "g": "n"
+  },
+  "uterus": {
+   "s": "livmoder",
+   "d": "livmodern"
+  },
+  "uvula": {
+   "s": "uvula",
+   "d": "uvulan"
+  },
+  "uvula lump": "knöl på uvula",
+  "uvula pain": "smärta i uvula",
+  "vaccination - childhood": "vaccination – barn",
+  "vaccination - risk group": "vaccination – riskgrupp",
+  "vaccination - travel": "vaccination – resa",
+  "vaccination Stage": {
+   "s": "vaccinationsstadium",
+   "g": "n"
+  },
+  "vagina": {
+   "s": "slida",
+   "d": "slidan"
+  },
+  "vaginal bleeding": "blödning från slidan",
+  "vaginal candidiasis": "vaginal candidos",
+  "vaginal discharge": {
+   "s": "flytningar",
+   "g": "p"
+  },
+  "vaginal dryness": "torr slida",
+  "vaginal foreign body": "främmande kropp i slidan",
+  "vaginal fornix": {
+   "s": "slidvalv",
+   "g": "n"
+  },
+  "vaginal irritation": "irritation i slidan",
+  "vaginal lump": "knöl i slidan",
+  "vaginal pain": "smärta i slidan",
+  "vaginal soreness": "ömhet i slidan",
+  "vaginal swab C+S": "vaginalsvabbprov för odling och resistens",
+  "vaginal trichomoniasis": "vaginal trikomoniasis",
+  "vaginal vault": "slidans övre del",
+  "vaginal wall prolapse": "framfall av slidväggen",
+  "vaginitis": "vaginit",
+  "vagus nerve": {
+   "s": "vagusnerv",
+   "d": "vagusnerven"
+  },
+  "value": {
+   "s": "värde",
+   "g": "n"
+  },
+  "variable depth": "växlande djup",
+  "varicocele": "varikocele",
+  "varicose vein": {
+   "s": "åderbråck",
+   "g": "n"
+  },
+  "vasectomy": "vasektomi",
+  "veins": {
+   "s": "vener",
+   "g": "p"
+  },
+  "venous dilatation": "vendilatation",
+  "venous obstruction": "venös obstruktion",
+  "venous thrombosis": "ventrombos",
+  "ventral aspect": "ventral sida",
+  "ventral surface of penis": "penisens undersida",
+  "verbal information": "muntlig information",
+  "verruca": "vårta",
+  "version position": {
+   "s": "vändningsläge",
+   "g": "n"
+  },
+  "vertebra fracture": "kotfraktur",
+  "vertebral artery": {
+   "s": "vertebralisartär",
+   "d": "vertebralisartären"
+  },
+  "vertebro basilar insufficiency": "vertebrobasilär insufficiens",
+  "vertex": "hjässa",
+  "vertical": "vertikal",
+  "vertical position": {
+   "s": "vertikalt läge",
+   "g": "n"
+  },
+  "vertigo": "svindel",
+  "very loud": "mycket hög",
+  "vesicular": "vesikulär",
+  "vestibulocochlear nerve": {
+   "s": "vestibulocochlearisnerv",
+   "d": "vestibulocochlearisnerven"
+  },
+  "via air": "via luft",
+  "via bone": "via ben",
+  "vibration sense": {
+   "s": "vibrationssinne",
+   "g": "n"
+  },
+  "viral exanthem": {
+   "s": "viralt exantem",
+   "g": "n"
+  },
+  "viral hepatitis": "virushepatit",
+  "viral upper respiratory tract infection": "viral övre luftvägsinfektion",
+  "virus": {
+   "s": "virus",
+   "g": "n"
+  },
+  "viscous": "trögflytande",
+  "visibility": "synlighet",
+  "vision": "syn",
+  "visual disturbance": "synstörning",
+  "visual system": {
+   "s": "synsystem",
+   "g": "n"
+  },
+  "vitamin B12": "vitamin B12",
+  "vitreous haemorrhage": "glaskroppsblödning",
+  "vitreous humour": {
+   "s": "glaskropp",
+   "d": "glaskroppen"
+  },
+  "vitreous opacities": {
+   "s": "glaskroppsgrumlingar",
+   "g": "p"
+  },
+  "vocal cord nodules": {
+   "s": "stämbandsknutor",
+   "g": "p"
+  },
+  "vocal resonance": "röstresonans",
+  "voluntary blinking": "frivillig blinkning",
+  "vomiting": {
+   "s": "kräkningar",
+   "g": "p"
+  },
+  "vomitus": "kräkning",
+  "vomitus containing": "kräkning innehållande",
+  "vulva": {
+   "s": "vulva",
+   "d": "vulvan"
+  },
+  "vulva swelling": "svullen vulva",
+  "vulval discharge": "flytning från vulva",
+  "vulval lump": "knöl på vulva",
+  "walking": "gång",
+  "walking distance tolerance": "gångsträckans tolerans",
+  "walking distance value": "gångsträcka",
+  "walking tolerance": "gångtolerans",
+  "warm": "varm",
+  "warty": "vårtliknande",
+  "waterbrash": {
+   "s": "sura uppstötningar",
+   "g": "p"
+  },
+  "watery": "vattnig",
+  "wax": {
+   "s": "vax",
+   "g": "n"
+  },
+  "weak": "svag",
+  "Weber's test": {
+   "s": "Webers test",
+   "g": "n"
+  },
+  "week": "vecka",
+  "weeks": "veckor",
+  "weepy": "gråtmild",
+  "weight gain": "viktuppgång",
+  "weight loss": "viktnedgång",
+  "well": "frisk",
+  "well defined": "väl avgränsad",
+  "well man check": "hälsokontroll för män",
+  "well woman check": "hälsokontroll för kvinnor",
+  "wet": "våt",
+  "wheezing": "pipande andning",
+  "wheezy": "pipig",
+  "whistling": "visslande",
+  "white": "vit",
+  "whitlow": "fingerböld",
+  "whole eye": "hela ögat",
+  "whoop": {
+   "s": "kiknande ljud",
+   "g": "n"
+  },
+  "whooping": "kiknande",
+  "wide": "bred",
+  "width": "bredd",
+  "withdrawal": "utsättning",
+  "work": {
+   "s": "arbete",
+   "g": "n"
+  },
+  "worrying": "bekymmersam",
+  "worse": "sämre",
+  "wound care": "sårvård",
+  "wound cleansing": "sårrengöring",
+  "wound dressing": {
+   "s": "sårförband",
+   "g": "n"
+  },
+  "wound swab C+S": "sårsvabbprov för odling och resistens",
+  "wrist": {
+   "s": "handled",
+   "d": "handleden"
+  },
+  "wrist dislocation": "handledsluxation",
+  "wrist fracture": "handledsfraktur",
+  "wrist joint": {
+   "s": "handled",
+   "d": "handleden"
+  },
+  "wrist lump": "knöl på handleden",
+  "wrist movement": "handledsrörelse",
+  "wrist pain": "handledssmärta",
+  "wrist sprain": "handledsdistorsion",
+  "wrist strain": "handledsöveransträngning",
+  "wrist swelling": "svullen handled",
+  "wrist X-ray": "röntgen handled",
+  "X-ray result": {
+   "s": "röntgensvar",
+   "g": "n"
+  },
+  "xerostomia": "muntorrhet",
+  "year": "år",
+  "years": "år",
+  "yellow": "gul",
+  "zygoma": {
+   "s": "kindben",
+   "d": "kindbenet",
+   "g": "n"
+  },
+  "zygoma fracture": "kindbensfraktur"
+ },
+ "sentence": {
+  "words": {
+   "ago": {
+    "pre": "för",
+    "post": "sedan"
+   },
+   "for": {
+    "pre": "i"
+   },
+   "every": {
+    "pre": "var",
+    "ordinal": true,
+    "one": "varje"
+   },
+   "no": {
+    "c": "ingen",
+    "n": "inget",
+    "p": "inga"
+   },
+   "of": "på",
+   "in": "i",
+   "on": "på",
+   "at": "vid",
+   "to": "till",
+   "from": "från",
+   "left": "vänster",
+   "right": "höger",
+   "and": "och",
+   "left and right": "vänster och höger"
+  },
+  "adjectives": {
+   "acquired": {
+    "c": "förvärvad",
+    "n": "förvärvat",
+    "p": "förvärvade"
+   },
+   "better": {
+    "c": "bättre",
+    "n": "bättre",
+    "p": "bättre"
+   },
+   "continuous": {
+    "c": "kontinuerlig",
+    "n": "kontinuerligt",
+    "p": "kontinuerliga",
+    "adv": "kontinuerligt"
+   },
+   "displaced": {
+    "c": "förskjuten",
+    "n": "förskjutet",
+    "p": "förskjutna"
+   },
+   "erythematous": {
+    "c": "erytematös",
+    "n": "erytematöst",
+    "p": "erytematösa"
+   },
+   "extreme": {
+    "c": "extrem",
+    "n": "extremt",
+    "p": "extrema",
+    "adv": "extremt"
+   },
+   "great": {
+    "c": "stor",
+    "n": "stort",
+    "p": "stora",
+    "adv": "mycket"
+   },
+   "infected": {
+    "c": "infekterad",
+    "n": "infekterat",
+    "p": "infekterade"
+   },
+   "inflamed": {
+    "c": "inflammerad",
+    "n": "inflammerat",
+    "p": "inflammerade"
+   },
+   "intermittent": {
+    "c": "intermittent",
+    "n": "intermittent",
+    "p": "intermittenta",
+    "adv": "intermittent"
+   },
+   "lateral": {
+    "c": "lateral",
+    "n": "lateralt",
+    "p": "laterala",
+    "adv": "lateralt"
+   },
+   "left sided": {
+    "c": "vänstersidig",
+    "n": "vänstersidigt",
+    "p": "vänstersidiga"
+   },
+   "right sided": {
+    "c": "högersidig",
+    "n": "högersidigt",
+    "p": "högersidiga"
+   },
+   "marked": {
+    "c": "uttalad",
+    "n": "uttalat",
+    "p": "uttalade",
+    "adv": "uttalat"
+   },
+   "medial": {
+    "c": "medial",
+    "n": "mediellt",
+    "p": "mediala",
+    "adv": "mediellt"
+   },
+   "medium": {
+    "c": "medelstor",
+    "n": "medelstort",
+    "p": "medelstora",
+    "adv": "måttligt"
+   },
+   "midline": {
+    "c": "i mittlinjen",
+    "n": "i mittlinjen",
+    "p": "i mittlinjen",
+    "adv": "i mittlinjen"
+   },
+   "mild": {
+    "c": "lätt",
+    "n": "lätt",
+    "p": "lätta",
+    "adv": "lätt"
+   },
+   "moderate": {
+    "c": "måttlig",
+    "n": "måttligt",
+    "p": "måttliga",
+    "adv": "måttligt"
+   },
+   "normal": {
+    "c": "normal",
+    "n": "normalt",
+    "p": "normala",
+    "adv": "normalt"
+   },
+   "painful": {
+    "c": "smärtsam",
+    "n": "smärtsamt",
+    "p": "smärtsamma",
+    "adv": "smärtsamt"
+   },
+   "partial": {
+    "c": "partiell",
+    "n": "partiellt",
+    "p": "partiella",
+    "adv": "delvis"
+   },
+   "persistent": {
+    "c": "ihållande",
+    "n": "ihållande",
+    "p": "ihållande",
+    "adv": "ihållande"
+   },
+   "present": {
+    "c": "förekommande",
+    "n": "förekommande",
+    "p": "förekommande",
+    "adv": "förekommande"
+   },
+   "safe": {
+    "c": "säker",
+    "n": "säkert",
+    "p": "säkra",
+    "adv": "säkert"
+   },
+   "severe": {
+    "c": "svår",
+    "n": "svårt",
+    "p": "svåra",
+    "adv": "svårt"
+   },
+   "slight": {
+    "c": "lätt",
+    "n": "lätt",
+    "p": "lätta",
+    "adv": "lätt"
+   },
+   "sore": {
+    "c": "öm",
+    "n": "ömt",
+    "p": "ömma",
+    "adv": "ömt"
+   },
+   "swollen": {
+    "c": "svullen",
+    "n": "svullet",
+    "p": "svullna"
+   },
+   "tender": {
+    "c": "öm",
+    "n": "ömt",
+    "p": "ömma",
+    "adv": "ömt"
+   },
+   "total": {
+    "c": "total",
+    "n": "totalt",
+    "p": "totala",
+    "adv": "totalt"
+   },
+   "traumatic": {
+    "c": "traumatisk",
+    "n": "traumatiskt",
+    "p": "traumatiska",
+    "adv": "traumatiskt"
+   },
+   "unsafe": {
+    "c": "osäker",
+    "n": "osäkert",
+    "p": "osäkra",
+    "adv": "osäkert"
+   },
+   "worse": {
+    "c": "sämre",
+    "n": "sämre",
+    "p": "sämre",
+    "adv": "sämre"
+   },
+   "none": {
+    "c": "ingen",
+    "n": "inget",
+    "p": "inga"
+   },
+   "nothing": {
+    "c": "ingenting",
+    "n": "ingenting",
+    "p": "ingenting"
+   },
+   "non itching": {
+    "c": "icke-kliande",
+    "n": "icke-kliande",
+    "p": "icke-kliande"
+   },
+   "non united": {
+    "c": "utan läkning",
+    "n": "utan läkning",
+    "p": "utan läkning"
+   }
+  },
+  "prepositionByHead": {},
+  "defaultOf": "i",
+  "neuterSuffixes": [
+   "ödem",
+   "ljud",
+   "tryck",
+   "obehag",
+   "utslag",
+   "sår",
+   "tecken",
+   "problem",
+   "illamående",
+   "bröst",
+   "öga",
+   "öra",
+   "knä",
+   "finger",
+   "huvud",
+   "ansikte",
+   "hjärta",
+   "hål",
+   "lock",
+   "blad",
+   "kött",
+   "ben"
+  ],
+  "neuterSuffix": "t",
+  "pluralSuffix": "a",
+  "invariantSuffixes": [
+   "ande",
+   "ende",
+   "erad",
+   "ad",
+   "a"
+  ],
+  "neuterSameSuffixes": [
+   "t",
+   "s",
+   "ig"
+  ],
+  "ordinal": {
+   "suffix": ":a",
+   "lastDigits": [
+    1,
+    2
+   ],
+   "otherSuffix": ":e"
+  },
+  "templates": {
+   "sideAfter": "{term} {side}",
+   "onExamination": "Vid undersökning",
+   "examinationLine": "{site}: {parts}",
+   "signPresent": "{name} förekommer"
+  },
+  "units": {
+   "second": {
+    "s": "sekund",
+    "pl": "sekunder"
+   },
+   "minute": {
+    "s": "minut",
+    "pl": "minuter"
+   },
+   "hour": {
+    "s": "timme",
+    "pl": "timmar"
+   },
+   "day": {
+    "s": "dag",
+    "pl": "dagar"
+   },
+   "week": {
+    "s": "vecka",
+    "pl": "veckor"
+   },
+   "month": {
+    "s": "månad",
+    "pl": "månader"
+   },
+   "year": {
+    "s": "år",
+    "pl": "år"
+   },
+   "seconds": {
+    "s": "sekund",
+    "pl": "sekunder"
+   },
+   "minutes": {
+    "s": "minut",
+    "pl": "minuter"
+   },
+   "hours": {
+    "s": "timme",
+    "pl": "timmar"
+   },
+   "days": {
+    "s": "dag",
+    "pl": "dagar"
+   },
+   "weeks": {
+    "s": "vecka",
+    "pl": "veckor"
+   },
+   "months": {
+    "s": "månad",
+    "pl": "månader"
+   },
+   "years": {
+    "s": "år",
+    "pl": "år"
+   }
+  }
+ }
+}
