@@ -190,18 +190,13 @@ labels:                       # optional; keyed by image id
 | Pack | Labels |
 | --- | --- |
 | `cc0-clinical-vector` | Arm and leg arteries, veins and nerves and the neck (`Arm_art2`, `Armvein2`, `Armnrv2`, `Leg_art2`, `Legvein2`, `Legnrv2`, `Neckcvs2`) are text-free, with badges and leader lines drawn by the remake. The other pictures that still carry text are flagged `bakedLabels: true`. |
-| `cc0-davinci-2x` | Leader lines drawn over the baked badges (`textBaked: true`) for `Heart`, `Abdcvs`, `Neckcvs2`, `Armvein2`, `Arm_art2`, `Legvein2`, `Leg_art2`, `Armnrv2`, `Legnrv2`. `Thoraxcv` and `Crannerv` are flagged `bakedLabels: true`: their badges cover the whole picture, so a leader would have nothing to point at. Text-free versions of all eleven are still needed (see below). |
+| `cc0-davinci-2x` | Version 1.1.0: all eleven pictures in use (`Abdcvs`, `Arm_art2`, `Armnrv2`, `Armvein2`, `Crannerv`, `Heart`, `Leg_art2`, `Legnrv2`, `Legvein2`, `Neckcvs2`, `Thoraxcv`) are text-free, with 65 badges and leader lines drawn by the remake. No `textBaked` or `bakedLabels` flags are left. The unused pictures (`Cvsaa`, `Cvsav`, `Cvsla`, `Cvslv`, `Neckcvs`, `Nsarm`, `Nsleg`) are text-free too. |
 | `cc0-placeholders` | `bakedLabels: true`: the outlines carry only their own placeholder caption. |
 
-Text-free Da Vinci pictures still needed (the badge text and titles are in the
-image): `Abdcvs`, `Arm_art2`, `Armnrv2`, `Armvein2`, `Crannerv`, `Heart`,
-`Leg_art2`, `Legnrv2`, `Legvein2`, `Neckcvs2`, `Thoraxcv`. The unused pictures
-`Cvsaa`, `Cvsav`, `Cvsla`, `Cvslv`, `Neckcvs`, `Nsarm` and `Nsleg` also carry
-text. For `Thoraxcv` and `Crannerv` the clean version should also show the
-anatomy (great vessels, brain base) clearly enough to point at; today it is
-a faint background behind full-width badges. Where the leader targets are
-estimates (for example the shoulder and the abdominal and heart pictures)
-they are meant to be replaced by coordinates from the new artwork.
+Nothing is still needed for the Da Vinci pack. In 1.1.0 the hotspot boxes were
+redrawn together with the pictures: each badge is a wide hotspot, and each
+structure it names has one or more narrow hotspots over the drawn vessel or
+nerve, with the leader target inside one of them. The built-in test checks both.
 
 ## How the remake uses a pack
 
