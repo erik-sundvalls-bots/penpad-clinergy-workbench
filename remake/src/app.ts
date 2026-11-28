@@ -2,7 +2,7 @@ import {
   conceptDisplay,
   examOf,
   formOf,
-  selectorTitles,
+  selectorTitle,
   summaryOptions,
   topicDisplay,
   topicsForSelector,
@@ -83,6 +83,18 @@ import {
   type PopupParent,
 } from "./form/popups.ts";
 import { renderSentence } from "./sentence/render.ts";
+import { languageCode, t, tr } from "./i18n/runtime.ts";
+import {
+  ENGLISH_KEY,
+  activateLanguage,
+  installLanguageText,
+  listLanguages,
+  rememberLanguageKey,
+  removeUserLanguage,
+  startupLanguageKey,
+  type LanguageListItem,
+} from "./i18n/manager.ts";
+import { formatLanguageError } from "./i18n/validate.ts";
 import { getSentenceKnowledge, sentenceKnowledge } from "./knowledge-data.ts";
 import type { RemakeForm, FormExam, FormLink, FormRow } from "./knowledge-data.ts";
 import { examSidesFor, onExamination, sideLabel } from "./exam/prose.ts";
@@ -140,6 +152,11 @@ interface AppState {
   packList: PackListItem[] | null;
   packBusy: boolean;
   localFallback: boolean;
+  langKey: string;
+  langError: string | null;
+  langWindowOpen: boolean;
+  langList: LanguageListItem[] | null;
+  langBusy: boolean;
 }
 
 const LAUNCH: Array<{ kind: SelectorKind; key: string; hint: string }> = [
@@ -152,6 +169,16 @@ const LAUNCH: Array<{ kind: SelectorKind; key: string; hint: string }> = [
   { kind: "INT", key: "INT", hint: "I" },
 ];
 
+/** Presentation helpers: logic keeps the English displays, the screen shows the active language. */
+const cd = (name: string): string => tr(conceptDisplay(name));
+const td = (id: string): string => tr(topicDisplay(id));
+const vl = (value: string | unknown): string => tr(valueLabel(value));
+const fl = (feature: string): string => tr(featureLabel(feature));
+const ll = (...args: Parameters<typeof linkLabel>): string => tr(linkLabel(...args));
+const etc = (display: string): string => tr(examTreeCaption(display));
+const estc = (...args: Parameters<typeof examSignTreeCaption>): string => tr(examSignTreeCaption(...args));
+const secap = (display: string, side: "left" | "right"): string => tr(sidedExamCaption(display, side));
+
 let state: AppState;
 let root: HTMLElement;
 
@@ -161,15 +188,19 @@ export function mount(el: HTMLElement): void {
 
 export async function mountAsync(el: HTMLElement): Promise<void> {
   root = el;
-  root.textContent = "Loading image pack…";
+  root.textContent = t("Loading image pack…");
   let started;
+  let startLang: { key: string; error: string | null } = { key: ENGLISH_KEY, error: null };
   try {
     // Load the form catalogue in parallel with the image pack so the 3.9 MiB
     // (≈215 KiB gzipped) JSON does not add a serial wait after the pack.
     const packResult = resolveStartupPack();
     const formsResult = loadGeneratedCatalogs();
+    // Language packs are fetched on demand, so English users download nothing extra.
+    const langResult = activateLanguage(startupLanguageKey(typeof location === "undefined" ? "" : location.search, typeof localStorage === "undefined" ? null : localStorage));
     started = await packResult;
     await formsResult;
+    startLang = await langResult;
   } catch (err) {
     root.textContent = err instanceof Error ? err.message : String(err);
     throw err;
@@ -200,7 +231,14 @@ export async function mountAsync(el: HTMLElement): Promise<void> {
     packList: null,
     packBusy: false,
     localFallback: started.localFallback,
+    langKey: startLang.key,
+    langError: startLang.error,
+    langWindowOpen: !!startLang.error,
+    langList: null,
+    langBusy: false,
   };
+  document.documentElement.lang = languageCode();
+  if (state.langWindowOpen) void refreshLangList();
   if (state.packWindowOpen) void refreshPackList();
   render();
   window.addEventListener("keydown", onKey);
@@ -235,11 +273,11 @@ function render(): void {
   if (packBanner) desktop.append(banner(packBanner));
   const stage = el("div", { class: "desktop-stage" });
   const host = windowFrame({
-    title: "Host system — mock-up",
+    title: t("Host system — mock-up"),
     className: "win-host",
     fill: hostView(),
     close: null,
-    inert: state.popups.length > 0 || !!state.examPopup || state.packWindowOpen,
+    inert: state.popups.length > 0 || !!state.examPopup || state.packWindowOpen || state.langWindowOpen,
     menuItems: windowMenuItems(),
   });
   stage.append(host);
@@ -248,26 +286,40 @@ function render(): void {
   if (state.examPopup) stage.append(examPopupWindow(state.examPopup));
   if (state.aboutOpen) {
     stage.append(windowFrame({
-      title: "About / credits",
+      title: t("About / credits"),
       className: "win-about",
       fill: aboutView(),
       close: () => { state.aboutOpen = false; render(); },
-      inert: state.popups.length > 0 || !!state.examPopup || state.packWindowOpen,
+      inert: state.popups.length > 0 || !!state.examPopup || state.packWindowOpen || state.langWindowOpen,
     }));
   }
   if (state.packWindowOpen) {
     const packWin = windowFrame({
-      title: "Image pack",
+      title: t("Image pack"),
       className: "win-pack",
       fill: packWindowView(),
       close: () => { state.packWindowOpen = false; render(); },
-      inert: state.popups.length > 0 || !!state.examPopup,
+      inert: state.popups.length > 0 || !!state.examPopup || state.langWindowOpen,
       z: 6,
     });
     packWin.setAttribute("role", "dialog");
     packWin.setAttribute("aria-modal", "true");
     trapFocus(packWin, !state.packList && !state.packBusy);
     stage.append(packWin);
+  }
+  if (state.langWindowOpen) {
+    const langWin = windowFrame({
+      title: t("Language"),
+      className: "win-pack win-lang",
+      fill: langWindowView(),
+      close: () => { state.langWindowOpen = false; render(); },
+      inert: state.popups.length > 0 || !!state.examPopup,
+      z: 7,
+    });
+    langWin.setAttribute("role", "dialog");
+    langWin.setAttribute("aria-modal", "true");
+    trapFocus(langWin, !state.langList && !state.langBusy);
+    stage.append(langWin);
   }
   desktop.append(stage);
   if (state.menu) desktop.append(menuView());
@@ -298,7 +350,7 @@ function windowFrame(opts: WindowOpts): HTMLElement {
   }
   const title = el("div", { class: "win-title" });
   if (opts.menuItems?.length) {
-    const sys = el("button", { class: "btn win-sys", type: "button", title: "Window menu", "aria-label": "Window menu" }, "▾") as HTMLButtonElement;
+    const sys = el("button", { class: "btn win-sys", type: "button", title: t("Window menu"), "aria-label": t("Window menu") }, "▾") as HTMLButtonElement;
     sys.addEventListener("click", (ev) => {
       ev.stopPropagation();
       const r = sys.getBoundingClientRect();
@@ -347,31 +399,32 @@ function makeDraggable(win: HTMLElement, handle: HTMLElement): void {
 function gpWindow(): HTMLElement {
   const fill = el("div");
   const tabs = el("div", { class: "win-tabs" });
-  const topics = btn("Topics", () => { state.gpTab = "topics"; render(); });
+  const topics = btn(t("Topics"), () => { state.gpTab = "topics"; render(); });
   if (state.gpTab === "topics") topics.classList.add("on");
   tabs.append(topics);
   if (state.form) {
-    const label = state.form.display[0].toUpperCase() + state.form.display.slice(1);
+    const shown = tr(state.form.display);
+    const label = shown[0].toUpperCase() + shown.slice(1);
     const formTab = btn(label, () => { state.gpTab = "form"; render(); });
     if (state.gpTab === "form") formTab.classList.add("on");
     tabs.append(formTab);
   } else if (state.selectedTopic && formOf(state.selectedTopic)) {
-    const label = topicDisplay(state.selectedTopic);
+    const label = td(state.selectedTopic);
     const cap = label[0].toUpperCase() + label.slice(1);
     tabs.append(btn(cap, () => openSelectedForm()));
   } else {
-    const stub = btn("Form", () => {});
+    const stub = btn(t("Form"), () => {});
     stub.disabled = true;
     tabs.append(stub);
   }
   fill.append(tabs);
   fill.append(state.gpTab === "form" && state.form && state.formState ? formView() : selectorView());
   return windowFrame({
-    title: "Data entry",
+    title: t("Data entry"),
     className: "win-gp",
     fill,
     close: () => closeGpWindow(),
-    inert: state.popups.length > 0 || !!state.examPopup || state.packWindowOpen,
+    inert: state.popups.length > 0 || !!state.examPopup || state.packWindowOpen || state.langWindowOpen,
     z: 3,
     menuItems: windowMenuItems(),
   });
@@ -396,21 +449,21 @@ function popupWindow(popup: FormPopup, index: number): HTMLElement {
     render();
   }, index));
   const actions = el("div", { class: "actions" });
-  const accept = btn("Accept", () => acceptPopup(), "primary");
+  const accept = btn(t("Accept"), () => acceptPopup(), "primary");
   accept.disabled = !top || !popupAcceptEnabled(popup);
   actions.append(
     accept,
-    btn("Reset", () => {
+    btn(t("Reset"), () => {
       if (!top) return;
       state.confirm = {
-        title: "Reset this window?",
-        message: "Clear the values in this more… window only. The parent form is left alone.",
-        yes: "Reset",
+        title: t("Reset this window?"),
+        message: t("Clear the values in this more… window only. The parent form is left alone."),
+        yes: t("Reset"),
         onYes: () => { state.popups = resetTopPopup(state.popups); },
       };
       render();
     }),
-    btn("Cancel", () => { if (top) { state.popups = cancelTopPopup(state.popups); render(); } }),
+    btn(t("Cancel"), () => { if (top) { state.popups = cancelTopPopup(state.popups); render(); } }),
   );
   fill.append(actions);
   const win = windowFrame({
@@ -455,19 +508,20 @@ function mast(): HTMLElement {
   const m = el("header", { class: "mast" });
   const left = el("div");
   left.append(
-    el("h1", {}, "PEN&PAD-style body-map remake"),
-    el("div", { class: "tag" }, "Independent recreation · mouse and keyboard · not the 1998 Clinergy program"),
+    el("h1", {}, t("PEN&PAD-style body-map remake")),
+    el("div", { class: "tag" }, t("Independent recreation · mouse and keyboard · not the original 1998 program")),
   );
   const right = el("div", { class: "row" });
   right.append(
-    btn("Image pack…", () => { void openPackWindow(); }, "primary"),
-    btn(state.aboutOpen ? "Back to host" : "About / credits", () => {
+    btn(t("Image pack…"), () => { void openPackWindow(); }, "primary"),
+    btn(t("Language…"), () => { void openLangWindow(); }),
+    btn(state.aboutOpen ? t("Back to host") : t("About / credits"), () => {
       state.aboutOpen = !state.aboutOpen;
       render();
     }),
   );
   const workbench = el("p", { class: "workbench-link" });
-  const a = el("a", { href: "../" }, "Experimental workbench");
+  const a = el("a", { href: "../" }, t("Experimental workbench"));
   workbench.append(a);
   right.append(workbench);
   m.append(left, right);
@@ -476,14 +530,14 @@ function mast(): HTMLElement {
 
 function packBannerText(): string | null {
   if (state.localFallback) {
-    return "No pack.yaml was found under remake/local-originals/, so the built-in CC0 pack is shown. Unzip a local image pack into that folder (gitignored) and reload with ?images=local. Original 1998 images must never be committed or published.";
+    return t("No pack.yaml was found under remake/local-originals/, so the built-in CC0 pack is shown. Unzip a local image pack into that folder (gitignored) and reload with ?images=local. Original 1998 images must never be committed or published.");
   }
   if (state.pack.origin === "local") {
-    return `Local dev pack “${state.pack.config.name}” is loaded from remake/local-originals/ (gitignored, ?images=local). This is for private machines only — original 1998 images must never be committed or published.`;
+    return t("Local dev pack “{name}” is loaded from remake/local-originals/ (gitignored, ?images=local). This is for private machines only — original 1998 images must never be committed or published.", { name: state.pack.config.name });
   }
   if (state.pack.origin === "idb") {
     const notice = state.pack.config.license.notice ? ` ${state.pack.config.license.notice}` : "";
-    return `Using uploaded image pack “${state.pack.config.name}” (stored in this browser’s IndexedDB).${notice}`;
+    return t("Using uploaded image pack “{name}” (stored in this browser’s IndexedDB).", { name: state.pack.config.name }) + notice;
   }
   return null;
 }
@@ -493,7 +547,7 @@ function hostView(): HTMLElement {
   const panel = el("div", { class: "panel" });
   const who = el("div", { class: "spread" });
   const pats = el("div", { class: "row patients" });
-  pats.append(el("span", { class: "note" }, "Patient:"));
+  pats.append(el("span", { class: "note" }, t("Patient:")));
   for (const cand of PATIENTS) {
     const b = btn(cand.name, () => {
       state.store.currentPatientId = cand.id;
@@ -507,7 +561,12 @@ function hostView(): HTMLElement {
   dem.append(
     el("strong", {}, p.name),
     document.createTextNode(
-      ` · ${p.sex} · born ${p.born} (year only, age about ${ageInYears(p.born)}) · ${p.id}`,
+      t(" · {sex} · born {born} (year only, age about {age}) · {id}", {
+        sex: p.sex === "female" ? t("female") : t("male"),
+        born: p.born,
+        age: ageInYears(p.born),
+        id: p.id,
+      }),
     ),
   );
   who.append(pats, dem);
@@ -516,15 +575,15 @@ function hostView(): HTMLElement {
     el(
       "p",
       { class: "note" },
-      "Fictitious patients from the TermViz V8 demo. No full birth date or personal identifier was published there, so none is invented here.",
+      t("Fictitious patients from the TermViz V8 demo. No full birth date or personal identifier was published there, so none is invented here."),
     ),
   );
 
   const recs = el("div", { class: "records" });
-  recs.append(el("h2", {}, "Record"));
+  recs.append(el("h2", {}, t("Record")));
   const list = state.store.patients[p.id]?.records ?? [];
   if (!list.length) {
-    recs.append(el("p", { class: "empty" }, "No entries yet. Launch SYM and record a finding, then Accept."));
+    recs.append(el("p", { class: "empty" }, t("No entries yet. Launch SYM and record a finding, then Accept.")));
   } else {
     const ul = el("ul");
     for (const row of [...list].reverse()) {
@@ -542,20 +601,20 @@ function hostView(): HTMLElement {
     const b = btn("", () => openSelector(item.kind));
     const keyrow = el("span", { class: "launch-keyrow" });
     keyrow.append(el("span", { class: "launch-key" }, item.key), el("span", { class: "khint" }, item.hint));
-    b.append(keyrow, el("span", { class: "launch-name" }, selectorTitles[item.kind]));
-    b.title = selectorTitles[item.kind];
-    b.setAttribute("aria-label", `${item.key}: ${selectorTitles[item.kind]}`);
+    b.append(keyrow, el("span", { class: "launch-name" }, selectorTitle(item.kind)));
+    b.title = selectorTitle(item.kind);
+    b.setAttribute("aria-label", `${item.key}: ${selectorTitle(item.kind)}`);
     launch.append(b);
   }
   panel.append(launch);
 
   const tools = el("div", { class: "actions" });
   tools.append(
-    btn("Reset demo", () => {
+    btn(t("Reset demo"), () => {
       state.confirm = {
-        title: "Reset demo?",
-        message: "This clears every saved record for Lars and Eva in this browser (localStorage). It does not change a form you are mid-edit — use Reset on the form for that.",
-        yes: "Reset demo",
+        title: t("Reset demo?"),
+        message: t("This clears every saved record for Lars and Eva in this browser (localStorage). It does not change a form you are mid-edit — use Reset on the form for that."),
+        yes: t("Reset demo"),
         onYes: () => {
           state.store = resetDemo();
           state.gpOpen = false;
@@ -591,8 +650,9 @@ function applyPack(next: ActivePack): void {
 
 function windowMenuItems(): MenuItem[] {
   return [
-    { label: "Image pack…", action: () => { void openPackWindow(); } },
-    { label: "About / credits", action: () => { state.aboutOpen = true; } },
+    { label: t("Image pack…"), action: () => { void openPackWindow(); } },
+    { label: t("Language…"), action: () => { void openLangWindow(); } },
+    { label: t("About / credits"), action: () => { state.aboutOpen = true; } },
   ];
 }
 
@@ -638,33 +698,207 @@ async function ingestPackBytes(bytes: Uint8Array): Promise<void> {
 async function ingestPackFile(file: File): Promise<void> {
   if (!file) return;
   if (file.name && !file.name.toLowerCase().endsWith(".zip") && file.type && file.type !== "application/zip" && file.type !== "application/x-zip-compressed") {
-    state.packError = "Please choose a .zip image pack.";
+    state.packError = t("Please choose a .zip image pack.");
     render();
     return;
   }
   await ingestPackBytes(new Uint8Array(await file.arrayBuffer()));
 }
 
+async function refreshLangList(): Promise<void> {
+  try {
+    state.langList = await listLanguages(state.langKey);
+  } catch (err) {
+    state.langError = formatLanguageError(err);
+  }
+  render();
+}
+
+async function openLangWindow(): Promise<void> {
+  state.langWindowOpen = true;
+  state.menu = null;
+  render();
+  await refreshLangList();
+}
+
+/** Switch the interface and sentence language. A pack that cannot load leaves English in place. */
+async function chooseLanguage(key: string): Promise<void> {
+  state.langBusy = true;
+  state.langError = null;
+  render();
+  const result = await activateLanguage(key);
+  state.langKey = result.key;
+  state.langError = result.error;
+  rememberLanguageKey(typeof localStorage === "undefined" ? null : localStorage, result.key);
+  document.documentElement.lang = languageCode();
+  try {
+    state.langList = await listLanguages(state.langKey);
+  } catch {
+    // keep the old list
+  }
+  state.langBusy = false;
+  render();
+}
+
+async function ingestLanguageFile(file: File): Promise<void> {
+  state.langBusy = true;
+  state.langError = null;
+  render();
+  try {
+    const { key } = await installLanguageText(await file.text());
+    await chooseLanguage(key);
+    return;
+  } catch (err) {
+    state.langError = formatLanguageError(err);
+  }
+  state.langBusy = false;
+  render();
+}
+
+async function downloadTemplate(): Promise<void> {
+  state.langBusy = true;
+  render();
+  try {
+    const { buildTemplatePack } = await import("./i18n/template.ts");
+    const blob = new Blob([JSON.stringify(buildTemplatePack(), null, 2) + "\n"], { type: "application/json" });
+    const href = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = href;
+    a.download = "penpad-language-template.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+  } catch (err) {
+    state.langError = formatLanguageError(err);
+  }
+  state.langBusy = false;
+  render();
+}
+
+function langWindowView(): HTMLElement {
+  const panel = el("div", { class: "panel pack-window lang-window" });
+  panel.append(el("p", { class: "note" }, t("Choose the language of the screens and of the generated sentences. Anything a language pack does not translate stays in English.")));
+
+  const zone = el("div", { class: "pack-drop" });
+  zone.append(
+    el("strong", {}, t("Drop a language pack .json here")),
+    el("div", { class: "note" }, t("or choose a file from your computer")),
+  );
+  const file = document.createElement("input");
+  file.type = "file";
+  file.accept = ".json,application/json";
+  file.className = "pack-file";
+  file.addEventListener("change", () => {
+    const f = file.files?.[0];
+    if (f) void ingestLanguageFile(f);
+    file.value = "";
+  });
+  zone.addEventListener("dragover", (ev) => { ev.preventDefault(); zone.classList.add("over"); });
+  zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+  zone.addEventListener("drop", (ev) => {
+    ev.preventDefault();
+    zone.classList.remove("over");
+    const f = ev.dataTransfer?.files?.[0];
+    if (f) void ingestLanguageFile(f);
+  });
+  const choose = btn(t("Choose .json…"), () => file.click(), "primary");
+  const template = btn(t("Download English template"), () => { void downloadTemplate(); });
+  if (state.langBusy) { choose.disabled = true; template.disabled = true; }
+  const row = el("div", { class: "row" });
+  row.append(choose, template, file);
+  zone.append(row);
+  panel.append(zone);
+
+  if (state.langError) panel.append(el("p", { class: "pack-error" }, state.langError));
+  if (state.langBusy) panel.append(el("p", { class: "note" }, t("Working…")));
+
+  panel.append(el("h3", {}, t("Installed languages")));
+  const list = el("div", { class: "pack-list" });
+  const items = state.langList;
+  if (!items) list.append(el("p", { class: "note" }, t("Loading language list…")));
+  else for (const item of items) list.append(langListRow(item));
+  panel.append(list);
+
+  const actions = el("div", { class: "actions" });
+  actions.append(btn(t("Close"), () => { state.langWindowOpen = false; render(); }));
+  panel.append(actions);
+  return panel;
+}
+
+function langListRow(item: LanguageListItem): HTMLElement {
+  const row = el("div", { class: "pack-item" + (item.active ? " active" : "") });
+  const body = el("div", { class: "pack-item-body" });
+  const head = el("div", { class: "spread" });
+  const title = el("div");
+  const marks: string[] = [];
+  if (item.active) marks.push(t("active"));
+  marks.push(item.origin === "idb" ? t("uploaded") : t("built-in"));
+  title.append(el("strong", {}, item.name), el("span", { class: "pack-flags" }, ` · ${marks.join(" · ")}`));
+  title.append(el("div", { class: "note" }, `${item.language}${item.version ? ` · v${item.version}` : ""}`));
+  head.append(title);
+  const btns = el("div", { class: "row" });
+  if (!item.active) {
+    const use = btn(t("Use this language"), () => { void chooseLanguage(item.key); }, "primary");
+    if (state.langBusy) use.disabled = true;
+    btns.append(use);
+  } else {
+    btns.append(el("span", { class: "note" }, t("This is the language in use.")));
+  }
+  if (item.removable) {
+    const rm = btn(t("Remove"), () => {
+      state.confirm = {
+        title: t("Remove this language?"),
+        message: t("“{name}” will be deleted from this browser’s storage. The built-in languages are not deleted.", { name: item.name }),
+        yes: t("Remove"),
+        onYes: () => {
+          void (async () => {
+            try {
+              await removeUserLanguage(item.key);
+              if (item.active) await chooseLanguage(ENGLISH_KEY);
+              else state.langList = await listLanguages(state.langKey);
+            } catch (err) {
+              state.langError = formatLanguageError(err);
+            }
+            render();
+          })();
+        },
+      };
+      render();
+    }, "danger");
+    if (state.langBusy) rm.disabled = true;
+    btns.append(rm);
+  }
+  head.append(btns);
+  body.append(head);
+  const credits: string[] = [];
+  if (item.license) credits.push(t("Licence: {name}", { name: item.license.name }) + (item.license.spdx ? ` (${item.license.spdx})` : ""));
+  if (item.license?.notice) credits.push(item.license.notice);
+  if (item.attribution) credits.push(item.attribution);
+  if (item.description) credits.push(item.description);
+  if (credits.length) body.append(el("p", { class: "note pack-credits" }, credits.join(" ")));
+  row.append(body);
+  return row;
+}
+
 function packControls(): HTMLElement {
   const wrap = el("div", { class: "pack-controls" });
   const origin = state.pack.origin === "builtin"
-    ? "Built-in pack"
+    ? t("Built-in pack")
     : state.pack.origin === "local"
-      ? "Local dev pack"
-      : "Uploaded pack";
+      ? t("Local dev pack")
+      : t("Uploaded pack");
   wrap.append(el("div", { class: "note" }, `${origin}: ${state.pack.config.name} (${state.pack.config.id} v${state.pack.config.version})`));
-  wrap.append(btn("Image pack…", () => { void openPackWindow(); }));
+  wrap.append(btn(t("Image pack…"), () => { void openPackWindow(); }));
   return wrap;
 }
 
 function packWindowView(): HTMLElement {
   const panel = el("div", { class: "panel pack-window" });
-  panel.append(el("p", { class: "note" }, "Artwork and click-area coordinates come from an image pack. The packs listed below stay in this browser until you remove them."));
+  panel.append(el("p", { class: "note" }, t("Artwork and click-area coordinates come from an image pack. The packs listed below stay in this browser until you remove them.")));
 
   const zone = el("div", { class: "pack-drop" });
   zone.append(
-    el("strong", {}, "Drop a pack .zip here"),
-    el("div", { class: "note" }, "or choose a file from your computer"),
+    el("strong", {}, t("Drop a pack .zip here")),
+    el("div", { class: "note" }, t("or choose a file from your computer")),
   );
   const file = document.createElement("input");
   file.type = "file";
@@ -686,7 +920,7 @@ function packWindowView(): HTMLElement {
     const f = ev.dataTransfer?.files?.[0];
     if (f) void ingestPackFile(f);
   });
-  const choose = btn("Choose .zip…", () => file.click(), "primary");
+  const choose = btn(t("Choose .zip…"), () => file.click(), "primary");
   if (state.packBusy) choose.disabled = true;
   const row = el("div", { class: "row" });
   row.append(choose, file);
@@ -694,11 +928,11 @@ function packWindowView(): HTMLElement {
   panel.append(zone);
 
   const urlRow = el("div", { class: "row pack-url-row" });
-  const urlInput = el("input", { type: "url", placeholder: "https://…/pack.zip", "aria-label": "Pack zip URL" }) as HTMLInputElement;
-  const loadUrl = btn("Load from URL", () => {
+  const urlInput = el("input", { type: "url", placeholder: t("https://…/pack.zip"), "aria-label": t("Pack zip URL") }) as HTMLInputElement;
+  const loadUrl = btn(t("Load from URL"), () => {
     const href = urlInput.value.trim();
     if (!href) {
-      state.packError = "That pack address is empty.";
+      state.packError = t("That pack address is empty.");
       render();
       return;
     }
@@ -720,19 +954,19 @@ function packWindowView(): HTMLElement {
     })();
   });
   if (state.packBusy) loadUrl.disabled = true;
-  urlRow.append(el("span", { class: "note" }, "Or load a pack zip from a URL:"), urlInput, loadUrl);
+  urlRow.append(el("span", { class: "note" }, t("Or load a pack zip from a URL:")), urlInput, loadUrl);
   panel.append(urlRow);
 
   if (state.packError) panel.append(el("p", { class: "pack-error" }, state.packError));
-  if (state.packBusy) panel.append(el("p", { class: "note" }, "Working…"));
+  if (state.packBusy) panel.append(el("p", { class: "note" }, t("Working…")));
 
-  panel.append(el("h3", {}, "Installed packs"));
+  panel.append(el("h3", {}, t("Installed packs")));
   const list = el("div", { class: "pack-list" });
   const items = state.packList;
   if (!items) {
-    list.append(el("p", { class: "note" }, "Loading pack list…"));
+    list.append(el("p", { class: "note" }, t("Loading pack list…")));
   } else if (!items.length) {
-    list.append(el("p", { class: "note" }, "No packs were found."));
+    list.append(el("p", { class: "note" }, t("No packs were found.")));
   } else {
     for (const item of items) {
       list.append(packListRow(item));
@@ -741,7 +975,7 @@ function packWindowView(): HTMLElement {
   panel.append(list);
 
   const actions = el("div", { class: "actions" });
-  const revert = btn("Revert to built-in pack", () => {
+  const revert = btn(t("Revert to built-in pack"), () => {
     void (async () => {
       state.packBusy = true;
       render();
@@ -762,7 +996,7 @@ function packWindowView(): HTMLElement {
   revert.disabled = onDefault || state.packBusy;
   actions.append(
     revert,
-    btn("Close", () => { state.packWindowOpen = false; render(); }),
+    btn(t("Close"), () => { state.packWindowOpen = false; render(); }),
   );
   panel.append(actions);
   return panel;
@@ -774,7 +1008,7 @@ function packListRow(item: PackListItem): HTMLElement {
     const thumb = document.createElement("img");
     thumb.className = "pack-thumb";
     thumb.src = item.previewUrl;
-    thumb.alt = `${item.name}: male full-body preview`;
+    thumb.alt = t("{name}: male full-body preview", { name: item.name });
     thumb.width = 48;
     thumb.height = 66;
     thumb.addEventListener("error", () => thumb.remove());
@@ -785,16 +1019,16 @@ function packListRow(item: PackListItem): HTMLElement {
   const title = el("div");
   const name = el("strong", {}, item.name);
   const marks: string[] = [];
-  if (item.active) marks.push("active");
-  if (item.origin === "builtin") marks.push("built-in");
-  else if (item.origin === "idb") marks.push("uploaded");
-  else marks.push("local dev");
+  if (item.active) marks.push(t("active"));
+  if (item.origin === "builtin") marks.push(t("built-in"));
+  else if (item.origin === "idb") marks.push(t("uploaded"));
+  else marks.push(t("local dev"));
   title.append(name, el("span", { class: "pack-flags" }, ` · ${marks.join(" · ")}`));
-  title.append(el("div", { class: "note" }, `${item.id} v${item.version} · ${item.imageCount} pictures`));
+  title.append(el("div", { class: "note" }, t("{id} v{version} · {n} pictures", { id: item.id, version: item.version, n: item.imageCount })));
   head.append(title);
   const btns = el("div", { class: "row" });
   if (!item.active) {
-    const use = btn("Use this pack", () => {
+    const use = btn(t("Use this pack"), () => {
       void (async () => {
         state.packBusy = true;
         state.packError = null;
@@ -815,14 +1049,14 @@ function packListRow(item: PackListItem): HTMLElement {
     if (state.packBusy) use.disabled = true;
     btns.append(use);
   } else {
-    btns.append(el("span", { class: "note" }, "This is the pack in use."));
+    btns.append(el("span", { class: "note" }, t("This is the pack in use.")));
   }
   if (item.removable) {
-    const rm = btn("Remove", () => {
+    const rm = btn(t("Remove"), () => {
       state.confirm = {
-        title: "Remove this pack?",
-        message: `“${item.name}” will be deleted from this browser’s storage. The built-in packs are not deleted.`,
-        yes: "Remove",
+        title: t("Remove this pack?"),
+        message: t("“{name}” will be deleted from this browser’s storage. The built-in packs are not deleted.", { name: item.name }),
+        yes: t("Remove"),
         onYes: () => {
           void (async () => {
             try {
@@ -843,7 +1077,7 @@ function packListRow(item: PackListItem): HTMLElement {
   head.append(btns);
   body.append(head);
   const credits: string[] = [];
-  credits.push(`Licence: ${item.license.name}` + (item.license.spdx ? ` (${item.license.spdx})` : ""));
+  credits.push(t("Licence: {name}", { name: item.license.name }) + (item.license.spdx ? ` (${item.license.spdx})` : ""));
   if (item.license.notice) credits.push(item.license.notice);
   if (item.attribution) credits.push(item.attribution);
   if (item.description) credits.push(item.description);
@@ -872,13 +1106,13 @@ function showsMap(kind: SelectorKind): boolean {
 function selectorView(): HTMLElement {
   const p = patient();
   const panel = el("div", { class: "panel" });
-  panel.append(el("h2", {}, selectorTitles[state.selectorKind] + ` — ${p.name}`));
+  panel.append(el("h2", {}, selectorTitle(state.selectorKind) + ` — ${p.name}`));
   if (state.selectorKind !== "SYM") {
     panel.append(
       el(
         "p",
         { class: "note" },
-        "Forms are loaded from the generated catalogue. A topic with no definition yet shows as a stub.",
+        t("Forms are loaded from the generated catalogue. A topic with no definition yet shows as a stub."),
       ),
     );
   }
@@ -887,21 +1121,21 @@ function selectorView(): HTMLElement {
   if (showsMap(state.selectorKind)) {
     left.append(systemBar(), graphic(), locationMeta());
   } else {
-    left.append(el("p", { class: "note" }, "This selector has no body map in the 1998 layout (list only)."));
+    left.append(el("p", { class: "note" }, t("This selector has no body map in the 1998 layout (list only).")));
   }
   body.append(left, topicList());
   panel.append(body);
   const actions = el("div", { class: "actions" });
-  const formBtn = btn("Form", () => openSelectedForm(), "primary");
+  const formBtn = btn(t("Form"), () => openSelectedForm(), "primary");
   if (!state.selectedTopic) formBtn.disabled = true;
   actions.append(
     formBtn,
-    btn("None (clear location)", () => {
+    btn(t("None (clear location)"), () => {
       state.location = null;
       state.openInset = null;
       render();
     }),
-    btn("Cancel", () => closeGpWindow()),
+    btn(t("Cancel"), () => closeGpWindow()),
   );
   panel.append(actions);
   return panel;
@@ -950,7 +1184,7 @@ function graphic(): HTMLElement {
   main.height = ch;
   main.style.width = `${cw}px`;
   main.style.height = `${ch}px`;
-  main.alt = `${patient().sex} surface anatomy`;
+  main.alt = t("{sex} surface anatomy", { sex: patient().sex === "female" ? t("female") : t("male") });
   applySrc(main, graphicId);
   wrap.append(main);
 
@@ -958,7 +1192,7 @@ function graphic(): HTMLElement {
     const [left, top, width, height] = state.openInset.insetRect;
     const inset = document.createElement("img");
     inset.className = "inset";
-    inset.alt = conceptDisplay(state.openInset.concept);
+    inset.alt = cd(state.openInset.concept);
     inset.width = width;
     inset.height = height;
     inset.style.left = `${left}px`;
@@ -976,9 +1210,9 @@ function graphic(): HTMLElement {
     hl.style.width = `${state.hover.box.width}px`;
     hl.style.height = `${state.hover.box.height}px`;
     wrap.append(hl);
-    wrap.append(el("div", { class: "hot-label" }, conceptDisplay(state.hover.concept)));
+    wrap.append(el("div", { class: "hot-label" }, cd(state.hover.concept)));
   } else {
-    wrap.append(el("div", { class: "hot-label" }, state.location ? conceptDisplay(state.location) : "Location: none"));
+    wrap.append(el("div", { class: "hot-label" }, state.location ? t("Location: {name}", { name: cd(state.location) }) : t("Location: none")));
   }
 
   const toLocal = (ev: MouseEvent) => {
@@ -996,9 +1230,9 @@ function graphic(): HTMLElement {
       hl.style.width = `${next.box.width}px`;
       hl.style.height = `${next.box.height}px`;
       wrap.append(hl);
-      wrap.append(el("div", { class: "hot-label" }, conceptDisplay(next.concept)));
+      wrap.append(el("div", { class: "hot-label" }, cd(next.concept)));
     } else {
-      wrap.append(el("div", { class: "hot-label" }, state.location ? conceptDisplay(state.location) : "Location: none"));
+      wrap.append(el("div", { class: "hot-label" }, state.location ? t("Location: {name}", { name: cd(state.location) }) : t("Location: none")));
     }
   };
   wrap.addEventListener("mousemove", (ev) => {
@@ -1061,8 +1295,8 @@ function graphic(): HTMLElement {
 function locationMeta(): HTMLElement {
   const m = el("div", { class: "loc-meta" });
   m.append(
-    el("div", {}, `Location: ${state.location ? conceptDisplay(state.location) : "none"}`),
-    el("div", { class: "note" }, state.openInset ? `Inset: ${conceptDisplay(state.openInset.concept)}` : "Click a region to zoom. Click empty space for none."),
+    el("div", {}, state.location ? t("Location: {name}", { name: cd(state.location) }) : t("Location: none")),
+    el("div", { class: "note" }, state.openInset ? t("Inset: {name}", { name: cd(state.openInset.concept) }) : t("Click a region to zoom. Click empty space for none.")),
   );
   return m;
 }
@@ -1071,7 +1305,7 @@ function topicList(): HTMLElement {
   const pane = el("div", { class: "list-pane" });
   const search = document.createElement("input");
   search.type = "search";
-  search.placeholder = "Search topics (keyboard)";
+  search.placeholder = t("Search topics (keyboard)");
   search.value = state.topicQuery;
   search.addEventListener("input", () => {
     state.topicQuery = search.value;
@@ -1087,16 +1321,20 @@ function topicList(): HTMLElement {
   const q = state.topicQuery.trim().toLowerCase();
   const system = state.system === "FunctionalSystem" ? null : state.system;
   let ids = topicsForSelector(state.selectorKind, state.location, system);
-  if (q) ids = ids.filter((id) => topicDisplay(id).toLowerCase().includes(q) || id.toLowerCase().includes(q));
+  if (q) ids = ids.filter((id) => td(id).toLowerCase().includes(q) || topicDisplay(id).toLowerCase().includes(q) || id.toLowerCase().includes(q));
+  if (languageCode() !== "en") {
+    const order = new Map(ids.map((id) => [id, td(id)] as const));
+    ids = [...ids].sort((x, y) => order.get(x)!.localeCompare(order.get(y)!, languageCode()));
+  }
   if (state.selectorKind === "SYM" && !state.location && !q) {
     // Keep the thumb path obvious at the top when browsing the full list.
     const pin = ["ThumbPainSymptom", "ThumbSwellingSymptom"];
     ids = [...pin.filter((id) => ids.includes(id)), ...ids.filter((id) => !pin.includes(id))];
   }
-  if (!ids.length) list.append(el("p", { class: "empty" }, "No topics match this location, system, or search."));
+  if (!ids.length) list.append(el("p", { class: "empty" }, t("No topics match this location, system, or search.")));
   for (const id of ids) {
     const implemented = !!formOf(id);
-    const b = el("button", { type: "button" }, topicDisplay(id) + (implemented ? "" : "  (stub)")) as HTMLButtonElement;
+    const b = el("button", { type: "button" }, td(id) + (implemented ? "" : "  " + t("(stub)"))) as HTMLButtonElement;
     if (!implemented) b.classList.add("stub");
     if (state.selectedTopic === id) b.classList.add("sel");
     b.addEventListener("click", () => {
@@ -1109,7 +1347,7 @@ function topicList(): HTMLElement {
     });
     list.append(b);
   }
-  pane.append(el("p", { class: "note" }, `${ids.length} topics` + (state.location ? ` at ${conceptDisplay(state.location)}` : "")));
+  pane.append(el("p", { class: "note" }, state.location ? t("{n} topics at {place}", { n: ids.length, place: cd(state.location) }) : t("{n} topics", { n: ids.length })));
   pane.append(list);
   return pane;
 }
@@ -1120,9 +1358,9 @@ function openSelectedForm(): void {
   const form = formOf(id);
   if (!form) {
     state.confirm = {
-      title: "Form not in this slice",
-      message: `“${topicDisplay(id)}” is in the topic catalogue, but no form definition is loaded for it.`,
-      yes: "OK",
+      title: t("Form not in this slice"),
+      message: t("“{name}” is in the topic catalogue, but no form definition is loaded for it.", { name: td(id) }),
+      yes: t("OK"),
       onYes: () => {},
     };
     render();
@@ -1141,7 +1379,7 @@ function openSelectedForm(): void {
 function formView(): HTMLElement {
   const form = state.form;
   const fs = state.formState;
-  if (!form || !fs) return el("div", {}, "Missing form");
+  if (!form || !fs) return el("div", {}, t("Missing form"));
   const panel = el("div", { class: "form-panel" });
   const grid = el("div", { class: "form-grid" });
   grid.append(
@@ -1151,19 +1389,19 @@ function formView(): HTMLElement {
   panel.append(grid);
   const actions = el("div", { class: "actions" });
   actions.append(
-    btn("Accept", () => acceptForm(), "primary"),
-    btn("Reset", () => {
+    btn(t("Accept"), () => acceptForm(), "primary"),
+    btn(t("Reset"), () => {
       state.confirm = {
-        title: "Reset this form?",
-        message: "Clear the values on this form only. Saved records and the other patient's data are left alone. This is not Reset demo.",
-        yes: "Reset form",
+        title: t("Reset this form?"),
+        message: t("Clear the values on this form only. Saved records and the other patient's data are left alone. This is not Reset demo."),
+        yes: t("Reset form"),
         onYes: () => {
           if (state.form) state.formState = emptyFormState(state.form, { location: fs.location });
         },
       };
       render();
     }),
-    btn("Cancel", () => cancelForm()),
+    btn(t("Cancel"), () => cancelForm()),
   );
   panel.append(actions);
   return panel;
@@ -1171,26 +1409,26 @@ function formView(): HTMLElement {
 
 
 function statusLabel(value: string): string {
-  if (value === "presence") return "present";
-  if (value === "absence") return "absent";
-  if (value === "notExamined") return "not examined";
-  if (value === "yesPMH") return "yes";
-  if (value === "noPMH") return "no";
-  return valueLabel(value);
+  if (value === "presence") return t("present");
+  if (value === "absence") return t("absent");
+  if (value === "notExamined") return t("not examined");
+  if (value === "yesPMH") return t("yes");
+  if (value === "noPMH") return t("no");
+  return vl(value);
 }
 
 /** Walkthrough wording for pain-on-movement chips (absence / mild / moderate / severe). */
 function examValueLabel(row: FormRow, raw: unknown): string {
   const key = valueKey(raw);
   if (row.criterialLink === "ConseqPainOnMovement") {
-    if (key === "absence") return "not painful";
-    if (key === "mild") return "mildly painful";
-    if (key === "moderate") return "moderately painful";
-    if (key === "severe") return "severely painful";
+    if (key === "absence") return t("not painful");
+    if (key === "mild") return t("mildly painful");
+    if (key === "moderate") return t("moderately painful");
+    if (key === "severe") return t("severely painful");
   }
-  const displayed = conceptDisplay(key);
+  const displayed = cd(key);
   if (displayed && displayed.toLowerCase() !== key.toLowerCase()) return displayed;
-  return valueLabel(raw);
+  return vl(raw);
 }
 
 function summaryValues(summaryType: string | null | undefined): string[] {
@@ -1201,19 +1439,20 @@ function summaryValues(summaryType: string | null | undefined): string[] {
 
 function examTitle(definition: ExamDefinition | null, entry: FormExam, side: ExamSideKey): string {
   const place = definition?.display || entry.exam.replace(/Exam$/, "").replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase();
-  const head = (side === "left" || side === "right") ? sidedExamCaption(place, side) : place;
-  return `${head[0].toUpperCase()}${head.slice(1)} examination`;
+  const head = (side === "left" || side === "right") ? secap(place, side) : place;
+  const shown = tr(head);
+  return t("{name} examination", { name: `${shown[0].toUpperCase()}${shown.slice(1)}` });
 }
 
 function examSection(form: RemakeForm, fs: FormState, commit: (next: FormState) => void): HTMLElement {
   const sec = el("section", { class: "section" });
-  sec.append(el("h3", {}, "Examinations"));
+  sec.append(el("h3", {}, t("Examinations")));
   for (const entry of form.examinations) {
     const definition = examOf(entry.exam);
     if (!definition) {
       const row = el("div", { class: "link-row exam-row" });
       row.append(el("span", { class: "lab" }, entry.exam.replace(/([a-z0-9])([A-Z])/g, "$1 $2")));
-      row.append(el("span", { class: "note" }, "Examination definition not loaded."));
+      row.append(el("span", { class: "note" }, t("Examination definition not loaded.")));
       sec.append(row);
       continue;
     }
@@ -1223,7 +1462,7 @@ function examSection(form: RemakeForm, fs: FormState, commit: (next: FormState) 
       const current = getExamSide(fs, entry.exam, side);
       const row = el("div", { class: "link-row exam-row" });
       const place = definition.display;
-      const lab = (side === "left" || side === "right") ? sidedExamCaption(place, side) : place;
+      const lab = (side === "left" || side === "right") ? secap(place, side) : tr(place);
       row.append(el("span", { class: "lab" }, lab));
       for (const value of values) {
         const b = btn(statusLabel(value), () => {
@@ -1232,7 +1471,7 @@ function examSection(form: RemakeForm, fs: FormState, commit: (next: FormState) 
         if (current.status === value) b.classList.add("on");
         row.append(b);
       }
-      const more = btn("more…", () => openExamPopup(entry, side));
+      const more = btn(t("more…"), () => openExamPopup(entry, side));
       if (isExamSideDirty({ ...current, status: undefined })) more.classList.add("on");
       row.append(more);
       sec.append(row);
@@ -1314,7 +1553,7 @@ function examSignBlock(
   const display = form?.display || sign.replace(/Sign$/, "").replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase();
   const parentExam = siteExam ? examOf(siteExam) : examOf(state.examPopup?.exam ?? "");
   const treeCaption = parentExam
-    ? examSignTreeCaption(
+    ? estc(
         parentExam.display,
         parentExam.baseSign,
         sign,
@@ -1324,7 +1563,7 @@ function examSignBlock(
         parentExam.name,
         state.form?.topic,
       )
-    : examTreeCaption(display);
+    : etc(display);
   const wrap = el("div", { class: "exam-sign" });
   wrap.append(el("div", { class: "name" }, treeCaption));
   const fs = signStateFor(sideState, sign, location, siteExam);
@@ -1344,7 +1583,7 @@ function examSignBlock(
     const chips = el("div", { class: "chips" });
     for (const raw of inlineRow.values ?? []) {
       const value = valueKey(raw);
-      const b = btn(valueLabel(value), () => {
+      const b = btn(vl(value), () => {
         commit(setFeatureValue(fs, inline.feature, value, inlineRow.multiple === true));
       });
       if (selected.has(value)) b.classList.add("on");
@@ -1404,7 +1643,7 @@ function examPopupWindow(popup: ExamPopup): HTMLElement {
   const baseType = formOf(definition?.baseSign ?? "")?.summaryType ?? "NormalNotEx";
   const statusValues = summaryValues(baseType);
   const statusRow = el("div", { class: "link-row" });
-  statusRow.append(el("span", { class: "lab" }, "Status"));
+  statusRow.append(el("span", { class: "lab" }, t("Status")));
   for (const value of statusValues) {
     const b = btn(statusLabel(value), () => {
       const next = { ...popup.sideState, signs: popup.sideState.signs, status: popup.sideState.status === value ? undefined : value };
@@ -1418,7 +1657,7 @@ function examPopupWindow(popup: ExamPopup): HTMLElement {
   const listedSigns = examSignsFor(state.form?.topic, popup.exam, popup.entry.signs?.length ? popup.entry.signs : definition?.signs);
   if (listedSigns.length) {
     const sec = el("section", { class: "section" });
-    sec.append(el("h3", {}, "Signs"));
+    sec.append(el("h3", {}, t("Signs")));
     for (const sign of listedSigns) {
       sec.append(examSignBlock(sign, popup.sideState, definition?.baseLocation ?? null, popup.side === "left" || popup.side === "right" ? [popup.side] : [], popup.exam));
     }
@@ -1427,12 +1666,12 @@ function examPopupWindow(popup: ExamPopup): HTMLElement {
   for (const subName of definition?.subExams ?? []) {
     const sub = examOf(subName);
     const sec = el("section", { class: "section" });
-    sec.append(el("h3", {}, examTreeCaption(sub?.display || subName.replace(/([a-z0-9])([A-Z])/g, "$1 $2"))));
+    sec.append(el("h3", {}, etc(sub?.display || subName.replace(/([a-z0-9])([A-Z])/g, "$1 $2"))));
     const siteType = formOf(sub?.baseSign ?? "")?.summaryType ?? "NormalNotEx";
     const siteStatusValues = summaryValues(siteType);
     if (siteStatusValues.length) {
       const siteRow = el("div", { class: "link-row" });
-      siteRow.append(el("span", { class: "lab" }, "Status"));
+      siteRow.append(el("span", { class: "lab" }, t("Status")));
       for (const value of siteStatusValues) {
         const b = btn(statusLabel(value), () => {
           const siteStatus = { ...(popup.sideState.siteStatus ?? {}) };
@@ -1451,20 +1690,20 @@ function examPopupWindow(popup: ExamPopup): HTMLElement {
     fill.append(sec);
   }
   const actions = el("div", { class: "actions" });
-  const accept = btn("Accept", () => acceptExamPopup(), "primary");
+  const accept = btn(t("Accept"), () => acceptExamPopup(), "primary");
   accept.disabled = !examPopupAcceptEnabled(popup);
   actions.append(
     accept,
-    btn("Reset", () => {
+    btn(t("Reset"), () => {
       state.confirm = {
-        title: "Reset this window?",
-        message: "Clear the values in this examination window only. The parent form is left alone.",
-        yes: "Reset",
+        title: t("Reset this window?"),
+        message: t("Clear the values in this examination window only. The parent form is left alone."),
+        yes: t("Reset"),
         onYes: () => { resetExamPopup(); },
       };
       render();
     }),
-    btn("Cancel", () => cancelExamPopup()),
+    btn(t("Cancel"), () => cancelExamPopup()),
   );
   fill.append(actions);
   const win = windowFrame({
@@ -1486,7 +1725,7 @@ function examPopupWindow(popup: ExamPopup): HTMLElement {
 function formFields(form: RemakeForm, fs: FormState, commit: (next: FormState) => void, from: PopupParent): HTMLElement {
   const col = el("div");
   const desc = el("section", { class: "section" });
-  desc.append(el("h3", {}, "Descriptors"));
+  desc.append(el("h3", {}, t("Descriptors")));
   for (const row of rowsOf(form, fs.moreOpen, fs)) {
     desc.append(featureRow(form, fs, row, commit));
   }
@@ -1502,20 +1741,20 @@ function formFields(form: RemakeForm, fs: FormState, commit: (next: FormState) =
   const associated = (form.associatedSymptomsAndSigns ?? []).filter((link) => linkAllowedOnForm(link, location));
   const diagnoses = (form.diagnoses ?? []).filter((link) => linkAllowedOnForm(link, location));
   if (associated.length) {
-    col.append(linkSection("Associated symptoms and signs", "associated", associated, fs, commit, from));
+    col.append(linkSection(t("Associated symptoms and signs"), "associated", associated, fs, commit, from));
   }
   if (diagnoses.length) {
-    col.append(linkSection("Diagnoses", "diagnoses", diagnoses, fs, commit, from));
+    col.append(linkSection(t("Diagnoses"), "diagnoses", diagnoses, fs, commit, from));
   }
   if (form.otherLinks?.length) {
-    col.append(linkSection("Other", "associated", form.otherLinks, fs, commit, from));
+    col.append(linkSection(t("Other"), "associated", form.otherLinks, fs, commit, from));
   }
   if (form.examinations?.length) {
     col.append(examSection(form, fs, commit));
   }
 
   const com = el("section", { class: "section" });
-  com.append(el("h3", {}, "Comment"));
+  com.append(el("h3", {}, t("Comment")));
   const ta = document.createElement("textarea");
   ta.className = "comment";
   ta.value = fs.comment;
@@ -1538,12 +1777,12 @@ function featureRow(form: RemakeForm, fs: FormState, row: FormRow, commit: (next
   const multiple = row.multiple === true;
   const values = row.values ?? [];
   const wrap = el("div", { class: "feat" });
-  const caption = row.caption ?? featureLabel(row.criterialLink ?? row.feature ?? feature);
+  const caption = row.caption ? tr(row.caption) : fl(row.criterialLink ?? row.feature ?? feature);
   if (caption) wrap.append(el("div", { class: "name" }, caption));
   if (feature === "laterality") {
     const chips = el("div", { class: "chips" });
     for (const side of ["left", "right"] as LateralityChoice[]) {
-      const b = btn(side, () => {
+      const b = btn(tr(side), () => {
         commit(toggleLaterality(fs, side, multiple));
       });
       if (fs.laterality.includes(side)) b.classList.add("on");
@@ -1553,9 +1792,9 @@ function featureRow(form: RemakeForm, fs: FormState, row: FormRow, commit: (next
     wrap.addEventListener("contextmenu", (ev) => {
       ev.preventDefault();
       openMenu(ev.clientX, ev.clientY, [
-        { label: "left", action: () => { commit(toggleLaterality({ ...fs, laterality: [] }, "left", false)); } },
-        { label: "right", action: () => { commit(toggleLaterality({ ...fs, laterality: [] }, "right", false)); } },
-        { label: "Clear", action: () => { commit({ ...fs, laterality: [] }); } },
+        { label: tr("left"), action: () => { commit(toggleLaterality({ ...fs, laterality: [] }, "left", false)); } },
+        { label: tr("right"), action: () => { commit(toggleLaterality({ ...fs, laterality: [] }, "right", false)); } },
+        { label: t("Clear"), action: () => { commit({ ...fs, laterality: [] }); } },
       ]);
     });
     return wrap;
@@ -1565,7 +1804,7 @@ function featureRow(form: RemakeForm, fs: FormState, row: FormRow, commit: (next
     const selected = new Set(fs.features.sublocation?.values ?? (fs.subLocation ? [fs.subLocation] : []));
     for (const raw of values) {
       const value = valueKey(raw);
-      const b = btn(valueLabel(value), () => {
+      const b = btn(vl(value), () => {
         commit(setSubLocation(fs, value, multiple));
       });
       if (selected.has(value)) b.classList.add("on");
@@ -1591,7 +1830,7 @@ function featureRow(form: RemakeForm, fs: FormState, row: FormRow, commit: (next
       for (const u of units.length ? units : [{ id: defaultUnit, display: defaultUnit }]) {
         const opt = document.createElement("option");
         opt.value = u.id;
-        opt.textContent = u.display;
+        opt.textContent = tr(u.display);
         if (u.id === selected) opt.selected = true;
         unit.append(opt);
       }
@@ -1604,7 +1843,7 @@ function featureRow(form: RemakeForm, fs: FormState, row: FormRow, commit: (next
       for (const token of tokens) {
         const part = sel?.quantities?.find((q) => q.value === token);
         const line = el("div", { class: "qty-part" });
-        line.append(el("div", { class: "name" }, quantityTokenCaption(token, conceptDisplay(token))));
+        line.append(el("div", { class: "name" }, quantityTokenCaption(token, cd(token))));
         const num = document.createElement("input");
         num.type = "number";
         num.min = "0";
@@ -1657,7 +1896,7 @@ function featureRow(form: RemakeForm, fs: FormState, row: FormRow, commit: (next
       label: examValueLabel(row, raw),
       action: () => { commit(setFeatureValue({ ...fs, features: { ...fs.features, [feature]: { values: [] } } }, feature, valueKey(raw), false)); },
     }));
-    items.push({ label: "Clear", action: () => { commit(setFeatureValue({ ...fs, features: { ...fs.features, [feature]: { values: [fs.features[feature]?.values[0] ?? ""] } } }, feature, fs.features[feature]?.values[0] ?? "", false)); } });
+    items.push({ label: t("Clear"), action: () => { commit(setFeatureValue({ ...fs, features: { ...fs.features, [feature]: { values: [fs.features[feature]?.values[0] ?? ""] } } }, feature, fs.features[feature]?.values[0] ?? "", false)); } });
     openMenu(ev.clientX, ev.clientY, items);
   });
   void form;
@@ -1672,7 +1911,7 @@ function linkSection(title: string, bag: "associated" | "diagnoses", links: Form
     : ["presence", "absence"];
   for (const link of links) {
     const row = el("div", { class: "link-row" });
-    row.append(el("span", { class: "lab" }, linkLabel(link, fs.location ?? null)));
+    row.append(el("span", { class: "lab" }, ll(link, fs.location ?? null)));
     const cur = fs[bag][link.item]?.summary;
     for (const s of summaries) {
       const b = btn(s === "presence" ? "present" : s, () => {
@@ -1681,7 +1920,7 @@ function linkSection(title: string, bag: "associated" | "diagnoses", links: Form
       if (cur === s) b.classList.add("on");
       row.append(b);
     }
-    const more = btn("more…", () => openNested(bag, link, from));
+    const more = btn(t("more…"), () => openNested(bag, link, from));
     if (linkHasAcceptedForm(fs, bag, link.item)) more.classList.add("on");
     if (!formOf(link.preCoordinated ?? link.concept)) more.disabled = true;
     row.append(more);
@@ -1743,15 +1982,15 @@ function cancelForm(): void {
 
 function summaryPane(form: RemakeForm, fs: FormState): HTMLElement {
   const pane = el("div", { class: "summary-pane" });
-  pane.append(el("h3", {}, "Summary"));
+  pane.append(el("h3", {}, t("Summary")));
   const findings = findingsFromForm(form, fs);
-  if (!findings.length) pane.append(el("p", { class: "empty" }, "Nothing entered yet."));
+  if (!findings.length) pane.append(el("p", { class: "empty" }, t("Nothing entered yet.")));
   for (const f of findings) {
     pane.append(el("p", {}, renderSentence(f, getSentenceKnowledge())));
   }
   const sides = lateralityPhrase(fs.laterality);
   if (sides === "left-and-right") {
-    pane.append(el("p", { class: "note" }, "Both sides are selected, so the remake writes one sentence per side (the generator has no “both” token)."));
+    pane.append(el("p", { class: "note" }, t("Both sides are selected, so the remake writes one sentence per side (the generator has no “both” token).")));
   }
   const examBlock = onExamination(form, fs);
   if (examBlock) {
@@ -1763,41 +2002,41 @@ function summaryPane(form: RemakeForm, fs: FormState): HTMLElement {
 
 function aboutView(): HTMLElement {
   const panel = el("div", { class: "panel about" });
-  panel.append(el("h2", {}, "About and credits"));
+  panel.append(el("h2", {}, t("About and credits")));
   panel.append(
     el(
       "p",
       {},
-      "This is the PEN&PAD-style body-map remake: an independent recreation of a 1990s primary-care data-entry experience, so people can try the interaction in a web browser without installing the original software.",
+      t("This is the PEN&PAD-style body-map remake: an independent recreation of a 1990s primary-care data-entry experience, so people can try the interaction in a web browser without installing the original software."),
     ),
   );
-  panel.append(el("h3", {}, "Ideas this work draws on"));
+  panel.append(el("h3", {}, t("Ideas this work draws on")));
   const ul = el("ul");
   ul.append(
-    el("li", {}, "PEN&PAD research at the University of Manchester (Alan Rector and colleagues)."),
-    el("li", {}, "The 1998 Clinergy demonstration system (Semantic Technologies Ltd / Victoria University of Manchester)."),
+    el("li", {}, t("PEN&PAD research at the University of Manchester (Alan Rector and colleagues).")),
+    el("li", {}, t("The 1998 clinical-forms demonstration system (Semantic Technologies Ltd / Victoria University of Manchester).")),
   );
   panel.append(ul);
-  panel.append(el("h3", {}, "What this remake is — and is not"));
+  panel.append(el("h3", {}, t("What this remake is — and is not")));
   panel.append(
     el(
       "p",
       {},
-      "It is not the Clinergy program, and it is not named Clinergy. Logic is reimplemented from extracted rule and form data (YAML produced by the clinergy-extractor project). No original source code is copied. The English summary sentences are produced by a new original-equivalent generator written from those rules and checked against five walkthrough sentences.",
+      t("It is not the original 1998 program and does not use its name. Logic is reimplemented from extracted rule and form data (YAML produced by the extractor project). No original source code is copied. The English summary sentences are produced by a new original-equivalent generator written from those rules and checked against five walkthrough sentences."),
     ),
   );
   panel.append(
     el(
       "p",
       {},
-      "Artwork in the public build defaults to a built-in CC0 Leonardo-style anatomical folio pack (made with Google Antigravity; newly created, dedicated to the public domain, not copied or traced from the 1998 bitmaps). A CC0 clinical vector pack and a simpler CC0 outline pack are also shipped and can be chosen in the Image pack window. You can upload further pack zips; they stay in this browser’s IndexedDB until you remove them. A pack produced locally from the 1998 demo (via the extractor’s --image-pack option) must never be committed or published. Developers can also load an unpacked pack from remake/local-originals/ with ?images=local, or pass ?pack= with the URL of a pack zip.",
+      t("Artwork in the public build defaults to a built-in CC0 Leonardo-style anatomical folio pack (made with Google Antigravity; newly created, dedicated to the public domain, not copied or traced from the 1998 bitmaps). A CC0 clinical vector pack and a simpler CC0 outline pack are also shipped and can be chosen in the Image pack window. You can upload further pack zips; they stay in this browser’s IndexedDB until you remove them. A pack produced locally from the 1998 demo (via the extractor’s --image-pack option) must never be committed or published. Developers can also load an unpacked pack from remake/local-originals/ with ?images=local, or pass ?pack= with the URL of a pack zip."),
     ),
   );
   panel.append(
-    el("p", { class: "note" }, "Clinergy content that appears as form and rule data is © 1997–8 Semantic Technologies Ltd / Victoria University of Manchester. This page is part of the PEN&PAD revival."),
+    el("p", { class: "note" }, t("Form and rule data derived from the original 1998 program is © 1997–8 Semantic Technologies Ltd / Victoria University of Manchester. This page is part of the PEN&PAD revival.")),
   );
   panel.append(
-    btn("Close", () => {
+    btn(t("Close"), () => {
       state.aboutOpen = false;
       render();
     }, "primary"),
@@ -1809,7 +2048,7 @@ function applySrc(img: HTMLImageElement, id: string): void {
   if (!id) return;
   img.src = imageUrl(id);
   img.addEventListener("error", () => {
-    img.alt = `${id} (missing in this pack)`;
+    img.alt = t("{id} (missing in this pack)", { id });
   });
 }
 
@@ -1857,7 +2096,7 @@ function confirmView(): HTMLElement {
       state.confirm = null;
       render();
     }, "primary"),
-    btn("Cancel", () => {
+    btn(t("Cancel"), () => {
       state.confirm = null;
       render();
     }),
@@ -1892,6 +2131,7 @@ function onKey(ev: KeyboardEvent): void {
     if (state.confirm) { state.confirm = null; render(); ev.preventDefault(); return; }
     if (state.examPopup) { cancelExamPopup(); ev.preventDefault(); return; }
     if (state.popups.length) { state.popups = cancelTopPopup(state.popups); render(); ev.preventDefault(); return; }
+    if (state.langWindowOpen) { state.langWindowOpen = false; render(); ev.preventDefault(); return; }
     if (state.packWindowOpen) { state.packWindowOpen = false; render(); ev.preventDefault(); return; }
     if (state.aboutOpen) { state.aboutOpen = false; render(); ev.preventDefault(); return; }
     if (state.gpOpen && state.gpTab === "topics") { closeGpWindow(); ev.preventDefault(); return; }
@@ -1909,7 +2149,7 @@ function onKey(ev: KeyboardEvent): void {
     }
   }
   if (typing) return;
-  if (!state.gpOpen && !state.aboutOpen && !state.packWindowOpen) {
+  if (!state.gpOpen && !state.aboutOpen && !state.packWindowOpen && !state.langWindowOpen) {
     if (ev.key === "F4") { openSelector("QDE"); ev.preventDefault(); }
     else if (ev.key === "s" || ev.key === "S") openSelector("SYM");
     else if (ev.key === "d" || ev.key === "D") openSelector("DIS");
