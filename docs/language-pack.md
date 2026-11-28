@@ -36,6 +36,36 @@ example. It is fetched only when chosen, so English users never download it.
 - Uploaded packs live in IndexedDB database `penpad-remake-language`, store
   `packs`, key `user:<id>`.
 
+## Extra languages
+
+An optional setting shows the generated summary and sentences in **more than
+one language at once**, for example Swedish with the English next to it.
+
+- Language window → **Extra languages**: tick any installed language other than
+  the one in use (built-in, uploaded, or English). It is **off by default**.
+- With extras chosen, the form’s Summary pane writes the same findings (and the
+  examination text) again in each extra language, **stacked under the main
+  language** and labelled with the pack’s name (`name` in the file, for example
+  “Svenska”; “English” for English). Entries added to the record while extras are
+  on keep those extra-language sentences too, shown under the main line with the
+  same labels. Everything else on screen stays in the main language.
+- The main language is never repeated: if an extra language is also the language
+  in use, it is simply not shown.
+- `?langs=sv,en` sets the extras at start-up (same ids as `?lang=`: `en`, `sv`,
+  or the id of an uploaded pack; the order is the order shown). `?langs=` or
+  `?langs=none` switches them off. The URL wins over the remembered choice and
+  does not overwrite it; ticking a box does.
+- The choice is remembered in `localStorage` (`penpad-remake-extra-languages`,
+  comma-separated language keys such as `builtin:sv,user:nb`).
+- Packs are fetched or read from IndexedDB only for the extras that are chosen,
+  so leaving the setting off downloads nothing extra. A pack that cannot be
+  loaded is skipped and reported in the Language window.
+- The setting’s own interface strings (“Extra languages” and its help text) are
+  ordinary keys under `ui`; a pack that translates them stays at 100% coverage.
+- Implementation: the extra text is produced by running the normal generator
+  with `withLanguagePack(pack, fn)` (`remake/src/i18n/runtime.ts`), which makes
+  another language active just for that call and then restores the main one.
+
 ## File layout
 
 ```json

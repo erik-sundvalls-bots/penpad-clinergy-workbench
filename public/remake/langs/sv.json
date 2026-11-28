@@ -179,7 +179,10 @@
   "Ophthalmic": "Ögon",
   "Psyche": "Psyke",
   "Respiratory": "Andning",
-  "Skeletal": "Skelett"
+  "Skeletal": "Skelett",
+  "Extra languages": "Extra språk",
+  "Also show the generated summary and sentences in these languages, stacked under the main language and labelled with the language name. Off by default.": "Visa även den genererade sammanfattningen och meningarna på dessa språk, under huvudspråket och märkta med språkets namn. Av som standard.",
+  "No other languages are installed.": "Inga andra språk är installerade."
  },
  "terms": {
   "1st and 2nd heart sounds": {

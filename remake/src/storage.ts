@@ -7,6 +7,8 @@ export interface RecordEntry {
   topic: string;
   sentences: string[];
   comment?: string;
+  /** The same sentences in the extra languages chosen when the entry was accepted. */
+  extra?: Array<{ name: string; language: string; sentences: string[] }>;
 }
 
 export interface PatientStore {

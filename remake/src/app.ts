@@ -84,15 +84,21 @@ import {
   type PopupParent,
 } from "./form/popups.ts";
 import { renderSentence } from "./sentence/render.ts";
-import { activeLanguagePack, languageCode, t, tr } from "./i18n/runtime.ts";
+import { activeLanguagePack, languageCode, t, tr, withLanguagePack } from "./i18n/runtime.ts";
 import {
   ENGLISH_KEY,
   activateLanguage,
   installLanguageText,
   listLanguages,
+  loadExtraLanguages,
+  rememberExtraKeys,
   rememberLanguageKey,
   removeUserLanguage,
+  startupExtraKeys,
   startupLanguageKey,
+  toggleExtraKey,
+  visibleExtraKeys,
+  type ExtraLanguage,
   type LanguageListItem,
 } from "./i18n/manager.ts";
 import { formatLanguageError } from "./i18n/validate.ts";
@@ -158,6 +164,10 @@ interface AppState {
   langWindowOpen: boolean;
   langList: LanguageListItem[] | null;
   langBusy: boolean;
+  /** Optional extra languages for the summary (off when empty); keys, in the order chosen. */
+  extraKeys: string[];
+  /** Loaded packs for `extraKeys` (those that could be loaded). */
+  extraLangs: ExtraLanguage[];
 }
 
 const LAUNCH: Array<{ kind: SelectorKind; key: string; hint: string }> = [
@@ -192,6 +202,8 @@ export async function mountAsync(el: HTMLElement): Promise<void> {
   root.textContent = t("Loading image pack…");
   let started;
   let startLang: { key: string; error: string | null } = { key: ENGLISH_KEY, error: null };
+  let startExtraKeys: string[] = [];
+  let startExtra: { loaded: ExtraLanguage[]; errors: string[] } = { loaded: [], errors: [] };
   try {
     // Load the form catalogue in parallel with the image pack so the 3.9 MiB
     // (≈215 KiB gzipped) JSON does not add a serial wait after the pack.
@@ -199,9 +211,12 @@ export async function mountAsync(el: HTMLElement): Promise<void> {
     const formsResult = loadGeneratedCatalogs();
     // Language packs are fetched on demand, so English users download nothing extra.
     const langResult = activateLanguage(startupLanguageKey(typeof location === "undefined" ? "" : location.search, typeof localStorage === "undefined" ? null : localStorage));
+    startExtraKeys = startupExtraKeys(typeof location === "undefined" ? "" : location.search, typeof localStorage === "undefined" ? null : localStorage);
+    const extraResult = loadExtraLanguages(startExtraKeys);
     started = await packResult;
     await formsResult;
     startLang = await langResult;
+    startExtra = await extraResult;
   } catch (err) {
     root.textContent = err instanceof Error ? err.message : String(err);
     throw err;
@@ -237,7 +252,10 @@ export async function mountAsync(el: HTMLElement): Promise<void> {
     langWindowOpen: !!startLang.error,
     langList: null,
     langBusy: false,
+    extraKeys: startExtraKeys,
+    extraLangs: startExtra.loaded,
   };
+  if (startExtra.errors.length && !state.langError) state.langError = startExtra.errors.join(" ");
   document.documentElement.lang = languageCode();
   if (state.langWindowOpen) void refreshLangList();
   if (state.packWindowOpen) void refreshPackList();
@@ -591,6 +609,12 @@ function hostView(): HTMLElement {
       const li = el("li");
       li.append(el("span", { class: "when" }, row.date));
       li.append(document.createTextNode(row.sentences.join(" / ")));
+      for (const extra of row.extra ?? []) {
+        const line = el("div", { class: "rec-extra" });
+        line.setAttribute("lang", extra.language);
+        line.append(el("span", { class: "rec-extra-name" }, `${extra.name}: `), document.createTextNode(extra.sentences.join(" / ")));
+        li.append(line);
+      }
       ul.append(li);
     }
     recs.append(ul);
@@ -737,8 +761,55 @@ async function chooseLanguage(key: string): Promise<void> {
   } catch {
     // keep the old list
   }
+  await reloadExtraLanguages();
   state.langBusy = false;
   render();
+}
+
+/** Re-read the packs of the chosen extra languages (a pack may have been replaced or removed). */
+async function reloadExtraLanguages(): Promise<void> {
+  const { loaded, errors } = await loadExtraLanguages(state.extraKeys);
+  state.extraLangs = loaded;
+  if (errors.length && !state.langError) state.langError = errors.join(" ");
+}
+
+async function setExtraLanguage(key: string, on: boolean): Promise<void> {
+  state.extraKeys = toggleExtraKey(state.extraKeys, key, on);
+  rememberExtraKeys(typeof localStorage === "undefined" ? null : localStorage, state.extraKeys);
+  state.langBusy = true;
+  state.langError = null;
+  render();
+  await reloadExtraLanguages();
+  state.langBusy = false;
+  render();
+}
+
+/** Extra languages to show now: chosen, loaded, and not the main language itself. */
+function activeExtraLanguages(): ExtraLanguage[] {
+  const visible = new Set(visibleExtraKeys(state.extraKeys, state.langKey));
+  return state.extraLangs.filter((e) => visible.has(e.key));
+}
+
+function extraLanguagesSection(): HTMLElement {
+  const box = el("div", { class: "extra-langs" });
+  box.append(el("h3", {}, t("Extra languages")));
+  box.append(el("p", { class: "note" }, t("Also show the generated summary and sentences in these languages, stacked under the main language and labelled with the language name. Off by default.")));
+  const items = (state.langList ?? []).filter((item) => !item.active);
+  if (!items.length) {
+    box.append(el("p", { class: "note" }, t("No other languages are installed.")));
+    return box;
+  }
+  for (const item of items) {
+    const label = el("label", { class: "extra-lang-row" });
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.checked = state.extraKeys.includes(item.key);
+    input.disabled = state.langBusy;
+    input.addEventListener("change", () => { void setExtraLanguage(item.key, input.checked); });
+    label.append(input, document.createTextNode(` ${item.name}`));
+    box.append(label);
+  }
+  return box;
 }
 
 async function ingestLanguageFile(file: File): Promise<void> {
@@ -861,6 +932,7 @@ function langWindowView(): HTMLElement {
   if (!items) list.append(el("p", { class: "note" }, t("Loading language list…")));
   else for (const item of items) list.append(langListRow(item));
   panel.append(list);
+  if (items) panel.append(extraLanguagesSection());
 
   const actions = el("div", { class: "actions" });
   actions.append(btn(t("Close"), () => { state.langWindowOpen = false; render(); }));
@@ -2058,12 +2130,21 @@ function acceptForm(): void {
   const examBlock = onExamination(form, fs);
   if (examBlock) sentences.push(examBlock);
   if (fs.comment.trim()) sentences.push(fs.comment.trim());
+  // The same finding in each extra language, kept with the record (labelled with the pack name).
+  const extra = activeExtraLanguages().map((e) => withLanguagePack(e.pack, () => {
+    const lines = findingsFromForm(form, fs).map((f) => renderSentence(f, getSentenceKnowledge()));
+    const block = onExamination(form, fs);
+    if (block) lines.push(block);
+    if (fs.comment.trim()) lines.push(fs.comment.trim());
+    return { name: e.name, language: e.language, sentences: lines };
+  })).filter((e) => e.sentences.length);
   const rec = {
     id: newRecordId(),
     date: todayIso(),
     topic: form.topic,
     sentences,
     comment: fs.comment.trim() || undefined,
+    extra: extra.length ? extra : undefined,
   };
   const pid = state.store.currentPatientId;
   state.store.patients[pid].records = [...state.store.patients[pid].records, rec];
@@ -2097,7 +2178,23 @@ function summaryPane(form: RemakeForm, fs: FormState): HTMLElement {
     const pre = el("pre", { class: "exam-prose" }, examBlock);
     pane.append(pre);
   }
+  for (const extra of activeExtraLanguages()) pane.append(extraSummary(form, fs, extra));
   return pane;
+}
+
+/** The same summary written in an extra language, under its pack name. */
+function extraSummary(form: RemakeForm, fs: FormState, extra: ExtraLanguage): HTMLElement {
+  const box = el("div", { class: "summary-extra" });
+  box.setAttribute("lang", extra.language);
+  box.append(el("h4", { class: "summary-extra-title" }, extra.name));
+  withLanguagePack(extra.pack, () => {
+    const findings = findingsFromForm(form, fs);
+    if (!findings.length) box.append(el("p", { class: "empty" }, t("Nothing entered yet.")));
+    for (const f of findings) box.append(el("p", {}, renderSentence(f, getSentenceKnowledge())));
+    const examBlock = onExamination(form, fs);
+    if (examBlock) box.append(el("pre", { class: "exam-prose" }, examBlock));
+  });
+  return box;
 }
 
 function aboutView(): HTMLElement {
