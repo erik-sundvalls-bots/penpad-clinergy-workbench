@@ -100,6 +100,28 @@ export function layoutLabels(items: PackLabel[], mode: LabelMode, textOf: (item:
 /** A badge at least this tall wraps its text over several lines instead of cutting it off. */
 export const WRAP_HEIGHT = 24;
 
+/** Badge text size (logical px) and the narrowest size a long translated name may shrink to. */
+export const LABEL_FONT = 9.2;
+export const LABEL_MIN_FONT = 6.4;
+const LABEL_CHAR_EM = 0.7;
+/** Horizontal room a badge keeps for its tone stripe, padding and border. */
+const LABEL_SIDE_SPACE = 14;
+/** A short badge may break a name that is still too long at the smallest size over two lines. */
+export const SPLIT_HEIGHT = 13;
+
+/**
+ * Font size for a one-line badge: the normal size when the text fits, and
+ * otherwise as much smaller as is needed, down to {@link LABEL_MIN_FONT}.
+ * Translated names are often longer than the English ones the badge was sized
+ * for. Widths are estimated (bold sans text is about 0.7 em per character).
+ */
+export function fitLabelFont(text: string, width: number): number {
+  const room = Math.max(1, width - LABEL_SIDE_SPACE);
+  const needed = text.length * LABEL_CHAR_EM * LABEL_FONT;
+  if (needed <= room) return LABEL_FONT;
+  return Math.max(LABEL_MIN_FONT, Math.round((room / (text.length * LABEL_CHAR_EM)) * 10) / 10);
+}
+
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 /**
@@ -160,6 +182,23 @@ export function labelOverlay(pack: PackLabelView, imageId: string, placement: Pl
     badge.style.top = `${label.box.top}px`;
     badge.style.width = `${label.box.width}px`;
     badge.style.height = `${label.box.height}px`;
+    if (wraps && label.align !== "center") {
+      // several lines: only the longest word has to fit on a line
+      const longest = label.text.split(/\s+/).reduce((a, w) => (w.length > a.length ? w : a), "");
+      const size = fitLabelFont(longest, label.box.width);
+      if (size < LABEL_FONT) badge.style.fontSize = `${size}px`;
+    }
+    if (!wraps && label.align !== "center") {
+      const size = fitLabelFont(label.text, label.box.width);
+      if (size < LABEL_FONT) badge.style.fontSize = `${size}px`;
+      if (size <= LABEL_MIN_FONT && label.text.length * LABEL_CHAR_EM * size > label.box.width - LABEL_SIDE_SPACE && label.box.height >= SPLIT_HEIGHT) {
+        // still too long: break the name over two lines instead of cutting it off
+        badge.classList.add("split");
+        badge.style.lineHeight = `${Math.floor((label.box.height - 2) / 2)}px`;
+        layer.append(badge);
+        continue;
+      }
+    }
     if (!wraps) badge.style.lineHeight = `${label.box.height}px`;
     layer.append(badge);
   }

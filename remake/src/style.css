@@ -143,7 +143,8 @@ button { cursor: pointer; }
   border-radius: 3.5px;
   box-shadow: inset 3.5px 0 0 var(--tone, #7b8794);
 }
-.img-label.wrap { display: flex; align-items: center; white-space: normal; line-height: 1.1; text-overflow: clip; }
+.img-label.wrap { display: flex; align-items: center; white-space: normal; overflow-wrap: anywhere; line-height: 1.1; text-overflow: clip; }
+.img-label.split { display: flex; align-items: center; white-space: normal; overflow-wrap: anywhere; text-overflow: clip; }
 .img-label.center { padding: 0 4px; text-align: center; box-shadow: none; }
 .img-label.tone-artery { --tone: #c43c3c; }
 .img-label.tone-vein { --tone: #3a63a8; }

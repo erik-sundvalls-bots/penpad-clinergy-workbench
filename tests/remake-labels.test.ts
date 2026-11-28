@@ -4,7 +4,7 @@ import { parse as parseYaml } from "yaml";
 import { Window } from "happy-dom";
 import { describe, expect, it } from "vitest";
 import { validatePack } from "../remake/src/pack/validate.ts";
-import { labelModeFor, labelOverlay, layoutLabels, leaderStart, type PackLabelView } from "../remake/src/images/labels.ts";
+import { fitLabelFont, LABEL_FONT, LABEL_MIN_FONT, labelModeFor, labelOverlay, layoutLabels, leaderStart, type PackLabelView } from "../remake/src/images/labels.ts";
 import type { ImagePack, PackLabel } from "../remake/src/pack/types.ts";
 
 const PACKS = join(import.meta.dirname, "../public/remake/packs");
@@ -112,6 +112,33 @@ describe("pack validation of labels", () => {
   });
 });
 
+describe("fitting long translated names", () => {
+  it("keeps the normal size when the name fits and shrinks, to a floor, when it does not", () => {
+    expect(fitLabelFont("Aorta", 100)).toBe(LABEL_FONT);
+    const mid = fitLabelFont("Aortabifurkationen", 90);
+    expect(mid).toBeLessThan(LABEL_FONT);
+    expect(mid).toBeGreaterThanOrEqual(LABEL_MIN_FONT);
+    expect(fitLabelFont("Vestibulocochlearisnerv", 40)).toBe(LABEL_MIN_FONT);
+  });
+
+  it("shrinks the text of a one-line badge, and breaks it over two lines when it still does not fit", () => {
+    const doc = new Window().document as unknown as Document;
+    const draw = (text: string, rect: PackLabel["rect"]) => {
+      const pack = small({ labels: { Arm: { items: [{ text, rect, target: [150, 60] }] } } });
+      return labelOverlay(pack, "Arm", { left: 0, top: 0, scale: 1 }, doc)!.querySelector(".img-label") as HTMLElement;
+    };
+    const fits = draw("Aorta", [4, 4, 80, 16]);
+    expect(fits.style.fontSize).toBe("");
+    expect(fits.classList.contains("split")).toBe(false);
+    const shrunk = draw("Aortabifurkationen", [4, 4, 100, 16]);
+    expect(parseFloat(shrunk.style.fontSize)).toBeLessThan(LABEL_FONT);
+    expect(shrunk.classList.contains("split")).toBe(false);
+    const split = draw("Vestibulocochlearisnerv", [4, 4, 55, 16]);
+    expect(split.classList.contains("split")).toBe(true);
+    expect(split.textContent).toBe("Vestibulocochlearisnerv");
+  });
+});
+
 /** Insets that use an image, with the concepts of their sublocations. */
 function insetConcepts(pack: ImagePack, imageId: string): Set<string> {
   const out = new Set<string>();
@@ -166,11 +193,35 @@ describe("built-in pack label data", () => {
     }
   });
 
-  it("Da Vinci: pictures still showing their badges draw leader lines only, and the rest are flagged", () => {
-    for (const entry of Object.values(DAVINCI.labels ?? {})) expect(entry.textBaked).toBe(true);
-    for (const id of ["Thoraxcv", "Crannerv"]) expect(DAVINCI.images[id].bakedLabels).toBe(true);
-    expect(labelModeFor(view(DAVINCI), "Arm_art2")).toBe("leaders");
-    expect(labelModeFor(view(DAVINCI), "Thoraxcv")).toBe("off");
+  it("Da Vinci: text-free pictures, so the remake draws full badges on all of them", () => {
+    const ids = Object.keys(DAVINCI.labels ?? {}).sort();
+    expect(ids).toEqual(["Abdcvs", "Arm_art2", "Armnrv2", "Armvein2", "Crannerv", "Heart", "Leg_art2", "Legnrv2", "Legvein2", "Neckcvs2", "Thoraxcv"]);
+    expect(DAVINCI.bakedLabels).not.toBe(true);
+    let items = 0;
+    for (const id of ids) {
+      expect(DAVINCI.labels![id].textBaked, id).not.toBe(true);
+      expect(DAVINCI.images[id].bakedLabels, id).not.toBe(true);
+      expect(labelModeFor(view(DAVINCI), id), id).toBe("full");
+      items += DAVINCI.labels![id].items.length;
+    }
+    expect(items).toBe(65);
+    expect(DAVINCI.version).toBe("1.1.0");
+  });
+
+  it("Da Vinci: every leader target sits on a narrow hotspot of its own concept, and every badge is a wide hotspot", () => {
+    for (const [imageId, entry] of Object.entries(DAVINCI.labels ?? {})) {
+      const subs = Object.values(DAVINCI.maps).flatMap((m) => m.regions).filter((r) => r.inset?.image === imageId)
+        .flatMap((r) => r.sublocations ?? []);
+      for (const item of entry.items) {
+        const own = subs.filter((s) => s.concept === item.concept);
+        const [l, t, w, h] = item.rect;
+        expect(own.some((s) => s.hotspot[0] === t && s.hotspot[1] === t + h && s.hotspot[2] === l && s.hotspot[3] === l + w),
+          `${imageId}: ${item.concept} badge rect is a hotspot`).toBe(true);
+        const [tx, ty] = item.target!;
+        const onVessel = own.some((s) => s.hotspot[3] - s.hotspot[2] < 60 && ty >= s.hotspot[0] && ty <= s.hotspot[1] && tx >= s.hotspot[2] && tx <= s.hotspot[3]);
+        expect(onVessel, `${imageId}: ${item.concept} target is on its structure`).toBe(true);
+      }
+    }
   });
 
   it("placeholders: carry their own caption text, so nothing is drawn on them", () => {
