@@ -5973,6 +5973,7 @@
         },
         {
           "feature": "QuantityCount",
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -5995,13 +5996,25 @@
           ]
         },
         {
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
+          "units": [
+            "millimetres",
+            "centimetres",
+            "metres"
+          ],
           "values": [
             "LumpSizeValue"
           ]
         },
         {
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
+          "units": [
+            "millimetres",
+            "centimetres",
+            "metres"
+          ],
           "values": [
             "LumpSizeValue"
           ]
@@ -6420,6 +6433,7 @@
       "firstLayer": [
         {
           "feature": "QuantityCount",
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -6497,6 +6511,7 @@
       "firstLayer": [
         {
           "feature": "QuantityCount",
+          "units": [],
           "values": [
             "CountValue"
           ]
@@ -7027,13 +7042,25 @@
           ]
         },
         {
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
+          "units": [
+            "millimetres",
+            "centimetres",
+            "metres"
+          ],
           "values": [
             "LumpSizeValue"
           ]
         },
         {
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
+          "units": [
+            "millimetres",
+            "centimetres",
+            "metres"
+          ],
           "values": [
             "LumpSizeValue"
           ]
@@ -7392,13 +7419,25 @@
           ]
         },
         {
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
+          "units": [
+            "millimetres",
+            "centimetres",
+            "metres"
+          ],
           "values": [
             "LumpSizeValue"
           ]
         },
         {
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
+          "units": [
+            "millimetres",
+            "centimetres",
+            "metres"
+          ],
           "values": [
             "LumpSizeValue"
           ]
@@ -7565,13 +7604,25 @@
       "location": null,
       "moreLayer": [
         {
+          "defaultUnit": "centimetres",
           "feature": "QuantityWidth",
+          "units": [
+            "millimetres",
+            "centimetres",
+            "metres"
+          ],
           "values": [
             "MoleSizeValue"
           ]
         },
         {
+          "defaultUnit": "centimetres",
           "feature": "QuantityLongitude",
+          "units": [
+            "millimetres",
+            "centimetres",
+            "metres"
+          ],
           "values": [
             "MoleSizeValue"
           ]

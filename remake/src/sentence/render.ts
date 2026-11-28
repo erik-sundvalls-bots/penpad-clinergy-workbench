@@ -175,7 +175,7 @@ function phraseOf(q: Qualifier, index: number, knowledge: SentenceKnowledge, mis
     }
     missing.push(`rules:${q.descriptor}.${q.value}`);
     const segs = q.number != null
-      ? [seg("num", String(q.number)), unitSeg(q.unit ?? q.value, q.number, knowledge, missing)]
+      ? [seg("num", String(q.number)), ...optionalUnit(q, knowledge, missing)]
       : [adjectiveSeg(q.value, knowledge, missing)];
     return built(segs, false, knowledge.valuePrecedences[q.value] ?? 0);
   }
@@ -191,7 +191,7 @@ function phraseOf(q: Qualifier, index: number, knowledge: SentenceKnowledge, mis
     : segForDescriptor(descKind, q.descriptor, knowledge, missing);
   let segs: Seg[];
   if (q.number != null) {
-    segs = numericSegs(rule.order, descSeg, q.number, unitSeg(q.unit ?? q.value, q.number, knowledge, missing));
+    segs = numericSegs(rule.order, descSeg, q.number, q.unit ? unitSeg(q.unit, q.number, knowledge, missing) : null);
   } else if (consequence) {
     segs = [seg("word", consequence)];
   } else if (PARENTHETICAL_DESCRIPTORS.has(q.descriptor)) {
@@ -276,10 +276,15 @@ function foldBloodPressure(qualifiers: Qualifier[], knowledge: SentenceKnowledge
   ];
 }
 
-function numericSegs(order: string, descriptor: Seg | null, n: number, unit: Seg): Seg[] {
+function numericSegs(order: string, descriptor: Seg | null, n: number, unit: Seg | null): Seg[] {
   const num = seg("num", String(n));
   const desc = descriptor ? [descriptor] : [];
-  return valueFirst(order) ? [num, unit, ...desc] : [...desc, num, unit];
+  const units = unit ? [unit] : [];
+  return valueFirst(order) ? [num, ...units, ...desc] : [...desc, num, ...units];
+}
+
+function optionalUnit(q: Qualifier, knowledge: SentenceKnowledge, missing: string[]): Seg[] {
+  return q.unit ? [unitSeg(q.unit, q.number ?? 1, knowledge, missing)] : [];
 }
 
 function uniqueLocative(finding: Finding, knowledge: SentenceKnowledge) {

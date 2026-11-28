@@ -154,7 +154,16 @@
   ">> more": ">> mer",
   "absence": "frånvaro",
   "excluded": "utesluten",
-  "possible": "möjlig"
+  "possible": "möjlig",
+  "Download current pack": "Ladda ner aktuellt paket",
+  "How to create or update a language pack": "Så skapar eller uppdaterar du ett språkpaket",
+  "English text is the key in every pack. Translate the values, not the keys. Anything you leave out stays in English.": "Den engelska texten är nyckel i varje paket. Översätt värdena, inte nycklarna. Det du utelämnar förblir på engelska.",
+  "Download the English template. It lists every interface string, clinical term and sentence word the remake currently uses, each with its English text as the value.": "Ladda ner den engelska mallen. Den räknar upp varje gränssnittstext, klinisk term och meningsord som återskapandet använder just nu, med den engelska texten som värde.",
+  "Translate the values. Keep {placeholders} such as {name} unchanged. Under “terms”, a value may be a string, or an object with s (indefinite singular), d (definite singular, used for a site without a side), pl (plural) and g (gender: c common, n neuter, p plural). Under “sentence”, fill in words, units, adjectives and templates so generated sentences follow the grammar of your language (word order, agreement, and phrases such as “ago” and “for”).": "Översätt värdena. Låt {placeholders} som {name} stå oförändrade. Under ”terms” kan ett värde vara en sträng, eller ett objekt med s (obestämd singular), d (bestämd singular, används för en plats utan sida), pl (plural) och g (genus: c utrum, n neutrum, p plural). Under ”sentence” fyller du i words, units, adjectives och templates så att de genererade meningarna följer språkets grammatik (ordföljd, kongruens och uttryck som ”sedan” och ”i”).",
+  "Check coverage with “npm run i18n:coverage -- your-pack.json --missing”. It reports which keys are still missing. A missing key is not an error at runtime: that string stays in English.": "Kontrollera täckningen med ”npm run i18n:coverage -- your-pack.json --missing”. Kommandot visar vilka nycklar som fortfarande saknas. En saknad nyckel är inte ett fel när paketet används: den texten förblir på engelska.",
+  "Upload the finished .json in this window (drop or choose a file) and press Use this language.": "Ladda upp den färdiga .json-filen i det här fönstret (släpp eller välj en fil) och tryck på Använd det här språket.",
+  "To update a pack after the remake gains new keys, download the pack you are using (or a fresh English template), merge in any new keys, translate them, and upload the file again. Uploading a pack with the same id replaces the previous copy in this browser.": "När återskapandet har fått nya nycklar uppdaterar du ett paket genom att ladda ner paketet du använder (eller en ny engelsk mall), föra in de nya nycklarna, översätta dem och ladda upp filen igen. Om du laddar upp ett paket med samma id ersätts den tidigare kopian i den här webbläsaren.",
+  "The format is documented in the language pack guide.": "Formatet beskrivs i vägledningen för språkpaket."
  },
  "terms": {
   "1st and 2nd heart sounds": {

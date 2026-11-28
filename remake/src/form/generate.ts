@@ -232,8 +232,9 @@ function enrichQuantityRows(form: RemakeForm, concepts: Record<string, unknown>)
       }
       if (!isQty) continue;
       const spec = quantitySpec(feature, row.values ?? []);
-      if (!row.units) row.units = spec.units.map((u) => u.id);
-      if (!row.defaultUnit) row.defaultUnit = spec.defaultUnit;
+      row.units = spec.units.map((u) => u.id);
+      if (spec.defaultUnit) row.defaultUnit = spec.defaultUnit;
+      else delete row.defaultUnit;
     }
   }
   void concepts;

@@ -83,7 +83,7 @@ import {
   type PopupParent,
 } from "./form/popups.ts";
 import { renderSentence } from "./sentence/render.ts";
-import { languageCode, t, tr } from "./i18n/runtime.ts";
+import { activeLanguagePack, languageCode, t, tr } from "./i18n/runtime.ts";
 import {
   ENGLISH_KEY,
   activateLanguage,
@@ -755,18 +755,24 @@ async function ingestLanguageFile(file: File): Promise<void> {
   render();
 }
 
+const LANGUAGE_PACK_GUIDE_HREF = "https://github.com/erik-sundvalls-bots/penpad-clinergy-workbench/blob/main/docs/language-pack.md";
+
+function downloadLanguageJson(filename: string, pack: unknown): void {
+  const blob = new Blob([JSON.stringify(pack, null, 2) + "\n"], { type: "application/json" });
+  const href = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = href;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(href), 1000);
+}
+
 async function downloadTemplate(): Promise<void> {
   state.langBusy = true;
   render();
   try {
     const { buildTemplatePack } = await import("./i18n/template.ts");
-    const blob = new Blob([JSON.stringify(buildTemplatePack(), null, 2) + "\n"], { type: "application/json" });
-    const href = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = href;
-    a.download = "penpad-language-template.json";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(href), 1000);
+    downloadLanguageJson("penpad-language-template.json", buildTemplatePack());
   } catch (err) {
     state.langError = formatLanguageError(err);
   }
@@ -774,9 +780,45 @@ async function downloadTemplate(): Promise<void> {
   render();
 }
 
+async function downloadCurrentPack(): Promise<void> {
+  const current = activeLanguagePack();
+  if (!current) {
+    await downloadTemplate();
+    return;
+  }
+  downloadLanguageJson(`penpad-language-${current.id}.json`, current);
+}
+
+function languagePackHelp(): HTMLElement {
+  const box = el("div", { class: "lang-help" });
+  box.append(el("h3", {}, t("How to create or update a language pack")));
+  box.append(el("p", {}, t("English text is the key in every pack. Translate the values, not the keys. Anything you leave out stays in English.")));
+  const steps = el("ol", {});
+  for (const text of [
+    t("Download the English template. It lists every interface string, clinical term and sentence word the remake currently uses, each with its English text as the value."),
+    t("Translate the values. Keep {placeholders} such as {name} unchanged. Under “terms”, a value may be a string, or an object with s (indefinite singular), d (definite singular, used for a site without a side), pl (plural) and g (gender: c common, n neuter, p plural). Under “sentence”, fill in words, units, adjectives and templates so generated sentences follow the grammar of your language (word order, agreement, and phrases such as “ago” and “for”)."),
+    t("Check coverage with “npm run i18n:coverage -- your-pack.json --missing”. It reports which keys are still missing. A missing key is not an error at runtime: that string stays in English."),
+    t("Upload the finished .json in this window (drop or choose a file) and press Use this language."),
+    t("To update a pack after the remake gains new keys, download the pack you are using (or a fresh English template), merge in any new keys, translate them, and upload the file again. Uploading a pack with the same id replaces the previous copy in this browser."),
+  ]) {
+    steps.append(el("li", {}, text));
+  }
+  box.append(steps);
+  const guide = document.createElement("a");
+  guide.href = LANGUAGE_PACK_GUIDE_HREF;
+  guide.target = "_blank";
+  guide.rel = "noopener noreferrer";
+  guide.textContent = t("The format is documented in the language pack guide.");
+  const more = el("p", {});
+  more.append(guide);
+  box.append(more);
+  return box;
+}
+
 function langWindowView(): HTMLElement {
   const panel = el("div", { class: "panel pack-window lang-window" });
   panel.append(el("p", { class: "note" }, t("Choose the language of the screens and of the generated sentences. Anything a language pack does not translate stays in English.")));
+  panel.append(languagePackHelp());
 
   const zone = el("div", { class: "pack-drop" });
   zone.append(
@@ -802,9 +844,10 @@ function langWindowView(): HTMLElement {
   });
   const choose = btn(t("Choose .json…"), () => file.click(), "primary");
   const template = btn(t("Download English template"), () => { void downloadTemplate(); });
-  if (state.langBusy) { choose.disabled = true; template.disabled = true; }
+  const current = btn(t("Download current pack"), () => { void downloadCurrentPack(); });
+  if (state.langBusy) { choose.disabled = true; template.disabled = true; current.disabled = true; }
   const row = el("div", { class: "row" });
-  row.append(choose, template, file);
+  row.append(choose, template, current, file);
   zone.append(row);
   panel.append(zone);
 
@@ -1824,10 +1867,8 @@ function featureRow(form: RemakeForm, fs: FormState, row: FormRow, commit: (next
   }
   if (feature === "QuantityDuration" || values.includes("TemporalValue") || isQuantityRow(row)) {
     const spec = quantitySpec(row.feature, values);
-    const units = (row.units?.length ? spec.units.filter((u) => row.units!.includes(u.id)).concat(
-      row.units.filter((id) => !spec.units.some((u) => u.id === id)).map((id) => ({ id, display: id })),
-    ) : spec.units);
-    const defaultUnit = row.defaultUnit ?? spec.defaultUnit;
+    const units = spec.units;
+    const defaultUnit = spec.defaultUnit || row.defaultUnit || "";
     const tokens = quantityTokens(row);
     const many = isManyValuedQuantity(row) && tokens.length > 1;
     const box = el("div", { class: many ? "duration many-qty" : "duration" });
@@ -1862,9 +1903,10 @@ function featureRow(form: RemakeForm, fs: FormState, row: FormRow, commit: (next
           const n = num.value === "" ? undefined : Number(num.value);
           commit(setQuantityPart(fs, feature, token, Number.isFinite(n as number) ? n : undefined, unit, tokens));
         };
-        const unit = unitSelect(part?.unit ?? sel?.unit, apply);
-        num.addEventListener("change", () => { apply(unit.value); });
-        line.append(num, unit);
+        const unit = units.length ? unitSelect(part?.unit ?? sel?.unit, apply) : null;
+        num.addEventListener("change", () => { apply(unit?.value ?? ""); });
+        line.append(num);
+        if (unit) line.append(unit);
         box.append(line);
       }
       wrap.append(box);
@@ -1882,9 +1924,10 @@ function featureRow(form: RemakeForm, fs: FormState, row: FormRow, commit: (next
       const n = num.value === "" ? undefined : Number(num.value);
       commit(setQuantity(fs, feature, token, Number.isFinite(n as number) ? n : undefined, unit));
     };
-    const unit = unitSelect(sel?.unit, apply);
-    num.addEventListener("change", () => { apply(unit.value); });
-    box.append(num, unit);
+    const unit = units.length ? unitSelect(sel?.unit, apply) : null;
+    num.addEventListener("change", () => { apply(unit?.value ?? ""); });
+    box.append(num);
+    if (unit) box.append(unit);
     wrap.append(box);
     return wrap;
   }
