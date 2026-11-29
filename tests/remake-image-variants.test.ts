@@ -6,6 +6,7 @@ import { PACK_SCHEMA, type ImagePack } from "../remake/src/pack/types.ts";
 import { validatePack } from "../remake/src/pack/validate.ts";
 import { imageIdForSex } from "../remake/src/images/variants.ts";
 import { bodyMapFromPack } from "../remake/src/pack/geometry.ts";
+import { mapImageId } from "../remake/src/pack/default-body.ts";
 
 const DAVINCI = join(import.meta.dirname, "../public/remake/packs/cc0-davinci-2x");
 
@@ -97,9 +98,10 @@ describe("variants validation", () => {
 describe("Da Vinci pack sex variants and muscle maps", () => {
   const davinci = loadPack(DAVINCI);
 
-  it("links every existing male/female picture pair and leaves shared male overviews on fallback", () => {
+  it("links every male/female picture pair, including the new overviews and nude plates", () => {
     const pairs: Array<[string, string]> = [
       ["M_main", "F_main"],
+      ["M_main_nude", "F_main_nude"],
       ["M_select", "F_select"],
       ["Mnrvmain", "Fnrvmain"],
       ["M_gen_u", "F_gen_u"],
@@ -110,6 +112,11 @@ describe("Da Vinci pack sex variants and muscle maps", () => {
       ["M_ches", "F_chest"],
       ["M_head", "F_head"],
       ["M_pelv", "F_pelv"],
+      ["Mus_m_head", "Mus_f_head"],
+      ["Endomain", "Endomain_F"],
+      ["Endmain", "Endmain_F"],
+      ["Cvsmain", "Cvsmain_F"],
+      ["Digmain", "Digmain_F"],
     ];
     for (const [male, female] of pairs) {
       expect(imageIdForSex(davinci, male, "female"), male).toBe(female);
@@ -117,24 +124,45 @@ describe("Da Vinci pack sex variants and muscle maps", () => {
       expect(imageIdForSex(davinci, female, "male"), female).toBe(male);
       expect(imageIdForSex(davinci, female, "female"), female).toBe(female);
     }
-    for (const id of ["Endomain", "Cvsmain", "Digmain", "Endmain"]) {
-      expect(imageIdForSex(davinci, id, "female"), id).toBe(id);
-      expect(imageIdForSex(davinci, id, "male"), id).toBe(id);
-    }
-    expect(davinci.version).toBe("1.1.1");
+    // No female écorché arm yet: fall back to the male plate if asked.
+    expect(imageIdForSex(davinci, "Mus_m_arm", "female")).toBe("Mus_m_arm");
+    expect(davinci.version).toBe("1.2.0");
+    expect(davinci.defaultBody).toBe("draped");
+    expect(Object.keys(davinci.images)).toHaveLength(104);
   });
 
-  it("shows the écorché select figures on the muscular maps, not the skin surface", () => {
+  it("uses draped plates for SYM and the DIS all-view, écorché for muscle, nude for skeletal/derm", () => {
     const data = bodyMapFromPack(davinci);
-    expect(davinci.maps.MaleMuscularAnatomy.image).toBe("M_select");
-    expect(davinci.maps.FemaleMuscularAnatomy.image).toBe("F_select");
+    expect(data.mainGraphics.MaleSurfaceAnatomy.imageId).toBe("M_main");
+    expect(data.mainGraphics.FemaleSurfaceAnatomy.imageId).toBe("F_main");
+    expect(data.mainGraphics.MaleSelectSystem.imageId).toBe("M_main");
+    expect(data.mainGraphics.FemaleSelectSystem.imageId).toBe("F_main");
     expect(data.mainGraphics.MaleMuscularAnatomy.imageId).toBe("M_select");
     expect(data.mainGraphics.FemaleMuscularAnatomy.imageId).toBe("F_select");
-    // Surface and skeletal maps still use the skin picture; the select-system
-    // overview keeps M_select / F_select as well (they now share the file).
-    expect(data.mainGraphics.MaleSurfaceAnatomy.imageId).toBe("M_main");
-    expect(data.mainGraphics.MaleSkeletalAnatomy.imageId).toBe("M_main");
-    expect(data.mainGraphics.MaleSelectSystem.imageId).toBe("M_select");
+    expect(data.mainGraphics.MaleSkeletalAnatomy.imageId).toBe("M_main_nude");
+    expect(data.mainGraphics.FemaleDermSurfaceAnatomy.imageId).toBe("F_main_nude");
+    expect(davinci.maps.MaleMuscularAnatomy.regions.find((r) => r.concept === "HeadMuscleGroup")?.inset?.image).toBe("Mus_m_head");
+    expect(davinci.maps.FemaleMuscularAnatomy.regions.find((r) => r.concept === "HeadMuscleGroup")?.inset?.image).toBe("Mus_f_head");
+    expect(davinci.maps.MaleMuscularAnatomy.regions.find((r) => r.concept === "UpperExtremityMuscleGroup")?.inset?.image).toBe("Mus_m_arm");
+    // female arm inset waits for Mus_f_arm in a later pack
+    expect(davinci.maps.FemaleMuscularAnatomy.regions.find((r) => r.concept === "UpperExtremityMuscleGroup")?.inset?.image).toBe("F_arm");
+  });
+
+  it("switches SYM and the DIS all-view to the nude plates by changing defaultBody, and leaves other maps alone", () => {
+    const nude = { ...davinci, defaultBody: "nude" as const };
+    expect(mapImageId(nude, "MaleSurfaceAnatomy")).toBe("M_main_nude");
+    expect(mapImageId(nude, "FemaleSurfaceAnatomy")).toBe("F_main_nude");
+    expect(mapImageId(nude, "MaleSelectSystem")).toBe("M_main_nude");
+    expect(mapImageId(nude, "FemaleSelectSystem")).toBe("F_main_nude");
+    expect(mapImageId(nude, "MaleMuscularAnatomy")).toBe("M_select");
+    expect(mapImageId(nude, "EndocrineAnatomy")).toBe("Endomain");
+    expect(mapImageId(nude, "MaleSkeletalAnatomy")).toBe("M_main_nude");
+    const data = bodyMapFromPack(nude);
+    expect(data.mainGraphics.MaleSurfaceAnatomy.imageId).toBe("M_main_nude");
+    expect(data.mainGraphics.MaleSelectSystem.imageId).toBe("M_main_nude");
+    expect(data.mainGraphics.MaleMuscularAnatomy.imageId).toBe("M_select");
+    // draped (the pack default) keeps M_main
+    expect(mapImageId(davinci, "MaleSurfaceAnatomy")).toBe("M_main");
   });
 
   it("pack.yaml and pack.json say the same thing", () => {

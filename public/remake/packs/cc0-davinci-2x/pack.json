@@ -2,16 +2,16 @@
   "schema": "penpad-image-pack/v1",
   "id": "cc0-davinci-2x",
   "name": "CC0 Da Vinci Anatomical Folio (2x WebP)",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "pixelRatio": 2,
   "license": {
     "name": "CC0 1.0 Universal",
     "spdx": "CC0-1.0",
     "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "notice": "Original CC0 1.0 Leonardo-style folio artwork made with Google Antigravity (newly created, not copied or traced from the 1998 original)."
+    "notice": "Original CC0 1.0 Leonardo da Vinci folio artwork made with Google Antigravity (newly created, not copied or traced from the 1998 original)."
   },
-  "description": "Original hand-drawn Leonardo da Vinci sepia & sanguine anatomical body-map pack in 2x HiDPI WebP on warm parchment (#FBF8F1), logical 240x330 canvas, with text-free vessel/nerve plates and dynamic label anchors.",
-  "attribution": "CC0 Leonardo-style art made with Google Antigravity. Newly created, not copied or traced from the 1998 original.",
+  "description": "Original hand-drawn Leonardo da Vinci sepia & sanguine anatomical body-map pack in 2x HiDPI WebP on warm parchment (#FBF8F1), logical 240x330 canvas, with draped Renaissance surface defaults, female overview variants, text-free vessel/nerve plates, dynamic label anchors, and skinless écorché muscle plates.",
+  "attribution": "Original CC0 1.0 artwork made with Google Antigravity for the PEN&PAD-style body map.",
   "coordinates": {
     "hotspot": "top,bottom,left,right",
     "insetRect": "left,top,width,height"
@@ -198,21 +198,60 @@
       "width": 240,
       "height": 330,
       "pixelRatio": 2,
-      "role": "bodymap"
+      "role": "bodymap",
+      "variants": {
+        "female": "Cvsmain_F"
+      }
+    },
+    "Cvsmain_F": {
+      "path": "images/bodymap/Cvsmain_F.webp",
+      "width": 240,
+      "height": 330,
+      "pixelRatio": 2,
+      "role": "bodymap",
+      "variants": {
+        "male": "Cvsmain"
+      }
     },
     "Digmain": {
       "path": "images/bodymap/Digmain.webp",
       "width": 240,
       "height": 330,
       "pixelRatio": 2,
-      "role": "bodymap"
+      "role": "bodymap",
+      "variants": {
+        "female": "Digmain_F"
+      }
+    },
+    "Digmain_F": {
+      "path": "images/bodymap/Digmain_F.webp",
+      "width": 240,
+      "height": 330,
+      "pixelRatio": 2,
+      "role": "bodymap",
+      "variants": {
+        "male": "Digmain"
+      }
     },
     "Endmain": {
       "path": "images/bodymap/Endmain.webp",
       "width": 240,
       "height": 330,
       "pixelRatio": 2,
-      "role": "bodymap"
+      "role": "bodymap",
+      "variants": {
+        "female": "Endmain_F"
+      }
+    },
+    "Endmain_F": {
+      "path": "images/bodymap/Endmain_F.webp",
+      "width": 240,
+      "height": 330,
+      "pixelRatio": 2,
+      "role": "bodymap",
+      "variants": {
+        "male": "Endmain"
+      }
     },
     "Endo1": {
       "path": "images/buttons/Endo1.webp",
@@ -233,7 +272,20 @@
       "width": 240,
       "height": 330,
       "pixelRatio": 2,
-      "role": "bodymap"
+      "role": "bodymap",
+      "variants": {
+        "female": "Endomain_F"
+      }
+    },
+    "Endomain_F": {
+      "path": "images/bodymap/Endomain_F.webp",
+      "width": 240,
+      "height": 330,
+      "pixelRatio": 2,
+      "role": "bodymap",
+      "variants": {
+        "male": "Endomain"
+      }
     },
     "Ent1": {
       "path": "images/buttons/Ent1.webp",
@@ -345,6 +397,16 @@
       "role": "bodymap",
       "variants": {
         "male": "M_main"
+      }
+    },
+    "F_main_nude": {
+      "path": "images/bodymap/F_main_nude.webp",
+      "width": 240,
+      "height": 330,
+      "pixelRatio": 2,
+      "role": "bodymap",
+      "variants": {
+        "male": "M_main_nude"
       }
     },
     "F_pelv": {
@@ -555,6 +617,16 @@
         "female": "F_main"
       }
     },
+    "M_main_nude": {
+      "path": "images/bodymap/M_main_nude.webp",
+      "width": 240,
+      "height": 330,
+      "pixelRatio": 2,
+      "role": "bodymap",
+      "variants": {
+        "female": "F_main_nude"
+      }
+    },
     "M_pelv": {
       "path": "images/bodymap/M_pelv.webp",
       "width": 196,
@@ -609,6 +681,16 @@
       "pixelRatio": 2,
       "role": "button"
     },
+    "Mus_f_head": {
+      "path": "images/bodymap/Mus_f_head.webp",
+      "width": 196,
+      "height": 212,
+      "pixelRatio": 2,
+      "role": "bodymap",
+      "variants": {
+        "male": "Mus_m_head"
+      }
+    },
     "Mus_foot": {
       "path": "images/bodymap/Mus_foot.webp",
       "width": 122,
@@ -629,6 +711,23 @@
       "height": 302,
       "pixelRatio": 2,
       "role": "inset"
+    },
+    "Mus_m_arm": {
+      "path": "images/bodymap/Mus_m_arm.webp",
+      "width": 116,
+      "height": 240,
+      "pixelRatio": 2,
+      "role": "bodymap"
+    },
+    "Mus_m_head": {
+      "path": "images/bodymap/Mus_m_head.webp",
+      "width": 180,
+      "height": 212,
+      "pixelRatio": 2,
+      "role": "bodymap",
+      "variants": {
+        "female": "Mus_f_head"
+      }
     },
     "Neckcvs": {
       "path": "images/bodymap/Neckcvs.webp",
@@ -6160,7 +6259,7 @@
             101
           ],
           "inset": {
-            "image": "M_head",
+            "image": "Mus_m_head",
             "rect": [
               30,
               24,
@@ -6241,7 +6340,7 @@
             58
           ],
           "inset": {
-            "image": "M_arm",
+            "image": "Mus_m_arm",
             "rect": [
               4,
               30,
@@ -7007,7 +7106,7 @@
             103
           ],
           "inset": {
-            "image": "F_head",
+            "image": "Mus_f_head",
             "rect": [
               22,
               24,
@@ -7839,7 +7938,7 @@
       ]
     },
     "MaleSkeletalAnatomy": {
-      "image": "M_main",
+      "image": "M_main_nude",
       "concept": "BodyAsAWhole",
       "hotspot": [
         30,
@@ -8717,7 +8816,7 @@
       ]
     },
     "FemaleSkeletalAnatomy": {
-      "image": "F_main",
+      "image": "F_main_nude",
       "concept": "BodyAsAWhole",
       "hotspot": [
         30,
@@ -13558,10 +13657,10 @@
           "concept": "AdrenalGland",
           "label": null,
           "hotspot": [
-            236,
-            252,
-            101,
-            117
+            158,
+            178,
+            94,
+            116
           ],
           "sublocations": []
         },
@@ -13569,10 +13668,10 @@
           "concept": "AdrenalGland",
           "label": null,
           "hotspot": [
-            235,
-            248,
-            129,
-            144
+            156,
+            178,
+            130,
+            152
           ],
           "sublocations": []
         },
@@ -13580,10 +13679,10 @@
           "concept": "Kidney",
           "label": null,
           "hotspot": [
-            245,
-            278,
-            93,
-            113
+            170,
+            204,
+            86,
+            110
           ],
           "sublocations": []
         },
@@ -13591,10 +13690,10 @@
           "concept": "Kidney",
           "label": null,
           "hotspot": [
-            252,
-            275,
-            135,
-            153
+            168,
+            202,
+            134,
+            158
           ],
           "sublocations": []
         },
@@ -13602,10 +13701,10 @@
           "concept": "Pancreas",
           "label": null,
           "hotspot": [
-            248,
-            269,
-            114,
-            157
+            172,
+            198,
+            108,
+            148
           ],
           "sublocations": []
         },
@@ -13613,10 +13712,10 @@
           "concept": "PituitaryGland",
           "label": null,
           "hotspot": [
-            86,
-            104,
-            109,
-            125
+            22,
+            46,
+            106,
+            136
           ],
           "sublocations": []
         },
@@ -13624,17 +13723,17 @@
           "concept": "ThyroidGland",
           "label": null,
           "hotspot": [
-            136,
-            163,
-            110,
-            137
+            68,
+            96,
+            108,
+            136
           ],
           "sublocations": []
         }
       ]
     },
     "MaleDermSurfaceAnatomy": {
-      "image": "M_main",
+      "image": "M_main_nude",
       "concept": "BodyAsAWhole",
       "hotspot": [
         30,
@@ -14764,7 +14863,7 @@
       ]
     },
     "FemaleDermSurfaceAnatomy": {
-      "image": "F_main",
+      "image": "F_main_nude",
       "concept": "BodyAsAWhole",
       "hotspot": [
         30,
@@ -15894,7 +15993,7 @@
       ]
     },
     "MaleLevel1": {
-      "image": "M_main",
+      "image": "M_main_nude",
       "concept": "BodyAsAWhole",
       "hotspot": [
         30,
@@ -15923,7 +16022,7 @@
       ]
     },
     "FemaleLevel1": {
-      "image": "F_main",
+      "image": "F_main_nude",
       "concept": "BodyAsAWhole",
       "hotspot": [
         30,
@@ -15952,7 +16051,7 @@
       ]
     },
     "MaleSelectSystem": {
-      "image": "M_select",
+      "image": "M_main",
       "concept": "BodyAsAWhole",
       "hotspot": [
         30,
@@ -15981,7 +16080,7 @@
       ]
     },
     "FemaleSelectSystem": {
-      "image": "F_select",
+      "image": "F_main",
       "concept": "BodyAsAWhole",
       "hotspot": [
         30,
@@ -18235,5 +18334,6 @@
         }
       ]
     }
-  ]
+  ],
+  "defaultBody": "draped"
 }

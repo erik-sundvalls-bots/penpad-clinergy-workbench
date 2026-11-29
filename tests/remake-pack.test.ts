@@ -203,8 +203,9 @@ describe("built-in CC0 Leonardo-style folio pack (default)", () => {
     expect(pack.id).toBe("cc0-davinci-2x");
     expect(pack.license.spdx).toBe("CC0-1.0");
     expect(pack.pixelRatio).toBe(2);
-    expect(Object.keys(pack.images)).toHaveLength(95);
-    expect(pack.attribution).toMatch(/Leonardo-style art made with Google Antigravity/i);
+    expect(Object.keys(pack.images)).toHaveLength(104);
+    expect(pack.attribution).toMatch(/Google Antigravity/i);
+    expect(pack.license.notice).toMatch(/Google Antigravity/i);
     const text = [
       readFileSync(join(DAVINCI, "pack.yaml"), "utf8"),
       readFileSync(join(DAVINCI, "pack.json"), "utf8"),
@@ -381,19 +382,19 @@ describe("pack preview thumbnail (M_main)", () => {
 });
 
 describe("Onelist disease-selector maps (default, muscular, skeletal)", () => {
-  it("starts DIS on FunctionalSystem → MaleSelectSystem, not the muscular filter, and skeletal still reuses the surface picture", async () => {
+  it("starts DIS on FunctionalSystem → MaleSelectSystem, not the muscular filter, and the default body is the draped plate", async () => {
     const { mapNameForSelector, DEFAULT_SYSTEM } = await import("../remake/src/selector/anatomy-map.ts");
     expect(DEFAULT_SYSTEM).toBe("FunctionalSystem");
     const pack = assertValidPack(parseYaml(readFileSync(join(DAVINCI, "pack.yaml"), "utf8")));
     const data = bodyMapFromPack(pack);
     expect(mapNameForSelector(data, "disease", "M", DEFAULT_SYSTEM)).toBe("MaleSelectSystem");
     expect(mapNameForSelector(data, "disease", "F", DEFAULT_SYSTEM)).toBe("FemaleSelectSystem");
-    expect(data.mainGraphics.MaleSelectSystem.imageId).toBe("M_select");
-    expect(data.mainGraphics.FemaleSelectSystem.imageId).toBe("F_select");
+    expect(data.mainGraphics.MaleSelectSystem.imageId).toBe("M_main");
+    expect(data.mainGraphics.FemaleSelectSystem.imageId).toBe("F_main");
     expect(mapNameForSelector(data, "disease", "M", "MuscularSystem")).toBe("MaleMuscularAnatomy");
     expect(mapNameForSelector(data, "disease", "M", "SkeletalSystem")).toBe("MaleSkeletalAnatomy");
     expect(data.mainGraphics.MaleMuscularAnatomy.imageId).toBe("M_select");
-    expect(data.mainGraphics.MaleSkeletalAnatomy.imageId).toBe("M_main");
+    expect(data.mainGraphics.MaleSkeletalAnatomy.imageId).toBe("M_main_nude");
     expect(data.mainGraphics.MaleSurfaceAnatomy.imageId).toBe("M_main");
     expect(mapNameForSelector(data, "disease", "M", "GeneralSystem")).toBe("MaleSurfaceAnatomy");
     // Symptom filters stay on the surface map.
