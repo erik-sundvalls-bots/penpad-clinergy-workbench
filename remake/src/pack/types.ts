@@ -21,6 +21,9 @@ export interface PackLicense {
 export const PIXEL_RATIOS = [1, 2, 4] as const;
 export type PixelRatio = (typeof PIXEL_RATIOS)[number];
 
+export const DEFAULT_BODIES = ["draped", "nude"] as const;
+export type DefaultBody = (typeof DEFAULT_BODIES)[number];
+
 export interface PackImage {
   path: string;
   /** Logical 1× size in the hotspot / inset coordinate space, not the file’s native pixels. */
@@ -133,6 +136,14 @@ export interface ImagePack {
    * The remake then draws no labels on them, whatever `labels` says. Default false.
    */
   bakedLabels?: boolean;
+  /**
+   * Which body plates the SYM surface maps and the disease-selector "all"
+   * view use. `"draped"` → `M_main` / `F_main`; `"nude"` → `M_main_nude` /
+   * `F_main_nude`. Omit to use each map's own `image` (other packs, and
+   * older Da Vinci packs, have no nude copies). This is the one-line switch
+   * back to nude defaults: change `draped` to `nude`.
+   */
+  defaultBody?: DefaultBody;
   /** Labels the remake draws, keyed by image id. Text comes from the active language. */
   labels?: Record<string, PackImageLabels>;
   defaultMaps: { male: string; female: string };

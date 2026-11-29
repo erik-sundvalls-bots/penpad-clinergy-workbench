@@ -1,5 +1,6 @@
 import type { BodyMapData, MapRegion } from "../knowledge-data.ts";
 import type { ImagePack } from "./types.ts";
+import { mapImageId } from "./default-body.ts";
 
 /** Adapt a pack into the remake's existing BodyMapData so hit-testing stays unchanged. */
 export function bodyMapFromPack(pack: ImagePack): BodyMapData {
@@ -22,14 +23,15 @@ export function bodyMapFromPack(pack: ImagePack): BodyMapData {
   }
   const mainGraphics: BodyMapData["mainGraphics"] = {};
   for (const [name, m] of Object.entries(pack.maps)) {
-    const img = pack.images[m.image];
+    const imageId = mapImageId(pack, name);
+    const img = pack.images[imageId];
     const w = img?.width ?? pack.canvas.width;
     const h = img?.height ?? pack.canvas.height;
     mainGraphics[name] = {
       concept: m.concept ?? "",
       hotspot: m.hotspot ?? [0, h, 0, w],
-      picture: img?.path ?? m.image,
-      imageId: m.image,
+      picture: img?.path ?? imageId,
+      imageId,
       rect: m.rect ?? [0, 0, w, h],
     };
   }

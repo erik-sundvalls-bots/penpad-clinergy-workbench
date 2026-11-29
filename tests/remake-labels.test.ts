@@ -205,7 +205,7 @@ describe("built-in pack label data", () => {
       items += DAVINCI.labels![id].items.length;
     }
     expect(items).toBe(65);
-    expect(DAVINCI.version).toBe("1.1.1");
+    expect(DAVINCI.version).toBe("1.2.0");
   });
 
   it("Da Vinci: every leader target sits on a narrow hotspot of its own concept, and every badge is a wide hotspot", () => {

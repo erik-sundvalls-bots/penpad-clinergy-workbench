@@ -67,6 +67,11 @@ pixelRatio: 1
 defaultMaps:
   male: MaleSurfaceAnatomy
   female: FemaleSurfaceAnatomy
+# Optional. "draped" uses M_main / F_main for the SYM surface and the disease-
+# selector "all" view; "nude" uses M_main_nude / F_main_nude instead. Omit to
+# use each map's own image (packs without nude copies). This is the one-line
+# switch back to nude defaults: change draped to nude.
+# defaultBody: draped
 
 images:
   M_main:
@@ -224,12 +229,32 @@ images:
   the same hotspot and label-anchor layout, unless the pack also ships a
   sex-specific map.
 
+## Default body plates
+
+Start and overview views use clothed figures by default, so patients and staff
+who prefer modesty aren't shown unnecessary nudity; anatomical nude or skinless
+plates appear only when a body-system filter needs them.
+
+The optional pack field `defaultBody` is the one-line switch for that choice:
+
+- `draped` — the SYM surface maps (`MaleSurfaceAnatomy` / `FemaleSurfaceAnatomy`)
+  and the disease-selector "all" view (`MaleSelectSystem` / `FemaleSelectSystem`)
+  use `M_main` / `F_main` (in the Da Vinci pack, the clothed Renaissance plates).
+- `nude` — the same four maps use `M_main_nude` / `F_main_nude` instead.
+- Omit the field to use each map's own `image` (other packs, and older Da Vinci
+  packs, have no nude copies).
+
+Muscular, skeletal, derm, endocrine and the other system maps are not affected;
+they keep the picture named in `pack.yaml`. The Da Vinci pack ships
+`defaultBody: draped`. To restore nude figures as the start and overview
+default, change that one line to `nude`.
+
 ### Status of the built-in packs
 
 | Pack | Labels |
 | --- | --- |
 | `cc0-clinical-vector` | Arm and leg arteries, veins and nerves and the neck (`Arm_art2`, `Armvein2`, `Armnrv2`, `Leg_art2`, `Legvein2`, `Legnrv2`, `Neckcvs2`) are text-free, with badges and leader lines drawn by the remake. The other pictures that still carry text are flagged `bakedLabels: true`. |
-| `cc0-davinci-2x` | Version 1.1.0: all eleven pictures in use (`Abdcvs`, `Arm_art2`, `Armnrv2`, `Armvein2`, `Crannerv`, `Heart`, `Leg_art2`, `Legnrv2`, `Legvein2`, `Neckcvs2`, `Thoraxcv`) are text-free, with 65 badges and leader lines drawn by the remake. No `textBaked` or `bakedLabels` flags are left. The unused pictures (`Cvsaa`, `Cvsav`, `Cvsla`, `Cvslv`, `Neckcvs`, `Nsarm`, `Nsleg`) are text-free too. |
+| `cc0-davinci-2x` | Version 1.2.0 (104 pictures): the eleven labelled insets stay text-free, with 65 badges and leader lines drawn by the remake. Female variants of the shared overviews (`Endomain_F`, `Cvsmain_F`, `Digmain_F`, and unused `Endmain_F`) are linked with `variants`. `M_main` / `F_main` are clothed Renaissance plates used for SYM and the disease-selector "all" view (`defaultBody: draped`); the previous nudes are kept as `M_main_nude` / `F_main_nude` for skeletal, derm and level-1 maps. The muscle filter uses the écorché overviews (`M_select` / `F_select`) and, where they exist, skinless insets (`Mus_m_head`, `Mus_f_head`, `Mus_m_arm`). |
 | `cc0-placeholders` | `bakedLabels: true`: the outlines carry only their own placeholder caption. |
 
 In 1.1.0 the hotspot boxes were redrawn together with the pictures: each badge
@@ -238,13 +263,14 @@ over the drawn vessel or nerve, with the leader target inside one of them. The
 built-in test checks both.
 
 From 1.1.1 the disease-selector muscle filter uses the écorché figures already
-in the pack (`M_select` / `F_select`) instead of the skin surface picture
-(`M_main` / `F_main`). The original 1998 maps also reused the surface picture;
-that was why picking the muscle filter showed skin. Female variants of the
-shared overviews `Endomain` (endocrine; should show ovaries, not testes),
-`Cvsmain` (cardiovascular) and `Digmain` (digestive), and dedicated skinless
-muscle plates for the muscular-map insets that still show skin, are still
-needed.
+in the pack (`M_select` / `F_select`) instead of the skin surface picture.
+
+In 1.2.0 the endocrine hotspots were moved onto the drawn glands (they had
+sat too low, over the pelvis). Still waiting for a later delivery: skinless
+muscle insets `Mus_f_arm`, `Mus_m_ches`, `Mus_f_chest`, `Mus_m_abdo`,
+`Mus_f_abdo`, `Mus_m_back`, `Mus_f_back`, `Mus_m_pelv`, `Mus_f_pelv`, and
+dedicated head-to-toe muscle overviews `Musmain` / `F_musmain`. Until then
+the female arm inset and the remaining muscle close-ups keep the skin plates.
 
 ## How the remake uses a pack
 

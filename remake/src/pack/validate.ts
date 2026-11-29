@@ -1,4 +1,4 @@
-import { PACK_SCHEMA, type ImagePack, type PackIssue } from "./types.ts";
+import { PACK_SCHEMA, DEFAULT_BODIES, type ImagePack, type PackIssue } from "./types.ts";
 import { isPixelRatio } from "./pixel-ratio.ts";
 
 export function isRecord(v: unknown): v is Record<string, unknown> {
@@ -84,6 +84,11 @@ export function validatePack(raw: unknown, pathsInArchive?: Iterable<string>): P
   }
   if (raw.bakedLabels !== undefined && typeof raw.bakedLabels !== "boolean") {
     add("bakedLabels", "must be true or false when set");
+  }
+  if (raw.defaultBody !== undefined) {
+    if (typeof raw.defaultBody !== "string" || !(DEFAULT_BODIES as readonly string[]).includes(raw.defaultBody)) {
+      add("defaultBody", 'must be "draped" or "nude" when set');
+    }
   }
   if (raw.labels !== undefined) {
     if (!isRecord(raw.labels)) add("labels", "must be an object keyed by image id");
