@@ -522,3 +522,52 @@ describe("Da Vinci 1.2.2 click zones and selector maps", () => {
     expect(fHit.concept).toBe("Eye");
   });
 });
+
+describe("Da Vinci 1.2.3 back-view zones", () => {
+  const pack = assertValidPack(parseYaml(readFileSync(join(DAVINCI, "pack.yaml"), "utf8")));
+  const data = bodyMapFromPack(pack);
+
+  it("clicks the posterior head and legs on the surface, All, and muscle maps", () => {
+    const male = regionsOf(data, "MaleSurfaceAnatomy");
+    expect(hitTest(164, 60, male, null).concept).toBe("Head");
+    expect(hitTest(164, 240, male, null).concept).toBe("LowerExtremity");
+    expect(hitTest(164, 130, male, null).concept).toBe("Back");
+    expect(hitTest(164, 180, male, null).concept).toBe("Pelvis");
+    expect(hitTest(128, 130, male, null).concept).toBe("UpperExtremity");
+    const female = regionsOf(data, "FemaleSurfaceAnatomy");
+    expect(hitTest(164, 60, female, null).concept).toBe("Head");
+    expect(hitTest(180, 70, female, null).concept).toBe("Head"); // bun
+    expect(hitTest(164, 240, female, null).concept).toBe("LowerExtremity");
+    const all = regionsOf(data, "MaleSelectSystem");
+    expect(hitTest(164, 60, all, null).concept).toBe("Head");
+    expect(hitTest(164, 240, all, null).concept).toBe("LowerExtremity");
+    const mus = regionsOf(data, "MaleMuscularAnatomy");
+    expect(hitTest(164, 60, mus, null).concept).toBe("HeadMuscleGroup");
+    expect(hitTest(164, 240, mus, null).concept).toBe("LowerExtremityMuscleGroup");
+    const skel = regionsOf(data, "MaleSkeletalAnatomy");
+    expect(hitTest(164, 60, skel, null).concept).toBe("Head");
+    expect(hitTest(164, 180, skel, null).concept).toBe("PelvicGirdle");
+    expect(hitTest(164, 240, skel, null).concept).toBe("LowerExtremity");
+  });
+
+  it("retunes nervous back-figure Brain, ArmNerve and LegNerve, including both sides", () => {
+    const male = regionsOf(data, "MaleNervousSystemAnatomy");
+    expect(hitTest(164, 52, male, null).concept).toBe("Brain");
+    expect(hitTest(164, 72, male, null).concept).toBe("NAMEDCranialNerve");
+    expect(hitTest(200, 130, male, null).concept).toBe("ArmNerve");
+    expect(hitTest(130, 130, male, null).concept).toBe("ArmNerve");
+    expect(hitTest(148, 240, male, null).concept).toBe("LegNerve");
+    expect(hitTest(176, 240, male, null).concept).toBe("LegNerve");
+    const female = regionsOf(data, "FemaleNervousSystemAnatomy");
+    expect(hitTest(164, 52, female, null).concept).toBe("Brain");
+    expect(hitTest(180, 70, female, null).concept).toBe("Head");
+  });
+
+  it("does not invent a lacrimal concept on VisualAnatomy, and leaves Level1 as BodyAsAWhole", () => {
+    const eye = regionsOf(data, "VisualAnatomy");
+    expect(eye.some((r) => /lacrim|nasolac|tear/i.test(r.concept ?? ""))).toBe(false);
+    const level1 = regionsOf(data, "MaleLevel1");
+    expect(level1).toHaveLength(1);
+    expect(hitTest(164, 60, level1, null).concept).toBe("BodyAsAWhole");
+  });
+});

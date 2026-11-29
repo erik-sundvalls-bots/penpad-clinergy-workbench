@@ -1,7 +1,7 @@
 schema: penpad-image-pack/v1
 id: cc0-davinci-2x
 name: CC0 Da Vinci Anatomical Folio (2x WebP)
-version: 1.2.2
+version: 1.2.3
 pixelRatio: 2
 license:
   name: CC0 1.0 Universal
@@ -2403,6 +2403,425 @@ maps:
         - 264
         - 0
         - 166
+    - concept: Head
+      label: null
+      hotspot:
+      - 40
+      - 88
+      - 148
+      - 180
+      inset:
+        image: M_head
+        rect:
+        - 30
+        - 24
+        - 180
+        - 212
+      sublocations:
+      - concept: Scalp
+        label: null
+        hotspot:
+        - 8
+        - 88
+        - 16
+        - 176
+      - concept: Eyelid
+        label: null
+        hotspot:
+        - 84
+        - 110
+        - 18
+        - 50
+      - concept: Eye
+        label: null
+        hotspot:
+        - 90
+        - 108
+        - 22
+        - 48
+      - concept: ParanasalSinus
+        label: null
+        hotspot:
+        - 68
+        - 92
+        - 16
+        - 42
+      - concept: Nose
+        label: null
+        hotspot:
+        - 98
+        - 140
+        - 4
+        - 30
+      - concept: ParanasalSinus
+        label: null
+        hotspot:
+        - 108
+        - 132
+        - 20
+        - 48
+      - concept: Mouth
+        label: null
+        hotspot:
+        - 146
+        - 166
+        - 16
+        - 44
+      - concept: Chin
+        label: null
+        hotspot:
+        - 166
+        - 192
+        - 20
+        - 54
+      - concept: Jaw
+        label: null
+        hotspot:
+        - 138
+        - 185
+        - 48
+        - 100
+      - concept: Face
+        label: null
+        hotspot:
+        - 88
+        - 165
+        - 32
+        - 92
+      - concept: Ear
+        label: null
+        hotspot:
+        - 88
+        - 142
+        - 92
+        - 130
+      - concept: Neck
+        label: null
+        hotspot:
+        - 165
+        - 212
+        - 58
+        - 152
+      - concept: Head
+        label: null
+        hotspot:
+        - 0
+        - 212
+        - 0
+        - 180
+    - concept: UpperExtremity
+      label: null
+      hotspot:
+      - 96
+      - 172
+      - 122
+      - 144
+      inset:
+        image: M_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: Shoulder
+        label: null
+        hotspot:
+        - 19
+        - 43
+        - 57
+        - 109
+      - concept: Arm
+        label: null
+        hotspot:
+        - 42
+        - 103
+        - 64
+        - 101
+      - concept: Axilla
+        label: null
+        hotspot:
+        - 58
+        - 110
+        - 91
+        - 108
+      - concept: Elbow
+        label: null
+        hotspot:
+        - 102
+        - 130
+        - 46
+        - 93
+      - concept: Forearm
+        label: null
+        hotspot:
+        - 129
+        - 170
+        - 37
+        - 85
+      - concept: Wrist
+        label: null
+        hotspot:
+        - 169
+        - 192
+        - 14
+        - 64
+      - concept: Hand
+        label: null
+        hotspot:
+        - 191
+        - 234
+        - 6
+        - 58
+      - concept: UpperExtremity
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: UpperExtremity
+      label: null
+      hotspot:
+      - 96
+      - 168
+      - 186
+      - 212
+      inset:
+        image: M_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: Shoulder
+        label: null
+        hotspot:
+        - 19
+        - 43
+        - 57
+        - 109
+      - concept: Arm
+        label: null
+        hotspot:
+        - 42
+        - 103
+        - 64
+        - 101
+      - concept: Axilla
+        label: null
+        hotspot:
+        - 58
+        - 110
+        - 91
+        - 108
+      - concept: Elbow
+        label: null
+        hotspot:
+        - 102
+        - 130
+        - 46
+        - 93
+      - concept: Forearm
+        label: null
+        hotspot:
+        - 129
+        - 170
+        - 37
+        - 85
+      - concept: Wrist
+        label: null
+        hotspot:
+        - 169
+        - 192
+        - 14
+        - 64
+      - concept: Hand
+        label: null
+        hotspot:
+        - 191
+        - 234
+        - 6
+        - 58
+      - concept: UpperExtremity
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: Pelvis
+      label: null
+      hotspot:
+      - 166
+      - 196
+      - 140
+      - 188
+      inset:
+        image: M_pelv
+        rect:
+        - 22
+        - 90
+        - 196
+        - 158
+      sublocations:
+      - concept: Penis
+        label: null
+        hotspot:
+        - 43
+        - 130
+        - 6
+        - 38
+      - concept: Perineum
+        label: null
+        hotspot:
+        - 86
+        - 122
+        - 71
+        - 119
+      - concept: Scrotum
+        label: null
+        hotspot:
+        - 99
+        - 151
+        - 37
+        - 72
+      - concept: Anus
+        label: null
+        hotspot:
+        - 79
+        - 109
+        - 118
+        - 142
+      - concept: Rectum
+        label: null
+        hotspot:
+        - 38
+        - 85
+        - 111
+        - 153
+      - concept: Pelvis
+        label: null
+        hotspot:
+        - 0
+        - 158
+        - 0
+        - 196
+    - concept: LowerExtremity
+      label: null
+      hotspot:
+      - 192
+      - 288
+      - 136
+      - 194
+      inset:
+        image: B_aleg
+        rect:
+        - 46
+        - 33
+        - 66
+        - 283
+      sublocations:
+      - concept: Hip
+        label: null
+        hotspot:
+        - 23
+        - 54
+        - 3
+        - 63
+      - concept: Thigh
+        label: null
+        hotspot:
+        - 53
+        - 108
+        - 3
+        - 63
+      - concept: Knee
+        label: null
+        hotspot:
+        - 107
+        - 144
+        - 3
+        - 63
+      - concept: Leg
+        label: null
+        hotspot:
+        - 143
+        - 202
+        - 3
+        - 63
+      - concept: Ankle
+        label: null
+        hotspot:
+        - 194
+        - 229
+        - 3
+        - 63
+      - concept: Foot
+        label: null
+        hotspot:
+        - 223
+        - 275
+        - 3
+        - 63
+      - concept: LowerExtremity
+        label: null
+        hotspot:
+        - 0
+        - 283
+        - 0
+        - 66
+    - concept: Hand
+      label: null
+      hotspot:
+      - 168
+      - 202
+      - 118
+      - 140
+      inset:
+        image: B_bhnd
+        rect:
+        - 137
+        - 95
+        - 96
+        - 148
+      sublocations:
+      - concept: InterphalangealJoint
+        label: null
+        hotspot:
+        - 39
+        - 80
+        - 66
+        - 84
+      - concept: InterphalangealJoint
+        label: null
+        hotspot:
+        - 88
+        - 114
+        - 3
+        - 70
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 79
+        - 101
+        - 73
+        - 91
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 113
+        - 142
+        - 9
+        - 75
+      - concept: Hand
+        label: null
+        hotspot:
+        - 0
+        - 148
+        - 0
+        - 96
   FemaleSurfaceAnatomy:
     image: F_main
     concept: BodyAsAWhole
@@ -3346,6 +3765,446 @@ maps:
         - 264
         - 0
         - 166
+    - concept: Head
+      label: null
+      hotspot:
+      - 40
+      - 88
+      - 148
+      - 186
+      inset:
+        image: F_head
+        rect:
+        - 22
+        - 24
+        - 196
+        - 212
+      sublocations:
+      - concept: Scalp
+        label: null
+        hotspot:
+        - 10
+        - 92
+        - 20
+        - 175
+      - concept: Scalp
+        label: null
+        hotspot:
+        - 80
+        - 148
+        - 152
+        - 194
+      - concept: Eyelid
+        label: null
+        hotspot:
+        - 80
+        - 108
+        - 22
+        - 56
+      - concept: Eye
+        label: null
+        hotspot:
+        - 86
+        - 104
+        - 26
+        - 54
+      - concept: ParanasalSinus
+        label: null
+        hotspot:
+        - 62
+        - 88
+        - 18
+        - 46
+      - concept: Nose
+        label: null
+        hotspot:
+        - 98
+        - 138
+        - 6
+        - 32
+      - concept: ParanasalSinus
+        label: null
+        hotspot:
+        - 104
+        - 130
+        - 22
+        - 52
+      - concept: Mouth
+        label: null
+        hotspot:
+        - 144
+        - 162
+        - 16
+        - 46
+      - concept: Chin
+        label: null
+        hotspot:
+        - 164
+        - 188
+        - 20
+        - 56
+      - concept: Jaw
+        label: null
+        hotspot:
+        - 138
+        - 185
+        - 50
+        - 102
+      - concept: Face
+        label: null
+        hotspot:
+        - 80
+        - 165
+        - 34
+        - 100
+      - concept: Ear
+        label: null
+        hotspot:
+        - 88
+        - 140
+        - 98
+        - 138
+      - concept: Neck
+        label: null
+        hotspot:
+        - 164
+        - 212
+        - 62
+        - 155
+      - concept: Head
+        label: null
+        hotspot:
+        - 0
+        - 212
+        - 0
+        - 196
+    - concept: UpperExtremity
+      label: null
+      hotspot:
+      - 96
+      - 172
+      - 122
+      - 144
+      inset:
+        image: F_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: Shoulder
+        label: null
+        hotspot:
+        - 21
+        - 47
+        - 58
+        - 109
+      - concept: Arm
+        label: null
+        hotspot:
+        - 46
+        - 108
+        - 61
+        - 100
+      - concept: Axilla
+        label: null
+        hotspot:
+        - 59
+        - 108
+        - 90
+        - 107
+      - concept: Elbow
+        label: null
+        hotspot:
+        - 107
+        - 132
+        - 50
+        - 92
+      - concept: Forearm
+        label: null
+        hotspot:
+        - 131
+        - 175
+        - 37
+        - 81
+      - concept: Wrist
+        label: null
+        hotspot:
+        - 174
+        - 195
+        - 17
+        - 55
+      - concept: Hand
+        label: null
+        hotspot:
+        - 194
+        - 238
+        - 5
+        - 54
+      - concept: UpperExtremity
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: UpperExtremity
+      label: null
+      hotspot:
+      - 96
+      - 168
+      - 186
+      - 212
+      inset:
+        image: F_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: Shoulder
+        label: null
+        hotspot:
+        - 21
+        - 47
+        - 58
+        - 109
+      - concept: Arm
+        label: null
+        hotspot:
+        - 46
+        - 108
+        - 61
+        - 100
+      - concept: Axilla
+        label: null
+        hotspot:
+        - 59
+        - 108
+        - 90
+        - 107
+      - concept: Elbow
+        label: null
+        hotspot:
+        - 107
+        - 132
+        - 50
+        - 92
+      - concept: Forearm
+        label: null
+        hotspot:
+        - 131
+        - 175
+        - 37
+        - 81
+      - concept: Wrist
+        label: null
+        hotspot:
+        - 174
+        - 195
+        - 17
+        - 55
+      - concept: Hand
+        label: null
+        hotspot:
+        - 194
+        - 238
+        - 5
+        - 54
+      - concept: UpperExtremity
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: Pelvis
+      label: null
+      hotspot:
+      - 166
+      - 196
+      - 140
+      - 188
+      inset:
+        image: F_pelv
+        rect:
+        - 22
+        - 90
+        - 196
+        - 142
+      sublocations:
+      - concept: Vagina
+        label: null
+        hotspot:
+        - 58
+        - 110
+        - 93
+        - 112
+      - concept: Clitoris
+        label: null
+        hotspot:
+        - 85
+        - 104
+        - 54
+        - 73
+      - concept: FemaleUrethralMeatus
+        label: null
+        hotspot:
+        - 73
+        - 107
+        - 78
+        - 94
+      - concept: Vulva
+        label: null
+        hotspot:
+        - 103
+        - 120
+        - 59
+        - 122
+      - concept: Anus
+        label: null
+        hotspot:
+        - 93
+        - 111
+        - 109
+        - 127
+      - concept: Rectum
+        label: null
+        hotspot:
+        - 65
+        - 94
+        - 112
+        - 144
+      - concept: Perineum
+        label: null
+        hotspot:
+        - 99
+        - 130
+        - 80
+        - 150
+      - concept: Pelvis
+        label: null
+        hotspot:
+        - 0
+        - 142
+        - 0
+        - 196
+    - concept: LowerExtremity
+      label: null
+      hotspot:
+      - 192
+      - 288
+      - 136
+      - 194
+      inset:
+        image: B_aleg
+        rect:
+        - 46
+        - 33
+        - 66
+        - 283
+      sublocations:
+      - concept: Hip
+        label: null
+        hotspot:
+        - 23
+        - 54
+        - 3
+        - 63
+      - concept: Thigh
+        label: null
+        hotspot:
+        - 53
+        - 108
+        - 3
+        - 63
+      - concept: Knee
+        label: null
+        hotspot:
+        - 107
+        - 144
+        - 3
+        - 63
+      - concept: Leg
+        label: null
+        hotspot:
+        - 143
+        - 202
+        - 3
+        - 63
+      - concept: Ankle
+        label: null
+        hotspot:
+        - 194
+        - 229
+        - 3
+        - 63
+      - concept: Foot
+        label: null
+        hotspot:
+        - 223
+        - 275
+        - 3
+        - 63
+      - concept: LowerExtremity
+        label: null
+        hotspot:
+        - 0
+        - 283
+        - 0
+        - 66
+    - concept: Hand
+      label: null
+      hotspot:
+      - 168
+      - 202
+      - 118
+      - 140
+      inset:
+        image: B_bhnd
+        rect:
+        - 137
+        - 95
+        - 96
+        - 148
+      sublocations:
+      - concept: InterphalangealJoint
+        label: null
+        hotspot:
+        - 39
+        - 80
+        - 66
+        - 84
+      - concept: InterphalangealJoint
+        label: null
+        hotspot:
+        - 88
+        - 114
+        - 3
+        - 70
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 79
+        - 101
+        - 73
+        - 91
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 113
+        - 142
+        - 9
+        - 75
+      - concept: Hand
+        label: null
+        hotspot:
+        - 0
+        - 148
+        - 0
+        - 96
   CardiovascularAnatomy:
     image: Cvsmain
     concept: BodyAsAWhole
@@ -5211,6 +6070,419 @@ maps:
         - 264
         - 0
         - 166
+    - concept: HeadMuscleGroup
+      label: null
+      hotspot:
+      - 40
+      - 88
+      - 148
+      - 180
+      inset:
+        image: Mus_m_head
+        rect:
+        - 30
+        - 24
+        - 180
+        - 212
+      sublocations:
+      - concept: EyeMuscleGroup
+        label: null
+        hotspot:
+        - 80
+        - 106
+        - 16
+        - 50
+      - concept: MouthMuscleGroup
+        label: null
+        hotspot:
+        - 138
+        - 160
+        - 14
+        - 46
+      - concept: JawMuscleGroup
+        label: null
+        hotspot:
+        - 125
+        - 180
+        - 40
+        - 105
+      - concept: FacialMuscleGroup
+        label: null
+        hotspot:
+        - 80
+        - 160
+        - 28
+        - 95
+      - concept: NeckMuscleGroup
+        label: null
+        hotspot:
+        - 158
+        - 212
+        - 58
+        - 160
+      - concept: HeadMuscleGroup
+        label: null
+        hotspot:
+        - 0
+        - 212
+        - 0
+        - 180
+    - concept: UpperExtremityMuscleGroup
+      label: null
+      hotspot:
+      - 96
+      - 172
+      - 122
+      - 144
+      inset:
+        image: Mus_m_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: ShoulderMuscleGroup
+        label: null
+        hotspot:
+        - 19
+        - 43
+        - 57
+        - 109
+      - concept: UpperArmMuscleGroup
+        label: null
+        hotspot:
+        - 42
+        - 103
+        - 64
+        - 101
+      - concept: ElbowMuscleGroup
+        label: null
+        hotspot:
+        - 102
+        - 130
+        - 46
+        - 93
+      - concept: ForearmMuscleGroup
+        label: null
+        hotspot:
+        - 129
+        - 170
+        - 37
+        - 85
+      - concept: WristMuscleGroup
+        label: null
+        hotspot:
+        - 169
+        - 192
+        - 14
+        - 64
+      - concept: HandMuscleGroup
+        label: null
+        hotspot:
+        - 191
+        - 234
+        - 6
+        - 58
+      - concept: UpperExtremityMuscleGroup
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: UpperExtremityMuscleGroup
+      label: null
+      hotspot:
+      - 96
+      - 168
+      - 186
+      - 212
+      inset:
+        image: Mus_m_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: ShoulderMuscleGroup
+        label: null
+        hotspot:
+        - 19
+        - 43
+        - 57
+        - 109
+      - concept: UpperArmMuscleGroup
+        label: null
+        hotspot:
+        - 42
+        - 103
+        - 64
+        - 101
+      - concept: ElbowMuscleGroup
+        label: null
+        hotspot:
+        - 102
+        - 130
+        - 46
+        - 93
+      - concept: ForearmMuscleGroup
+        label: null
+        hotspot:
+        - 129
+        - 170
+        - 37
+        - 85
+      - concept: WristMuscleGroup
+        label: null
+        hotspot:
+        - 169
+        - 192
+        - 14
+        - 64
+      - concept: HandMuscleGroup
+        label: null
+        hotspot:
+        - 191
+        - 234
+        - 6
+        - 58
+      - concept: UpperExtremityMuscleGroup
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: PelvisMuscleGroup
+      label: null
+      hotspot:
+      - 166
+      - 196
+      - 140
+      - 188
+      inset:
+        image: Mus_m_pelv
+        rect:
+        - 22
+        - 90
+        - 196
+        - 158
+      sublocations:
+      - concept: PerinealMuscleGroup
+        label: null
+        hotspot:
+        - 92
+        - 120
+        - 68
+        - 126
+      - concept: AnalMuscleGroup
+        label: null
+        hotspot:
+        - 64
+        - 92
+        - 62
+        - 134
+      - concept: PelvisMuscleGroup
+        label: null
+        hotspot:
+        - 0
+        - 158
+        - 0
+        - 196
+    - concept: LowerExtremityMuscleGroup
+      label: null
+      hotspot:
+      - 192
+      - 288
+      - 136
+      - 194
+      inset:
+        image: Mus_leg
+        rect:
+        - 46
+        - 12
+        - 113
+        - 302
+      sublocations:
+      - concept: HipMuscleGroup
+        label: null
+        hotspot:
+        - 39
+        - 66
+        - 17
+        - 94
+      - concept: ThighMuscleGroup
+        label: null
+        hotspot:
+        - 65
+        - 120
+        - 24
+        - 87
+      - concept: KneeMuscleGroup
+        label: null
+        hotspot:
+        - 119
+        - 160
+        - 22
+        - 88
+      - concept: LowerLegMuscleGroup
+        label: null
+        hotspot:
+        - 159
+        - 218
+        - 27
+        - 83
+      - concept: AnkleMuscleGroup
+        label: null
+        hotspot:
+        - 212
+        - 244
+        - 22
+        - 84
+      - concept: FootMuscleGroup
+        label: null
+        hotspot:
+        - 235
+        - 295
+        - 24
+        - 74
+      - concept: LowerExtremityMuscleGroup
+        label: null
+        hotspot:
+        - 0
+        - 302
+        - 0
+        - 113
+    - concept: HandMuscleGroup
+      label: null
+      hotspot:
+      - 168
+      - 202
+      - 118
+      - 140
+      inset:
+        image: Mus_hand
+        rect:
+        - 7
+        - 95
+        - 123
+        - 158
+      sublocations:
+      - concept: PalmMuscleGroup
+        label: null
+        hotspot:
+        - 39
+        - 95
+        - 45
+        - 99
+      - concept: ThumbMuscleGroup
+        label: null
+        hotspot:
+        - 44
+        - 103
+        - 12
+        - 43
+      - concept: IndexFingerMuscleGroup
+        label: null
+        hotspot:
+        - 94
+        - 145
+        - 32
+        - 49
+      - concept: MiddleFingerMuscleGroup
+        label: null
+        hotspot:
+        - 94
+        - 151
+        - 48
+        - 66
+      - concept: RingFingerMuscleGroup
+        label: null
+        hotspot:
+        - 91
+        - 147
+        - 64
+        - 84
+      - concept: LittleFingerMuscleGroup
+        label: null
+        hotspot:
+        - 87
+        - 133
+        - 79
+        - 98
+      - concept: HandMuscleGroup
+        label: null
+        hotspot:
+        - 0
+        - 158
+        - 0
+        - 123
+    - concept: HandMuscleGroup
+      label: null
+      hotspot:
+      - 167
+      - 201
+      - 201
+      - 232
+      inset:
+        image: Mus_hand
+        rect:
+        - 7
+        - 95
+        - 123
+        - 158
+      sublocations:
+      - concept: PalmMuscleGroup
+        label: null
+        hotspot:
+        - 39
+        - 95
+        - 45
+        - 99
+      - concept: ThumbMuscleGroup
+        label: null
+        hotspot:
+        - 44
+        - 103
+        - 12
+        - 43
+      - concept: IndexFingerMuscleGroup
+        label: null
+        hotspot:
+        - 94
+        - 145
+        - 32
+        - 49
+      - concept: MiddleFingerMuscleGroup
+        label: null
+        hotspot:
+        - 94
+        - 151
+        - 48
+        - 66
+      - concept: RingFingerMuscleGroup
+        label: null
+        hotspot:
+        - 91
+        - 147
+        - 64
+        - 84
+      - concept: LittleFingerMuscleGroup
+        label: null
+        hotspot:
+        - 87
+        - 133
+        - 79
+        - 98
+      - concept: HandMuscleGroup
+        label: null
+        hotspot:
+        - 0
+        - 158
+        - 0
+        - 123
   FemaleMuscularAnatomy:
     image: F_musmain
     concept: BodyAsAWhole
@@ -5815,6 +7087,419 @@ maps:
         - 264
         - 0
         - 166
+    - concept: HeadMuscleGroup
+      label: null
+      hotspot:
+      - 40
+      - 88
+      - 148
+      - 180
+      inset:
+        image: Mus_f_head
+        rect:
+        - 22
+        - 24
+        - 196
+        - 212
+      sublocations:
+      - concept: EyeMuscleGroup
+        label: null
+        hotspot:
+        - 78
+        - 104
+        - 18
+        - 54
+      - concept: MouthMuscleGroup
+        label: null
+        hotspot:
+        - 138
+        - 160
+        - 14
+        - 48
+      - concept: JawMuscleGroup
+        label: null
+        hotspot:
+        - 122
+        - 178
+        - 42
+        - 110
+      - concept: FacialMuscleGroup
+        label: null
+        hotspot:
+        - 78
+        - 158
+        - 30
+        - 100
+      - concept: NeckMuscleGroup
+        label: null
+        hotspot:
+        - 158
+        - 212
+        - 62
+        - 165
+      - concept: HeadMuscleGroup
+        label: null
+        hotspot:
+        - 0
+        - 212
+        - 0
+        - 196
+    - concept: UpperExtremityMuscleGroup
+      label: null
+      hotspot:
+      - 96
+      - 172
+      - 122
+      - 144
+      inset:
+        image: Mus_f_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: ShoulderMuscleGroup
+        label: null
+        hotspot:
+        - 21
+        - 47
+        - 58
+        - 109
+      - concept: UpperArmMuscleGroup
+        label: null
+        hotspot:
+        - 46
+        - 108
+        - 61
+        - 100
+      - concept: ElbowMuscleGroup
+        label: null
+        hotspot:
+        - 107
+        - 132
+        - 50
+        - 92
+      - concept: ForearmMuscleGroup
+        label: null
+        hotspot:
+        - 131
+        - 175
+        - 37
+        - 81
+      - concept: WristMuscleGroup
+        label: null
+        hotspot:
+        - 174
+        - 195
+        - 17
+        - 55
+      - concept: HandMuscleGroup
+        label: null
+        hotspot:
+        - 194
+        - 238
+        - 5
+        - 54
+      - concept: UpperExtremityMuscleGroup
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: UpperExtremityMuscleGroup
+      label: null
+      hotspot:
+      - 96
+      - 168
+      - 186
+      - 212
+      inset:
+        image: Mus_f_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: ShoulderMuscleGroup
+        label: null
+        hotspot:
+        - 21
+        - 47
+        - 58
+        - 109
+      - concept: UpperArmMuscleGroup
+        label: null
+        hotspot:
+        - 46
+        - 108
+        - 61
+        - 100
+      - concept: ElbowMuscleGroup
+        label: null
+        hotspot:
+        - 107
+        - 132
+        - 50
+        - 92
+      - concept: ForearmMuscleGroup
+        label: null
+        hotspot:
+        - 131
+        - 175
+        - 37
+        - 81
+      - concept: WristMuscleGroup
+        label: null
+        hotspot:
+        - 174
+        - 195
+        - 17
+        - 55
+      - concept: HandMuscleGroup
+        label: null
+        hotspot:
+        - 194
+        - 238
+        - 5
+        - 54
+      - concept: UpperExtremityMuscleGroup
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: PelvisMuscleGroup
+      label: null
+      hotspot:
+      - 166
+      - 196
+      - 140
+      - 188
+      inset:
+        image: Mus_f_pelv
+        rect:
+        - 22
+        - 90
+        - 196
+        - 142
+      sublocations:
+      - concept: AnalMuscleGroup
+        label: null
+        hotspot:
+        - 54
+        - 82
+        - 62
+        - 134
+      - concept: PerinealMuscleGroup
+        label: null
+        hotspot:
+        - 82
+        - 108
+        - 68
+        - 128
+      - concept: PelvisMuscleGroup
+        label: null
+        hotspot:
+        - 0
+        - 142
+        - 0
+        - 196
+    - concept: LowerExtremityMuscleGroup
+      label: null
+      hotspot:
+      - 192
+      - 288
+      - 136
+      - 194
+      inset:
+        image: Mus_leg
+        rect:
+        - 46
+        - 12
+        - 113
+        - 302
+      sublocations:
+      - concept: HipMuscleGroup
+        label: null
+        hotspot:
+        - 39
+        - 66
+        - 17
+        - 94
+      - concept: ThighMuscleGroup
+        label: null
+        hotspot:
+        - 65
+        - 120
+        - 24
+        - 87
+      - concept: KneeMuscleGroup
+        label: null
+        hotspot:
+        - 119
+        - 160
+        - 22
+        - 88
+      - concept: LowerLegMuscleGroup
+        label: null
+        hotspot:
+        - 159
+        - 218
+        - 27
+        - 83
+      - concept: AnkleMuscleGroup
+        label: null
+        hotspot:
+        - 212
+        - 244
+        - 22
+        - 84
+      - concept: FootMuscleGroup
+        label: null
+        hotspot:
+        - 235
+        - 295
+        - 24
+        - 74
+      - concept: LowerExtremityMuscleGroup
+        label: null
+        hotspot:
+        - 0
+        - 302
+        - 0
+        - 113
+    - concept: HandMuscleGroup
+      label: null
+      hotspot:
+      - 168
+      - 202
+      - 118
+      - 140
+      inset:
+        image: Mus_hand
+        rect:
+        - 7
+        - 95
+        - 123
+        - 158
+      sublocations:
+      - concept: PalmMuscleGroup
+        label: null
+        hotspot:
+        - 39
+        - 95
+        - 45
+        - 99
+      - concept: ThumbMuscleGroup
+        label: null
+        hotspot:
+        - 44
+        - 103
+        - 12
+        - 43
+      - concept: IndexFingerMuscleGroup
+        label: null
+        hotspot:
+        - 94
+        - 145
+        - 32
+        - 49
+      - concept: MiddleFingerMuscleGroup
+        label: null
+        hotspot:
+        - 94
+        - 151
+        - 48
+        - 66
+      - concept: RingFingerMuscleGroup
+        label: null
+        hotspot:
+        - 91
+        - 147
+        - 64
+        - 84
+      - concept: LittleFingerMuscleGroup
+        label: null
+        hotspot:
+        - 87
+        - 133
+        - 79
+        - 98
+      - concept: HandMuscleGroup
+        label: null
+        hotspot:
+        - 0
+        - 158
+        - 0
+        - 123
+    - concept: HandMuscleGroup
+      label: null
+      hotspot:
+      - 167
+      - 201
+      - 201
+      - 232
+      inset:
+        image: Mus_hand
+        rect:
+        - 7
+        - 95
+        - 123
+        - 158
+      sublocations:
+      - concept: PalmMuscleGroup
+        label: null
+        hotspot:
+        - 39
+        - 95
+        - 45
+        - 99
+      - concept: ThumbMuscleGroup
+        label: null
+        hotspot:
+        - 44
+        - 103
+        - 12
+        - 43
+      - concept: IndexFingerMuscleGroup
+        label: null
+        hotspot:
+        - 94
+        - 145
+        - 32
+        - 49
+      - concept: MiddleFingerMuscleGroup
+        label: null
+        hotspot:
+        - 94
+        - 151
+        - 48
+        - 66
+      - concept: RingFingerMuscleGroup
+        label: null
+        hotspot:
+        - 91
+        - 147
+        - 64
+        - 84
+      - concept: LittleFingerMuscleGroup
+        label: null
+        hotspot:
+        - 87
+        - 133
+        - 79
+        - 98
+      - concept: HandMuscleGroup
+        label: null
+        hotspot:
+        - 0
+        - 158
+        - 0
+        - 123
   MaleSkeletalAnatomy:
     image: M_main_nude
     concept: BodyAsAWhole
@@ -6434,6 +8119,341 @@ maps:
         - 264
         - 0
         - 166
+    - concept: Head
+      label: null
+      hotspot:
+      - 40
+      - 88
+      - 148
+      - 180
+      inset:
+        image: M_head
+        rect:
+        - 30
+        - 24
+        - 180
+        - 212
+      sublocations:
+      - concept: Cranium
+        label: null
+        hotspot:
+        - 8
+        - 100
+        - 16
+        - 176
+      - concept: Orbit
+        label: null
+        hotspot:
+        - 84
+        - 110
+        - 18
+        - 50
+      - concept: NasalBone
+        label: null
+        hotspot:
+        - 88
+        - 120
+        - 12
+        - 32
+      - concept: Zygoma
+        label: null
+        hotspot:
+        - 98
+        - 128
+        - 38
+        - 80
+      - concept: Maxilla
+        label: null
+        hotspot:
+        - 118
+        - 150
+        - 16
+        - 52
+      - concept: TemporoMandibularJoint
+        label: null
+        hotspot:
+        - 96
+        - 128
+        - 82
+        - 108
+      - concept: Mandible
+        label: null
+        hotspot:
+        - 138
+        - 192
+        - 20
+        - 100
+    - concept: UpperExtremity
+      label: null
+      hotspot:
+      - 96
+      - 172
+      - 122
+      - 144
+      inset:
+        image: M_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: ShoulderJoint
+        label: null
+        hotspot:
+        - 19
+        - 43
+        - 57
+        - 109
+      - concept: Humerus
+        label: null
+        hotspot:
+        - 42
+        - 103
+        - 64
+        - 101
+      - concept: ElbowJoint
+        label: null
+        hotspot:
+        - 102
+        - 130
+        - 46
+        - 93
+      - concept: Radius
+        label: null
+        hotspot:
+        - 117
+        - 180
+        - 35
+        - 60
+      - concept: Ulna
+        label: null
+        hotspot:
+        - 123
+        - 180
+        - 55
+        - 80
+      - concept: WristJoint
+        label: null
+        hotspot:
+        - 169
+        - 192
+        - 14
+        - 64
+      - concept: Hand
+        label: null
+        hotspot:
+        - 191
+        - 234
+        - 6
+        - 58
+      - concept: UpperExtremity
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: UpperExtremity
+      label: null
+      hotspot:
+      - 96
+      - 168
+      - 186
+      - 212
+      inset:
+        image: M_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: ShoulderJoint
+        label: null
+        hotspot:
+        - 19
+        - 43
+        - 57
+        - 109
+      - concept: Humerus
+        label: null
+        hotspot:
+        - 42
+        - 103
+        - 64
+        - 101
+      - concept: ElbowJoint
+        label: null
+        hotspot:
+        - 102
+        - 130
+        - 46
+        - 93
+      - concept: Radius
+        label: null
+        hotspot:
+        - 117
+        - 180
+        - 35
+        - 60
+      - concept: Ulna
+        label: null
+        hotspot:
+        - 123
+        - 180
+        - 55
+        - 80
+      - concept: WristJoint
+        label: null
+        hotspot:
+        - 169
+        - 192
+        - 14
+        - 64
+      - concept: Hand
+        label: null
+        hotspot:
+        - 191
+        - 234
+        - 6
+        - 58
+      - concept: UpperExtremity
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: PelvicGirdle
+      label: null
+      hotspot:
+      - 166
+      - 196
+      - 140
+      - 188
+      sublocations: []
+    - concept: LowerExtremity
+      label: null
+      hotspot:
+      - 192
+      - 288
+      - 136
+      - 194
+      inset:
+        image: B_aleg
+        rect:
+        - 46
+        - 33
+        - 66
+        - 283
+      sublocations:
+      - concept: HipJoint
+        label: null
+        hotspot:
+        - 23
+        - 54
+        - 3
+        - 63
+      - concept: Femur
+        label: null
+        hotspot:
+        - 43
+        - 112
+        - 8
+        - 58
+      - concept: KneeJoint
+        label: null
+        hotspot:
+        - 107
+        - 144
+        - 3
+        - 63
+      - concept: Fibula
+        label: null
+        hotspot:
+        - 138
+        - 212
+        - 5
+        - 28
+      - concept: Tibia
+        label: null
+        hotspot:
+        - 138
+        - 212
+        - 28
+        - 60
+      - concept: AnkleJoint
+        label: null
+        hotspot:
+        - 194
+        - 229
+        - 3
+        - 63
+      - concept: Foot
+        label: null
+        hotspot:
+        - 223
+        - 275
+        - 3
+        - 63
+      - concept: LowerExtremity
+        label: null
+        hotspot:
+        - 0
+        - 283
+        - 0
+        - 66
+    - concept: Hand
+      label: null
+      hotspot:
+      - 168
+      - 202
+      - 118
+      - 140
+      inset:
+        image: B_bhnd
+        rect:
+        - 137
+        - 95
+        - 96
+        - 148
+      sublocations:
+      - concept: InterphalangealJoint
+        label: null
+        hotspot:
+        - 39
+        - 80
+        - 66
+        - 84
+      - concept: InterphalangealJoint
+        label: null
+        hotspot:
+        - 88
+        - 114
+        - 3
+        - 70
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 79
+        - 101
+        - 73
+        - 91
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 113
+        - 142
+        - 9
+        - 75
+      - concept: Hand
+        label: null
+        hotspot:
+        - 0
+        - 148
+        - 0
+        - 96
   FemaleSkeletalAnatomy:
     image: F_main_nude
     concept: BodyAsAWhole
@@ -7053,6 +9073,341 @@ maps:
         - 264
         - 0
         - 166
+    - concept: Head
+      label: null
+      hotspot:
+      - 40
+      - 88
+      - 148
+      - 186
+      inset:
+        image: F_head
+        rect:
+        - 22
+        - 24
+        - 196
+        - 212
+      sublocations:
+      - concept: Cranium
+        label: null
+        hotspot:
+        - 10
+        - 100
+        - 20
+        - 175
+      - concept: Orbit
+        label: null
+        hotspot:
+        - 80
+        - 108
+        - 22
+        - 56
+      - concept: NasalBone
+        label: null
+        hotspot:
+        - 86
+        - 118
+        - 14
+        - 34
+      - concept: Zygoma
+        label: null
+        hotspot:
+        - 96
+        - 128
+        - 42
+        - 85
+      - concept: Maxilla
+        label: null
+        hotspot:
+        - 116
+        - 150
+        - 18
+        - 52
+      - concept: TemporoMandibularJoint
+        label: null
+        hotspot:
+        - 96
+        - 128
+        - 90
+        - 116
+      - concept: Mandible
+        label: null
+        hotspot:
+        - 138
+        - 188
+        - 22
+        - 102
+    - concept: UpperExtremity
+      label: null
+      hotspot:
+      - 96
+      - 172
+      - 122
+      - 144
+      inset:
+        image: F_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: ShoulderJoint
+        label: null
+        hotspot:
+        - 19
+        - 43
+        - 57
+        - 109
+      - concept: Humerus
+        label: null
+        hotspot:
+        - 42
+        - 103
+        - 64
+        - 101
+      - concept: ElbowJoint
+        label: null
+        hotspot:
+        - 102
+        - 130
+        - 46
+        - 93
+      - concept: Radius
+        label: null
+        hotspot:
+        - 117
+        - 180
+        - 35
+        - 60
+      - concept: Ulna
+        label: null
+        hotspot:
+        - 123
+        - 180
+        - 55
+        - 80
+      - concept: WristJoint
+        label: null
+        hotspot:
+        - 169
+        - 192
+        - 14
+        - 64
+      - concept: Hand
+        label: null
+        hotspot:
+        - 191
+        - 234
+        - 6
+        - 58
+      - concept: UpperExtremity
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: UpperExtremity
+      label: null
+      hotspot:
+      - 96
+      - 168
+      - 186
+      - 212
+      inset:
+        image: F_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: ShoulderJoint
+        label: null
+        hotspot:
+        - 19
+        - 43
+        - 57
+        - 109
+      - concept: Humerus
+        label: null
+        hotspot:
+        - 42
+        - 103
+        - 64
+        - 101
+      - concept: ElbowJoint
+        label: null
+        hotspot:
+        - 102
+        - 130
+        - 46
+        - 93
+      - concept: Radius
+        label: null
+        hotspot:
+        - 117
+        - 180
+        - 35
+        - 60
+      - concept: Ulna
+        label: null
+        hotspot:
+        - 123
+        - 180
+        - 55
+        - 80
+      - concept: WristJoint
+        label: null
+        hotspot:
+        - 169
+        - 192
+        - 14
+        - 64
+      - concept: Hand
+        label: null
+        hotspot:
+        - 191
+        - 234
+        - 6
+        - 58
+      - concept: UpperExtremity
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: Pelvis
+      label: null
+      hotspot:
+      - 166
+      - 196
+      - 140
+      - 188
+      sublocations: []
+    - concept: LowerExtremity
+      label: null
+      hotspot:
+      - 192
+      - 288
+      - 136
+      - 194
+      inset:
+        image: B_aleg
+        rect:
+        - 46
+        - 33
+        - 66
+        - 283
+      sublocations:
+      - concept: HipJoint
+        label: null
+        hotspot:
+        - 23
+        - 54
+        - 3
+        - 63
+      - concept: Femur
+        label: null
+        hotspot:
+        - 43
+        - 112
+        - 8
+        - 58
+      - concept: KneeJoint
+        label: null
+        hotspot:
+        - 107
+        - 144
+        - 3
+        - 63
+      - concept: Fibula
+        label: null
+        hotspot:
+        - 138
+        - 212
+        - 5
+        - 28
+      - concept: Tibia
+        label: null
+        hotspot:
+        - 138
+        - 212
+        - 28
+        - 60
+      - concept: AnkleJoint
+        label: null
+        hotspot:
+        - 194
+        - 229
+        - 3
+        - 63
+      - concept: Foot
+        label: null
+        hotspot:
+        - 223
+        - 275
+        - 3
+        - 63
+      - concept: LowerExtremity
+        label: null
+        hotspot:
+        - 0
+        - 283
+        - 0
+        - 66
+    - concept: Hand
+      label: null
+      hotspot:
+      - 168
+      - 202
+      - 118
+      - 140
+      inset:
+        image: B_bhnd
+        rect:
+        - 137
+        - 95
+        - 96
+        - 148
+      sublocations:
+      - concept: InterphalangealJoint
+        label: null
+        hotspot:
+        - 39
+        - 80
+        - 66
+        - 84
+      - concept: InterphalangealJoint
+        label: null
+        hotspot:
+        - 88
+        - 114
+        - 3
+        - 70
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 79
+        - 101
+        - 73
+        - 91
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 113
+        - 142
+        - 9
+        - 75
+      - concept: Hand
+        label: null
+        hotspot:
+        - 0
+        - 148
+        - 0
+        - 96
   MaleNervousSystemAnatomy:
     image: Mnrvmain
     concept: BodyAsAWhole
@@ -7268,10 +9623,10 @@ maps:
     - concept: Brain
       label: null
       hotspot:
-      - 44
-      - 66
-      - 141
-      - 182
+      - 40
+      - 64
+      - 150
+      - 178
       inset:
         image: Brainext
         rect:
@@ -7311,10 +9666,10 @@ maps:
     - concept: NAMEDCranialNerve
       label: null
       hotspot:
-      - 66
-      - 84
-      - 141
-      - 182
+      - 62
+      - 82
+      - 152
+      - 176
       inset:
         image: Crannerv
         rect:
@@ -7494,9 +9849,9 @@ maps:
     - concept: ArmNerve
       label: null
       hotspot:
-      - 88
+      - 90
       - 174
-      - 183
+      - 186
       - 216
       inset:
         image: Armnrv2
@@ -7863,10 +10218,10 @@ maps:
     - concept: LegNerve
       label: null
       hotspot:
+      - 168
+      - 288
       - 164
-      - 290
-      - 162
-      - 192
+      - 194
       inset:
         image: Legnrv2
         rect:
@@ -8343,6 +10698,354 @@ maps:
         - 240
         - 0
         - 116
+    - concept: ArmNerve
+      label: null
+      hotspot:
+      - 96
+      - 172
+      - 122
+      - 144
+      inset:
+        image: Armnrv2
+        rect:
+        - 7
+        - 42
+        - 224
+        - 257
+      sublocations:
+      - concept: AxillaryNerve
+        label: null
+        hotspot:
+        - 56
+        - 82
+        - 102
+        - 218
+      - concept: AxillaryNerve
+        label: null
+        hotspot:
+        - 42
+        - 92
+        - 32
+        - 56
+      - concept: RadialNerve
+        label: null
+        hotspot:
+        - 142
+        - 168
+        - 102
+        - 218
+      - concept: RadialNerve
+        label: null
+        hotspot:
+        - 112
+        - 198
+        - 58
+        - 82
+      - concept: MedianNerve
+        label: null
+        hotspot:
+        - 176
+        - 202
+        - 102
+        - 218
+      - concept: MedianNerve
+        label: null
+        hotspot:
+        - 114
+        - 212
+        - 48
+        - 68
+      - concept: UlnarNerve
+        label: null
+        hotspot:
+        - 108
+        - 134
+        - 102
+        - 218
+      - concept: UlnarNerve
+        label: null
+        hotspot:
+        - 92
+        - 206
+        - 30
+        - 52
+    - concept: LegNerve
+      label: null
+      hotspot:
+      - 168
+      - 288
+      - 136
+      - 164
+      inset:
+        image: Legnrv2
+        rect:
+        - 7
+        - 42
+        - 224
+        - 267
+      sublocations:
+      - concept: SciaticNerve
+        label: null
+        hotspot:
+        - 36
+        - 62
+        - 98
+        - 218
+      - concept: SciaticNerve
+        label: null
+        hotspot:
+        - 14
+        - 102
+        - 50
+        - 70
+      - concept: CommonPeronealNerve
+        label: null
+        hotspot:
+        - 104
+        - 132
+        - 98
+        - 218
+      - concept: CommonPeronealNerve
+        label: null
+        hotspot:
+        - 98
+        - 156
+        - 64
+        - 80
+      - concept: TibialNerve
+        label: null
+        hotspot:
+        - 146
+        - 172
+        - 98
+        - 218
+      - concept: TibialNerve
+        label: null
+        hotspot:
+        - 102
+        - 232
+        - 52
+        - 66
+      - concept: SuralNerve
+        label: null
+        hotspot:
+        - 186
+        - 212
+        - 98
+        - 218
+      - concept: SuralNerve
+        label: null
+        hotspot:
+        - 156
+        - 236
+        - 62
+        - 76
+    - concept: Head
+      label: null
+      hotspot:
+      - 40
+      - 88
+      - 148
+      - 180
+      inset:
+        image: M_head
+        rect:
+        - 30
+        - 24
+        - 180
+        - 212
+      sublocations:
+      - concept: Scalp
+        label: null
+        hotspot:
+        - 8
+        - 88
+        - 16
+        - 176
+      - concept: Eye
+        label: null
+        hotspot:
+        - 90
+        - 108
+        - 22
+        - 48
+      - concept: ParanasalSinus
+        label: null
+        hotspot:
+        - 68
+        - 92
+        - 16
+        - 42
+      - concept: Nose
+        label: null
+        hotspot:
+        - 98
+        - 140
+        - 4
+        - 30
+      - concept: ParanasalSinus
+        label: null
+        hotspot:
+        - 108
+        - 132
+        - 20
+        - 48
+      - concept: Mouth
+        label: null
+        hotspot:
+        - 146
+        - 166
+        - 16
+        - 44
+      - concept: Chin
+        label: null
+        hotspot:
+        - 166
+        - 192
+        - 20
+        - 54
+      - concept: Jaw
+        label: null
+        hotspot:
+        - 138
+        - 185
+        - 48
+        - 100
+      - concept: Face
+        label: null
+        hotspot:
+        - 88
+        - 165
+        - 32
+        - 92
+      - concept: Ear
+        label: null
+        hotspot:
+        - 88
+        - 142
+        - 92
+        - 130
+      - concept: Neck
+        label: null
+        hotspot:
+        - 165
+        - 212
+        - 58
+        - 152
+      - concept: Head
+        label: null
+        hotspot:
+        - 0
+        - 212
+        - 0
+        - 180
+    - concept: Pelvis
+      label: null
+      hotspot:
+      - 166
+      - 196
+      - 140
+      - 188
+      inset:
+        image: M_pelv
+        rect:
+        - 22
+        - 90
+        - 196
+        - 158
+      sublocations:
+      - concept: Penis
+        label: null
+        hotspot:
+        - 43
+        - 130
+        - 6
+        - 38
+      - concept: Perineum
+        label: null
+        hotspot:
+        - 86
+        - 122
+        - 71
+        - 119
+      - concept: Scrotum
+        label: null
+        hotspot:
+        - 99
+        - 151
+        - 37
+        - 72
+      - concept: Anus
+        label: null
+        hotspot:
+        - 79
+        - 109
+        - 118
+        - 142
+      - concept: Rectum
+        label: null
+        hotspot:
+        - 38
+        - 85
+        - 111
+        - 153
+      - concept: Pelvis
+        label: null
+        hotspot:
+        - 0
+        - 158
+        - 0
+        - 196
+    - concept: Hand
+      label: null
+      hotspot:
+      - 168
+      - 202
+      - 118
+      - 140
+      inset:
+        image: B_bhnd
+        rect:
+        - 137
+        - 95
+        - 96
+        - 148
+      sublocations:
+      - concept: InterphalangealJoint
+        label: null
+        hotspot:
+        - 39
+        - 80
+        - 66
+        - 84
+      - concept: InterphalangealJoint
+        label: null
+        hotspot:
+        - 88
+        - 114
+        - 3
+        - 70
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 79
+        - 101
+        - 73
+        - 91
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 113
+        - 142
+        - 9
+        - 75
+      - concept: Hand
+        label: null
+        hotspot:
+        - 0
+        - 148
+        - 0
+        - 96
   FemaleNervousSystemAnatomy:
     image: Fnrvmain
     concept: BodyAsAWhole
@@ -8572,10 +11275,10 @@ maps:
     - concept: Brain
       label: null
       hotspot:
-      - 51
-      - 66
-      - 144
-      - 173
+      - 40
+      - 64
+      - 150
+      - 178
       inset:
         image: Brainext
         rect:
@@ -8615,10 +11318,10 @@ maps:
     - concept: NAMEDCranialNerve
       label: null
       hotspot:
-      - 66
-      - 84
-      - 141
-      - 182
+      - 62
+      - 82
+      - 152
+      - 176
       inset:
         image: Crannerv
         rect:
@@ -8869,10 +11572,10 @@ maps:
     - concept: ArmNerve
       label: null
       hotspot:
-      - 97
-      - 179
-      - 183
-      - 211
+      - 96
+      - 178
+      - 186
+      - 214
       inset:
         image: Armnrv2
         rect:
@@ -9252,10 +11955,10 @@ maps:
     - concept: LegNerve
       label: null
       hotspot:
-      - 179
+      - 168
       - 288
-      - 160
-      - 190
+      - 164
+      - 194
       inset:
         image: Legnrv2
         rect:
@@ -9661,6 +12364,382 @@ maps:
         - 264
         - 0
         - 166
+    - concept: ArmNerve
+      label: null
+      hotspot:
+      - 96
+      - 176
+      - 122
+      - 144
+      inset:
+        image: Armnrv2
+        rect:
+        - 7
+        - 42
+        - 224
+        - 257
+      sublocations:
+      - concept: AxillaryNerve
+        label: null
+        hotspot:
+        - 56
+        - 82
+        - 102
+        - 218
+      - concept: AxillaryNerve
+        label: null
+        hotspot:
+        - 42
+        - 92
+        - 32
+        - 56
+      - concept: RadialNerve
+        label: null
+        hotspot:
+        - 142
+        - 168
+        - 102
+        - 218
+      - concept: RadialNerve
+        label: null
+        hotspot:
+        - 112
+        - 198
+        - 58
+        - 82
+      - concept: MedianNerve
+        label: null
+        hotspot:
+        - 176
+        - 202
+        - 102
+        - 218
+      - concept: MedianNerve
+        label: null
+        hotspot:
+        - 114
+        - 212
+        - 48
+        - 68
+      - concept: UlnarNerve
+        label: null
+        hotspot:
+        - 108
+        - 134
+        - 102
+        - 218
+      - concept: UlnarNerve
+        label: null
+        hotspot:
+        - 92
+        - 206
+        - 30
+        - 52
+    - concept: LegNerve
+      label: null
+      hotspot:
+      - 168
+      - 288
+      - 136
+      - 164
+      inset:
+        image: Legnrv2
+        rect:
+        - 7
+        - 42
+        - 224
+        - 267
+      sublocations:
+      - concept: SciaticNerve
+        label: null
+        hotspot:
+        - 36
+        - 62
+        - 98
+        - 218
+      - concept: SciaticNerve
+        label: null
+        hotspot:
+        - 14
+        - 102
+        - 50
+        - 70
+      - concept: CommonPeronealNerve
+        label: null
+        hotspot:
+        - 104
+        - 132
+        - 98
+        - 218
+      - concept: CommonPeronealNerve
+        label: null
+        hotspot:
+        - 98
+        - 156
+        - 64
+        - 80
+      - concept: TibialNerve
+        label: null
+        hotspot:
+        - 146
+        - 172
+        - 98
+        - 218
+      - concept: TibialNerve
+        label: null
+        hotspot:
+        - 102
+        - 232
+        - 52
+        - 66
+      - concept: SuralNerve
+        label: null
+        hotspot:
+        - 186
+        - 212
+        - 98
+        - 218
+      - concept: SuralNerve
+        label: null
+        hotspot:
+        - 156
+        - 236
+        - 62
+        - 76
+    - concept: Head
+      label: null
+      hotspot:
+      - 40
+      - 88
+      - 148
+      - 186
+      inset:
+        image: F_head
+        rect:
+        - 22
+        - 24
+        - 196
+        - 212
+      sublocations:
+      - concept: Scalp
+        label: null
+        hotspot:
+        - 10
+        - 92
+        - 20
+        - 175
+      - concept: Scalp
+        label: null
+        hotspot:
+        - 80
+        - 148
+        - 152
+        - 194
+      - concept: Eyelid
+        label: null
+        hotspot:
+        - 80
+        - 108
+        - 22
+        - 56
+      - concept: Eye
+        label: null
+        hotspot:
+        - 86
+        - 104
+        - 26
+        - 54
+      - concept: ParanasalSinus
+        label: null
+        hotspot:
+        - 62
+        - 88
+        - 18
+        - 46
+      - concept: Nose
+        label: null
+        hotspot:
+        - 98
+        - 138
+        - 6
+        - 32
+      - concept: ParanasalSinus
+        label: null
+        hotspot:
+        - 104
+        - 130
+        - 22
+        - 52
+      - concept: Mouth
+        label: null
+        hotspot:
+        - 144
+        - 162
+        - 16
+        - 46
+      - concept: Chin
+        label: null
+        hotspot:
+        - 164
+        - 188
+        - 20
+        - 56
+      - concept: Jaw
+        label: null
+        hotspot:
+        - 138
+        - 185
+        - 50
+        - 102
+      - concept: Face
+        label: null
+        hotspot:
+        - 80
+        - 165
+        - 34
+        - 100
+      - concept: Ear
+        label: null
+        hotspot:
+        - 88
+        - 140
+        - 98
+        - 138
+      - concept: Neck
+        label: null
+        hotspot:
+        - 164
+        - 212
+        - 62
+        - 155
+      - concept: Head
+        label: null
+        hotspot:
+        - 0
+        - 212
+        - 0
+        - 196
+    - concept: Pelvis
+      label: null
+      hotspot:
+      - 166
+      - 196
+      - 140
+      - 188
+      inset:
+        image: F_pelv
+        rect:
+        - 22
+        - 90
+        - 196
+        - 142
+      sublocations:
+      - concept: Vagina
+        label: null
+        hotspot:
+        - 58
+        - 110
+        - 93
+        - 112
+      - concept: Clitoris
+        label: null
+        hotspot:
+        - 85
+        - 104
+        - 54
+        - 73
+      - concept: FemaleUrethralMeatus
+        label: null
+        hotspot:
+        - 73
+        - 107
+        - 78
+        - 94
+      - concept: Vulva
+        label: null
+        hotspot:
+        - 103
+        - 120
+        - 59
+        - 122
+      - concept: Anus
+        label: null
+        hotspot:
+        - 93
+        - 111
+        - 109
+        - 127
+      - concept: Rectum
+        label: null
+        hotspot:
+        - 65
+        - 94
+        - 112
+        - 144
+      - concept: Perineum
+        label: null
+        hotspot:
+        - 99
+        - 130
+        - 80
+        - 150
+      - concept: Pelvis
+        label: null
+        hotspot:
+        - 0
+        - 142
+        - 0
+        - 196
+    - concept: Hand
+      label: null
+      hotspot:
+      - 168
+      - 202
+      - 118
+      - 140
+      inset:
+        image: B_bhnd
+        rect:
+        - 137
+        - 95
+        - 96
+        - 148
+      sublocations:
+      - concept: InterphalangealJoint
+        label: null
+        hotspot:
+        - 39
+        - 80
+        - 66
+        - 84
+      - concept: InterphalangealJoint
+        label: null
+        hotspot:
+        - 88
+        - 114
+        - 3
+        - 70
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 79
+        - 101
+        - 73
+        - 91
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 113
+        - 142
+        - 9
+        - 75
+      - concept: Hand
+        label: null
+        hotspot:
+        - 0
+        - 148
+        - 0
+        - 96
   VisualAnatomy:
     image: Eye3
     concept: EyeAsAWhole
@@ -10959,6 +14038,390 @@ maps:
         - 264
         - 0
         - 166
+    - concept: Head
+      label: null
+      hotspot:
+      - 40
+      - 88
+      - 148
+      - 180
+      inset:
+        image: M_head
+        rect:
+        - 30
+        - 24
+        - 180
+        - 212
+      sublocations:
+      - concept: Scalp
+        label: null
+        hotspot:
+        - 8
+        - 88
+        - 16
+        - 176
+      - concept: Eyelid
+        label: null
+        hotspot:
+        - 84
+        - 110
+        - 18
+        - 50
+      - concept: Eye
+        label: null
+        hotspot:
+        - 90
+        - 108
+        - 22
+        - 48
+      - concept: Nose
+        label: null
+        hotspot:
+        - 98
+        - 140
+        - 4
+        - 30
+      - concept: Mouth
+        label: null
+        hotspot:
+        - 146
+        - 166
+        - 16
+        - 44
+      - concept: Chin
+        label: null
+        hotspot:
+        - 166
+        - 192
+        - 20
+        - 54
+      - concept: Jaw
+        label: null
+        hotspot:
+        - 138
+        - 185
+        - 48
+        - 100
+      - concept: Face
+        label: null
+        hotspot:
+        - 88
+        - 165
+        - 32
+        - 92
+      - concept: Ear
+        label: null
+        hotspot:
+        - 88
+        - 142
+        - 92
+        - 130
+      - concept: Neck
+        label: null
+        hotspot:
+        - 165
+        - 212
+        - 58
+        - 152
+      - concept: Head
+        label: null
+        hotspot:
+        - 0
+        - 212
+        - 0
+        - 180
+    - concept: UpperExtremity
+      label: null
+      hotspot:
+      - 96
+      - 172
+      - 122
+      - 144
+      inset:
+        image: M_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: Shoulder
+        label: null
+        hotspot:
+        - 19
+        - 43
+        - 57
+        - 109
+      - concept: Arm
+        label: null
+        hotspot:
+        - 42
+        - 103
+        - 64
+        - 101
+      - concept: Axilla
+        label: null
+        hotspot:
+        - 58
+        - 110
+        - 91
+        - 108
+      - concept: Elbow
+        label: null
+        hotspot:
+        - 102
+        - 130
+        - 46
+        - 93
+      - concept: Forearm
+        label: null
+        hotspot:
+        - 129
+        - 170
+        - 37
+        - 85
+      - concept: Wrist
+        label: null
+        hotspot:
+        - 169
+        - 192
+        - 14
+        - 64
+      - concept: Hand
+        label: null
+        hotspot:
+        - 191
+        - 234
+        - 6
+        - 58
+      - concept: UpperExtremity
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: UpperExtremity
+      label: null
+      hotspot:
+      - 96
+      - 168
+      - 186
+      - 212
+      inset:
+        image: M_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: Shoulder
+        label: null
+        hotspot:
+        - 19
+        - 43
+        - 57
+        - 109
+      - concept: Arm
+        label: null
+        hotspot:
+        - 42
+        - 103
+        - 64
+        - 101
+      - concept: Axilla
+        label: null
+        hotspot:
+        - 58
+        - 110
+        - 91
+        - 108
+      - concept: Elbow
+        label: null
+        hotspot:
+        - 102
+        - 130
+        - 46
+        - 93
+      - concept: Forearm
+        label: null
+        hotspot:
+        - 129
+        - 170
+        - 37
+        - 85
+      - concept: Wrist
+        label: null
+        hotspot:
+        - 169
+        - 192
+        - 14
+        - 64
+      - concept: Hand
+        label: null
+        hotspot:
+        - 191
+        - 234
+        - 6
+        - 58
+      - concept: UpperExtremity
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: Pelvis
+      label: null
+      hotspot:
+      - 166
+      - 196
+      - 140
+      - 188
+      inset:
+        image: M_pelv
+        rect:
+        - 22
+        - 90
+        - 196
+        - 158
+      sublocations:
+      - concept: Penis
+        label: null
+        hotspot:
+        - 43
+        - 130
+        - 6
+        - 38
+      - concept: Perineum
+        label: null
+        hotspot:
+        - 86
+        - 122
+        - 71
+        - 119
+      - concept: Scrotum
+        label: null
+        hotspot:
+        - 99
+        - 151
+        - 37
+        - 72
+      - concept: Anus
+        label: null
+        hotspot:
+        - 79
+        - 109
+        - 118
+        - 142
+      - concept: Pelvis
+        label: null
+        hotspot:
+        - 0
+        - 158
+        - 0
+        - 196
+    - concept: LowerExtremity
+      label: null
+      hotspot:
+      - 192
+      - 288
+      - 136
+      - 194
+      inset:
+        image: B_aleg
+        rect:
+        - 46
+        - 33
+        - 66
+        - 283
+      sublocations:
+      - concept: Hip
+        label: null
+        hotspot:
+        - 23
+        - 54
+        - 3
+        - 63
+      - concept: Thigh
+        label: null
+        hotspot:
+        - 53
+        - 108
+        - 3
+        - 63
+      - concept: Knee
+        label: null
+        hotspot:
+        - 107
+        - 144
+        - 3
+        - 63
+      - concept: Leg
+        label: null
+        hotspot:
+        - 143
+        - 202
+        - 3
+        - 63
+      - concept: Ankle
+        label: null
+        hotspot:
+        - 194
+        - 229
+        - 3
+        - 63
+      - concept: Foot
+        label: null
+        hotspot:
+        - 223
+        - 275
+        - 3
+        - 63
+      - concept: LowerExtremity
+        label: null
+        hotspot:
+        - 0
+        - 283
+        - 0
+        - 66
+    - concept: Hand
+      label: null
+      hotspot:
+      - 168
+      - 202
+      - 118
+      - 140
+      inset:
+        image: B_bhnd
+        rect:
+        - 137
+        - 95
+        - 96
+        - 148
+      sublocations:
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 79
+        - 101
+        - 73
+        - 91
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 113
+        - 142
+        - 9
+        - 75
+      - concept: Hand
+        label: null
+        hotspot:
+        - 0
+        - 148
+        - 0
+        - 96
   FemaleDermSurfaceAnatomy:
     image: F_main_nude
     concept: BodyAsAWhole
@@ -11776,6 +15239,411 @@ maps:
         - 264
         - 0
         - 166
+    - concept: Head
+      label: null
+      hotspot:
+      - 40
+      - 88
+      - 148
+      - 186
+      inset:
+        image: F_head
+        rect:
+        - 22
+        - 24
+        - 196
+        - 212
+      sublocations:
+      - concept: Scalp
+        label: null
+        hotspot:
+        - 10
+        - 92
+        - 20
+        - 175
+      - concept: Scalp
+        label: null
+        hotspot:
+        - 80
+        - 148
+        - 152
+        - 194
+      - concept: Eyelid
+        label: null
+        hotspot:
+        - 80
+        - 108
+        - 22
+        - 56
+      - concept: Eye
+        label: null
+        hotspot:
+        - 86
+        - 104
+        - 26
+        - 54
+      - concept: ParanasalSinus
+        label: null
+        hotspot:
+        - 62
+        - 88
+        - 18
+        - 46
+      - concept: Nose
+        label: null
+        hotspot:
+        - 98
+        - 138
+        - 6
+        - 32
+      - concept: ParanasalSinus
+        label: null
+        hotspot:
+        - 104
+        - 130
+        - 22
+        - 52
+      - concept: Mouth
+        label: null
+        hotspot:
+        - 144
+        - 162
+        - 16
+        - 46
+      - concept: Chin
+        label: null
+        hotspot:
+        - 164
+        - 188
+        - 20
+        - 56
+      - concept: Jaw
+        label: null
+        hotspot:
+        - 138
+        - 185
+        - 50
+        - 102
+      - concept: Face
+        label: null
+        hotspot:
+        - 80
+        - 165
+        - 34
+        - 100
+      - concept: Ear
+        label: null
+        hotspot:
+        - 88
+        - 140
+        - 98
+        - 138
+      - concept: Neck
+        label: null
+        hotspot:
+        - 164
+        - 212
+        - 62
+        - 155
+      - concept: Head
+        label: null
+        hotspot:
+        - 0
+        - 212
+        - 0
+        - 196
+    - concept: UpperExtremity
+      label: null
+      hotspot:
+      - 96
+      - 172
+      - 122
+      - 144
+      inset:
+        image: F_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: Shoulder
+        label: null
+        hotspot:
+        - 21
+        - 47
+        - 58
+        - 109
+      - concept: Arm
+        label: null
+        hotspot:
+        - 46
+        - 108
+        - 61
+        - 100
+      - concept: Axilla
+        label: null
+        hotspot:
+        - 59
+        - 108
+        - 90
+        - 107
+      - concept: Elbow
+        label: null
+        hotspot:
+        - 107
+        - 132
+        - 50
+        - 92
+      - concept: Forearm
+        label: null
+        hotspot:
+        - 131
+        - 175
+        - 37
+        - 81
+      - concept: Wrist
+        label: null
+        hotspot:
+        - 174
+        - 195
+        - 17
+        - 55
+      - concept: Hand
+        label: null
+        hotspot:
+        - 194
+        - 238
+        - 5
+        - 54
+      - concept: UpperExtremity
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: UpperExtremity
+      label: null
+      hotspot:
+      - 96
+      - 168
+      - 186
+      - 212
+      inset:
+        image: F_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: Shoulder
+        label: null
+        hotspot:
+        - 21
+        - 47
+        - 58
+        - 109
+      - concept: Arm
+        label: null
+        hotspot:
+        - 46
+        - 108
+        - 61
+        - 100
+      - concept: Axilla
+        label: null
+        hotspot:
+        - 59
+        - 108
+        - 90
+        - 107
+      - concept: Elbow
+        label: null
+        hotspot:
+        - 107
+        - 132
+        - 50
+        - 92
+      - concept: Forearm
+        label: null
+        hotspot:
+        - 131
+        - 175
+        - 37
+        - 81
+      - concept: Wrist
+        label: null
+        hotspot:
+        - 174
+        - 195
+        - 17
+        - 55
+      - concept: Hand
+        label: null
+        hotspot:
+        - 194
+        - 238
+        - 5
+        - 54
+      - concept: UpperExtremity
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: Pelvis
+      label: null
+      hotspot:
+      - 166
+      - 196
+      - 140
+      - 188
+      inset:
+        image: F_pelv
+        rect:
+        - 22
+        - 90
+        - 196
+        - 142
+      sublocations:
+      - concept: Clitoris
+        label: null
+        hotspot:
+        - 85
+        - 104
+        - 54
+        - 73
+      - concept: Vulva
+        label: null
+        hotspot:
+        - 103
+        - 120
+        - 59
+        - 122
+      - concept: Anus
+        label: null
+        hotspot:
+        - 93
+        - 111
+        - 109
+        - 127
+      - concept: Perineum
+        label: null
+        hotspot:
+        - 99
+        - 130
+        - 80
+        - 150
+      - concept: Pelvis
+        label: null
+        hotspot:
+        - 0
+        - 142
+        - 0
+        - 196
+    - concept: LowerExtremity
+      label: null
+      hotspot:
+      - 192
+      - 288
+      - 136
+      - 194
+      inset:
+        image: B_aleg
+        rect:
+        - 46
+        - 33
+        - 66
+        - 283
+      sublocations:
+      - concept: Hip
+        label: null
+        hotspot:
+        - 23
+        - 54
+        - 3
+        - 63
+      - concept: Thigh
+        label: null
+        hotspot:
+        - 53
+        - 108
+        - 3
+        - 63
+      - concept: Knee
+        label: null
+        hotspot:
+        - 107
+        - 144
+        - 3
+        - 63
+      - concept: Leg
+        label: null
+        hotspot:
+        - 143
+        - 202
+        - 3
+        - 63
+      - concept: Ankle
+        label: null
+        hotspot:
+        - 194
+        - 229
+        - 3
+        - 63
+      - concept: Foot
+        label: null
+        hotspot:
+        - 223
+        - 275
+        - 3
+        - 63
+      - concept: LowerExtremity
+        label: null
+        hotspot:
+        - 0
+        - 283
+        - 0
+        - 66
+    - concept: Hand
+      label: null
+      hotspot:
+      - 168
+      - 202
+      - 118
+      - 140
+      inset:
+        image: B_bhnd
+        rect:
+        - 137
+        - 95
+        - 96
+        - 148
+      sublocations:
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 79
+        - 101
+        - 73
+        - 91
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 113
+        - 142
+        - 9
+        - 75
+      - concept: Hand
+        label: null
+        hotspot:
+        - 0
+        - 148
+        - 0
+        - 96
   MaleLevel1:
     image: M_main
     concept: BodyAsAWhole
@@ -12742,6 +16610,425 @@ maps:
         - 264
         - 0
         - 166
+    - concept: Head
+      label: null
+      hotspot:
+      - 40
+      - 88
+      - 148
+      - 180
+      inset:
+        image: M_head
+        rect:
+        - 30
+        - 24
+        - 180
+        - 212
+      sublocations:
+      - concept: Scalp
+        label: null
+        hotspot:
+        - 8
+        - 88
+        - 16
+        - 176
+      - concept: Eyelid
+        label: null
+        hotspot:
+        - 84
+        - 110
+        - 18
+        - 50
+      - concept: Eye
+        label: null
+        hotspot:
+        - 90
+        - 108
+        - 22
+        - 48
+      - concept: ParanasalSinus
+        label: null
+        hotspot:
+        - 68
+        - 92
+        - 16
+        - 42
+      - concept: Nose
+        label: null
+        hotspot:
+        - 98
+        - 140
+        - 4
+        - 30
+      - concept: ParanasalSinus
+        label: null
+        hotspot:
+        - 108
+        - 132
+        - 20
+        - 48
+      - concept: Mouth
+        label: null
+        hotspot:
+        - 146
+        - 166
+        - 16
+        - 44
+      - concept: Chin
+        label: null
+        hotspot:
+        - 166
+        - 192
+        - 20
+        - 54
+      - concept: Jaw
+        label: null
+        hotspot:
+        - 138
+        - 185
+        - 48
+        - 100
+      - concept: Face
+        label: null
+        hotspot:
+        - 88
+        - 165
+        - 32
+        - 92
+      - concept: Ear
+        label: null
+        hotspot:
+        - 88
+        - 142
+        - 92
+        - 130
+      - concept: Neck
+        label: null
+        hotspot:
+        - 165
+        - 212
+        - 58
+        - 152
+      - concept: Head
+        label: null
+        hotspot:
+        - 0
+        - 212
+        - 0
+        - 180
+    - concept: UpperExtremity
+      label: null
+      hotspot:
+      - 96
+      - 172
+      - 122
+      - 144
+      inset:
+        image: M_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: Shoulder
+        label: null
+        hotspot:
+        - 19
+        - 43
+        - 57
+        - 109
+      - concept: Arm
+        label: null
+        hotspot:
+        - 42
+        - 103
+        - 64
+        - 101
+      - concept: Axilla
+        label: null
+        hotspot:
+        - 58
+        - 110
+        - 91
+        - 108
+      - concept: Elbow
+        label: null
+        hotspot:
+        - 102
+        - 130
+        - 46
+        - 93
+      - concept: Forearm
+        label: null
+        hotspot:
+        - 129
+        - 170
+        - 37
+        - 85
+      - concept: Wrist
+        label: null
+        hotspot:
+        - 169
+        - 192
+        - 14
+        - 64
+      - concept: Hand
+        label: null
+        hotspot:
+        - 191
+        - 234
+        - 6
+        - 58
+      - concept: UpperExtremity
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: UpperExtremity
+      label: null
+      hotspot:
+      - 96
+      - 168
+      - 186
+      - 212
+      inset:
+        image: M_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: Shoulder
+        label: null
+        hotspot:
+        - 19
+        - 43
+        - 57
+        - 109
+      - concept: Arm
+        label: null
+        hotspot:
+        - 42
+        - 103
+        - 64
+        - 101
+      - concept: Axilla
+        label: null
+        hotspot:
+        - 58
+        - 110
+        - 91
+        - 108
+      - concept: Elbow
+        label: null
+        hotspot:
+        - 102
+        - 130
+        - 46
+        - 93
+      - concept: Forearm
+        label: null
+        hotspot:
+        - 129
+        - 170
+        - 37
+        - 85
+      - concept: Wrist
+        label: null
+        hotspot:
+        - 169
+        - 192
+        - 14
+        - 64
+      - concept: Hand
+        label: null
+        hotspot:
+        - 191
+        - 234
+        - 6
+        - 58
+      - concept: UpperExtremity
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: Pelvis
+      label: null
+      hotspot:
+      - 166
+      - 196
+      - 140
+      - 188
+      inset:
+        image: M_pelv
+        rect:
+        - 22
+        - 90
+        - 196
+        - 158
+      sublocations:
+      - concept: Penis
+        label: null
+        hotspot:
+        - 43
+        - 130
+        - 6
+        - 38
+      - concept: Perineum
+        label: null
+        hotspot:
+        - 86
+        - 122
+        - 71
+        - 119
+      - concept: Scrotum
+        label: null
+        hotspot:
+        - 99
+        - 151
+        - 37
+        - 72
+      - concept: Anus
+        label: null
+        hotspot:
+        - 79
+        - 109
+        - 118
+        - 142
+      - concept: Rectum
+        label: null
+        hotspot:
+        - 38
+        - 85
+        - 111
+        - 153
+      - concept: Pelvis
+        label: null
+        hotspot:
+        - 0
+        - 158
+        - 0
+        - 196
+    - concept: LowerExtremity
+      label: null
+      hotspot:
+      - 192
+      - 288
+      - 136
+      - 194
+      inset:
+        image: B_aleg
+        rect:
+        - 46
+        - 33
+        - 66
+        - 283
+      sublocations:
+      - concept: Hip
+        label: null
+        hotspot:
+        - 23
+        - 54
+        - 3
+        - 63
+      - concept: Thigh
+        label: null
+        hotspot:
+        - 53
+        - 108
+        - 3
+        - 63
+      - concept: Knee
+        label: null
+        hotspot:
+        - 107
+        - 144
+        - 3
+        - 63
+      - concept: Leg
+        label: null
+        hotspot:
+        - 143
+        - 202
+        - 3
+        - 63
+      - concept: Ankle
+        label: null
+        hotspot:
+        - 194
+        - 229
+        - 3
+        - 63
+      - concept: Foot
+        label: null
+        hotspot:
+        - 223
+        - 275
+        - 3
+        - 63
+      - concept: LowerExtremity
+        label: null
+        hotspot:
+        - 0
+        - 283
+        - 0
+        - 66
+    - concept: Hand
+      label: null
+      hotspot:
+      - 168
+      - 202
+      - 118
+      - 140
+      inset:
+        image: B_bhnd
+        rect:
+        - 137
+        - 95
+        - 96
+        - 148
+      sublocations:
+      - concept: InterphalangealJoint
+        label: null
+        hotspot:
+        - 39
+        - 80
+        - 66
+        - 84
+      - concept: InterphalangealJoint
+        label: null
+        hotspot:
+        - 88
+        - 114
+        - 3
+        - 70
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 79
+        - 101
+        - 73
+        - 91
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 113
+        - 142
+        - 9
+        - 75
+      - concept: Hand
+        label: null
+        hotspot:
+        - 0
+        - 148
+        - 0
+        - 96
   FemaleSelectSystem:
     image: F_main
     concept: BodyAsAWhole
@@ -13685,6 +17972,446 @@ maps:
         - 264
         - 0
         - 166
+    - concept: Head
+      label: null
+      hotspot:
+      - 40
+      - 88
+      - 148
+      - 186
+      inset:
+        image: F_head
+        rect:
+        - 22
+        - 24
+        - 196
+        - 212
+      sublocations:
+      - concept: Scalp
+        label: null
+        hotspot:
+        - 10
+        - 92
+        - 20
+        - 175
+      - concept: Scalp
+        label: null
+        hotspot:
+        - 80
+        - 148
+        - 152
+        - 194
+      - concept: Eyelid
+        label: null
+        hotspot:
+        - 80
+        - 108
+        - 22
+        - 56
+      - concept: Eye
+        label: null
+        hotspot:
+        - 86
+        - 104
+        - 26
+        - 54
+      - concept: ParanasalSinus
+        label: null
+        hotspot:
+        - 62
+        - 88
+        - 18
+        - 46
+      - concept: Nose
+        label: null
+        hotspot:
+        - 98
+        - 138
+        - 6
+        - 32
+      - concept: ParanasalSinus
+        label: null
+        hotspot:
+        - 104
+        - 130
+        - 22
+        - 52
+      - concept: Mouth
+        label: null
+        hotspot:
+        - 144
+        - 162
+        - 16
+        - 46
+      - concept: Chin
+        label: null
+        hotspot:
+        - 164
+        - 188
+        - 20
+        - 56
+      - concept: Jaw
+        label: null
+        hotspot:
+        - 138
+        - 185
+        - 50
+        - 102
+      - concept: Face
+        label: null
+        hotspot:
+        - 80
+        - 165
+        - 34
+        - 100
+      - concept: Ear
+        label: null
+        hotspot:
+        - 88
+        - 140
+        - 98
+        - 138
+      - concept: Neck
+        label: null
+        hotspot:
+        - 164
+        - 212
+        - 62
+        - 155
+      - concept: Head
+        label: null
+        hotspot:
+        - 0
+        - 212
+        - 0
+        - 196
+    - concept: UpperExtremity
+      label: null
+      hotspot:
+      - 96
+      - 172
+      - 122
+      - 144
+      inset:
+        image: F_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: Shoulder
+        label: null
+        hotspot:
+        - 21
+        - 47
+        - 58
+        - 109
+      - concept: Arm
+        label: null
+        hotspot:
+        - 46
+        - 108
+        - 61
+        - 100
+      - concept: Axilla
+        label: null
+        hotspot:
+        - 59
+        - 108
+        - 90
+        - 107
+      - concept: Elbow
+        label: null
+        hotspot:
+        - 107
+        - 132
+        - 50
+        - 92
+      - concept: Forearm
+        label: null
+        hotspot:
+        - 131
+        - 175
+        - 37
+        - 81
+      - concept: Wrist
+        label: null
+        hotspot:
+        - 174
+        - 195
+        - 17
+        - 55
+      - concept: Hand
+        label: null
+        hotspot:
+        - 194
+        - 238
+        - 5
+        - 54
+      - concept: UpperExtremity
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: UpperExtremity
+      label: null
+      hotspot:
+      - 96
+      - 168
+      - 186
+      - 212
+      inset:
+        image: F_arm
+        rect:
+        - 4
+        - 30
+        - 116
+        - 240
+      sublocations:
+      - concept: Shoulder
+        label: null
+        hotspot:
+        - 21
+        - 47
+        - 58
+        - 109
+      - concept: Arm
+        label: null
+        hotspot:
+        - 46
+        - 108
+        - 61
+        - 100
+      - concept: Axilla
+        label: null
+        hotspot:
+        - 59
+        - 108
+        - 90
+        - 107
+      - concept: Elbow
+        label: null
+        hotspot:
+        - 107
+        - 132
+        - 50
+        - 92
+      - concept: Forearm
+        label: null
+        hotspot:
+        - 131
+        - 175
+        - 37
+        - 81
+      - concept: Wrist
+        label: null
+        hotspot:
+        - 174
+        - 195
+        - 17
+        - 55
+      - concept: Hand
+        label: null
+        hotspot:
+        - 194
+        - 238
+        - 5
+        - 54
+      - concept: UpperExtremity
+        label: null
+        hotspot:
+        - 0
+        - 240
+        - 0
+        - 116
+    - concept: Pelvis
+      label: null
+      hotspot:
+      - 166
+      - 196
+      - 140
+      - 188
+      inset:
+        image: F_pelv
+        rect:
+        - 22
+        - 90
+        - 196
+        - 142
+      sublocations:
+      - concept: Vagina
+        label: null
+        hotspot:
+        - 58
+        - 110
+        - 93
+        - 112
+      - concept: Clitoris
+        label: null
+        hotspot:
+        - 85
+        - 104
+        - 54
+        - 73
+      - concept: FemaleUrethralMeatus
+        label: null
+        hotspot:
+        - 73
+        - 107
+        - 78
+        - 94
+      - concept: Vulva
+        label: null
+        hotspot:
+        - 103
+        - 120
+        - 59
+        - 122
+      - concept: Anus
+        label: null
+        hotspot:
+        - 93
+        - 111
+        - 109
+        - 127
+      - concept: Rectum
+        label: null
+        hotspot:
+        - 65
+        - 94
+        - 112
+        - 144
+      - concept: Perineum
+        label: null
+        hotspot:
+        - 99
+        - 130
+        - 80
+        - 150
+      - concept: Pelvis
+        label: null
+        hotspot:
+        - 0
+        - 142
+        - 0
+        - 196
+    - concept: LowerExtremity
+      label: null
+      hotspot:
+      - 192
+      - 288
+      - 136
+      - 194
+      inset:
+        image: B_aleg
+        rect:
+        - 46
+        - 33
+        - 66
+        - 283
+      sublocations:
+      - concept: Hip
+        label: null
+        hotspot:
+        - 23
+        - 54
+        - 3
+        - 63
+      - concept: Thigh
+        label: null
+        hotspot:
+        - 53
+        - 108
+        - 3
+        - 63
+      - concept: Knee
+        label: null
+        hotspot:
+        - 107
+        - 144
+        - 3
+        - 63
+      - concept: Leg
+        label: null
+        hotspot:
+        - 143
+        - 202
+        - 3
+        - 63
+      - concept: Ankle
+        label: null
+        hotspot:
+        - 194
+        - 229
+        - 3
+        - 63
+      - concept: Foot
+        label: null
+        hotspot:
+        - 223
+        - 275
+        - 3
+        - 63
+      - concept: LowerExtremity
+        label: null
+        hotspot:
+        - 0
+        - 283
+        - 0
+        - 66
+    - concept: Hand
+      label: null
+      hotspot:
+      - 168
+      - 202
+      - 118
+      - 140
+      inset:
+        image: B_bhnd
+        rect:
+        - 137
+        - 95
+        - 96
+        - 148
+      sublocations:
+      - concept: InterphalangealJoint
+        label: null
+        hotspot:
+        - 39
+        - 80
+        - 66
+        - 84
+      - concept: InterphalangealJoint
+        label: null
+        hotspot:
+        - 88
+        - 114
+        - 3
+        - 70
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 79
+        - 101
+        - 73
+        - 91
+      - concept: FingerNail
+        label: null
+        hotspot:
+        - 113
+        - 142
+        - 9
+        - 75
+      - concept: Hand
+        label: null
+        hotspot:
+        - 0
+        - 148
+        - 0
+        - 96
 selectors:
 - id: symptom
   label: Symptom Selector

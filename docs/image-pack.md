@@ -255,7 +255,7 @@ default, change that one line to `nude`.
 | Pack | Labels |
 | --- | --- |
 | `cc0-clinical-vector` | Arm and leg arteries, veins and nerves and the neck (`Arm_art2`, `Armvein2`, `Armnrv2`, `Leg_art2`, `Legvein2`, `Legnrv2`, `Neckcvs2`) are text-free, with badges and leader lines drawn by the remake. The other pictures that still carry text are flagged `bakedLabels: true`. |
-| `cc0-davinci-2x` | Version 1.2.2 (115 pictures): the eleven labelled insets stay text-free, with 65 badges and leader lines drawn by the remake. Female variants of the shared overviews (`Endomain_F`, `Cvsmain_F`, `Digmain_F`, and unused `Endmain_F`) are linked with `variants`, as are the skinless muscle overviews and insets. `M_main` / `F_main` are clothed Renaissance plates used for SYM and the disease-selector "all" view (`defaultBody: draped`); the previous nudes are kept as `M_main_nude` / `F_main_nude` for skeletal and derm maps, and for a `defaultBody: nude` switch (which also covers Level1). The muscle filter uses the skinless full-body overviews (`Musmain` / `F_musmain`) and skinless insets for head, arm, chest, abdomen, back and pelvis. |
+| `cc0-davinci-2x` | Version 1.2.3 (115 pictures): the eleven labelled insets stay text-free, with 65 badges and leader lines drawn by the remake. Female variants of the shared overviews (`Endomain_F`, `Cvsmain_F`, `Digmain_F`, and unused `Endmain_F`) are linked with `variants`, as are the skinless muscle overviews and insets. `M_main` / `F_main` are clothed Renaissance plates used for SYM and the disease-selector "all" view (`defaultBody: draped`); the previous nudes are kept as `M_main_nude` / `F_main_nude` for skeletal and derm maps, and for a `defaultBody: nude` switch (which also covers Level1). The muscle filter uses the skinless full-body overviews (`Musmain` / `F_musmain`) and skinless insets for head, arm, chest, abdomen, back and pelvis. |
 | `cc0-placeholders` | `bakedLabels: true`: the outlines carry only their own placeholder caption. |
 
 In 1.1.0 the hotspot boxes were redrawn together with the pictures: each badge
@@ -294,6 +294,25 @@ The disease-selector Psyche filter uses the clothed surface map, and
 Level1 overviews follow `defaultBody`. Coordinates stay in pack.yaml /
 pack.json. The remake treats a `null` concept as no location so the
 heading cannot show the string "null".
+
+In 1.2.3 the back-view figures gain body-part zones that the original
+Clinergy maps did not have there. On Surface, Derm, Skeletal, Muscular
+and the disease-selector All view, the original back figure only had
+Back (or BackMuscleGroup), a posterior Hand (Surface/Derm/Skeletal)
+and a posterior Foot. The posterior head, arms and legs had no zone.
+The remake now mirrors the front-figure concepts onto the back figure
+(Head, UpperExtremity, Pelvis or PelvicGirdle, LowerExtremity, and the
+inner posterior Hand), opening the same insets. Clicking the buttocks
+now resolves to Pelvis (or PelvicGirdle / PelvisMuscleGroup) instead of
+Back, because the new box is smaller. Nervous maps already had Brain,
+NAMEDCranialNerve, ArmNerve and LegNerve on the back figure; those
+boxes were retuned onto the Da Vinci plates and a second ArmNerve and
+LegNerve were added for the other side, plus a Head catch-all and
+Pelvis on the buttocks. Level1 is unchanged (one BodyAsAWhole over
+both figures). Psyche uses the surface map, so it inherits the new
+back zones. VisualAnatomy is unchanged: the original Eye3 concept list
+has no lacrimal concept, so the structure at the inner canthus / nasal
+root is left unclickable.
 
 ## How the remake uses a pack
 
