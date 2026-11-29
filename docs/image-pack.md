@@ -266,7 +266,14 @@ From 1.1.1 the disease-selector muscle filter uses the écorché figures already
 in the pack (`M_select` / `F_select`) instead of the skin surface picture.
 
 In 1.2.0 the endocrine hotspots were moved onto the drawn glands (they had
-sat too low, over the pelvis). Still waiting for a later delivery: skinless
+sat too low, over the pelvis). The disease-selector endocrine filter now uses
+sex-specific maps in the pack (`MaleEndocrineAnatomy` on `Endomain`,
+`FemaleEndocrineAnatomy` on `Endomain_F`) so the testes and the left and right
+ovaries are clickable. They use the existing `Testis` and `Ovary` concepts
+already present on the urogenital maps; no new concepts or app logic. All
+hotspot and label coordinates stay in pack.yaml / pack.json.
+
+Still waiting for a later delivery: skinless
 muscle insets `Mus_f_arm`, `Mus_m_ches`, `Mus_f_chest`, `Mus_m_abdo`,
 `Mus_f_abdo`, `Mus_m_back`, `Mus_f_back`, `Mus_m_pelv`, `Mus_f_pelv`, and
 dedicated head-to-toe muscle overviews `Musmain` / `F_musmain`. Until then

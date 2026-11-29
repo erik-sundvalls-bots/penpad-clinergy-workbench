@@ -228,6 +228,36 @@ describe("built-in CC0 Leonardo-style folio pack (default)", () => {
     expect(hit.concept).toBe("Thumb");
     expect(hit.kind).toBe("sublocation");
   });
+
+  it("makes ovaries and testes clickable on sex-specific endocrine maps in pack data", () => {
+    const pack = assertValidPack(parseYaml(readFileSync(join(DAVINCI, "pack.yaml"), "utf8")));
+    expect(pack.maps.FemaleEndocrineAnatomy.image).toBe("Endomain_F");
+    const ovaries = pack.maps.FemaleEndocrineAnatomy.regions.filter((r) => r.concept === "Ovary");
+    expect(ovaries).toHaveLength(2);
+    expect(ovaries.map((r) => r.hotspot)).toEqual([
+      [242, 256, 86, 110],
+      [242, 256, 136, 160],
+    ]);
+    expect(pack.maps.MaleEndocrineAnatomy.image).toBe("Endomain");
+    const testes = pack.maps.MaleEndocrineAnatomy.regions.filter((r) => r.concept === "Testis");
+    expect(testes).toHaveLength(2);
+    expect(testes.map((r) => r.hotspot)).toEqual([
+      [260, 286, 104, 120],
+      [260, 286, 120, 136],
+    ]);
+    // Shared EndocrineAnatomy stays as the common gland layout; gonads are only on the sexed maps.
+    expect(pack.maps.EndocrineAnatomy.regions.some((r) => r.concept === "Ovary" || r.concept === "Testis")).toBe(false);
+    const disease = pack.selectors.find((s) => s.tsFlagType === "disease");
+    expect(disease?.options.find((o) => o.sex === "F" && o.system === "EndocrineSystem")?.anatomyMap).toBe("FemaleEndocrineAnatomy");
+    expect(disease?.options.find((o) => o.sex === "M" && o.system === "EndocrineSystem")?.anatomyMap).toBe("MaleEndocrineAnatomy");
+    const data = bodyMapFromPack(pack);
+    const female = regionsOf(data, "FemaleEndocrineAnatomy");
+    expect(hitTest(98, 249, female, null).concept).toBe("Ovary");
+    expect(hitTest(148, 249, female, null).concept).toBe("Ovary");
+    const maleEndo = regionsOf(data, "MaleEndocrineAnatomy");
+    expect(hitTest(112, 273, maleEndo, null).concept).toBe("Testis");
+    expect(hitTest(128, 273, maleEndo, null).concept).toBe("Testis");
+  });
 });
 
 describe("built-in CC0 placeholder pack (still shipped)", () => {

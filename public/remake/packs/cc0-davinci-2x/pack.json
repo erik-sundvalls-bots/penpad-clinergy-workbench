@@ -13732,6 +13732,240 @@
         }
       ]
     },
+    "MaleEndocrineAnatomy": {
+      "image": "Endomain",
+      "concept": "BodyAsAWhole",
+      "hotspot": [
+        30,
+        324,
+        3,
+        236
+      ],
+      "rect": [
+        0,
+        0,
+        240,
+        330
+      ],
+      "regions": [
+        {
+          "concept": "AdrenalGland",
+          "label": null,
+          "hotspot": [
+            158,
+            178,
+            94,
+            116
+          ],
+          "sublocations": []
+        },
+        {
+          "concept": "AdrenalGland",
+          "label": null,
+          "hotspot": [
+            156,
+            178,
+            130,
+            152
+          ],
+          "sublocations": []
+        },
+        {
+          "concept": "Kidney",
+          "label": null,
+          "hotspot": [
+            170,
+            204,
+            86,
+            110
+          ],
+          "sublocations": []
+        },
+        {
+          "concept": "Kidney",
+          "label": null,
+          "hotspot": [
+            168,
+            202,
+            134,
+            158
+          ],
+          "sublocations": []
+        },
+        {
+          "concept": "Pancreas",
+          "label": null,
+          "hotspot": [
+            172,
+            198,
+            108,
+            148
+          ],
+          "sublocations": []
+        },
+        {
+          "concept": "PituitaryGland",
+          "label": null,
+          "hotspot": [
+            22,
+            46,
+            106,
+            136
+          ],
+          "sublocations": []
+        },
+        {
+          "concept": "ThyroidGland",
+          "label": null,
+          "hotspot": [
+            68,
+            96,
+            108,
+            136
+          ],
+          "sublocations": []
+        },
+        {
+          "concept": "Testis",
+          "label": null,
+          "hotspot": [
+            260,
+            286,
+            104,
+            120
+          ],
+          "sublocations": []
+        },
+        {
+          "concept": "Testis",
+          "label": null,
+          "hotspot": [
+            260,
+            286,
+            120,
+            136
+          ],
+          "sublocations": []
+        }
+      ]
+    },
+    "FemaleEndocrineAnatomy": {
+      "image": "Endomain_F",
+      "concept": "BodyAsAWhole",
+      "hotspot": [
+        30,
+        324,
+        3,
+        236
+      ],
+      "rect": [
+        0,
+        0,
+        240,
+        330
+      ],
+      "regions": [
+        {
+          "concept": "AdrenalGland",
+          "label": null,
+          "hotspot": [
+            158,
+            178,
+            94,
+            116
+          ],
+          "sublocations": []
+        },
+        {
+          "concept": "AdrenalGland",
+          "label": null,
+          "hotspot": [
+            156,
+            178,
+            130,
+            152
+          ],
+          "sublocations": []
+        },
+        {
+          "concept": "Kidney",
+          "label": null,
+          "hotspot": [
+            170,
+            204,
+            86,
+            110
+          ],
+          "sublocations": []
+        },
+        {
+          "concept": "Kidney",
+          "label": null,
+          "hotspot": [
+            168,
+            202,
+            134,
+            158
+          ],
+          "sublocations": []
+        },
+        {
+          "concept": "Pancreas",
+          "label": null,
+          "hotspot": [
+            172,
+            198,
+            108,
+            148
+          ],
+          "sublocations": []
+        },
+        {
+          "concept": "PituitaryGland",
+          "label": null,
+          "hotspot": [
+            22,
+            46,
+            106,
+            136
+          ],
+          "sublocations": []
+        },
+        {
+          "concept": "ThyroidGland",
+          "label": null,
+          "hotspot": [
+            68,
+            96,
+            108,
+            136
+          ],
+          "sublocations": []
+        },
+        {
+          "concept": "Ovary",
+          "label": null,
+          "hotspot": [
+            242,
+            256,
+            86,
+            110
+          ],
+          "sublocations": []
+        },
+        {
+          "concept": "Ovary",
+          "label": null,
+          "hotspot": [
+            242,
+            256,
+            136,
+            160
+          ],
+          "sublocations": []
+        }
+      ]
+    },
     "MaleDermSurfaceAnatomy": {
       "image": "M_main_nude",
       "concept": "BodyAsAWhole",
@@ -16498,7 +16732,7 @@
           "sex": "M",
           "label": "endocrine",
           "system": "EndocrineSystem",
-          "anatomyMap": "EndocrineAnatomy",
+          "anatomyMap": "MaleEndocrineAnatomy",
           "buttonUp": "Endo1",
           "buttonDown": "Endo2"
         },
@@ -16633,7 +16867,7 @@
           "sex": "F",
           "label": "endocrine",
           "system": "EndocrineSystem",
-          "anatomyMap": "EndocrineAnatomy",
+          "anatomyMap": "FemaleEndocrineAnatomy",
           "buttonUp": "Endo1",
           "buttonDown": "Endo2"
         },
