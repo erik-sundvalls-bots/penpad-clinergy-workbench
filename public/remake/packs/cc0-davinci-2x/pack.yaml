@@ -1,7 +1,7 @@
 schema: penpad-image-pack/v1
 id: cc0-davinci-2x
 name: CC0 Da Vinci Anatomical Folio (2x WebP)
-version: 1.1.0
+version: 1.1.1
 pixelRatio: 2
 license:
   name: CC0 1.0 Universal
@@ -243,66 +243,88 @@ images:
     height: 218
     pixelRatio: 2
     role: inset
+    variants:
+      male: M_abdo
   F_arm:
     path: images/bodymap/F_arm.webp
     width: 116
     height: 240
     pixelRatio: 2
     role: inset
+    variants:
+      male: M_arm
   F_back:
     path: images/bodymap/F_back.webp
     width: 166
     height: 264
     pixelRatio: 2
     role: inset
+    variants:
+      male: M_back
   F_chest:
     path: images/bodymap/F_chest.webp
     width: 182
     height: 166
     pixelRatio: 2
     role: inset
+    variants:
+      male: M_ches
   F_gen_u:
     path: images/bodymap/F_gen_u.webp
     width: 240
     height: 330
     pixelRatio: 2
     role: bodymap
+    variants:
+      male: M_gen_u
   F_head:
     path: images/bodymap/F_head.webp
     width: 196
     height: 212
     pixelRatio: 2
     role: inset
+    variants:
+      male: M_head
   F_main:
     path: images/bodymap/F_main.webp
     width: 240
     height: 330
     pixelRatio: 2
     role: bodymap
+    variants:
+      male: M_main
   F_pelv:
     path: images/bodymap/F_pelv.webp
     width: 196
     height: 142
     pixelRatio: 2
     role: inset
+    variants:
+      male: M_pelv
   F_pelvdi:
     path: images/bodymap/F_pelvdi.webp
     width: 240
     height: 330
     pixelRatio: 2
     role: bodymap
+    variants:
+      male: M_pelvdi
   F_select:
     path: images/bodymap/F_select.webp
     width: 240
     height: 330
     pixelRatio: 2
     role: bodymap
+    variants:
+      male: M_select
   Fnrvmain:
     path: images/bodymap/Fnrvmain.webp
     width: 240
     height: 330
     pixelRatio: 2
     role: bodymap
+    variants:
+      male: Mnrvmain
   Gen1:
     path: images/buttons/Gen1.webp
     width: 32
@@ -393,66 +415,88 @@ images:
     height: 212
     pixelRatio: 2
     role: inset
+    variants:
+      female: F_abdo
   M_arm:
     path: images/bodymap/M_arm.webp
     width: 116
     height: 240
     pixelRatio: 2
     role: inset
+    variants:
+      female: F_arm
   M_back:
     path: images/bodymap/M_back.webp
     width: 166
     height: 264
     pixelRatio: 2
     role: inset
+    variants:
+      female: F_back
   M_ches:
     path: images/bodymap/M_ches.webp
     width: 182
     height: 166
     pixelRatio: 2
     role: inset
+    variants:
+      female: F_chest
   M_gen_u:
     path: images/bodymap/M_gen_u.webp
     width: 240
     height: 330
     pixelRatio: 2
     role: bodymap
+    variants:
+      female: F_gen_u
   M_head:
     path: images/bodymap/M_head.webp
     width: 180
     height: 212
     pixelRatio: 2
     role: inset
+    variants:
+      female: F_head
   M_main:
     path: images/bodymap/M_main.webp
     width: 240
     height: 330
     pixelRatio: 2
     role: bodymap
+    variants:
+      female: F_main
   M_pelv:
     path: images/bodymap/M_pelv.webp
     width: 196
     height: 158
     pixelRatio: 2
     role: inset
+    variants:
+      female: F_pelv
   M_pelvdi:
     path: images/bodymap/M_pelvdi.webp
     width: 240
     height: 330
     pixelRatio: 2
     role: bodymap
+    variants:
+      female: F_pelvdi
   M_select:
     path: images/bodymap/M_select.webp
     width: 240
     height: 330
     pixelRatio: 2
     role: bodymap
+    variants:
+      female: F_select
   Mnrvmain:
     path: images/bodymap/Mnrvmain.webp
     width: 240
     height: 330
     pixelRatio: 2
     role: bodymap
+    variants:
+      female: Fnrvmain
   Mus1:
     path: images/buttons/Mus1.webp
     width: 32
@@ -4392,7 +4436,7 @@ maps:
       - 204
       sublocations: []
   MaleMuscularAnatomy:
-    image: M_main
+    image: M_select
     concept: BodyAsAWhole
     hotspot:
     - 30
@@ -4989,7 +5033,7 @@ maps:
         - 0
         - 166
   FemaleMuscularAnatomy:
-    image: F_main
+    image: F_select
     concept: BodyAsAWhole
     hotspot:
     - 30

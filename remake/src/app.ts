@@ -13,6 +13,7 @@ import {
 import { hitTest, insetForConcept, regionsOf, type Hotspot } from "./selector/hit.ts";
 import { DEFAULT_SYSTEM, mapNameForSelector, tsFlagForKind } from "./selector/anatomy-map.ts";
 import { getActivePack, imageSize, imageUrl, setActivePack } from "./images/source.ts";
+import { imageIdForSex } from "./images/variants.ts";
 import { labelOverlay } from "./images/labels.ts";
 import {
   installPackFromUrl,
@@ -1318,13 +1319,19 @@ function systemBar(): HTMLElement {
   return bar;
 }
 
+/** Picture id to draw for the current patient; falls back to `id` when no variant is listed. */
+function pictureId(id: string): string {
+  const pack = getActivePack()?.config;
+  return pack ? imageIdForSex(pack, id, patient().sex) : id;
+}
+
 function graphic(): HTMLElement {
   const wrap = el("div", { class: "graphic-wrap" });
   const { width: cw, height: ch } = canvas();
   wrap.style.width = `${cw}px`;
   wrap.style.height = `${ch}px`;
   const mapName = currentMapName();
-  const graphicId = maps().mainGraphics[mapName]?.imageId ?? (patient().sex === "female" ? "F_main" : "M_main");
+  const graphicId = pictureId(maps().mainGraphics[mapName]?.imageId ?? (patient().sex === "female" ? "F_main" : "M_main"));
   const main = document.createElement("img");
   main.className = "main";
   main.width = cw;
@@ -1335,7 +1342,8 @@ function graphic(): HTMLElement {
   applySrc(main, graphicId);
   wrap.append(main);
 
-  if (state.openInset?.insetRect && state.openInset.insetImageId) {
+  const insetId = state.openInset?.insetImageId ? pictureId(state.openInset.insetImageId) : null;
+  if (state.openInset?.insetRect && insetId) {
     const [left, top, width, height] = state.openInset.insetRect;
     const inset = document.createElement("img");
     inset.className = "inset";
@@ -1346,7 +1354,7 @@ function graphic(): HTMLElement {
     inset.style.top = `${top}px`;
     inset.style.width = `${width}px`;
     inset.style.height = `${height}px`;
-    applySrc(inset, state.openInset.insetImageId);
+    applySrc(inset, insetId);
     wrap.append(inset);
   }
 
@@ -1356,11 +1364,11 @@ function graphic(): HTMLElement {
     const mainSize = imageSize(graphicId);
     const mainLabels = mainSize ? labelOverlay(activePack, graphicId, { left: 0, top: 0, scale: cw / mainSize.width }) : null;
     if (mainLabels) wrap.append(mainLabels);
-    if (state.openInset?.insetRect && state.openInset.insetImageId) {
+    if (state.openInset?.insetRect && insetId) {
       const [left, top, width] = state.openInset.insetRect;
-      const insetSize = imageSize(state.openInset.insetImageId);
+      const insetSize = imageSize(insetId);
       const insetLabels = insetSize
-        ? labelOverlay(activePack, state.openInset.insetImageId, { left, top, scale: width / insetSize.width })
+        ? labelOverlay(activePack, insetId, { left, top, scale: width / insetSize.width })
         : null;
       if (insetLabels) wrap.append(insetLabels);
     }
