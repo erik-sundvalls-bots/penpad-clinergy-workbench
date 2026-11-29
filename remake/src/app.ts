@@ -1234,13 +1234,21 @@ function selectorView(): HTMLElement {
     );
   }
   const body = el("div", { class: "selector" });
-  const left = el("div");
   if (showsMap(state.selectorKind)) {
-    left.append(systemBar(), graphic(), locationMeta());
+    // Filter buttons sit above both the figure and the topic list.
+    body.append(systemBar());
+    const main = el("div", { class: "selector-main" });
+    const mapCol = el("div", { class: "selector-map" });
+    const { width: lw, height: lh } = canvas();
+    mapCol.style.setProperty("--logical-w", `${lw}px`);
+    mapCol.style.setProperty("--logical-h", `${lh}px`);
+    mapCol.append(graphic(), locationMeta());
+    main.append(mapCol, topicList());
+    body.append(main);
   } else {
-    left.append(el("p", { class: "note" }, t("This selector has no body map in the 1998 layout (list only).")));
+    body.append(el("p", { class: "note" }, t("This selector has no body map in the 1998 layout (list only).")));
+    body.append(topicList());
   }
-  body.append(left, topicList());
   panel.append(body);
   const actions = el("div", { class: "actions" });
   const formBtn = btn(t("Form"), () => openSelectedForm(), "primary");
@@ -1328,19 +1336,22 @@ function pictureId(id: string): string {
 function graphic(): HTMLElement {
   const wrap = el("div", { class: "graphic-wrap" });
   const { width: cw, height: ch } = canvas();
-  wrap.style.width = `${cw}px`;
-  wrap.style.height = `${ch}px`;
+  // Logical 1× coordinates live on .graphic-plane; CSS scales the plane to a
+  // larger display size (and shrinks it on a narrow screen) so small targets
+  // are easier to hit. Hit-testing converts pointer events back to 1× space.
+  wrap.style.setProperty("--logical-w", `${cw}px`);
+  wrap.style.setProperty("--logical-h", `${ch}px`);
+  wrap.style.aspectRatio = `${cw} / ${ch}`;
+  const plane = el("div", { class: "graphic-plane" });
   const mapName = currentMapName();
   const graphicId = pictureId(maps().mainGraphics[mapName]?.imageId ?? (patient().sex === "female" ? "F_main" : "M_main"));
   const main = document.createElement("img");
   main.className = "main";
   main.width = cw;
   main.height = ch;
-  main.style.width = `${cw}px`;
-  main.style.height = `${ch}px`;
   main.alt = t("{sex} surface anatomy", { sex: patient().sex === "female" ? t("female") : t("male") });
   applySrc(main, graphicId);
-  wrap.append(main);
+  plane.append(main);
 
   const insetId = state.openInset?.insetImageId ? pictureId(state.openInset.insetImageId) : null;
   if (state.openInset?.insetRect && insetId) {
@@ -1355,7 +1366,7 @@ function graphic(): HTMLElement {
     inset.style.width = `${width}px`;
     inset.style.height = `${height}px`;
     applySrc(inset, insetId);
-    wrap.append(inset);
+    plane.append(inset);
   }
 
   // Name badges and leader lines come from the pack's label data, not from the pictures.
@@ -1363,14 +1374,14 @@ function graphic(): HTMLElement {
   if (activePack) {
     const mainSize = imageSize(graphicId);
     const mainLabels = mainSize ? labelOverlay(activePack, graphicId, { left: 0, top: 0, scale: cw / mainSize.width }) : null;
-    if (mainLabels) wrap.append(mainLabels);
+    if (mainLabels) plane.append(mainLabels);
     if (state.openInset?.insetRect && insetId) {
       const [left, top, width] = state.openInset.insetRect;
       const insetSize = imageSize(insetId);
       const insetLabels = insetSize
         ? labelOverlay(activePack, insetId, { left, top, scale: width / insetSize.width })
         : null;
-      if (insetLabels) wrap.append(insetLabels);
+      if (insetLabels) plane.append(insetLabels);
     }
   }
 
@@ -1380,30 +1391,34 @@ function graphic(): HTMLElement {
     hl.style.top = `${state.hover.box.top}px`;
     hl.style.width = `${state.hover.box.width}px`;
     hl.style.height = `${state.hover.box.height}px`;
-    wrap.append(hl);
-    wrap.append(el("div", { class: "hot-label" }, cd(state.hover.concept)));
+    plane.append(hl);
+    plane.append(el("div", { class: "hot-label" }, cd(state.hover.concept)));
   } else {
-    wrap.append(el("div", { class: "hot-label" }, state.location ? t("Location: {name}", { name: cd(state.location) }) : t("Location: none")));
+    plane.append(el("div", { class: "hot-label" }, state.location ? t("Location: {name}", { name: cd(state.location) }) : t("Location: none")));
   }
+  wrap.append(plane);
 
   const toLocal = (ev: MouseEvent) => {
     const r = wrap.getBoundingClientRect();
-    return { x: ev.clientX - r.left, y: ev.clientY - r.top };
+    return {
+      x: ((ev.clientX - r.left) * cw) / Math.max(1, r.width),
+      y: ((ev.clientY - r.top) * ch) / Math.max(1, r.height),
+    };
   };
   const map = regionsOf(maps(), mapName);
   const paintHover = (next: Hover | null) => {
     state.hover = next;
-    wrap.querySelectorAll(".hot-hl, .hot-label").forEach((n) => n.remove());
+    plane.querySelectorAll(".hot-hl, .hot-label").forEach((n) => n.remove());
     if (next) {
       const hl = el("div", { class: "hot-hl" });
       hl.style.left = `${next.box.left}px`;
       hl.style.top = `${next.box.top}px`;
       hl.style.width = `${next.box.width}px`;
       hl.style.height = `${next.box.height}px`;
-      wrap.append(hl);
-      wrap.append(el("div", { class: "hot-label" }, cd(next.concept)));
+      plane.append(hl);
+      plane.append(el("div", { class: "hot-label" }, cd(next.concept)));
     } else {
-      wrap.append(el("div", { class: "hot-label" }, state.location ? t("Location: {name}", { name: cd(state.location) }) : t("Location: none")));
+      plane.append(el("div", { class: "hot-label" }, state.location ? t("Location: {name}", { name: cd(state.location) }) : t("Location: none")));
     }
   };
   wrap.addEventListener("mousemove", (ev) => {
@@ -1509,10 +1524,6 @@ function topicList(): HTMLElement {
     if (!implemented) b.classList.add("stub");
     if (state.selectedTopic === id) b.classList.add("sel");
     b.addEventListener("click", () => {
-      state.selectedTopic = id;
-      render();
-    });
-    b.addEventListener("dblclick", () => {
       state.selectedTopic = id;
       openSelectedForm();
     });
@@ -2350,6 +2361,11 @@ function onKey(ev: KeyboardEvent): void {
     if (state.popups.length) {
       const top = state.popups[state.popups.length - 1];
       if (popupAcceptEnabled(top)) { acceptPopup(); ev.preventDefault(); }
+      return;
+    }
+    if (state.gpOpen && state.gpTab === "topics" && state.selectedTopic) {
+      openSelectedForm();
+      ev.preventDefault();
       return;
     }
   }
