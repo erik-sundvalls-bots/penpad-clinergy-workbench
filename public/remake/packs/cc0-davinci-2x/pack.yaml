@@ -1,7 +1,7 @@
 schema: penpad-image-pack/v1
 id: cc0-davinci-2x
 name: CC0 Da Vinci Anatomical Folio (2x WebP)
-version: 1.2.0
+version: 1.2.1
 pixelRatio: 2
 license:
   name: CC0 1.0 Universal
@@ -9,9 +9,10 @@ license:
   url: https://creativecommons.org/publicdomain/zero/1.0/
   notice: Original CC0 1.0 Leonardo da Vinci folio artwork made with Google Antigravity (newly created, not copied or traced
     from the 1998 original).
-description: Original hand-drawn Leonardo da Vinci sepia & sanguine anatomical body-map pack in 2x HiDPI WebP on warm parchment
-  (#FBF8F1), logical 240x330 canvas, with draped Renaissance surface defaults, female overview variants, text-free vessel/nerve
-  plates, dynamic label anchors, and skinless écorché muscle plates.
+description: 'Original hand-drawn Leonardo da Vinci sepia & sanguine anatomical body-map pack in 2x HiDPI WebP on warm parchment
+  (#FBF8F1), logical 240x330 canvas, with draped Renaissance surface defaults (defaultBody: draped), female overview variants,
+  clickable endocrine gonads, text-free vessel/nerve plates with dynamic labels, and complete skinless écorché muscle overviews
+  & insets.'
 attribution: Original CC0 1.0 artwork made with Google Antigravity for the PEN&PAD-style body map.
 coordinates:
   hotspot: top,bottom,left,right
@@ -22,8 +23,6 @@ canvas:
 defaultMaps:
   male: MaleSurfaceAnatomy
   female: FemaleSurfaceAnatomy
-# SYM and the disease-selector "all" view use M_main / F_main (the draped plates).
-# Change this one line to "nude" to use M_main_nude / F_main_nude instead.
 defaultBody: draped
 images:
   Abdcvs:
@@ -346,6 +345,14 @@ images:
     role: bodymap
     variants:
       male: M_main_nude
+  F_musmain:
+    path: images/bodymap/F_musmain.webp
+    width: 240
+    height: 330
+    pixelRatio: 2
+    role: bodymap
+    variants:
+      male: Musmain
   F_pelv:
     path: images/bodymap/F_pelv.webp
     width: 196
@@ -570,6 +577,38 @@ images:
     height: 32
     pixelRatio: 2
     role: button
+  Mus_f_abdo:
+    path: images/bodymap/Mus_f_abdo.webp
+    width: 182
+    height: 218
+    pixelRatio: 2
+    role: bodymap
+    variants:
+      male: Mus_m_abdo
+  Mus_f_arm:
+    path: images/bodymap/Mus_f_arm.webp
+    width: 116
+    height: 240
+    pixelRatio: 2
+    role: bodymap
+    variants:
+      male: Mus_m_arm
+  Mus_f_back:
+    path: images/bodymap/Mus_f_back.webp
+    width: 166
+    height: 264
+    pixelRatio: 2
+    role: bodymap
+    variants:
+      male: Mus_m_back
+  Mus_f_chest:
+    path: images/bodymap/Mus_f_chest.webp
+    width: 182
+    height: 166
+    pixelRatio: 2
+    role: bodymap
+    variants:
+      male: Mus_m_ches
   Mus_f_head:
     path: images/bodymap/Mus_f_head.webp
     width: 196
@@ -578,6 +617,14 @@ images:
     role: bodymap
     variants:
       male: Mus_m_head
+  Mus_f_pelv:
+    path: images/bodymap/Mus_f_pelv.webp
+    width: 196
+    height: 142
+    pixelRatio: 2
+    role: bodymap
+    variants:
+      male: Mus_m_pelv
   Mus_foot:
     path: images/bodymap/Mus_foot.webp
     width: 122
@@ -596,12 +643,38 @@ images:
     height: 302
     pixelRatio: 2
     role: inset
+  Mus_m_abdo:
+    path: images/bodymap/Mus_m_abdo.webp
+    width: 181
+    height: 212
+    pixelRatio: 2
+    role: bodymap
+    variants:
+      female: Mus_f_abdo
   Mus_m_arm:
     path: images/bodymap/Mus_m_arm.webp
     width: 116
     height: 240
     pixelRatio: 2
     role: bodymap
+    variants:
+      female: Mus_f_arm
+  Mus_m_back:
+    path: images/bodymap/Mus_m_back.webp
+    width: 166
+    height: 264
+    pixelRatio: 2
+    role: bodymap
+    variants:
+      female: Mus_f_back
+  Mus_m_ches:
+    path: images/bodymap/Mus_m_ches.webp
+    width: 182
+    height: 166
+    pixelRatio: 2
+    role: bodymap
+    variants:
+      female: Mus_f_chest
   Mus_m_head:
     path: images/bodymap/Mus_m_head.webp
     width: 180
@@ -610,6 +683,22 @@ images:
     role: bodymap
     variants:
       female: Mus_f_head
+  Mus_m_pelv:
+    path: images/bodymap/Mus_m_pelv.webp
+    width: 196
+    height: 158
+    pixelRatio: 2
+    role: bodymap
+    variants:
+      female: Mus_f_pelv
+  Musmain:
+    path: images/bodymap/Musmain.webp
+    width: 240
+    height: 330
+    pixelRatio: 2
+    role: bodymap
+    variants:
+      female: F_musmain
   Neckcvs:
     path: images/bodymap/Neckcvs.webp
     width: 149
@@ -4519,7 +4608,7 @@ maps:
       - 204
       sublocations: []
   MaleMuscularAnatomy:
-    image: M_select
+    image: Musmain
     concept: BodyAsAWhole
     hotspot:
     - 30
@@ -4661,7 +4750,7 @@ maps:
       - 50
       - 110
       inset:
-        image: M_ches
+        image: Mus_m_ches
         rect:
         - 29
         - 32
@@ -4697,7 +4786,7 @@ maps:
       - 50
       - 106
       inset:
-        image: M_pelv
+        image: Mus_m_pelv
         rect:
         - 22
         - 90
@@ -4707,17 +4796,17 @@ maps:
       - concept: PerinealMuscleGroup
         label: null
         hotspot:
-        - 86
-        - 122
-        - 71
-        - 119
+        - 92
+        - 120
+        - 68
+        - 126
       - concept: AnalMuscleGroup
         label: null
         hotspot:
-        - 79
-        - 109
-        - 118
-        - 142
+        - 64
+        - 92
+        - 62
+        - 134
       - concept: PelvisMuscleGroup
         label: null
         hotspot:
@@ -4733,7 +4822,7 @@ maps:
       - 50
       - 106
       inset:
-        image: M_abdo
+        image: Mus_m_abdo
         rect:
         - 29
         - 50
@@ -5017,7 +5106,7 @@ maps:
       - 135
       - 192
       inset:
-        image: M_back
+        image: Mus_m_back
         rect:
         - 36
         - 50
@@ -5116,7 +5205,7 @@ maps:
         - 0
         - 166
   FemaleMuscularAnatomy:
-    image: F_select
+    image: F_musmain
     concept: BodyAsAWhole
     hotspot:
     - 30
@@ -5194,7 +5283,7 @@ maps:
       - 22
       - 58
       inset:
-        image: F_arm
+        image: Mus_f_arm
         rect:
         - 4
         - 30
@@ -5258,7 +5347,7 @@ maps:
       - 50
       - 110
       inset:
-        image: F_chest
+        image: Mus_f_chest
         rect:
         - 29
         - 32
@@ -5294,7 +5383,7 @@ maps:
       - 50
       - 110
       inset:
-        image: F_pelv
+        image: Mus_f_pelv
         rect:
         - 22
         - 90
@@ -5304,17 +5393,17 @@ maps:
       - concept: AnalMuscleGroup
         label: null
         hotspot:
-        - 93
-        - 111
-        - 109
-        - 127
+        - 54
+        - 82
+        - 62
+        - 134
       - concept: PerinealMuscleGroup
         label: null
         hotspot:
-        - 99
-        - 130
-        - 80
-        - 150
+        - 82
+        - 108
+        - 68
+        - 128
       - concept: PelvisMuscleGroup
         label: null
         hotspot:
@@ -5330,7 +5419,7 @@ maps:
       - 50
       - 110
       inset:
-        image: F_abdo
+        image: Mus_f_abdo
         rect:
         - 29
         - 50
@@ -5614,7 +5703,7 @@ maps:
       - 135
       - 192
       inset:
-        image: F_back
+        image: Mus_f_back
         rect:
         - 36
         - 50

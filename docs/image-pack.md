@@ -254,7 +254,7 @@ default, change that one line to `nude`.
 | Pack | Labels |
 | --- | --- |
 | `cc0-clinical-vector` | Arm and leg arteries, veins and nerves and the neck (`Arm_art2`, `Armvein2`, `Armnrv2`, `Leg_art2`, `Legvein2`, `Legnrv2`, `Neckcvs2`) are text-free, with badges and leader lines drawn by the remake. The other pictures that still carry text are flagged `bakedLabels: true`. |
-| `cc0-davinci-2x` | Version 1.2.0 (104 pictures): the eleven labelled insets stay text-free, with 65 badges and leader lines drawn by the remake. Female variants of the shared overviews (`Endomain_F`, `Cvsmain_F`, `Digmain_F`, and unused `Endmain_F`) are linked with `variants`. `M_main` / `F_main` are clothed Renaissance plates used for SYM and the disease-selector "all" view (`defaultBody: draped`); the previous nudes are kept as `M_main_nude` / `F_main_nude` for skeletal, derm and level-1 maps. The muscle filter uses the écorché overviews (`M_select` / `F_select`) and, where they exist, skinless insets (`Mus_m_head`, `Mus_f_head`, `Mus_m_arm`). |
+| `cc0-davinci-2x` | Version 1.2.1 (115 pictures): the eleven labelled insets stay text-free, with 65 badges and leader lines drawn by the remake. Female variants of the shared overviews (`Endomain_F`, `Cvsmain_F`, `Digmain_F`, and unused `Endmain_F`) are linked with `variants`, as are the skinless muscle overviews and insets. `M_main` / `F_main` are clothed Renaissance plates used for SYM and the disease-selector "all" view (`defaultBody: draped`); the previous nudes are kept as `M_main_nude` / `F_main_nude` for skeletal, derm and level-1 maps. The muscle filter uses the skinless full-body overviews (`Musmain` / `F_musmain`) and skinless insets for head, arm, chest, abdomen, back and pelvis. |
 | `cc0-placeholders` | `bakedLabels: true`: the outlines carry only their own placeholder caption. |
 
 In 1.1.0 the hotspot boxes were redrawn together with the pictures: each badge
@@ -273,11 +273,11 @@ ovaries are clickable. They use the existing `Testis` and `Ovary` concepts
 already present on the urogenital maps; no new concepts or app logic. All
 hotspot and label coordinates stay in pack.yaml / pack.json.
 
-Still waiting for a later delivery: skinless
-muscle insets `Mus_f_arm`, `Mus_m_ches`, `Mus_f_chest`, `Mus_m_abdo`,
-`Mus_f_abdo`, `Mus_m_back`, `Mus_f_back`, `Mus_m_pelv`, `Mus_f_pelv`, and
-dedicated head-to-toe muscle overviews `Musmain` / `F_musmain`. Until then
-the female arm inset and the remaining muscle close-ups keep the skin plates.
+In 1.2.1 the muscle filter uses dedicated skinless full-body figures
+(`Musmain` / `F_musmain`) and the remaining skinless insets (`Mus_f_arm`,
+`Mus_m_ches` / `Mus_f_chest`, `Mus_m_abdo` / `Mus_f_abdo`, `Mus_m_back` /
+`Mus_f_back`, `Mus_m_pelv` / `Mus_f_pelv`). Perineal and anal sublocation
+hotspots on the pelvis insets were updated to match those plates.
 
 ## How the remake uses a pack
 

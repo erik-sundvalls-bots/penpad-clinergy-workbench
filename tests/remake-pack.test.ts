@@ -203,7 +203,7 @@ describe("built-in CC0 Leonardo-style folio pack (default)", () => {
     expect(pack.id).toBe("cc0-davinci-2x");
     expect(pack.license.spdx).toBe("CC0-1.0");
     expect(pack.pixelRatio).toBe(2);
-    expect(Object.keys(pack.images)).toHaveLength(104);
+    expect(Object.keys(pack.images)).toHaveLength(115);
     expect(pack.attribution).toMatch(/Google Antigravity/i);
     expect(pack.license.notice).toMatch(/Google Antigravity/i);
     const text = [
@@ -423,7 +423,7 @@ describe("Onelist disease-selector maps (default, muscular, skeletal)", () => {
     expect(data.mainGraphics.FemaleSelectSystem.imageId).toBe("F_main");
     expect(mapNameForSelector(data, "disease", "M", "MuscularSystem")).toBe("MaleMuscularAnatomy");
     expect(mapNameForSelector(data, "disease", "M", "SkeletalSystem")).toBe("MaleSkeletalAnatomy");
-    expect(data.mainGraphics.MaleMuscularAnatomy.imageId).toBe("M_select");
+    expect(data.mainGraphics.MaleMuscularAnatomy.imageId).toBe("Musmain");
     expect(data.mainGraphics.MaleSkeletalAnatomy.imageId).toBe("M_main_nude");
     expect(data.mainGraphics.MaleSurfaceAnatomy.imageId).toBe("M_main");
     expect(mapNameForSelector(data, "disease", "M", "GeneralSystem")).toBe("MaleSurfaceAnatomy");
