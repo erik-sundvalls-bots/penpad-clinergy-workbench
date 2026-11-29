@@ -3,6 +3,7 @@ import {
   examOf,
   formOf,
   selectorTitle,
+  sortTopicsByDisplayedName,
   summaryOptions,
   topicDisplay,
   topicsForSelector,
@@ -891,6 +892,20 @@ function languagePackHelp(): HTMLElement {
 function langWindowView(): HTMLElement {
   const panel = el("div", { class: "panel pack-window lang-window" });
   panel.append(el("p", { class: "note" }, t("Choose the language of the screens and of the generated sentences. Anything a language pack does not translate stays in English.")));
+
+  // Selectable languages first: the installed-language picker, then extra
+  // summary languages. Authoring help and pack upload follow below.
+  panel.append(el("h3", {}, t("Installed languages")));
+  const list = el("div", { class: "pack-list" });
+  const items = state.langList;
+  if (!items) list.append(el("p", { class: "note" }, t("Loading language list…")));
+  else for (const item of items) list.append(langListRow(item));
+  panel.append(list);
+  if (items) panel.append(extraLanguagesSection());
+
+  if (state.langError) panel.append(el("p", { class: "pack-error" }, state.langError));
+  if (state.langBusy) panel.append(el("p", { class: "note" }, t("Working…")));
+
   panel.append(languagePackHelp());
 
   const zone = el("div", { class: "pack-drop" });
@@ -923,17 +938,6 @@ function langWindowView(): HTMLElement {
   row.append(choose, template, current, file);
   zone.append(row);
   panel.append(zone);
-
-  if (state.langError) panel.append(el("p", { class: "pack-error" }, state.langError));
-  if (state.langBusy) panel.append(el("p", { class: "note" }, t("Working…")));
-
-  panel.append(el("h3", {}, t("Installed languages")));
-  const list = el("div", { class: "pack-list" });
-  const items = state.langList;
-  if (!items) list.append(el("p", { class: "note" }, t("Loading language list…")));
-  else for (const item of items) list.append(langListRow(item));
-  panel.append(list);
-  if (items) panel.append(extraLanguagesSection());
 
   const actions = el("div", { class: "actions" });
   actions.append(btn(t("Close"), () => { state.langWindowOpen = false; render(); }));
@@ -1508,15 +1512,9 @@ function topicList(): HTMLElement {
   const system = state.system === "FunctionalSystem" ? null : state.system;
   let ids = topicsForSelector(state.selectorKind, state.location, system);
   if (q) ids = ids.filter((id) => td(id).toLowerCase().includes(q) || topicDisplay(id).toLowerCase().includes(q) || id.toLowerCase().includes(q));
-  if (languageCode() !== "en") {
-    const order = new Map(ids.map((id) => [id, td(id)] as const));
-    ids = [...ids].sort((x, y) => order.get(x)!.localeCompare(order.get(y)!, languageCode()));
-  }
-  if (state.selectorKind === "SYM" && !state.location && !q) {
-    // Keep the thumb path obvious at the top when browsing the full list.
-    const pin = ["ThumbPainSymptom", "ThumbSwellingSymptom"];
-    ids = [...pin.filter((id) => ids.includes(id)), ...ids.filter((id) => !pin.includes(id))];
-  }
+  // Purely alphabetical by the name on screen, in the active language
+  // (Swedish under ?lang=sv). Do not pin a demo path such as thumb pain.
+  ids = sortTopicsByDisplayedName(ids);
   if (!ids.length) list.append(el("p", { class: "empty" }, t("No topics match this location, system, or search.")));
   for (const id of ids) {
     const implemented = !!formOf(id);

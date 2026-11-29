@@ -15,7 +15,7 @@ import { applyFormFieldLayout, VACCINATION_STATUS_OPTIONS, VACCINATION_STATUS_SU
 import examSignForms from "./form/exam-sign-forms.json";
 
 import { sentenceKnowledgeFromGenerated, type GeneratedSentenceKnowledge } from "./sentence/generate.ts";
-import { t } from "./i18n/runtime.ts";
+import { languageCode, t, tr } from "./i18n/runtime.ts";
 
 export interface MapSublocation {
   label: string | null;
@@ -212,15 +212,31 @@ export function conceptDisplay(name: string): string {
   return sentenceKnowledge.concepts[name]?.display || name.replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase();
 }
 
-export const symptomTopics: string[] = Object.entries(topics)
-  .filter(([, t]) => t.category === "symptom")
-  .map(([id]) => id)
-  .sort((a, b) => topicDisplay(a).localeCompare(topicDisplay(b)));
+/** Topic label shown in the selector list (translated when a pack is active). */
+export function displayedTopicName(id: string): string {
+  return tr(topicDisplay(id));
+}
 
-export const diseaseTopics: string[] = Object.entries(topics)
-  .filter(([, t]) => t.category === "disease")
-  .map(([id]) => id)
-  .sort((a, b) => topicDisplay(a).localeCompare(topicDisplay(b)));
+/** Locale-aware alphabetical order by the name shown on screen. */
+export function sortTopicsByDisplayedName(ids: string[], locale = languageCode()): string[] {
+  return [...ids].sort((a, b) =>
+    displayedTopicName(a).localeCompare(displayedTopicName(b), locale, { sensitivity: "base" }),
+  );
+}
+
+export const symptomTopics: string[] = sortTopicsByDisplayedName(
+  Object.entries(topics)
+    .filter(([, t]) => t.category === "symptom")
+    .map(([id]) => id),
+  "en",
+);
+
+export const diseaseTopics: string[] = sortTopicsByDisplayedName(
+  Object.entries(topics)
+    .filter(([, t]) => t.category === "disease")
+    .map(([id]) => id),
+  "en",
+);
 
 export function topicsForSelector(kind: SelectorKind, location: string | null, system: string | null): string[] {
   let pool: string[];

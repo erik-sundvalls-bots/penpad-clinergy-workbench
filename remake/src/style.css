@@ -54,6 +54,7 @@ button { cursor: pointer; }
 
 .btn, button.btn, .launch button, .icon-btn {
   background: var(--btn);
+  color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 3px;
   padding: 4px 10px;
@@ -62,7 +63,18 @@ button { cursor: pointer; }
 .btn.primary { background: var(--accent); color: #f6f1e6; border-color: #1d3227; }
 .btn.primary:hover { filter: brightness(1.08); }
 .btn.danger { color: var(--danger); }
-.btn:disabled, .launch button:disabled { opacity: 0.5; cursor: not-allowed; }
+/* Keep disabled buttons readable (no pale-on-pale fade). */
+.btn:disabled, .launch button:disabled {
+  opacity: 1;
+  color: var(--muted);
+  background: #e4dcc8;
+  cursor: not-allowed;
+}
+.btn.primary:disabled {
+  color: #f6f1e6;
+  background: #5a7262;
+  border-color: #3d5448;
+}
 .btn.on, .launch button.on, .icon-btn.on { background: var(--btn-on); outline: 2px solid var(--accent); }
 
 .patients button { min-width: 8rem; }
