@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { bodyMap } from "../remake/src/knowledge-data.ts";
-import { anatomyMapFor, hitTest, insetForConcept, pointInHotspot, regionsOf } from "../remake/src/selector/hit.ts";
+import { anatomyMapFor, hitTest, insetForConcept, isSelectableConcept, pointInHotspot, regionsOf } from "../remake/src/selector/hit.ts";
 
 describe("body-map hit testing (thumb path)", () => {
   const male = regionsOf(bodyMap, anatomyMapFor(bodyMap, "male"));
@@ -39,6 +39,27 @@ describe("body-map hit testing (thumb path)", () => {
 
   it("a miss on the main figure is Location none", () => {
     const hit = hitTest(2, 10, male, null);
+    expect(hit.kind).toBe("none");
+    expect(hit.concept).toBeNull();
+  });
+});
+
+describe("isSelectableConcept", () => {
+  it("rejects missing values and the string null", () => {
+    expect(isSelectableConcept("Head")).toBe(true);
+    expect(isSelectableConcept("null")).toBe(false);
+    expect(isSelectableConcept("")).toBe(false);
+    expect(isSelectableConcept(null)).toBe(false);
+    expect(isSelectableConcept(undefined)).toBe(false);
+  });
+
+  it("hit-testing a concept:\"null\" region is a miss, not a location named null", () => {
+    const map = [{
+      concept: "null",
+      hotspot: [30, 324, 3, 236],
+      sublocations: [],
+    }];
+    const hit = hitTest(120, 160, map as any, null);
     expect(hit.kind).toBe("none");
     expect(hit.concept).toBeNull();
   });

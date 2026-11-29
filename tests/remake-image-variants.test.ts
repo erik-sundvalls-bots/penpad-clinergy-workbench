@@ -130,7 +130,7 @@ describe("Da Vinci pack sex variants and muscle maps", () => {
       expect(imageIdForSex(davinci, female, "male"), female).toBe(male);
       expect(imageIdForSex(davinci, female, "female"), female).toBe(female);
     }
-    expect(davinci.version).toBe("1.2.1");
+    expect(davinci.version).toBe("1.2.2");
     expect(davinci.defaultBody).toBe("draped");
     expect(Object.keys(davinci.images)).toHaveLength(115);
   });
@@ -145,6 +145,8 @@ describe("Da Vinci pack sex variants and muscle maps", () => {
     expect(data.mainGraphics.FemaleMuscularAnatomy.imageId).toBe("F_musmain");
     expect(data.mainGraphics.MaleSkeletalAnatomy.imageId).toBe("M_main_nude");
     expect(data.mainGraphics.FemaleDermSurfaceAnatomy.imageId).toBe("F_main_nude");
+    expect(data.mainGraphics.MaleLevel1.imageId).toBe("M_main");
+    expect(data.mainGraphics.FemaleLevel1.imageId).toBe("F_main");
     expect(davinci.maps.MaleMuscularAnatomy.regions.find((r) => r.concept === "HeadMuscleGroup")?.inset?.image).toBe("Mus_m_head");
     expect(davinci.maps.FemaleMuscularAnatomy.regions.find((r) => r.concept === "HeadMuscleGroup")?.inset?.image).toBe("Mus_f_head");
     expect(davinci.maps.MaleMuscularAnatomy.regions.find((r) => r.concept === "UpperExtremityMuscleGroup")?.inset?.image).toBe("Mus_m_arm");
@@ -168,6 +170,8 @@ describe("Da Vinci pack sex variants and muscle maps", () => {
     expect(mapImageId(nude, "MaleMuscularAnatomy")).toBe("Musmain");
     expect(mapImageId(nude, "EndocrineAnatomy")).toBe("Endomain");
     expect(mapImageId(nude, "MaleSkeletalAnatomy")).toBe("M_main_nude");
+    expect(mapImageId(nude, "MaleLevel1")).toBe("M_main_nude");
+    expect(mapImageId(nude, "FemaleLevel1")).toBe("F_main_nude");
     const data = bodyMapFromPack(nude);
     expect(data.mainGraphics.MaleSurfaceAnatomy.imageId).toBe("M_main_nude");
     expect(data.mainGraphics.MaleSelectSystem.imageId).toBe("M_main_nude");

@@ -5,6 +5,11 @@ export type Hotspot = [number, number, number, number];
 /** insetRect / graphic rect: [left, top, width, height]. */
 export type Rect = [number, number, number, number];
 
+/** False for missing or the string "null" (the historical SelectSystem region). */
+export function isSelectableConcept(concept: string | null | undefined): boolean {
+  return typeof concept === "string" && concept.length > 0 && concept !== "null";
+}
+
 export function pointInHotspot(x: number, y: number, box: Hotspot): boolean {
   const [top, bottom, left, right] = box;
   return x >= left && x <= right && y >= top && y <= bottom;
@@ -42,7 +47,7 @@ export function hitTest(
   if (openInset?.insetRect && rectContains(openInset.insetRect, x, y)) {
     const lx = x - openInset.insetRect[0];
     const ly = y - openInset.insetRect[1];
-    const subs = openInset.sublocations.filter((s) => pointInHotspot(lx, ly, s.hotspot));
+    const subs = openInset.sublocations.filter((s) => pointInHotspot(lx, ly, s.hotspot) && isSelectableConcept(s.concept));
     if (subs.length) {
       const sub = [...subs].sort((a, b) => hotspotArea(a.hotspot) - hotspotArea(b.hotspot))[0];
       // The catch-all "whole inset is this region" box is usually the largest.
@@ -55,10 +60,11 @@ export function hitTest(
         sublocation: sub,
       };
     }
+    if (!isSelectableConcept(openInset.concept)) return { kind: "none", concept: null, region: null };
     return { kind: "region", concept: openInset.concept, region: openInset };
   }
 
-  const hits = map.filter((r) => pointInHotspot(x, y, r.hotspot));
+  const hits = map.filter((r) => pointInHotspot(x, y, r.hotspot) && isSelectableConcept(r.concept));
   if (!hits.length) return { kind: "none", concept: null, region: null };
   const region = [...hits].sort((a, b) => hotspotArea(a.hotspot) - hotspotArea(b.hotspot))[0];
   return { kind: "region", concept: region.concept, region };

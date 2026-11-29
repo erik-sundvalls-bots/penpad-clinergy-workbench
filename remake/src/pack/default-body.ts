@@ -1,11 +1,13 @@
 import type { DefaultBody, ImagePack } from "./types.ts";
 
-/** Maps whose picture follows `defaultBody` (SYM surface and the disease-selector "all" view). */
+/** Maps whose picture follows `defaultBody` (SYM surface, the disease-selector "all" view, and Level1 overviews). */
 export const DEFAULT_BODY_MAPS: Record<string, "male" | "female"> = {
   MaleSurfaceAnatomy: "male",
   FemaleSurfaceAnatomy: "female",
   MaleSelectSystem: "male",
   FemaleSelectSystem: "female",
+  MaleLevel1: "male",
+  FemaleLevel1: "female",
 };
 
 export const DEFAULT_BODY_IMAGES: Record<DefaultBody, { male: string; female: string }> = {
@@ -14,10 +16,10 @@ export const DEFAULT_BODY_IMAGES: Record<DefaultBody, { male: string; female: st
 };
 
 /**
- * Picture id for a map. When the pack sets `defaultBody`, the SYM surface and
- * "all" DIS maps use the draped or nude plates (a one-line manifest change);
- * every other map keeps the image named in pack.yaml. Missing ids fall back
- * to the map's own `image`.
+ * Picture id for a map. When the pack sets `defaultBody`, the SYM surface,
+ * "all" DIS maps, and Level1 overviews use the draped or nude plates (a
+ * one-line manifest change); every other map keeps the image named in
+ * pack.yaml. Missing ids fall back to the map's own `image`.
  */
 export function mapImageId(pack: ImagePack, mapName: string): string {
   const declared = pack.maps[mapName]?.image ?? "";
