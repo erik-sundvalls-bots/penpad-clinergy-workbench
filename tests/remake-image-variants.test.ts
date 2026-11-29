@@ -113,6 +113,12 @@ describe("Da Vinci pack sex variants and muscle maps", () => {
       ["M_head", "F_head"],
       ["M_pelv", "F_pelv"],
       ["Mus_m_head", "Mus_f_head"],
+      ["Mus_m_arm", "Mus_f_arm"],
+      ["Mus_m_ches", "Mus_f_chest"],
+      ["Mus_m_abdo", "Mus_f_abdo"],
+      ["Mus_m_back", "Mus_f_back"],
+      ["Mus_m_pelv", "Mus_f_pelv"],
+      ["Musmain", "F_musmain"],
       ["Endomain", "Endomain_F"],
       ["Endmain", "Endmain_F"],
       ["Cvsmain", "Cvsmain_F"],
@@ -124,11 +130,9 @@ describe("Da Vinci pack sex variants and muscle maps", () => {
       expect(imageIdForSex(davinci, female, "male"), female).toBe(male);
       expect(imageIdForSex(davinci, female, "female"), female).toBe(female);
     }
-    // No female écorché arm yet: fall back to the male plate if asked.
-    expect(imageIdForSex(davinci, "Mus_m_arm", "female")).toBe("Mus_m_arm");
-    expect(davinci.version).toBe("1.2.0");
+    expect(davinci.version).toBe("1.2.1");
     expect(davinci.defaultBody).toBe("draped");
-    expect(Object.keys(davinci.images)).toHaveLength(104);
+    expect(Object.keys(davinci.images)).toHaveLength(115);
   });
 
   it("uses draped plates for SYM and the DIS all-view, écorché for muscle, nude for skeletal/derm", () => {
@@ -137,15 +141,22 @@ describe("Da Vinci pack sex variants and muscle maps", () => {
     expect(data.mainGraphics.FemaleSurfaceAnatomy.imageId).toBe("F_main");
     expect(data.mainGraphics.MaleSelectSystem.imageId).toBe("M_main");
     expect(data.mainGraphics.FemaleSelectSystem.imageId).toBe("F_main");
-    expect(data.mainGraphics.MaleMuscularAnatomy.imageId).toBe("M_select");
-    expect(data.mainGraphics.FemaleMuscularAnatomy.imageId).toBe("F_select");
+    expect(data.mainGraphics.MaleMuscularAnatomy.imageId).toBe("Musmain");
+    expect(data.mainGraphics.FemaleMuscularAnatomy.imageId).toBe("F_musmain");
     expect(data.mainGraphics.MaleSkeletalAnatomy.imageId).toBe("M_main_nude");
     expect(data.mainGraphics.FemaleDermSurfaceAnatomy.imageId).toBe("F_main_nude");
     expect(davinci.maps.MaleMuscularAnatomy.regions.find((r) => r.concept === "HeadMuscleGroup")?.inset?.image).toBe("Mus_m_head");
     expect(davinci.maps.FemaleMuscularAnatomy.regions.find((r) => r.concept === "HeadMuscleGroup")?.inset?.image).toBe("Mus_f_head");
     expect(davinci.maps.MaleMuscularAnatomy.regions.find((r) => r.concept === "UpperExtremityMuscleGroup")?.inset?.image).toBe("Mus_m_arm");
-    // female arm inset waits for Mus_f_arm in a later pack
-    expect(davinci.maps.FemaleMuscularAnatomy.regions.find((r) => r.concept === "UpperExtremityMuscleGroup")?.inset?.image).toBe("F_arm");
+    expect(davinci.maps.FemaleMuscularAnatomy.regions.find((r) => r.concept === "UpperExtremityMuscleGroup")?.inset?.image).toBe("Mus_f_arm");
+    expect(davinci.maps.MaleMuscularAnatomy.regions.find((r) => r.concept === "ChestMuscleGroup")?.inset?.image).toBe("Mus_m_ches");
+    expect(davinci.maps.FemaleMuscularAnatomy.regions.find((r) => r.concept === "ChestMuscleGroup")?.inset?.image).toBe("Mus_f_chest");
+    expect(davinci.maps.MaleMuscularAnatomy.regions.find((r) => r.concept === "AbdominalMuscleGroup")?.inset?.image).toBe("Mus_m_abdo");
+    expect(davinci.maps.FemaleMuscularAnatomy.regions.find((r) => r.concept === "AbdominalMuscleGroup")?.inset?.image).toBe("Mus_f_abdo");
+    expect(davinci.maps.MaleMuscularAnatomy.regions.find((r) => r.concept === "BackMuscleGroup")?.inset?.image).toBe("Mus_m_back");
+    expect(davinci.maps.FemaleMuscularAnatomy.regions.find((r) => r.concept === "BackMuscleGroup")?.inset?.image).toBe("Mus_f_back");
+    expect(davinci.maps.MaleMuscularAnatomy.regions.find((r) => r.concept === "PelvisMuscleGroup")?.inset?.image).toBe("Mus_m_pelv");
+    expect(davinci.maps.FemaleMuscularAnatomy.regions.find((r) => r.concept === "PelvisMuscleGroup")?.inset?.image).toBe("Mus_f_pelv");
   });
 
   it("switches SYM and the DIS all-view to the nude plates by changing defaultBody, and leaves other maps alone", () => {
@@ -154,13 +165,13 @@ describe("Da Vinci pack sex variants and muscle maps", () => {
     expect(mapImageId(nude, "FemaleSurfaceAnatomy")).toBe("F_main_nude");
     expect(mapImageId(nude, "MaleSelectSystem")).toBe("M_main_nude");
     expect(mapImageId(nude, "FemaleSelectSystem")).toBe("F_main_nude");
-    expect(mapImageId(nude, "MaleMuscularAnatomy")).toBe("M_select");
+    expect(mapImageId(nude, "MaleMuscularAnatomy")).toBe("Musmain");
     expect(mapImageId(nude, "EndocrineAnatomy")).toBe("Endomain");
     expect(mapImageId(nude, "MaleSkeletalAnatomy")).toBe("M_main_nude");
     const data = bodyMapFromPack(nude);
     expect(data.mainGraphics.MaleSurfaceAnatomy.imageId).toBe("M_main_nude");
     expect(data.mainGraphics.MaleSelectSystem.imageId).toBe("M_main_nude");
-    expect(data.mainGraphics.MaleMuscularAnatomy.imageId).toBe("M_select");
+    expect(data.mainGraphics.MaleMuscularAnatomy.imageId).toBe("Musmain");
     // draped (the pack default) keeps M_main
     expect(mapImageId(davinci, "MaleSurfaceAnatomy")).toBe("M_main");
   });
