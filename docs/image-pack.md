@@ -76,6 +76,7 @@ images:
     role: bodymap                      # optional: bodymap | inset | button | other
     # pixelRatio: 4                    # optional per-image override of the pack default
     # bakedLabels: true                # optional per-image override of the pack default
+    # variants: { female: F_main }     # optional sex-specific alternative (see "Sex variants")
   B_fhnd:
     path: images/bodymap/B_fhnd.svg
     width: 96
@@ -185,6 +186,44 @@ labels:                       # optional; keyed by image id
 - Label data is optional and additive: a pack without `labels` behaves exactly
   as before.
 
+## Sex variants
+
+A picture can name a female and/or male alternative, so a shared map (endocrine,
+cardiovascular, digestive, and so on) can show the right body for the patient
+without a second copy of the map. Maps that are already split by sex
+(`MaleSurfaceAnatomy` / `FemaleSurfaceAnatomy`, and the same for muscular,
+skeletal, nervous, urogenital and derm) keep working as before.
+
+```yaml
+images:
+  Endomain:
+    path: images/bodymap/Endomain.webp
+    width: 240
+    height: 330
+    role: bodymap
+    variants:
+      female: Endomain_F     # another image id in this pack
+      # male omitted: this picture itself is the male / default
+  Endomain_F:
+    path: images/bodymap/Endomain_F.webp
+    width: 240
+    height: 330
+    role: bodymap
+```
+
+- `variants.female` and `variants.male` are optional image ids. Unknown keys are
+  rejected; a listed id must exist under `images`.
+- The remake picks the variant that matches the patient's sex and **falls back
+  to this picture** when that key is missing or its id is unknown. A pack that
+  omits `variants` is unchanged: the same picture is shown for every patient.
+- Only one hop is followed, so a female variant is not itself re-resolved.
+- Labels, when present, are taken from the picture that is actually drawn (the
+  variant id, not the id the map named). A new variant therefore needs its own
+  `labels` entry if badges should appear on it.
+- The variant picture should share the named picture's logical size and keep
+  the same hotspot and label-anchor layout, unless the pack also ships a
+  sex-specific map.
+
 ### Status of the built-in packs
 
 | Pack | Labels |
@@ -193,10 +232,19 @@ labels:                       # optional; keyed by image id
 | `cc0-davinci-2x` | Version 1.1.0: all eleven pictures in use (`Abdcvs`, `Arm_art2`, `Armnrv2`, `Armvein2`, `Crannerv`, `Heart`, `Leg_art2`, `Legnrv2`, `Legvein2`, `Neckcvs2`, `Thoraxcv`) are text-free, with 65 badges and leader lines drawn by the remake. No `textBaked` or `bakedLabels` flags are left. The unused pictures (`Cvsaa`, `Cvsav`, `Cvsla`, `Cvslv`, `Neckcvs`, `Nsarm`, `Nsleg`) are text-free too. |
 | `cc0-placeholders` | `bakedLabels: true`: the outlines carry only their own placeholder caption. |
 
-Nothing is still needed for the Da Vinci pack. In 1.1.0 the hotspot boxes were
-redrawn together with the pictures: each badge is a wide hotspot, and each
-structure it names has one or more narrow hotspots over the drawn vessel or
-nerve, with the leader target inside one of them. The built-in test checks both.
+In 1.1.0 the hotspot boxes were redrawn together with the pictures: each badge
+is a wide hotspot, and each structure it names has one or more narrow hotspots
+over the drawn vessel or nerve, with the leader target inside one of them. The
+built-in test checks both.
+
+From 1.1.1 the disease-selector muscle filter uses the écorché figures already
+in the pack (`M_select` / `F_select`) instead of the skin surface picture
+(`M_main` / `F_main`). The original 1998 maps also reused the surface picture;
+that was why picking the muscle filter showed skin. Female variants of the
+shared overviews `Endomain` (endocrine; should show ovaries, not testes),
+`Cvsmain` (cardiovascular) and `Digmain` (digestive), and dedicated skinless
+muscle plates for the muscular-map insets that still show skin, are still
+needed.
 
 ## How the remake uses a pack
 

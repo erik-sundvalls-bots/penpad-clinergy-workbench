@@ -34,6 +34,12 @@ export interface PackImage {
    * carries its own text, so the remake draws no labels or leader lines on it.
    */
   bakedLabels?: boolean;
+  /**
+   * Optional sex-specific alternatives to this picture (image ids in the same
+   * pack). The remake picks `female` or `male` from the patient's sex, and
+   * falls back to this picture when that key is missing or its id is unknown.
+   */
+  variants?: { female?: string; male?: string };
 }
 
 /** A name badge drawn by the remake on top of a picture, optionally with a leader line. */

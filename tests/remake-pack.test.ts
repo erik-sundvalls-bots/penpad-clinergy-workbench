@@ -381,7 +381,7 @@ describe("pack preview thumbnail (M_main)", () => {
 });
 
 describe("Onelist disease-selector maps (default, muscular, skeletal)", () => {
-  it("starts DIS on FunctionalSystem → MaleSelectSystem, not the muscular filter, and muscular/skeletal reuse the surface picture", async () => {
+  it("starts DIS on FunctionalSystem → MaleSelectSystem, not the muscular filter, and skeletal still reuses the surface picture", async () => {
     const { mapNameForSelector, DEFAULT_SYSTEM } = await import("../remake/src/selector/anatomy-map.ts");
     expect(DEFAULT_SYSTEM).toBe("FunctionalSystem");
     const pack = assertValidPack(parseYaml(readFileSync(join(DAVINCI, "pack.yaml"), "utf8")));
@@ -392,7 +392,7 @@ describe("Onelist disease-selector maps (default, muscular, skeletal)", () => {
     expect(data.mainGraphics.FemaleSelectSystem.imageId).toBe("F_select");
     expect(mapNameForSelector(data, "disease", "M", "MuscularSystem")).toBe("MaleMuscularAnatomy");
     expect(mapNameForSelector(data, "disease", "M", "SkeletalSystem")).toBe("MaleSkeletalAnatomy");
-    expect(data.mainGraphics.MaleMuscularAnatomy.imageId).toBe("M_main");
+    expect(data.mainGraphics.MaleMuscularAnatomy.imageId).toBe("M_select");
     expect(data.mainGraphics.MaleSkeletalAnatomy.imageId).toBe("M_main");
     expect(data.mainGraphics.MaleSurfaceAnatomy.imageId).toBe("M_main");
     expect(mapNameForSelector(data, "disease", "M", "GeneralSystem")).toBe("MaleSurfaceAnatomy");

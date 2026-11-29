@@ -66,6 +66,21 @@ export function validatePack(raw: unknown, pathsInArchive?: Iterable<string>): P
         add(`images.${id}.bakedLabels`, "must be true or false when set");
       }
     }
+    // Variant targets are checked after every image id is known.
+    for (const [id, rec] of Object.entries(raw.images)) {
+      if (!isRecord(rec) || rec.variants === undefined) continue;
+      const vp = `images.${id}.variants`;
+      if (!isRecord(rec.variants)) { add(vp, "must be an object with optional female and male image ids"); continue; }
+      for (const key of Object.keys(rec.variants)) {
+        if (key !== "female" && key !== "male") add(`${vp}.${key}`, 'only "female" and "male" are allowed');
+      }
+      for (const sex of ["female", "male"] as const) {
+        const v = rec.variants[sex];
+        if (v === undefined) continue;
+        if (typeof v !== "string" || !v) add(`${vp}.${sex}`, "must be an image id");
+        else if (!imageIds.has(v)) add(`${vp}.${sex}`, `unknown image id ${JSON.stringify(v)}`);
+      }
+    }
   }
   if (raw.bakedLabels !== undefined && typeof raw.bakedLabels !== "boolean") {
     add("bakedLabels", "must be true or false when set");
