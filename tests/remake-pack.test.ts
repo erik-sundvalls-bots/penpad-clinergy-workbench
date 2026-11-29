@@ -464,3 +464,61 @@ describe("launch button full names", () => {
     }
   });
 });
+
+describe("Da Vinci 1.2.2 click zones and selector maps", () => {
+  const pack = assertValidPack(parseYaml(readFileSync(join(DAVINCI, "pack.yaml"), "utf8")));
+  const data = bodyMapFromPack(pack);
+
+  it("gives the DIS all-view the surface body-part zones, not a null concept", () => {
+    const male = regionsOf(data, "MaleSelectSystem");
+    const female = regionsOf(data, "FemaleSelectSystem");
+    expect(male.some((r) => r.concept === "null")).toBe(false);
+    expect(female.some((r) => r.concept === "null")).toBe(false);
+    for (const want of ["Head", "Abdomen", "Hand", "Foot", "Back", "LowerExtremity"]) {
+      expect(male.some((r) => r.concept === want), want).toBe(true);
+      expect(female.some((r) => r.concept === want), want).toBe(true);
+    }
+    // A click on the clothed figure is a real body-part, not the string "null".
+    const head = male.find((r) => r.concept === "Head")!;
+    const [t, b, l, r] = head.hotspot;
+    const hit = hitTest((l + r) / 2, (t + b) / 2, male, null);
+    expect(hit.concept).toBe("Head");
+  });
+
+  it("uses the clothed surface map for the disease-selector Psyche filter", async () => {
+    const { mapNameForSelector } = await import("../remake/src/selector/anatomy-map.ts");
+    expect(mapNameForSelector(data, "disease", "M", "Psyche")).toBe("MaleSurfaceAnatomy");
+    expect(mapNameForSelector(data, "disease", "F", "Psyche")).toBe("FemaleSurfaceAnatomy");
+    expect(data.mainGraphics.MaleLevel1.imageId).toBe("M_main");
+    expect(data.mainGraphics.FemaleLevel1.imageId).toBe("F_main");
+  });
+
+  it("places Eye3 clicks on the sagittal section and the frontal eyes", () => {
+    const eye = regionsOf(data, "VisualAnatomy");
+    expect(hitTest(30, 210, eye, null).concept).toBe("Cornea");
+    expect(hitTest(220, 230, eye, null).concept).toBe("OpticNerve");
+    expect(hitTest(62, 205, eye, null).concept).toBe("Lens");
+    expect(hitTest(60, 62, eye, null).concept).toBe("Iris");
+    expect(hitTest(176, 62, eye, null).concept).toBe("Iris");
+  });
+
+  it("places ENT nose, sinus and throat clicks on the face profile", () => {
+    const ent = regionsOf(data, "ENTAnatomy");
+    expect(hitTest(58, 234, ent, null).concept).toBe("Nose");
+    expect(hitTest(100, 222, ent, null).concept).toBe("ParanasalSinus");
+    expect(hitTest(130, 270, ent, null).concept).toBe("Throat");
+  });
+
+  it("places head-inset eye clicks on the drawn eye", () => {
+    const male = regionsOf(data, "MaleSurfaceAnatomy");
+    const female = regionsOf(data, "FemaleSurfaceAnatomy");
+    const mHead = insetForConcept(male, "Head")!;
+    const fHead = insetForConcept(female, "Head")!;
+    const [ml, mt] = mHead.insetRect!;
+    const mHit = hitTest(ml + 35, mt + 99, male, mHead);
+    expect(mHit.concept).toBe("Eye");
+    const [fl, ft] = fHead.insetRect!;
+    const fHit = hitTest(fl + 40, ft + 95, female, fHead);
+    expect(fHit.concept).toBe("Eye");
+  });
+});

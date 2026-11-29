@@ -237,10 +237,11 @@ plates appear only when a body-system filter needs them.
 
 The optional pack field `defaultBody` is the one-line switch for that choice:
 
-- `draped` — the SYM surface maps (`MaleSurfaceAnatomy` / `FemaleSurfaceAnatomy`)
-  and the disease-selector "all" view (`MaleSelectSystem` / `FemaleSelectSystem`)
-  use `M_main` / `F_main` (in the Da Vinci pack, the clothed Renaissance plates).
-- `nude` — the same four maps use `M_main_nude` / `F_main_nude` instead.
+- `draped` — the SYM surface maps (`MaleSurfaceAnatomy` / `FemaleSurfaceAnatomy`),
+  the disease-selector "all" view (`MaleSelectSystem` / `FemaleSelectSystem`),
+  and the Level1 overviews (`MaleLevel1` / `FemaleLevel1`) use `M_main` /
+  `F_main` (in the Da Vinci pack, the clothed Renaissance plates).
+- `nude` — the same six maps use `M_main_nude` / `F_main_nude` instead.
 - Omit the field to use each map's own `image` (other packs, and older Da Vinci
   packs, have no nude copies).
 
@@ -254,7 +255,7 @@ default, change that one line to `nude`.
 | Pack | Labels |
 | --- | --- |
 | `cc0-clinical-vector` | Arm and leg arteries, veins and nerves and the neck (`Arm_art2`, `Armvein2`, `Armnrv2`, `Leg_art2`, `Legvein2`, `Legnrv2`, `Neckcvs2`) are text-free, with badges and leader lines drawn by the remake. The other pictures that still carry text are flagged `bakedLabels: true`. |
-| `cc0-davinci-2x` | Version 1.2.1 (115 pictures): the eleven labelled insets stay text-free, with 65 badges and leader lines drawn by the remake. Female variants of the shared overviews (`Endomain_F`, `Cvsmain_F`, `Digmain_F`, and unused `Endmain_F`) are linked with `variants`, as are the skinless muscle overviews and insets. `M_main` / `F_main` are clothed Renaissance plates used for SYM and the disease-selector "all" view (`defaultBody: draped`); the previous nudes are kept as `M_main_nude` / `F_main_nude` for skeletal, derm and level-1 maps. The muscle filter uses the skinless full-body overviews (`Musmain` / `F_musmain`) and skinless insets for head, arm, chest, abdomen, back and pelvis. |
+| `cc0-davinci-2x` | Version 1.2.2 (115 pictures): the eleven labelled insets stay text-free, with 65 badges and leader lines drawn by the remake. Female variants of the shared overviews (`Endomain_F`, `Cvsmain_F`, `Digmain_F`, and unused `Endmain_F`) are linked with `variants`, as are the skinless muscle overviews and insets. `M_main` / `F_main` are clothed Renaissance plates used for SYM and the disease-selector "all" view (`defaultBody: draped`); the previous nudes are kept as `M_main_nude` / `F_main_nude` for skeletal and derm maps, and for a `defaultBody: nude` switch (which also covers Level1). The muscle filter uses the skinless full-body overviews (`Musmain` / `F_musmain`) and skinless insets for head, arm, chest, abdomen, back and pelvis. |
 | `cc0-placeholders` | `bakedLabels: true`: the outlines carry only their own placeholder caption. |
 
 In 1.1.0 the hotspot boxes were redrawn together with the pictures: each badge
@@ -278,6 +279,21 @@ In 1.2.1 the muscle filter uses dedicated skinless full-body figures
 `Mus_m_ches` / `Mus_f_chest`, `Mus_m_abdo` / `Mus_f_abdo`, `Mus_m_back` /
 `Mus_f_back`, `Mus_m_pelv` / `Mus_f_pelv`). Perineal and anal sublocation
 hotspots on the pelvis insets were updated to match those plates.
+
+In 1.2.2 click zones were retuned to the Da Vinci plates. The original
+Clinergy coordinates had been left on several redrawn pictures: the
+ophthalmic plate (`Eye3`) is a new composition (frontal eyes above a
+left–right-mirrored, vertically shifted sagittal section); the ENT face
+(nose, paranasal sinus, throat) sat on the old profile after the ear
+diagram was flipped; and the head insets (`M_head` / `F_head`, plus the
+skeletal, derm, nervous and muscular head insets that share those
+portraits) no longer matched the drawn features. The disease-selector
+"all" view now has the same body-part zones as the surface map (it had
+kept a single `concept: "null"` box from the old select-system diagram).
+The disease-selector Psyche filter uses the clothed surface map, and
+Level1 overviews follow `defaultBody`. Coordinates stay in pack.yaml /
+pack.json. The remake treats a `null` concept as no location so the
+heading cannot show the string "null".
 
 ## How the remake uses a pack
 
