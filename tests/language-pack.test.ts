@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { setLanguagePack, t, tr, languageCode } from "../remake/src/i18n/runtime.ts";
+import { setLanguagePack, t, tForKind, tr, languageCode } from "../remake/src/i18n/runtime.ts";
 import { assertValidLanguagePack, validateLanguagePack } from "../remake/src/i18n/validate.ts";
 import { ACTIVE_STORAGE_KEY, ENGLISH_KEY, rememberLanguageKey, startupLanguageKey } from "../remake/src/i18n/manager.ts";
 import { buildTemplatePack, collectBaseTerms, collectSentenceKeys, collectTermKeys, collectUiKeys, languageCoverage } from "../remake/src/i18n/template.ts";
@@ -66,7 +66,10 @@ describe("language pack format", () => {
     expect(paths({ ...minimalPack(), id: "has space" })).toContain("id");
     expect(paths({ ...minimalPack(), ui: { a: 3 } }).some((p) => p.startsWith("ui"))).toBe(true);
     expect(paths({ ...minimalPack(), terms: { a: { d: "x" } } }).some((p) => p.startsWith("terms"))).toBe(true);
+    expect(paths({ ...minimalPack(), uiByKind: "nope" })).toContain("uiByKind");
+    expect(paths({ ...minimalPack(), uiByKind: { symptom: { present: 1 } } }).some((p) => p.startsWith("uiByKind"))).toBe(true);
     expect(() => assertValidLanguagePack("nope")).toThrow(/Invalid language pack/);
+    expect(validateLanguagePack({ ...minimalPack(), uiByKind: { symptom: { present: "ja" } } })).toEqual([]);
   });
 
   it("accepts the English template it exports", () => {
@@ -233,6 +236,26 @@ describe("Swedish sentences", () => {
   it("says 'utesluten' rather than leaving 'excluded' in English", () => {
     const form = formOf("AnxietyDiagnosis")!;
     expect(svSentence(findingsFromForm(form, setFormSummary(emptyFormState(form), "excluded"))[0])).toBe("Ångest utesluten.");
+  });
+
+  it("uses kind-specific chip labels without changing sentence wording", () => {
+    setLanguagePack(sv);
+    expect(t("present")).toBe("föreligger");
+    expect(tForKind("present", "symptom")).toBe("ja");
+    expect(tForKind("absence", "symptom")).toBe("nej");
+    expect(tForKind("absent", "sign")).toBe("nej");
+    expect(tForKind("present", "disease")).toBe("fastställd");
+    expect(tForKind("possible", "disease")).toBe("möjlig");
+    expect(tForKind("excluded", "disease")).toBe("utesluten");
+    // English is unchanged when no pack is active, and sentences still omit "present".
+    setLanguagePack(null);
+    expect(tForKind("present", "symptom")).toBe("present");
+    expect(tForKind("present", "disease")).toBe("present");
+    setLanguagePack(sv);
+    const form = formOf("LethargySymptom")!;
+    const sentence = svSentence(findingsFromForm(form, setFormSummary(emptyFormState(form), "presence"))[0]);
+    expect(sentence).toBe("Trötthet.");
+    expect(sentence).not.toMatch(/föreligg|\bja\b|fastställd/i);
   });
 
   it("uses trötthet for lethargy and omits föreligger on AbsentPresent findings", () => {

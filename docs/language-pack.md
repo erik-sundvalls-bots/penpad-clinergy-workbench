@@ -97,6 +97,24 @@ rejected with the list of offending paths and nothing is stored.
 Interface strings keyed by the English text. `{name}` placeholders are kept and
 filled in at run time (`"More on {name}"`). Case is significant.
 
+### `uiByKind`
+
+Optional. UI string overrides keyed by finding kind, which is the form
+category (`symptom`, `sign`, `disease`, …). Use this when one English
+chip or button label should read differently depending on the kind of
+finding — for example the shared `"present"` key on a symptom versus a
+diagnosis. Lookup is `uiByKind[kind][english]`, then `ui`, then the
+English text. This does not change generated sentences; sentence words
+stay under `sentence.words`.
+
+```json
+"uiByKind": {
+  "symptom": { "present": "ja", "absence": "nej", "absent": "nej" },
+  "sign": { "present": "ja", "absence": "nej", "absent": "nej" },
+  "disease": { "present": "fastställd" }
+}
+```
+
 ### `terms`
 
 Clinical vocabulary keyed by the English display text (topic, form, field,
@@ -223,8 +241,11 @@ which does not include base terms).
 findings are verbless noun phrases in Swedish journal style, with a full
 stop, commas before trailing qualifiers other than duration, `sedan` for
 duration (joined with a space) and `för … sedan` for ago. The English word
-"present" is omitted; a standalone form label uses "föreligger". Negations
-are "Ingen/Inget/Inga X." using the existing `g`/`pl` term forms.
+"present" is omitted from sentences. Form-summary chips use `uiByKind`:
+"ja" / "nej" on symptoms and signs, "fastställd" / "möjlig" / "utesluten"
+on diagnoses. The generic `ui` string "föreligger" is kept for any
+unscoped use of "present". Negations are "Ingen/Inget/Inga X." using the
+existing `g`/`pl` term forms.
 
 When laterality or a sub-location is present, a finding+site topic is
 composed from the base terms ("Måttligt svår svullnad i vänster tumme
