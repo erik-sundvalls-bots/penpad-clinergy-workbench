@@ -255,7 +255,7 @@ default, change that one line to `nude`.
 | Pack | Labels |
 | --- | --- |
 | `cc0-clinical-vector` | Arm and leg arteries, veins and nerves and the neck (`Arm_art2`, `Armvein2`, `Armnrv2`, `Leg_art2`, `Legvein2`, `Legnrv2`, `Neckcvs2`) are text-free, with badges and leader lines drawn by the remake. The other pictures that still carry text are flagged `bakedLabels: true`. |
-| `cc0-davinci-2x` | Version 1.2.3 (115 pictures): the eleven labelled insets stay text-free, with 65 badges and leader lines drawn by the remake. Female variants of the shared overviews (`Endomain_F`, `Cvsmain_F`, `Digmain_F`, and unused `Endmain_F`) are linked with `variants`, as are the skinless muscle overviews and insets. `M_main` / `F_main` are clothed Renaissance plates used for SYM and the disease-selector "all" view (`defaultBody: draped`); the previous nudes are kept as `M_main_nude` / `F_main_nude` for skeletal and derm maps, and for a `defaultBody: nude` switch (which also covers Level1). The muscle filter uses the skinless full-body overviews (`Musmain` / `F_musmain`) and skinless insets for head, arm, chest, abdomen, back and pelvis. |
+| `cc0-davinci-2x` | Version 1.2.4 (115 pictures): the eleven labelled insets stay text-free, with 65 badges and leader lines drawn by the remake. Female variants of the shared overviews (`Endomain_F`, `Cvsmain_F`, `Digmain_F`, and unused `Endmain_F`) are linked with `variants`, as are the skinless muscle overviews and insets. `M_main` / `F_main` are clothed Renaissance plates used for SYM and the disease-selector "all" view (`defaultBody: draped`); the previous nudes are kept as `M_main_nude` / `F_main_nude` for skeletal and derm maps, and for a `defaultBody: nude` switch (which also covers Level1). The muscle filter uses the skinless full-body overviews (`Musmain` / `F_musmain`) and skinless insets for head, arm, chest, abdomen, back and pelvis. |
 | `cc0-placeholders` | `bakedLabels: true`: the outlines carry only their own placeholder caption. |
 
 In 1.1.0 the hotspot boxes were redrawn together with the pictures: each badge
@@ -313,6 +313,23 @@ both figures). Psyche uses the surface map, so it inherits the new
 back zones. VisualAnatomy is unchanged: the original Eye3 concept list
 has no lacrimal concept, so the structure at the inner canthus / nasal
 root is left unclickable.
+
+In 1.2.4 all male and female main plates and insets were visually audited
+with the simultaneous hitbox overlay enabled. On `VisualAnatomy` (`Eye3`),
+the frontal `Eyelid`, `FrontOfEye` and `Iris` boxes were separated (removing
+the near-duplicate 2 px-larger frontal `Cornea` boxes that collided with
+`Iris`), and the sagittal `EyeMuscleGroup`, `Sclera`, `Conjunctiva`, `Cornea`,
+`Iris` and `Lens` boxes were untangled. On all male and female two-figure body
+maps (`Surface`, `SelectSystem`, `Skeletal`, `DermSurface`, `Muscular` and
+`NervousSystem`), the missing front-view viewer's-right arm and hand zones
+were added (plus front `FootMuscleGroup` on `MaleMuscularAnatomy` /
+`FemaleMuscularAnatomy`), and torso/limb boundaries were tightened to remove
+messy overlap. Shared `CardiovascularAnatomy`, `DigestiveAnatomy`,
+`RespiratoryAnatomy`, `MaleUrogenitalAnatomy`, `Endocrine` and insets
+(`M_pelv`, `F_pelv`, `M_head`, `F_head`, `B_fhnd`, `B_sfoot`, `B_mth`,
+`F_back`, `Upresp`, `Mus_foot`, `Mus_hand`, `Crannerv`) were calibrated so
+every hitbox stays inside its canvas bounds, is at least 10×10 logical pixels,
+and sits cleanly over its drawn anatomical structure.
 
 ## How the remake uses a pack
 
