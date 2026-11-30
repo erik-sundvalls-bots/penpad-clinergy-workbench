@@ -51,6 +51,12 @@ export interface SentenceParts {
   before: Seg[][];
   head: Seg[];
   after: Seg[][];
+  /**
+   * English pre-coordinated topic display ("thumb pain") when the head was
+   * rewritten as a locative only to attach laterality. A language pack may
+   * keep the compound and add the side as a trailing phrase.
+   */
+  compoundHead?: string;
 }
 
 /** English text of a segment list. */
