@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { setLanguagePack, t, tr, languageCode } from "../remake/src/i18n/runtime.ts";
 import { assertValidLanguagePack, validateLanguagePack } from "../remake/src/i18n/validate.ts";
 import { ACTIVE_STORAGE_KEY, ENGLISH_KEY, rememberLanguageKey, startupLanguageKey } from "../remake/src/i18n/manager.ts";
-import { buildTemplatePack, collectSentenceKeys, collectTermKeys, collectUiKeys, languageCoverage } from "../remake/src/i18n/template.ts";
+import { buildTemplatePack, collectBaseTerms, collectSentenceKeys, collectTermKeys, collectUiKeys, languageCoverage } from "../remake/src/i18n/template.ts";
 import type { LanguagePack } from "../remake/src/i18n/types.ts";
 import { examOf, formOf, getSentenceKnowledge } from "../remake/src/knowledge-data.ts";
 import {
@@ -114,7 +114,7 @@ describe("Swedish sentences", () => {
     const finding = findingsFromForm(form, state)[0];
     setLanguagePack(null);
     expect(renderSentence(finding, getSentenceKnowledge())).toMatch(/thumb pain for 2 weeks/);
-    expect(svSentence(finding)).toBe("Måttligt svår, värkande tumsmärta, sedan 2 veckor.");
+    expect(svSentence(finding)).toBe("Måttligt svår, värkande tumsmärta sedan 2 veckor.");
   });
 
   it("says 'för … sedan' for ago and uses the plural unit", () => {
@@ -148,8 +148,32 @@ describe("Swedish sentences", () => {
   };
 
   it("names the site with its side and the right preposition", () => {
-    expect(svSentence(severe("ThumbPainSymptom", "right"))).toBe("Svår tumsmärta, höger sida.");
-    expect(svSentence(severe("AnkleSwellingSymptom", "left"))).toBe("Svår svullen fotled, vänster sida.");
+    expect(svSentence(severe("ThumbPainSymptom", "right"))).toBe("Svår smärta i höger tumme.");
+    expect(svSentence(severe("AnkleSwellingSymptom", "left"))).toBe("Svår svullnad i vänster fotled.");
+    expect(svSentence(severe("ThumbSwellingSymptom", "left"))).toBe("Svår svullnad i vänster tumme.");
+    expect(svSentence({ topic: "BreastLumpSymptom", laterality: "left", qualifiers: [] })).toBe("Knöl i vänster bröst.");
+  });
+
+  it("keeps the pre-coordinated term when there is no laterality or sub-location", () => {
+    expect(svSentence(severe("ThumbPainSymptom"))).toBe("Svår tumsmärta.");
+    expect(svSentence(severe("AnkleSwellingSymptom"))).toBe("Svår svullen fotled.");
+    expect(svSentence(severe("ThumbSwellingSymptom"))).toBe("Svår svullen tumme.");
+    expect(svSentence({ topic: "BreastLumpSymptom", qualifiers: [] })).toBe("Knöl i bröstet.");
+  });
+
+  it("composes a qualified swelling with laterality and duration", () => {
+    const form = formOf("ThumbSwellingSymptom")!;
+    let state = setFeatureValue(emptyFormState(form), "AbsoluteSeverity", "moderate", false);
+    state = { ...state, laterality: ["left"] };
+    state = setQuantity(state, "QuantityDuration", "TemporalValue", 2, "week");
+    expect(svSentence(findingsFromForm(form, state)[0])).toBe("Måttligt svår svullnad i vänster tumme sedan 2 veckor.");
+  });
+
+  it("falls back to the pre-coordinated term when a finding noun is missing", () => {
+    // "fracture" is not a base term in the pack; laterality keeps Fotledsfraktur + side.
+    const form = formOf("AnkleFracture")!;
+    const state = { ...emptyFormState(form), laterality: ["left" as const] };
+    expect(svSentence(findingsFromForm(form, setFormSummary(state, "presence"))[0])).toBe("Fotledsfraktur, vänster sida.");
   });
 
   it("agrees adjectives with the gender of the head noun", () => {
@@ -167,7 +191,7 @@ describe("Swedish sentences", () => {
     expect(present("ThumbPainSymptom", (s) => {
       s = { ...s, laterality: ["right"] };
       return setQuantity(s, "QuantityDuration", "TemporalValue", 3, "day");
-    })).toBe("Tumsmärta, höger sida, sedan 3 dagar.");
+    })).toBe("Smärta i höger tumme sedan 3 dagar.");
     expect(present("AbdominalPainSymptom")).toBe("Buksmärta.");
     expect(present("ThumbPainSymptom")).not.toMatch(/förekom/i);
   });
@@ -180,10 +204,12 @@ describe("Swedish sentences", () => {
       return svSentence(findingsFromForm(form, setFormSummary(state, "absence"))[0]);
     };
     expect(absent("ThumbPainSymptom")).toBe("Ingen tumsmärta.");
-    expect(absent("ThumbPainSymptom", "right")).toBe("Ingen tumsmärta, höger sida.");
+    expect(absent("ThumbPainSymptom", "right")).toBe("Ingen smärta i höger tumme.");
     expect(absent("EyeDischargeSymptom")).toBe("Inget ögonsekret.");
     expect(absent("GumSwellingSymptom")).toBe("Inget svullet tandkött.");
-    expect(absent("AnkleSwellingSymptom", "left")).toBe("Ingen svullen fotled, vänster sida.");
+    expect(absent("AnkleSwellingSymptom", "left")).toBe("Ingen svullnad i vänster fotled.");
+    expect(absent("ThumbSwellingSymptom", "left")).toBe("Ingen svullnad i vänster tumme.");
+    expect(absent("BreastLumpSymptom", "left")).toBe("Ingen knöl i vänster bröst.");
   });
 
   it("says 'utesluten' rather than leaving 'excluded' in English", () => {
@@ -229,6 +255,12 @@ describe("terminology and coverage", () => {
     expect(cov.percent).toBe(100);
     expect(cov.ui.total).toBeGreaterThan(100);
     expect(cov.terms.total).toBeGreaterThan(3000);
+    const base = collectBaseTerms();
+    expect(base.findings).toEqual(expect.arrayContaining(["pain", "swelling", "lump", "tenderness"]));
+    expect(base.sites).toEqual(expect.arrayContaining(["thumb", "ankle", "breast"]));
+    expect(cov.base.total).toBe(new Set([...base.findings, ...base.sites]).size);
+    expect(cov.base.total).toBeGreaterThan(10);
+    expect(cov.base.missing).toEqual(expect.arrayContaining(["fracture"]));
   });
 
   it("template lists exactly the keys that coverage counts", () => {

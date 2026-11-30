@@ -151,10 +151,12 @@ export class Localiser {
     return s.en;
   }
 
-  private preposition(en: string, headKey: string): string {
+  private preposition(en: string, headKey: string, siteKey?: string): string {
+    const bySite = siteKey ? this.sentence.prepositionBySite?.[siteKey.toLowerCase()] : undefined;
     if (en === "of") {
-      return this.sentence.prepositionByHead?.[headKey] ?? this.sentence.defaultOf ?? this.word("of", "c");
+      return bySite ?? this.sentence.prepositionByHead?.[headKey] ?? this.sentence.defaultOf ?? this.word("of", "c");
     }
+    if (bySite) return bySite;
     const entry = this.entry(en);
     return typeof entry === "string" ? entry : en;
   }
@@ -176,9 +178,12 @@ export class Localiser {
     } else {
       const headKey = key.toLowerCase();
       let afterSide = false;
-      for (const s of segs.slice(1)) {
-        if (s.k === "prep") pieces.push(this.preposition(s.en, headKey));
-        else if (s.k === "side") pieces.push(this.word(s.en, "c"));
+      for (let i = 1; i < segs.length; i++) {
+        const s = segs[i];
+        if (s.k === "prep") {
+          const site = segs.slice(i + 1).find((x) => x.k === "site");
+          pieces.push(this.preposition(s.en, headKey, site?.en));
+        } else if (s.k === "side") pieces.push(this.word(s.en, "c"));
         else if (s.k === "site") {
           const forms = termForms(s.en);
           if (!forms) this.miss(s.en);
@@ -281,7 +286,7 @@ export class Localiser {
 export function localiseParts(parts: SentenceParts, lang: SentenceLanguage, missing: string[]): string {
   const loc = new Localiser(lang, missing);
   const templates = lang.pack.sentence?.templates ?? {};
-  const head = compoundHeadOf(loc, parts, templates) ?? loc.head(parts.head);
+  const head = (canComposeLocative(parts) ? null : compoundHeadOf(loc, parts, templates)) ?? loc.head(parts.head);
   const beforeJoin = templates.beforeJoin ?? ", ";
   const afterJoin = templates.afterJoin ?? ", ";
   const beforeSep = templates.beforeSeparator ?? " ";
@@ -305,7 +310,24 @@ export function localiseParts(parts: SentenceParts, lang: SentenceLanguage, miss
   return text;
 }
 
-/** Use templates.compoundSide when the pack has a translation of the pre-coordinated topic. */
+/**
+ * Compose "{finding} {prep} {side} {site}" when the English head already
+ * has a finding noun plus a body site (not a redundant site already named
+ * in the head) and the pack has both base terms. Laterality or a
+ * sub-location is what triggers the English locative rewrite; without
+ * those, the pre-coordinated term is kept.
+ */
+function canComposeLocative(parts: SentenceParts): boolean {
+  const finding = parts.head.find((s) => s.k === "head");
+  const site = parts.head.find((s) => s.k === "site" && !s.redundant);
+  if (!finding || !site) return false;
+  const findingKey = (finding.key ?? finding.en).trim();
+  const siteKey = site.en.trim();
+  if (!findingKey || !siteKey) return false;
+  return Boolean(termForms(findingKey) && termForms(siteKey));
+}
+
+/** Fallback: keep the pre-coordinated topic and add the side with templates.compoundSide. */
 function compoundHeadOf(
   loc: Localiser,
   parts: SentenceParts,

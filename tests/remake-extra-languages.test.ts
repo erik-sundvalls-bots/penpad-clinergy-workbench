@@ -95,7 +95,7 @@ describe("writing a finding in an extra language", () => {
     const english = renderSentence(f, getSentenceKnowledge());
     const swedish = withLanguagePack(sv, () => renderSentence(f, getSentenceKnowledge()));
     expect(english).toMatch(/thumb pain for 2 weeks/);
-    expect(swedish).toBe("Måttligt svår tumsmärta, sedan 2 veckor.");
+    expect(swedish).toBe("Måttligt svår tumsmärta sedan 2 veckor.");
     expect(activeLanguagePack()).toBeNull();
     expect(renderSentence(f, getSentenceKnowledge())).toBe(english);
   });

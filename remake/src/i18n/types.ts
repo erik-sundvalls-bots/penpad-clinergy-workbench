@@ -80,6 +80,8 @@ export interface SentenceSection {
   prepositionByHead?: Record<string, string>;
   /** How "of" is rendered in a locative when no head is listed above. */
   defaultOf?: string;
+  /** Preposition used with this English body-site name, overriding the default and the head rule ("thumb": "i", "skin": "på"). */
+  prepositionBySite?: Record<string, string>;
   /** Neuter nouns: translated head words ending with one of these are neuter. */
   neuterSuffixes?: string[];
   /** Suffix added to a common-gender adjective to get the neuter form (and adverb). */
@@ -103,9 +105,9 @@ export interface SentenceSection {
     /** Compact presence of a sign on examination: "{name} present". Use "{name}" for a verbless phrase. */
     signPresent?: string;
     /**
-     * When the English head is a locative rewrite of a pre-coordinated topic
-     * only to attach laterality, use this instead of the locative.
-     * {term} is the translated compound ("tumsmärta"), {side} is left/right.
+     * Fallback when a laterality locative cannot be composed from a finding
+     * noun and a site term. {term} is the translated pre-coordinated topic,
+     * {side} is left/right ("{term}, {side} sida").
      */
     compoundSide?: string;
     /** Joiner between before-the-head phrases. Default ", ". */

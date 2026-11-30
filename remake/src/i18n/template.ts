@@ -16,7 +16,8 @@ import {
 import { emptyFormState, featureLabel, findingsFromForm, rowKey, setFeatureValue, setQuantity, valueLabel } from "../form/engine.ts";
 import { examTreeCaption } from "../form/exam-tree.ts";
 import { quantitySpec, quantityTokens } from "../form/quantities.ts";
-import { renderSentenceReport } from "../sentence/render.ts";
+import { headOf, renderSentenceReport } from "../sentence/render.ts";
+import type { Finding } from "../sentence/types.ts";
 import { LANGUAGE_PACK_SCHEMA, type LanguagePack } from "./types.ts";
 
 const STATIC = SOURCE_KEYS as { ui: string[]; terms: string[]; words: string[] };
@@ -145,6 +146,37 @@ export function buildTemplatePack(): LanguagePack {
   };
 }
 
+/**
+ * Finding nouns and body-site terms a pack needs so a locative can be
+ * composed ("swelling" + "thumb") instead of falling back to a
+ * pre-coordinated compound. Collected from the sentence knowledge: for
+ * each locative topic the English head is expanded with laterality, and
+ * the resulting finding and site segments are recorded. New finding+site
+ * concepts then only need these base terms (with gender and a definite
+ * form on the site).
+ */
+export function collectBaseTerms(): { findings: string[]; sites: string[] } {
+  const knowledge = getSentenceKnowledge();
+  const findings = new Map<string, string>();
+  const sites = new Map<string, string>();
+  const add = (map: Map<string, string>, text: string | undefined | null) => lowerFirstSeen(map, text);
+  for (const [topic, links] of Object.entries(knowledge.locatives)) {
+    for (const link of links) {
+      add(sites, knowledge.concepts[link.location]?.display ?? link.location);
+    }
+    const location = links.length === 1 ? links[0]?.location : undefined;
+    const finding: Finding = { topic, laterality: "left", location, qualifiers: [] };
+    const head = headOf(finding, knowledge);
+    const findingSeg = head.find((s) => s.k === "head");
+    const siteSegs = head.filter((s) => s.k === "site" && !s.redundant);
+    if (!findingSeg || siteSegs.length === 0) continue;
+    add(findings, findingSeg.key ?? findingSeg.en);
+    for (const site of siteSegs) add(sites, site.en);
+  }
+  const sort = (map: Map<string, string>) => [...map.values()].sort((a, b) => a.localeCompare(b));
+  return { findings: sort(findings), sites: sort(sites) };
+}
+
 export interface CoverageSection {
   total: number;
   covered: number;
@@ -156,6 +188,8 @@ export interface LanguageCoverage {
   ui: CoverageSection;
   terms: CoverageSection;
   sentence: CoverageSection;
+  /** Finding nouns and body-site terms used to compose locatives. Not counted in `percent`. */
+  base: CoverageSection;
   percent: number;
 }
 
@@ -175,7 +209,10 @@ export function languageCoverage(pack: LanguagePack): LanguageCoverage {
     collectSentenceKeys(),
     (k) => k in words || k in adjectives || k.toLowerCase() in adjectives || termKeys.has(k.toLowerCase()) || /^[\W\d_]*$/.test(k),
   );
+  const baseKeys = collectBaseTerms();
+  const baseList = [...new Set([...baseKeys.findings, ...baseKeys.sites])].sort((a, b) => a.localeCompare(b));
+  const base = section(baseList, (k) => termKeys.has(k.toLowerCase()));
   const total = ui.total + terms.total + sentence.total;
   const covered = ui.covered + terms.covered + sentence.covered;
-  return { ui, terms, sentence, percent: total ? (100 * covered) / total : 100 };
+  return { ui, terms, sentence, base, percent: total ? (100 * covered) / total : 100 };
 }

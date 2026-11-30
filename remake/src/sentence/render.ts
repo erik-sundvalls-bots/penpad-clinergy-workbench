@@ -481,7 +481,7 @@ function lateralityCompound(finding: Finding, knowledge: SentenceKnowledge, head
   return display;
 }
 
-function headOf(finding: Finding, knowledge: SentenceKnowledge, missing: string[]): Seg[] {
+export function headOf(finding: Finding, knowledge: SentenceKnowledge, missing: string[] = []): Seg[] {
   const location = resolveLocation(finding, knowledge);
   const located: Finding = location && location !== finding.location ? { ...finding, location } : finding;
   const topicNoun = nounWord(finding.topic, knowledge, missing);
