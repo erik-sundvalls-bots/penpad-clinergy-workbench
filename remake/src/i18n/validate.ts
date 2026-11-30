@@ -41,6 +41,23 @@ export function validateLanguagePack(raw: unknown): LanguageIssue[] {
       }
     }
   }
+  if (raw.uiByKind !== undefined) {
+    if (!isRecord(raw.uiByKind)) add("uiByKind", "uiByKind must be an object");
+    else {
+      const kinds = Object.keys(raw.uiByKind);
+      if (kinds.length > MAX_ENTRIES) add("uiByKind", `too many entries (max ${MAX_ENTRIES})`);
+      for (const kind of kinds) {
+        const entries = raw.uiByKind[kind];
+        if (!isRecord(entries)) {
+          add(`uiByKind.${kind}`, "must be an object of UI strings");
+          continue;
+        }
+        for (const key of Object.keys(entries)) {
+          if (typeof entries[key] !== "string") add(`uiByKind.${kind}.${key}`, "must be a string");
+        }
+      }
+    }
+  }
   if (raw.sentence !== undefined) {
     if (!isRecord(raw.sentence)) add("sentence", "sentence must be an object");
     else {

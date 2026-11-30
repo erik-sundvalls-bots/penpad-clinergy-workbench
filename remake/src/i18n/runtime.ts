@@ -65,7 +65,20 @@ function fill(text: string, params?: Record<string, string | number>): string {
 
 /** Interface string. The English text is the key; {name} placeholders take params. */
 export function t(text: string, params?: Record<string, string | number>): string {
-  const hit = active?.ui[text];
+  return translateUi(text, undefined, params);
+}
+
+/**
+ * Interface string with an optional finding-kind override from pack.uiByKind
+ * (symptom, sign, disease, …). Falls back to `ui`, then to the English text.
+ */
+export function tForKind(text: string, kind: string | null | undefined, params?: Record<string, string | number>): string {
+  return translateUi(text, kind, params);
+}
+
+function translateUi(text: string, kind: string | null | undefined, params?: Record<string, string | number>): string {
+  const override = kind ? active?.uiByKind?.[kind]?.[text] : undefined;
+  const hit = override ?? active?.ui[text];
   return fill(hit ?? text, params);
 }
 

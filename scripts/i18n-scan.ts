@@ -1,9 +1,9 @@
-/** Finds the string literals the remake passes to t(), tr() and the sentence localiser. */
+/** Finds the string literals the remake passes to t(), tForKind(), tr() and the sentence localiser. */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 export interface SourceKeys {
-  /** t("…") interface strings. */
+  /** t("…") / tForKind("…", kind) interface strings. */
   ui: string[];
   /** tr("…") clinical terms written in code. */
   terms: string[];
@@ -42,7 +42,7 @@ export function scanSourceKeys(srcDir: string): SourceKeys {
   for (const file of files) {
     if (file.includes("/i18n/")) continue;
     const source = readFileSync(file, "utf8");
-    for (const s of literals(source, /(?<![\w.$])t/)) ui.add(s);
+    for (const s of literals(source, /(?<![\w.$])t(?:ForKind)?/)) ui.add(s);
     for (const s of literals(source, /(?<![\w.$])tr/)) terms.add(s);
     for (const s of literals(source, /\.word/)) words.add(s);
   }

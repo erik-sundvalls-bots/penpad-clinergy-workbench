@@ -88,7 +88,7 @@ import {
   type PopupParent,
 } from "./form/popups.ts";
 import { renderSentence } from "./sentence/render.ts";
-import { activeLanguagePack, languageCode, t, tr, withLanguagePack } from "./i18n/runtime.ts";
+import { activeLanguagePack, languageCode, t, tForKind, tr, withLanguagePack } from "./i18n/runtime.ts";
 import {
   ENGLISH_KEY,
   activateLanguage,
@@ -969,7 +969,7 @@ function languagePackHelp(): HTMLElement {
   const steps = el("ol", {});
   for (const text of [
     t("Download the English template. It lists every interface string, clinical term and sentence word the remake currently uses, each with its English text as the value."),
-    t("Translate the values. Keep {placeholders} such as {name} unchanged. Under “terms”, a value may be a string, or an object with s (indefinite singular), d (definite singular, used for a site without a side), pl (plural) and g (gender: c common, n neuter, p plural). Under “sentence”, fill in words, units, adjectives and templates so generated sentences follow the grammar of your language (word order, agreement, and phrases such as “ago” and “for”). An empty string under “sentence.words” omits that English word (use this for “present” if a positive finding should be a verbless noun phrase). When a finding has laterality or a sub-location, the pack composes “{finding} {prep} {side} {site}” from the finding noun and the body-site term (“swelling” + “thumb” → “svullnad i vänster tumme”) instead of a pre-coordinated compound, provided both base terms exist; otherwise it keeps the compound and uses templates.compoundSide. prepositionBySite, prepositionByHead and defaultOf choose i/på/över and similar. templates.sentenceEnd, templates.afterSeparator, templates.compoundSide and templates.signPresent control punctuation, the fallback for a side on a pre-coordinated topic, and the compact examination phrase."),
+    t("Translate the values. Keep {placeholders} such as {name} unchanged. Under “terms”, a value may be a string, or an object with s (indefinite singular), d (definite singular, used for a site without a side), pl (plural) and g (gender: c common, n neuter, p plural). Under “sentence”, fill in words, units, adjectives and templates so generated sentences follow the grammar of your language (word order, agreement, and phrases such as “ago” and “for”). An empty string under “sentence.words” omits that English word (use this for “present” if a positive finding should be a verbless noun phrase). When a finding has laterality or a sub-location, the pack composes “{finding} {prep} {side} {site}” from the finding noun and the body-site term (“swelling” + “thumb” → “svullnad i vänster tumme”) instead of a pre-coordinated compound, provided both base terms exist; otherwise it keeps the compound and uses templates.compoundSide. prepositionBySite, prepositionByHead and defaultOf choose i/på/över and similar. templates.sentenceEnd, templates.afterSeparator, templates.compoundSide and templates.signPresent control punctuation, the fallback for a side on a pre-coordinated topic, and the compact examination phrase. Under “uiByKind”, you may override a ui string for a finding kind (the form category: symptom, sign, disease, …), for example so the “present” chip can say one thing on a symptom and another on a diagnosis."),
     t("Check coverage with “npm run i18n:coverage -- your-pack.json --missing”. It reports which keys are still missing, including finding nouns and body-site terms needed to compose locatives. A missing key is not an error at runtime: that string stays in English, and a locative falls back to the pre-coordinated term."),
     t("Upload the finished .json in this window (drop or choose a file) and press Use this language."),
     t("To update a pack after the remake gains new keys, download the pack you are using (or a fresh English template), merge in any new keys, translate them, and upload the file again. Uploading a pack with the same id replaces the previous copy in this browser."),
@@ -1687,17 +1687,17 @@ function formView(): HTMLElement {
 
 
 /** Chip label for a link's summary value (present / absence / possible / excluded). */
-function summaryChipLabel(value: string): string {
-  if (value === "presence") return t("present");
-  if (value === "absence") return t("absence");
-  if (value === "possible") return t("possible");
-  if (value === "excluded") return t("excluded");
+function summaryChipLabel(value: string, kind?: string | null): string {
+  if (value === "presence") return tForKind("present", kind);
+  if (value === "absence") return tForKind("absence", kind);
+  if (value === "possible") return tForKind("possible", kind);
+  if (value === "excluded") return tForKind("excluded", kind);
   return value;
 }
 
-function statusLabel(value: string): string {
-  if (value === "presence") return t("present");
-  if (value === "absence") return t("absent");
+function statusLabel(value: string, kind?: string | null): string {
+  if (value === "presence") return tForKind("present", kind);
+  if (value === "absence") return tForKind("absent", kind);
   if (value === "notExamined") return t("not examined");
   if (value === "yesPMH") return t("yes");
   if (value === "noPMH") return t("no");
@@ -1751,8 +1751,9 @@ function examSection(form: RemakeForm, fs: FormState, commit: (next: FormState) 
       const place = definition.display;
       const lab = (side === "left" || side === "right") ? secap(place, side) : tr(place);
       row.append(el("span", { class: "lab" }, lab));
+      const examKind = formOf(definition.baseSign ?? "")?.category ?? "sign";
       for (const value of values) {
-        const b = btn(statusLabel(value), () => {
+        const b = btn(statusLabel(value, examKind), () => {
           commit(setExamStatus(fs, entry.exam, side, current.status === value ? undefined : value));
         });
         if (current.status === value) b.classList.add("on");
@@ -1883,8 +1884,9 @@ function examSignBlock(
     // Presence-style signs get present/absent chips; NormalNotEx on a nested sign is unusual.
     if (type !== "NormalNotEx" && values.length) {
       const chips = el("div", { class: "chips" });
+      const signKind = form?.category ?? "sign";
       for (const value of values) {
-        const b = btn(statusLabel(value), () => {
+        const b = btn(statusLabel(value, signKind), () => {
           commit(setFormSummary(fs, fs.summary === value ? undefined : value));
         });
         if (fs.summary === value) b.classList.add("on");
@@ -1931,8 +1933,9 @@ function examPopupWindow(popup: ExamPopup): HTMLElement {
   const statusValues = summaryValues(baseType);
   const statusRow = el("div", { class: "link-row" });
   statusRow.append(el("span", { class: "lab" }, t("Status")));
+  const popupKind = formOf(definition?.baseSign ?? "")?.category ?? "sign";
   for (const value of statusValues) {
-    const b = btn(statusLabel(value), () => {
+    const b = btn(statusLabel(value, popupKind), () => {
       const next = { ...popup.sideState, signs: popup.sideState.signs, status: popup.sideState.status === value ? undefined : value };
       if (!next.status) delete next.status;
       commitExamPopup(next);
@@ -1959,8 +1962,9 @@ function examPopupWindow(popup: ExamPopup): HTMLElement {
     if (siteStatusValues.length) {
       const siteRow = el("div", { class: "link-row" });
       siteRow.append(el("span", { class: "lab" }, t("Status")));
+      const siteKind = formOf(sub?.baseSign ?? "")?.category ?? "sign";
       for (const value of siteStatusValues) {
-        const b = btn(statusLabel(value), () => {
+        const b = btn(statusLabel(value, siteKind), () => {
           const siteStatus = { ...(popup.sideState.siteStatus ?? {}) };
           if (siteStatus[subName] === value) delete siteStatus[subName];
           else siteStatus[subName] = value;
@@ -2194,8 +2198,9 @@ function linkSection(title: string, bag: "associated" | "diagnoses", links: Form
     const row = el("div", { class: "link-row" });
     row.append(el("span", { class: "lab" }, ll(link, fs.location ?? null)));
     const cur = fs[bag][link.item]?.summary;
+    const kind = link.category ?? (bag === "diagnoses" ? "disease" : "symptom");
     for (const s of summaries) {
-      const b = btn(summaryChipLabel(s), () => {
+      const b = btn(summaryChipLabel(s, kind), () => {
         commit(setLinkSummary(fs, bag, link.item, cur === s ? undefined : s));
       });
       if (cur === s) b.classList.add("on");

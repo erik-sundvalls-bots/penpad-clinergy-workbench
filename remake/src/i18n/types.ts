@@ -153,6 +153,12 @@ export interface LanguagePack {
   description?: string;
   /** Interface strings keyed by the English text used in the app. */
   ui: Record<string, string>;
+  /**
+   * Optional UI string overrides keyed by finding kind (the form category:
+   * symptom, sign, disease, …). Used when one English chip label should
+   * read differently on a symptom than on a diagnosis. Falls back to `ui`.
+   */
+  uiByKind?: Record<string, Record<string, string>>;
   /** Form, examination and finding vocabulary keyed by the English display text. */
   terms: Record<string, TermEntry>;
   sentence?: SentenceSection;
