@@ -292,17 +292,35 @@ export function localiseParts(parts: SentenceParts, lang: SentenceLanguage, miss
   const beforeSep = templates.beforeSeparator ?? " ";
   const afterSep = templates.afterSeparator ?? " ";
   const tightAfter = new Set((templates.tightAfter ?? []).map((w) => w.toLowerCase()));
-  const before = parts.before.map((p) => loc.phrase(p, head.gender)).filter(Boolean).join(beforeJoin);
+  const afterNouns = new Set((lang.pack.sentence?.afterNounQualifiers ?? []).map((w) => w.toLowerCase()));
+  const nounQTmpl = templates.nounQualifier ?? "med {phrase}";
+  const beforeKept: string[] = [];
+  const moved: string[] = [];
+  for (const p of parts.before) {
+    const text = loc.phrase(p, head.gender);
+    if (!text) continue;
+    const move = p.some((s) => s.k === "noun" && afterNouns.has((s.key ?? s.en).toLowerCase()));
+    if (move) moved.push(fillTemplate(nounQTmpl, { phrase: text }));
+    else beforeKept.push(text);
+  }
+  const before = beforeKept.join(beforeJoin);
   const afterPhrases = parts.after.map((p) => ({
     text: loc.phrase(p, head.gender),
     tight: p.some((s) => tightAfter.has((s.key ?? s.en).toLowerCase()) || tightAfter.has(s.en.toLowerCase())),
   })).filter((p) => p.text);
+  const append = (text: string, phrase: string) => {
+    if (!phrase) return text;
+    return /^[ ,;:]/.test(phrase) ? text + phrase : text + " " + phrase;
+  };
   let text = "";
   if (before) text += before + beforeSep;
   text += head.text;
-  afterPhrases.forEach((p, i) => {
-    const sep = p.tight ? " " : (i === 0 ? afterSep : afterJoin);
-    text += sep + p.text;
+  const tight = afterPhrases.filter((p) => p.tight);
+  const loose = afterPhrases.filter((p) => !p.tight);
+  for (const p of tight) text = append(text, p.text);
+  for (const phrase of moved) text = append(text, phrase);
+  loose.forEach((p, i) => {
+    text += (i === 0 ? afterSep : afterJoin) + p.text;
   });
   text = text.replace(/[ ,;:]+$/u, "").trim();
   const end = templates.sentenceEnd ?? "";

@@ -80,6 +80,11 @@ export interface SentenceSection {
   prepositionByHead?: Record<string, string>;
   /** How "of" is rendered in a locative when no head is listed above. */
   defaultOf?: string;
+  /**
+   * English descriptor nouns (e.g. "onset") whose qualifier should follow the
+   * head instead of preceding it ("rapid onset malaise" → "sjukdomskänsla med snabb debut").
+   */
+  afterNounQualifiers?: string[];
   /** Preposition used with this English body-site name, overriding the default and the head rule ("thumb": "i", "skin": "på"). */
   prepositionBySite?: Record<string, string>;
   /** Neuter nouns: translated head words ending with one of these are neuter. */
@@ -125,6 +130,12 @@ export interface SentenceSection {
      * rather than afterSeparator ("ago", "every", "excluded").
      */
     tightAfter?: string[];
+    /**
+     * How a qualifier moved from before the head by afterNounQualifiers is
+     * attached. {phrase} is the translated qualifier ("snabb debut").
+     * Default "med {phrase}".
+     */
+    nounQualifier?: string;
   };
 }
 

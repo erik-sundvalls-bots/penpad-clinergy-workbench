@@ -3,7 +3,7 @@
  "id": "sv",
  "name": "Svenska",
  "language": "sv",
- "version": "1.2.0",
+ "version": "1.3.0",
  "license": {
   "name": "CC0 1.0 Universal (public domain dedication)",
   "spdx": "CC0-1.0",
@@ -2620,7 +2620,7 @@
   "influenza": "influensa",
   "influenza vaccination": "influensavaccination",
   "information": "information",
-  "infrequent": "sällsynt",
+  "infrequent": "sällan förekommande",
   "ingrowing toe nail": "inväxande tånagel",
   "inguinal hernia": {
    "s": "ljumskbråck",
@@ -2953,7 +2953,7 @@
    "s": "lins",
    "d": "linsen"
   },
-  "lethargy": "slöhet",
+  "lethargy": "trötthet",
   "leuconychia": "leukonyki",
   "leukaemia": "leukemi",
   "level": "nivå",
@@ -3508,7 +3508,7 @@
   "obesity": "fetma",
   "oblique": "sned",
   "obstetric mastitis": "puerperal mastit",
-  "occasional": "tillfällig",
+  "occasional": "enstaka",
   "occipital lobe": {
    "s": "nackloben",
    "d": "nackloben"
@@ -5945,6 +5945,9 @@
   },
   "prepositionByHead": {},
   "defaultOf": "i",
+  "afterNounQualifiers": [
+   "onset"
+  ],
   "prepositionBySite": {
    "skin": "på",
    "scalp": "på"
@@ -6003,7 +6006,8 @@
    "compoundSide": "{term}, {side} sida",
    "afterSeparator": ", ",
    "sentenceEnd": ".",
-   "tightAfter": ["ago", "every", "excluded", "for"]
+   "tightAfter": ["ago", "every", "excluded", "for"],
+   "nounQualifier": "med {phrase}"
   },
   "units": {
    "second": {
