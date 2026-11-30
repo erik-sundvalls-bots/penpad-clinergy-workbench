@@ -27,6 +27,7 @@ import {
 import { hierarchicalList, isHierarchicalKind } from "./selector/hierarchy.ts";
 import { topicAllowedForSex } from "./selector/sex.ts";
 import { hitTest, insetForConcept, regionsOf, type Hotspot } from "./selector/hit.ts";
+import { hitboxOverlay, rememberShowHitboxes, startupShowHitboxes, visibleHitboxes } from "./selector/hitboxes.ts";
 import { DEFAULT_SYSTEM, mapNameForSelector, tsFlagForKind } from "./selector/anatomy-map.ts";
 import { getActivePack, imageSize, imageUrl, setActivePack } from "./images/source.ts";
 import { imageIdForSex } from "./images/variants.ts";
@@ -139,8 +140,11 @@ interface Hover {
 }
 
 interface MenuItem {
-  label: string;
-  action: () => void;
+  label?: string;
+  action?: () => void;
+  checked?: boolean;
+  separator?: boolean;
+  href?: string;
 }
 
 interface Confirm {
@@ -170,6 +174,8 @@ interface AppState {
   location: string | null;
   openInset: MapRegion | null;
   hover: Hover | null;
+  /** Show all active body-map hitboxes simultaneously (Config menu toggle). */
+  showHitboxes: boolean;
   topicQuery: string;
   selectedTopic: string | null;
   /** Hierarchical list parent (FH / PMH / INT). */
@@ -183,7 +189,7 @@ interface AppState {
   formState: FormState | null;
   popups: FormPopup[];
   examPopup: ExamPopup | null;
-  menu: { x: number; y: number; items: MenuItem[] } | null;
+  menu: { x: number; y: number; items: MenuItem[]; source?: string } | null;
   confirm: Confirm | null;
   pack: ActivePack;
   packError: string | null;
@@ -265,6 +271,7 @@ export async function mountAsync(el: HTMLElement): Promise<void> {
     location: null,
     openInset: null,
     hover: null,
+    showHitboxes: startupShowHitboxes(typeof location === "undefined" ? "" : location.search, typeof localStorage === "undefined" ? null : localStorage),
     topicQuery: "",
     selectedTopic: null,
     listParent: null,
@@ -299,6 +306,23 @@ export async function mountAsync(el: HTMLElement): Promise<void> {
   if (state.packWindowOpen) void refreshPackList();
   render();
   window.addEventListener("keydown", onKey);
+  window.addEventListener("resize", onResize);
+}
+
+const DESKTOP_MIN_WIDTH = 801;
+
+function isDesktopViewport(): boolean {
+  return typeof window !== "undefined" && window.innerWidth >= DESKTOP_MIN_WIDTH;
+}
+
+function onResize(): void {
+  const stage = root?.querySelector<HTMLElement>(".desktop-stage");
+  if (stage) clampWindowsToStage(stage);
+}
+
+function toggleShowHitboxes(): void {
+  state.showHitboxes = !state.showHitboxes;
+  rememberShowHitboxes(typeof localStorage === "undefined" ? null : localStorage, state.showHitboxes);
 }
 
 function maps(): BodyMapData {
@@ -322,10 +346,39 @@ function persist(): void {
   saveStore(state.store);
 }
 
+function clampWindowsToStage(stage: HTMLElement): void {
+  if (!isDesktopViewport()) return;
+  const sr = stage.getBoundingClientRect();
+  if (sr.width <= 0 || sr.height <= 0) return;
+  const pad = 8;
+  for (const win of stage.querySelectorAll<HTMLElement>(":scope > .win:not(.win-host)")) {
+    const wr = win.getBoundingClientRect();
+    if (wr.width <= 0 || wr.height <= 0) continue;
+    let left = wr.left - sr.left;
+    let top = wr.top - sr.top;
+    const maxLeft = Math.max(pad, sr.width - wr.width - pad);
+    const maxTop = Math.max(pad, sr.height - wr.height - pad);
+    if (left > maxLeft) {
+      left = maxLeft;
+      win.style.left = `${Math.round(left)}px`;
+    } else if (left < pad) {
+      left = pad;
+      win.style.left = `${Math.round(left)}px`;
+    }
+    if (top > maxTop) {
+      top = maxTop;
+      win.style.top = `${Math.round(top)}px`;
+    } else if (top < pad) {
+      top = pad;
+      win.style.top = `${Math.round(top)}px`;
+    }
+  }
+}
+
 function render(): void {
   root.innerHTML = "";
   const desktop = el("div", { class: "desktop" });
-  desktop.append(mast());
+  desktop.append(menubar());
   const packBanner = packBannerText();
   if (packBanner) desktop.append(banner(packBanner));
   const stage = el("div", { class: "desktop-stage" });
@@ -342,19 +395,23 @@ function render(): void {
   state.popups.forEach((popup, i) => stage.append(popupWindow(popup, i)));
   if (state.examPopup) stage.append(examPopupWindow(state.examPopup));
   if (state.aboutOpen) {
+    const about = aboutView();
     stage.append(windowFrame({
       title: t("About / credits"),
       className: "win-about",
-      fill: aboutView(),
+      fill: about.fill,
+      footer: about.footer,
       close: () => { state.aboutOpen = false; render(); },
       inert: state.popups.length > 0 || !!state.examPopup || state.packWindowOpen || state.langWindowOpen || state.helpOpen || state.customiseOpen || !!state.allPicker,
     }));
   }
   if (state.packWindowOpen) {
+    const packDialog = packWindowView();
     const packWin = windowFrame({
       title: t("Image pack"),
       className: "win-pack",
-      fill: packWindowView(),
+      fill: packDialog.fill,
+      footer: packDialog.footer,
       close: () => { state.packWindowOpen = false; render(); },
       inert: state.popups.length > 0 || !!state.examPopup || state.langWindowOpen,
       z: 6,
@@ -365,10 +422,12 @@ function render(): void {
     stage.append(packWin);
   }
   if (state.langWindowOpen) {
+    const langDialog = langWindowView();
     const langWin = windowFrame({
       title: t("Language"),
       className: "win-pack win-lang",
-      fill: langWindowView(),
+      fill: langDialog.fill,
+      footer: langDialog.footer,
       close: () => { state.langWindowOpen = false; render(); },
       inert: state.popups.length > 0 || !!state.examPopup,
       z: 7,
@@ -379,10 +438,12 @@ function render(): void {
     stage.append(langWin);
   }
   if (state.helpOpen) {
+    const helpDialog = helpWindowView();
     const helpWin = windowFrame({
       title: t("Help"),
       className: "win-pack win-help",
-      fill: helpWindowView(),
+      fill: helpDialog.fill,
+      footer: helpDialog.footer,
       close: () => { state.helpOpen = false; render(); },
       z: 8,
     });
@@ -392,10 +453,12 @@ function render(): void {
     stage.append(helpWin);
   }
   if (state.customiseOpen) {
+    const customiseDialog = customiseWindowView();
     const win = windowFrame({
       title: t("Customise common topics"),
       className: "win-pack win-customise",
-      fill: customiseWindowView(),
+      fill: customiseDialog.fill,
+      footer: customiseDialog.footer,
       close: () => { state.customiseOpen = false; render(); },
       z: 8,
     });
@@ -405,10 +468,12 @@ function render(): void {
     stage.append(win);
   }
   if (state.allPicker) {
+    const pickerDialog = allPickerView();
     const win = windowFrame({
       title: t("All…"),
       className: "win-pack win-all-picker",
-      fill: allPickerView(),
+      fill: pickerDialog.fill,
+      footer: pickerDialog.footer,
       close: () => { state.allPicker = null; render(); },
       z: 9,
     });
@@ -421,6 +486,7 @@ function render(): void {
   if (state.menu) desktop.append(menuView());
   if (state.confirm) desktop.append(confirmView());
   root.append(desktop);
+  clampWindowsToStage(stage);
 }
 
 interface WindowOpts {
@@ -490,10 +556,17 @@ function makeDraggable(win: HTMLElement, handle: HTMLElement): void {
     const dx = ev.clientX - r.left;
     const dy = ev.clientY - r.top;
     const move = (e: MouseEvent) => {
-      const left = e.clientX - dx - (pr?.left ?? 0);
-      const top = e.clientY - dy - (pr?.top ?? 0);
-      win.style.left = `${Math.max(0, left)}px`;
-      win.style.top = `${Math.max(0, top)}px`;
+      let left = e.clientX - dx - (pr?.left ?? 0);
+      let top = e.clientY - dy - (pr?.top ?? 0);
+      if (pr && isDesktopViewport()) {
+        left = Math.min(Math.max(0, pr.width - r.width), Math.max(0, left));
+        top = Math.min(Math.max(0, pr.height - r.height), Math.max(0, top));
+      } else {
+        left = Math.max(0, left);
+        top = Math.max(0, top);
+      }
+      win.style.left = `${left}px`;
+      win.style.top = `${top}px`;
     };
     const up = () => {
       window.removeEventListener("mousemove", move);
@@ -584,7 +657,7 @@ function cancelExamPopupIfAllowed(): void {
 }
 
 function gpWindow(): HTMLElement {
-  const fill = el("div");
+  const fill = el("div", { class: "win-gp-fill" });
   const tabs = el("div", { class: "win-tabs" });
   const topics = btn(t("Topics"), () => { state.gpTab = "topics"; render(); });
   if (state.gpTab === "topics") topics.classList.add("on");
@@ -606,16 +679,25 @@ function gpWindow(): HTMLElement {
   }
   fill.append(tabs);
   const formOpen = state.gpTab === "form" && !!state.form && !!state.formState;
-  fill.append(formOpen ? formView() : selectorView());
-  const formActions = formOpen ? mainFormActions() : null;
+  let footer: HTMLElement | undefined;
+  let formActions: { footer: HTMLElement } | null = null;
+  if (formOpen) {
+    fill.append(formView());
+    formActions = mainFormActions();
+    footer = formActions.footer;
+  } else {
+    const sel = selectorView();
+    fill.append(sel.fill);
+    footer = sel.footer;
+  }
   return windowFrame({
     title: t("Data entry"),
-    className: "win-gp",
+    className: formOpen ? "win-gp win-gp-form" : "win-gp win-gp-topics",
     fill,
     close: () => closeGpWindow(),
     headerActions: formActions ? [headerAcceptButton(() => acceptForm(), true)] : undefined,
-    footer: formActions?.footer,
-    inert: state.popups.length > 0 || !!state.examPopup || state.packWindowOpen || state.langWindowOpen,
+    footer,
+    inert: state.popups.length > 0 || !!state.examPopup || state.packWindowOpen || state.langWindowOpen || state.helpOpen || state.customiseOpen || !!state.allPicker,
     z: 3,
     menuItems: windowMenuItems(),
   });
@@ -664,8 +746,8 @@ function popupWindow(popup: FormPopup, index: number): HTMLElement {
     headerActions: [headerAcceptButton(() => acceptPopup(), acceptEnabled)],
     footer: actions.footer,
     inert: !top,
-    top: `${88 + index * 28}px`,
-    left: `${240 + index * 28}px`,
+    top: `${28 + index * 24}px`,
+    left: `${180 + index * 24}px`,
     z: 10 + index,
   });
   if (top) {
@@ -696,29 +778,84 @@ function trapFocus(box: HTMLElement, autofocus = true): void {
   if (autofocus) setTimeout(() => focusables()[0]?.focus(), 0);
 }
 
-function mast(): HTMLElement {
-  const m = el("header", { class: "mast" });
-  const left = el("div");
-  left.append(
-    el("h1", {}, t("PEN&PAD-style body-map remake")),
-    el("div", { class: "tag" }, t("Independent recreation · mouse and keyboard · not the original 1998 program")),
+function configMenuItems(): MenuItem[] {
+  return [
+    { label: t("Image pack…"), action: () => { void openPackWindow(); } },
+    { label: t("Language…"), action: () => { void openLangWindow(); } },
+    { separator: true },
+    { label: t("Show image hitboxes"), checked: state.showHitboxes, action: () => { toggleShowHitboxes(); } },
+  ];
+}
+
+function helpMenuItems(): MenuItem[] {
+  return [
+    { label: t("Help"), action: () => { state.helpOpen = true; } },
+    { label: t("About / credits"), action: () => { state.aboutOpen = true; } },
+    { separator: true },
+    { label: t("Experimental workbench"), href: "../" },
+  ];
+}
+
+function menubar(): HTMLElement {
+  const bar = el("nav", { class: "menubar", role: "menubar", "aria-label": t("Menu bar") });
+  const menus = el("div", { class: "menubar-menus" });
+
+  const makeMenuButton = (id: string, label: string, items: () => MenuItem[]) => {
+    const open = state.menu?.source === id;
+    const b = el("button", {
+      class: open ? "menubar-btn open" : "menubar-btn",
+      type: "button",
+      role: "menuitem",
+      "aria-haspopup": "menu",
+      "aria-expanded": open ? "true" : "false",
+      "data-menu-source": id,
+    }, label) as HTMLButtonElement;
+    b.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      if (state.menu?.source === id) {
+        state.menu = null;
+        render();
+        return;
+      }
+      const r = b.getBoundingClientRect();
+      openMenu(r.left, r.bottom + 1, items(), id);
+    });
+    b.addEventListener("mouseenter", () => {
+      if (state.menu?.source && state.menu.source !== id) {
+        const r = b.getBoundingClientRect();
+        openMenu(r.left, r.bottom + 1, items(), id);
+      }
+    });
+    return b;
+  };
+
+  menus.append(
+    makeMenuButton("config", t("Config"), configMenuItems),
+    makeMenuButton("help", t("Help"), helpMenuItems),
   );
-  const right = el("div", { class: "row" });
-  right.append(
-    btn(t("Image pack…"), () => { void openPackWindow(); }, "primary"),
-    btn(t("Help"), () => { state.helpOpen = true; render(); }),
-    btn(t("Language…"), () => { void openLangWindow(); }),
-    btn(state.aboutOpen ? t("Back to host") : t("About / credits"), () => {
-      state.aboutOpen = !state.aboutOpen;
+
+  const right = el("div", { class: "menubar-right" });
+  if (state.showHitboxes) {
+    const pill = el("button", {
+      class: "menubar-pill",
+      type: "button",
+      title: t("Hide image hitboxes"),
+    }, t("Hitboxes")) as HTMLButtonElement;
+    pill.addEventListener("click", () => {
+      toggleShowHitboxes();
       render();
-    }),
+    });
+    right.append(pill);
+  }
+  right.append(
+    el("span", {
+      class: "menubar-brand",
+      title: t("Independent recreation · mouse and keyboard · not the original 1998 program"),
+    }, t("PEN&PAD-style body-map remake")),
   );
-  const workbench = el("p", { class: "workbench-link" });
-  const a = el("a", { href: "../" }, t("Experimental workbench"));
-  workbench.append(a);
-  right.append(workbench);
-  m.append(left, right);
-  return m;
+
+  bar.append(menus, right);
+  return bar;
 }
 
 function packBannerText(): string | null {
@@ -737,7 +874,7 @@ function packBannerText(): string | null {
 
 function hostView(): HTMLElement {
   const p = patient();
-  const panel = el("div", { class: "panel" });
+  const panel = el("div", { class: "panel host-panel" });
   const who = el("div", { class: "spread" });
   const pats = el("div", { class: "row patients" });
   pats.append(el("span", { class: "note" }, t("Patient:")));
@@ -767,7 +904,7 @@ function hostView(): HTMLElement {
   panel.append(
     el(
       "p",
-      { class: "note" },
+      { class: "note host-note" },
       t("Fictitious patients from the TermViz V8 demo. No full birth date or personal identifier was published there, so none is invented here."),
     ),
   );
@@ -807,7 +944,7 @@ function hostView(): HTMLElement {
   }
   panel.append(launch);
 
-  const tools = el("div", { class: "actions" });
+  const tools = el("div", { class: "actions host-tools" });
   tools.append(
     btn(t("Reset demo"), () => {
       state.confirm = {
@@ -850,8 +987,10 @@ function applyPack(next: ActivePack): void {
 function windowMenuItems(): MenuItem[] {
   return [
     { label: t("Image pack…"), action: () => { void openPackWindow(); } },
-    { label: t("Help"), action: () => { state.helpOpen = true; } },
     { label: t("Language…"), action: () => { void openLangWindow(); } },
+    { label: t("Show image hitboxes"), checked: state.showHitboxes, action: () => { toggleShowHitboxes(); } },
+    { separator: true },
+    { label: t("Help"), action: () => { state.helpOpen = true; } },
     { label: t("About / credits"), action: () => { state.aboutOpen = true; } },
   ];
 }
@@ -1062,7 +1201,7 @@ function languagePackHelp(): HTMLElement {
   return box;
 }
 
-function langWindowView(): HTMLElement {
+function langWindowView(): { fill: HTMLElement; footer: HTMLElement } {
   const panel = el("div", { class: "panel pack-window lang-window" });
   panel.append(el("p", { class: "note" }, t("Choose the language of the screens and of the generated sentences. Anything a language pack does not translate stays in English.")));
 
@@ -1112,10 +1251,9 @@ function langWindowView(): HTMLElement {
   zone.append(row);
   panel.append(zone);
 
-  const actions = el("div", { class: "actions" });
+  const actions = el("div", { class: "actions form-actions" });
   actions.append(btn(t("Close"), () => { state.langWindowOpen = false; render(); }));
-  panel.append(actions);
-  return panel;
+  return { fill: panel, footer: actions };
 }
 
 function langListRow(item: LanguageListItem): HTMLElement {
@@ -1180,12 +1318,11 @@ function packControls(): HTMLElement {
     : state.pack.origin === "local"
       ? t("Local dev pack")
       : t("Uploaded pack");
-  wrap.append(el("div", { class: "note" }, `${origin}: ${state.pack.config.name} (${state.pack.config.id} v${state.pack.config.version})`));
-  wrap.append(btn(t("Image pack…"), () => { void openPackWindow(); }));
+  wrap.append(el("span", { class: "note" }, `${origin}: ${state.pack.config.name} (${state.pack.config.id} v${state.pack.config.version})`));
   return wrap;
 }
 
-function packWindowView(): HTMLElement {
+function packWindowView(): { fill: HTMLElement; footer: HTMLElement } {
   const panel = el("div", { class: "panel pack-window" });
   panel.append(el("p", { class: "note" }, t("Artwork and click-area coordinates come from an image pack. The packs listed below stay in this browser until you remove them.")));
 
@@ -1268,7 +1405,7 @@ function packWindowView(): HTMLElement {
   }
   panel.append(list);
 
-  const actions = el("div", { class: "actions" });
+  const actions = el("div", { class: "actions form-actions" });
   const revert = btn(t("Revert to built-in pack"), () => {
     void (async () => {
       state.packBusy = true;
@@ -1292,8 +1429,7 @@ function packWindowView(): HTMLElement {
     revert,
     btn(t("Close"), () => { state.packWindowOpen = false; render(); }),
   );
-  panel.append(actions);
-  return panel;
+  return { fill: panel, footer: actions };
 }
 
 function packListRow(item: PackListItem): HTMLElement {
@@ -1400,12 +1536,13 @@ function showsMap(kind: SelectorKind): boolean {
   return kind === "SYM" || kind === "DIS" || kind === "QDE";
 }
 
-function selectorView(): HTMLElement {
+function selectorView(): { fill: HTMLElement; footer: HTMLElement } {
   const p = patient();
-  const panel = el("div", { class: "panel" });
-  panel.append(el("h2", {}, selectorTitle(state.selectorKind) + ` — ${p.name}`));
+  const panel = el("div", { class: "panel selector-panel" });
+  const head = el("div", { class: "selector-head" });
+  head.append(el("h2", {}, selectorTitle(state.selectorKind) + ` — ${p.name}`));
   if (state.selectorKind !== "SYM") {
-    panel.append(
+    head.append(
       el(
         "p",
         { class: "note" },
@@ -1413,7 +1550,8 @@ function selectorView(): HTMLElement {
       ),
     );
   }
-  const body = el("div", { class: "selector" });
+  panel.append(head);
+  const body = el("div", { class: showsMap(state.selectorKind) ? "selector selector-with-map" : "selector selector-list-only" });
   if (showsMap(state.selectorKind)) {
     // Filter buttons sit above both the figure and the topic list.
     body.append(systemBar());
@@ -1422,6 +1560,8 @@ function selectorView(): HTMLElement {
     const { width: lw, height: lh } = canvas();
     mapCol.style.setProperty("--logical-w", `${lw}px`);
     mapCol.style.setProperty("--logical-h", `${lh}px`);
+    mapCol.style.setProperty("--logical-w-num", String(lw));
+    mapCol.style.setProperty("--logical-h-num", String(lh));
     mapCol.append(graphic(), locationMeta());
     main.append(mapCol, topicList());
     body.append(main);
@@ -1456,8 +1596,7 @@ function selectorView(): HTMLElement {
     }),
     btn(t("Cancel"), () => closeGpWindow()),
   );
-  panel.append(actions);
-  return panel;
+  return { fill: panel, footer: actions };
 }
 
 /** Caption/tooltip for a body-system filter button, from the pack's option label (translatable). */
@@ -1535,9 +1674,13 @@ function graphic(): HTMLElement {
   // are easier to hit. Hit-testing converts pointer events back to 1× space.
   wrap.style.setProperty("--logical-w", `${cw}px`);
   wrap.style.setProperty("--logical-h", `${ch}px`);
+  wrap.style.setProperty("--logical-w-num", String(cw));
+  wrap.style.setProperty("--logical-h-num", String(ch));
   wrap.style.aspectRatio = `${cw} / ${ch}`;
   const plane = el("div", { class: "graphic-plane" });
   const mapName = currentMapName();
+  const map = regionsOf(maps(), mapName);
+  const hitboxes = state.showHitboxes ? visibleHitboxes(map, state.openInset) : [];
   const graphicId = pictureId(maps().mainGraphics[mapName]?.imageId ?? (patient().sex === "female" ? "F_main" : "M_main"));
   const main = document.createElement("img");
   main.className = "main";
@@ -1546,6 +1689,18 @@ function graphic(): HTMLElement {
   main.alt = t("{sex} surface anatomy", { sex: patient().sex === "female" ? t("female") : t("male") });
   applySrc(main, graphicId);
   plane.append(main);
+
+  // Name badges and leader lines come from the pack's label data, not from the pictures.
+  const activePack = getActivePack();
+  if (activePack) {
+    const mainSize = imageSize(graphicId);
+    const mainLabels = mainSize ? labelOverlay(activePack, graphicId, { left: 0, top: 0, scale: cw / mainSize.width }) : null;
+    if (mainLabels) plane.append(mainLabels);
+  }
+  if (state.showHitboxes) {
+    const mainOverlay = hitboxOverlay(hitboxes, cd, "main");
+    if (mainOverlay) plane.append(mainOverlay);
+  }
 
   const insetId = state.openInset?.insetImageId ? pictureId(state.openInset.insetImageId) : null;
   if (state.openInset?.insetRect && insetId) {
@@ -1561,21 +1716,16 @@ function graphic(): HTMLElement {
     inset.style.height = `${height}px`;
     applySrc(inset, insetId);
     plane.append(inset);
-  }
-
-  // Name badges and leader lines come from the pack's label data, not from the pictures.
-  const activePack = getActivePack();
-  if (activePack) {
-    const mainSize = imageSize(graphicId);
-    const mainLabels = mainSize ? labelOverlay(activePack, graphicId, { left: 0, top: 0, scale: cw / mainSize.width }) : null;
-    if (mainLabels) plane.append(mainLabels);
-    if (state.openInset?.insetRect && insetId) {
-      const [left, top, width] = state.openInset.insetRect;
+    if (activePack) {
       const insetSize = imageSize(insetId);
       const insetLabels = insetSize
         ? labelOverlay(activePack, insetId, { left, top, scale: width / insetSize.width })
         : null;
       if (insetLabels) plane.append(insetLabels);
+    }
+    if (state.showHitboxes) {
+      const insetOverlay = hitboxOverlay(hitboxes, cd, "inset");
+      if (insetOverlay) plane.append(insetOverlay);
     }
   }
 
@@ -1599,7 +1749,6 @@ function graphic(): HTMLElement {
       y: ((ev.clientY - r.top) * ch) / Math.max(1, r.height),
     };
   };
-  const map = regionsOf(maps(), mapName);
   const paintHover = (next: Hover | null) => {
     state.hover = next;
     plane.querySelectorAll(".hot-hl, .hot-label").forEach((n) => n.remove());
@@ -2208,8 +2357,8 @@ function examPopupWindow(popup: ExamPopup): HTMLElement {
     headerActions: [headerAcceptButton(() => acceptExamPopup(), dirty)],
     footer: actions.footer,
     inert: false,
-    top: "96px",
-    left: "220px",
+    top: "36px",
+    left: "160px",
     z: 12,
   });
   win.setAttribute("role", "dialog");
@@ -2219,7 +2368,7 @@ function examPopupWindow(popup: ExamPopup): HTMLElement {
 }
 
 function formFields(form: RemakeForm, fs: FormState, commit: (next: FormState) => void, from: PopupParent): HTMLElement {
-  const col = el("div");
+  const col = el("div", { class: "form-fields-col" });
   const desc = el("section", { class: "section" });
   desc.append(el("h3", {}, t("Descriptors")));
   for (const row of rowsOf(form, fs.moreOpen, fs)) {
@@ -2546,7 +2695,7 @@ function extraSummary(form: RemakeForm, fs: FormState, extra: ExtraLanguage): HT
   return box;
 }
 
-function aboutView(): HTMLElement {
+function aboutView(): { fill: HTMLElement; footer: HTMLElement } {
   const panel = el("div", { class: "panel about" });
   panel.append(el("h2", {}, t("About and credits")));
   panel.append(
@@ -2581,13 +2730,14 @@ function aboutView(): HTMLElement {
   panel.append(
     el("p", { class: "note" }, t("Form and rule data derived from the original 1998 program is © 1997–8 Semantic Technologies Ltd / Victoria University of Manchester. This page is part of the PEN&PAD revival.")),
   );
-  panel.append(
+  const actions = el("div", { class: "actions form-actions" });
+  actions.append(
     btn(t("Close"), () => {
       state.aboutOpen = false;
       render();
     }, "primary"),
   );
-  return panel;
+  return { fill: panel, footer: actions };
 }
 
 function applySrc(img: HTMLImageElement, id: string): void {
@@ -2598,28 +2748,63 @@ function applySrc(img: HTMLImageElement, id: string): void {
   });
 }
 
-function openMenu(x: number, y: number, items: MenuItem[]): void {
-  state.menu = { x, y, items };
+function openMenu(x: number, y: number, items: MenuItem[], source?: string): void {
+  state.menu = { x, y, items, source };
   render();
 }
 
 function menuView(): HTMLElement {
   const m = state.menu!;
-  const box = el("div", { class: "menu" });
+  const box = el("div", { class: "menu", role: "menu" });
   box.style.left = `${m.x}px`;
   box.style.top = `${m.y}px`;
+  const hasChecks = m.items.some((item) => item.checked !== undefined);
+  if (hasChecks) box.classList.add("has-checks");
   for (const item of m.items) {
-    const b = el("button", { type: "button" }, item.label) as HTMLButtonElement;
+    if (item.separator) {
+      box.append(el("div", { class: "menu-sep", role: "separator" }));
+      continue;
+    }
+    if (item.href) {
+      const a = el("a", { class: "menu-item", role: "menuitem", href: item.href });
+      if (hasChecks) a.append(el("span", { class: "menu-check", "aria-hidden": "true" }));
+      a.append(document.createTextNode(item.label ?? ""));
+      box.append(a);
+      continue;
+    }
+    const attrs: Record<string, string> = {
+      type: "button",
+      class: "menu-item",
+      role: item.checked !== undefined ? "menuitemcheckbox" : "menuitem",
+    };
+    if (item.checked !== undefined) attrs["aria-checked"] = item.checked ? "true" : "false";
+    const b = el("button", attrs) as HTMLButtonElement;
+    if (hasChecks) {
+      b.append(el("span", { class: "menu-check", "aria-hidden": "true" }, item.checked ? "✓" : ""));
+    }
+    b.append(document.createTextNode(item.label ?? ""));
     b.addEventListener("click", () => {
-      item.action();
+      item.action?.();
       state.menu = null;
       render();
     });
     box.append(b);
   }
   setTimeout(() => {
+    if (box.isConnected && typeof window !== "undefined") {
+      const r = box.getBoundingClientRect();
+      const maxLeft = Math.max(4, window.innerWidth - r.width - 4);
+      const maxTop = Math.max(4, window.innerHeight - r.height - 4);
+      if (r.right > window.innerWidth - 4) box.style.left = `${Math.round(maxLeft)}px`;
+      if (r.bottom > window.innerHeight - 4) box.style.top = `${Math.round(maxTop)}px`;
+    }
     const close = (ev: MouseEvent) => {
-      if (!box.contains(ev.target as Node)) {
+      if (!box.isConnected) {
+        window.removeEventListener("mousedown", close);
+        return;
+      }
+      const target = ev.target as HTMLElement | null;
+      if (!box.contains(target) && !target?.closest?.(".menubar-btn")) {
         state.menu = null;
         window.removeEventListener("mousedown", close);
         render();
@@ -2654,7 +2839,7 @@ function confirmView(): HTMLElement {
 }
 
 
-function helpWindowView(): HTMLElement {
+function helpWindowView(): { fill: HTMLElement; footer: HTMLElement } {
   const panel = el("div", { class: "panel help-panel" });
   panel.append(el("h2", {}, t("Help")));
   panel.append(el("p", { class: "note" }, t("These notes describe features that are easy to miss. They follow the original data-entry tools, with the remake’s layout and language packs.")));
@@ -2667,6 +2852,7 @@ function helpWindowView(): HTMLElement {
     [t("All… on a form"), t("Each of Associated symptoms and signs, Diagnoses, Further history, Interventions and Examinations has an All… control on the section heading. Use it to add a topic or examination that is not already on the form. Interventions and further history start empty and are filled this way.")],
     [t("Accept without a form"), t("A single click still opens the form. To record the topic with its usual defaults and no further detail, press Accept on the row or Accept in the selector footer (with a topic selected).")],
     [t("Body map"), t("Hover highlights a region and shows its name. A click selects the smallest region under the pointer. If that region has a closer inset, the inset opens (body → arm → hand → thumb). Clicking empty space clears the location and closes the inset.")],
+    [t("Image hitboxes"), t("Config → Show image hitboxes overlays every clickable region on the body map with its target name. Regions with a dashed border open a closer inset image; solid borders select that site directly.")],
     [t("Keyboard"), t("Esc closes a menu, a confirmation, a popup, Help, Language, or the selector list, in that order. Enter accepts a changed popup, or opens the selected topic from the list. From the host, F4 opens common topics; S, D, C, F, P and I open the other selectors.")],
     [t("Unsaved forms"), t("Closing a form or popup that you have changed asks you to confirm before the entries are discarded. Accept writes them to the record. Clear form wipes only the values on that form; Reset demo clears saved records for both patients in this browser.")],
     [t("Languages"), t("Language… sets the language of the screens and of the generated sentences. English is the default. You can upload a language pack, download an English template, and optionally stack extra languages under the summary. Anything a pack does not translate stays in English. Packs are stored in this browser.")],
@@ -2677,15 +2863,14 @@ function helpWindowView(): HTMLElement {
     sec.append(el("p", {}, body));
     panel.append(sec);
   }
-  const actions = el("div", { class: "actions" });
+  const actions = el("div", { class: "actions form-actions" });
   actions.append(btn(t("Close"), () => { state.helpOpen = false; render(); }, "primary"));
-  panel.append(actions);
-  return panel;
+  return { fill: panel, footer: actions };
 }
 
-function customiseWindowView(): HTMLElement {
+function customiseWindowView(): { fill: HTMLElement; footer: HTMLElement } {
   const sex = patient().sex;
-  const panel = el("div", { class: "panel" });
+  const panel = el("div", { class: "panel customise-panel" });
   panel.append(el("h2", {}, t("Customise common topics")));
   panel.append(el("p", { class: "note" }, t("This list is kept for {sex} patients in this browser. Reset restores the default set.", { sex: t(sex) })));
   const current = commonTopicsForSex(sex);
@@ -2709,7 +2894,7 @@ function customiseWindowView(): HTMLElement {
   input.type = "search";
   input.placeholder = t("Search (e.g. lum r sho)");
   input.value = "";
-  const results = el("div", { class: "topics" });
+  const results = el("div", { class: "topics customise-results" });
   const drawHits = () => {
     results.innerHTML = "";
     const q = input.value.trim();
@@ -2730,7 +2915,7 @@ function customiseWindowView(): HTMLElement {
   addBox.append(input, results);
   panel.append(addBox);
 
-  const actions = el("div", { class: "actions" });
+  const actions = el("div", { class: "actions form-actions" });
   const reset = btn(t("Reset to default"), () => {
     resetCommonTopics(sex);
     render();
@@ -2740,8 +2925,7 @@ function customiseWindowView(): HTMLElement {
     reset,
     btn(t("Close"), () => { state.customiseOpen = false; render(); }, "primary"),
   );
-  panel.append(actions);
-  return panel;
+  return { fill: panel, footer: actions };
 }
 
 function allPickerPool(kind: ExtraLinkBag | "exams"): Array<{ id: string; label: string; exam?: true }> {
@@ -2776,9 +2960,9 @@ function allPickerPool(kind: ExtraLinkBag | "exams"): Array<{ id: string; label:
   return sortTopicsByDisplayedName(unique).map((id) => ({ id, label: td(id) }));
 }
 
-function allPickerView(): HTMLElement {
+function allPickerView(): { fill: HTMLElement; footer: HTMLElement } {
   const picker = state.allPicker!;
-  const panel = el("div", { class: "panel" });
+  const panel = el("div", { class: "panel all-picker-panel" });
   panel.append(el("h2", {}, t("All…")));
   panel.append(el("p", { class: "note" }, t("Choose a topic to add it to this section of the form.")));
   const search = document.createElement("input");
@@ -2800,7 +2984,7 @@ function allPickerView(): HTMLElement {
   const hits = q
     ? pool.filter((item) => item.label.toLowerCase().includes(q) || item.id.toLowerCase().includes(q) || topicDisplay(item.id).toLowerCase().includes(q))
     : pool;
-  const list = el("div", { class: "topics" });
+  const list = el("div", { class: "topics all-picker-list" });
   if (!hits.length) list.append(el("p", { class: "empty" }, t("No topics match this location, system, or search.")));
   const shown = hits.slice(0, 200);
   for (const item of shown) {
@@ -2827,10 +3011,9 @@ function allPickerView(): HTMLElement {
     list.append(el("p", { class: "note" }, t("{n} topics", { n: hits.length })));
   }
   panel.append(list);
-  const actions = el("div", { class: "actions" });
+  const actions = el("div", { class: "actions form-actions" });
   actions.append(btn(t("Close"), () => { state.allPicker = null; render(); }));
-  panel.append(actions);
-  return panel;
+  return { fill: panel, footer: actions };
 }
 
 function banner(text: string): HTMLElement {
