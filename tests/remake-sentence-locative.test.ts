@@ -209,3 +209,28 @@ describe("dizziness parentheses and consequence phrasing", () => {
     })).toBe("Blister caused by burn");
   });
 });
+
+describe("unsanctioned inherited locations are dropped", () => {
+  it("does not attach HeartValve to general symptoms that have no such locative", () => {
+    expect(say({ topic: "LethargySymptom", location: "HeartValve", qualifiers: [], summary: "presence" }))
+      .toBe("Lethargy present");
+    expect(say({
+      topic: "MalaiseSymptom",
+      location: "HeartValve",
+      qualifiers: [
+        { descriptor: "AbsoluteFrequency", value: "frequent" },
+        { descriptor: "AbsoluteOnset", value: "rapid" },
+      ],
+      summary: "presence",
+    })).toBe("Frequent, rapid onset malaise present");
+    expect(say({ topic: "LethargySymptom", location: "HeartValve", qualifiers: [], summary: "presence" }))
+      .not.toMatch(/heart valve/i);
+  });
+
+  it("keeps a site that the topic's locative table sanctions", () => {
+    expect(say({ topic: "ThumbSwellingSymptom", location: "Thumb", laterality: "left", qualifiers: [], summary: "presence" }))
+      .toBe("Swelling of left thumb present");
+    expect(say({ topic: "ThumbPainSymptom", location: "Thumb", laterality: "right", qualifiers: [] }))
+      .toBe("Pain in right thumb");
+  });
+});

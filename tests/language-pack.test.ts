@@ -221,7 +221,7 @@ describe("Swedish sentences", () => {
     const form = formOf("LethargySymptom")!;
     const state = setFormSummary(emptyFormState(form, { location: "HeartValve" }), "presence");
     const sentence = svSentence(findingsFromForm(form, state)[0]);
-    expect(sentence).toBe("Trötthet i hjärtklaffen.");
+    expect(sentence).toBe("Trötthet.");
     expect(sentence).not.toMatch(/slöhet/i);
     expect(sentence).not.toMatch(/föreligg/i);
   });
@@ -233,7 +233,7 @@ describe("Swedish sentences", () => {
     state = setFeatureValue(state, "AbsoluteOnset", "rapid", false);
     state = setFormSummary(state, "presence");
     const sentence = svSentence(findingsFromForm(form, state)[0]);
-    expect(sentence).toBe("Frekvent sjukdomskänsla i hjärtklaffen med snabb debut.");
+    expect(sentence).toBe("Frekvent återkommande sjukdomskänsla med snabb debut.");
     expect(sentence).not.toMatch(/föreligg/i);
     const swelling = formOf("ThumbSwellingSymptom")!;
     let sw = setFeatureValue(emptyFormState(swelling), "AbsoluteOnset", "gradual", false);

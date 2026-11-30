@@ -364,7 +364,7 @@ export function findingsFromForm(form: RemakeForm, state: FormState, opts?: { in
   const sides = lateralityPhrase(state.laterality);
   const base: Finding = {
     topic: form.topic,
-    location: state.location ?? undefined,
+    location: inheritSanctionedLocation(form.topic, state.location, form.location),
     laterality: sides === "left" || sides === "right" ? sides : undefined,
     subLocation: state.subLocation,
     qualifiers: qualifiersFromFeatures(form, state),
@@ -398,7 +398,7 @@ export function findingsFromForm(form: RemakeForm, state: FormState, opts?: { in
       }
       if (!sel.summary) continue;
       const topic = sel.form?.topic ?? link.preCoordinated ?? link.concept;
-      const loc = sel.form?.location ?? link.location ?? undefined;
+      const loc = inheritSanctionedLocation(topic, sel.form?.location, link.location, state.location);
       const lat = sel.form ? lateralityOf(sel.form.laterality) : lateralityOf(state.laterality);
       findings.push({
         topic,
@@ -537,6 +537,21 @@ export function locativePreposition(concept: string, location: string): string |
   const links = sentenceKnowledge.locatives[concept] ?? [];
   const hit = links.find((row) => row.location === location);
   return hit?.preposition ?? null;
+}
+
+/** The location if this topic's locative table lists it; otherwise undefined. */
+export function sanctionedLocation(topic: string, location: string | null | undefined): string | undefined {
+  if (!location) return undefined;
+  return locativePreposition(topic, location) ? location : undefined;
+}
+
+/** First candidate that the topic's locative table sanctions. */
+export function inheritSanctionedLocation(topic: string, ...candidates: Array<string | null | undefined>): string | undefined {
+  for (const loc of candidates) {
+    const hit = sanctionedLocation(topic, loc);
+    if (hit) return hit;
+  }
+  return undefined;
 }
 
 function isCompletePainTopic(name: string): boolean {
