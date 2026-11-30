@@ -92,7 +92,7 @@ export interface SentenceSection {
   neuterSameSuffixes?: string[];
   /** "every 2 days" style ordinal numbers (var 2:a dag). */
   ordinal?: OrdinalRule;
-  /** Layout strings. {term} {side} {n} {unit} are replaced. */
+  /** Layout strings. {term} {side} {name} {before} {head} {after} are replaced where listed. */
   templates?: {
     /** Side added after a topic that cannot take a locative. */
     sideAfter?: string;
@@ -100,8 +100,29 @@ export interface SentenceSection {
     onExamination?: string;
     /** "{site}: {parts}" lines of the examination block. */
     examinationLine?: string;
-    /** Compact presence of a sign on examination: "{name} present". */
+    /** Compact presence of a sign on examination: "{name} present". Use "{name}" for a verbless phrase. */
     signPresent?: string;
+    /**
+     * When the English head is a locative rewrite of a pre-coordinated topic
+     * only to attach laterality, use this instead of the locative.
+     * {term} is the translated compound ("tumsmärta"), {side} is left/right.
+     */
+    compoundSide?: string;
+    /** Joiner between before-the-head phrases. Default ", ". */
+    beforeJoin?: string;
+    /** Joiner between after-the-head phrases. Default ", ". */
+    afterJoin?: string;
+    /** Between the before-phrases and the head. Default " ". */
+    beforeSeparator?: string;
+    /** Between the head and the after-phrases. Default " ". Use ", " for a journal-style noun phrase. */
+    afterSeparator?: string;
+    /** Appended to a finished finding sentence, if it does not already end in punctuation. */
+    sentenceEnd?: string;
+    /**
+     * English words whose after-the-head phrase should be joined with a space
+     * rather than afterSeparator ("ago", "every", "excluded").
+     */
+    tightAfter?: string[];
   };
 }
 

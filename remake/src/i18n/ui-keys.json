@@ -131,7 +131,7 @@
     "This selector has no body map in the 1998 layout (list only).",
     "To update a pack after the remake gains new keys, download the pack you are using (or a fresh English template), merge in any new keys, translate them, and upload the file again. Uploading a pack with the same id replaces the previous copy in this browser.",
     "Topics",
-    "Translate the values. Keep {placeholders} such as {name} unchanged. Under “terms”, a value may be a string, or an object with s (indefinite singular), d (definite singular, used for a site without a side), pl (plural) and g (gender: c common, n neuter, p plural). Under “sentence”, fill in words, units, adjectives and templates so generated sentences follow the grammar of your language (word order, agreement, and phrases such as “ago” and “for”).",
+    "Translate the values. Keep {placeholders} such as {name} unchanged. Under “terms”, a value may be a string, or an object with s (indefinite singular), d (definite singular, used for a site without a side), pl (plural) and g (gender: c common, n neuter, p plural). Under “sentence”, fill in words, units, adjectives and templates so generated sentences follow the grammar of your language (word order, agreement, and phrases such as “ago” and “for”). An empty string under “sentence.words” omits that English word (use this for “present” if a positive finding should be a verbless noun phrase). templates.sentenceEnd, templates.afterSeparator, templates.compoundSide and templates.signPresent control punctuation, how a side is added to a pre-coordinated topic, and the compact examination phrase.",
     "Upload the finished .json in this window (drop or choose a file) and press Use this language.",
     "Uploaded pack",
     "Use this language",

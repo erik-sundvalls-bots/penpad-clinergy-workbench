@@ -75,7 +75,7 @@ export function renderSentenceReport(finding: Finding, knowledge: SentenceKnowle
   const before = phrases.filter((p) => p.before).sort(closerLast).map((p) => p.segs);
   const after = phrases.filter((p) => !p.before).sort(closerFirst).map((p) => p.segs);
   const head = headOf(finding, knowledge, missing);
-  const parts: SentenceParts = { before, head, after };
+  const parts: SentenceParts = { before, head, after, compoundHead: lateralityCompound(finding, knowledge, head) };
   const language = lang === undefined ? activeSentenceLanguage() : lang;
   const text = language ? localiseParts(parts, language, missing) : plainParts(parts);
   return { sentence: capitalise(text), missing: [...new Set(missing)] };
@@ -469,6 +469,16 @@ function hasLocativePrep(finding: Finding, knowledge: SentenceKnowledge): boolea
   if (!links.length) return false;
   if (finding.location && links.some((link) => link.location === finding.location)) return true;
   return links.length === 1;
+}
+
+/** Pre-coordinated topic display when laterality alone caused a locative rewrite. */
+function lateralityCompound(finding: Finding, knowledge: SentenceKnowledge, head: Seg[]): string | undefined {
+  if (!finding.laterality || finding.subLocation) return undefined;
+  if (!head.some((s) => s.k === "prep") || !head.some((s) => s.k === "side")) return undefined;
+  if (finding.location && !isInherentLocation(finding, knowledge)) return undefined;
+  const display = knowledge.concepts[finding.topic]?.display;
+  if (!display || displayAlreadyLocated(display)) return undefined;
+  return display;
 }
 
 function headOf(finding: Finding, knowledge: SentenceKnowledge, missing: string[]): Seg[] {

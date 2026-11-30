@@ -114,30 +114,30 @@ describe("Swedish sentences", () => {
     const finding = findingsFromForm(form, state)[0];
     setLanguagePack(null);
     expect(renderSentence(finding, getSentenceKnowledge())).toMatch(/thumb pain for 2 weeks/);
-    expect(svSentence(finding)).toBe("Måttligt svår, värkande tumsmärta i 2 veckor");
+    expect(svSentence(finding)).toBe("Måttligt svår, värkande tumsmärta, sedan 2 veckor.");
   });
 
   it("says 'för … sedan' for ago and uses the plural unit", () => {
     const f = thumbPain([{ descriptor: "hasQuantity", value: "TemporalValue", number: 2, unit: "week" }]);
     const ago = findingsFromForm(formOf("AnkleFracture")!, setQuantity(emptyFormState(formOf("AnkleFracture")!), "QuantityTimeOcc", "TemporalValue", 2, "week"))[0];
-    expect(svSentence(ago)).toBe("Fotledsfraktur för 2 veckor sedan");
+    expect(svSentence(ago)).toBe("Fotledsfraktur för 2 veckor sedan.");
     expect(svSentence(f)).not.toMatch(/weeks?/);
   });
 
   it("uses the singular for one and never mistakes the unit 'second' for the ordinal", () => {
     const form = formOf("AnkleFracture")!;
     const one = findingsFromForm(form, setQuantity(emptyFormState(form), "QuantityTimeOcc", "TemporalValue", 1, "second"))[0];
-    expect(svSentence(one)).toBe("Fotledsfraktur för 1 sekund sedan");
+    expect(svSentence(one)).toBe("Fotledsfraktur för 1 sekund sedan.");
     const two = findingsFromForm(form, setQuantity(emptyFormState(form), "QuantityTimeOcc", "TemporalValue", 2, "second"))[0];
-    expect(svSentence(two)).toBe("Fotledsfraktur för 2 sekunder sedan");
+    expect(svSentence(two)).toBe("Fotledsfraktur för 2 sekunder sedan.");
   });
 
   it("writes 'varje dag' and 'var 2:a dag' for every", () => {
     const form = formOf("MenstrualDataSymptom")!;
     const every = (n: number) => svSentence(findingsFromForm(form, setQuantity(emptyFormState(form), "QuantityMensesFrequency", "MenstrualFrequencyValue", n, "days"))[0]);
-    expect(every(1)).toBe("Menstruationsblödning varje dag");
-    expect(every(2)).toBe("Menstruationsblödning var 2:a dag");
-    expect(every(3)).toBe("Menstruationsblödning var 3:e dag");
+    expect(every(1)).toBe("Menstruationsblödning varje dag.");
+    expect(every(2)).toBe("Menstruationsblödning var 2:a dag.");
+    expect(every(3)).toBe("Menstruationsblödning var 3:e dag.");
   });
 
   const severe = (topic: string, side?: "left" | "right") => {
@@ -148,14 +148,47 @@ describe("Swedish sentences", () => {
   };
 
   it("names the site with its side and the right preposition", () => {
-    expect(svSentence(severe("ThumbPainSymptom", "right"))).toBe("Svår smärta i höger tumme");
-    expect(svSentence(severe("AnkleSwellingSymptom", "left"))).toBe("Svår svullnad i vänster fotled");
+    expect(svSentence(severe("ThumbPainSymptom", "right"))).toBe("Svår tumsmärta, höger sida.");
+    expect(svSentence(severe("AnkleSwellingSymptom", "left"))).toBe("Svår svullen fotled, vänster sida.");
   });
 
   it("agrees adjectives with the gender of the head noun", () => {
-    expect(svSentence(severe("ThumbPainSymptom"))).toBe("Svår tumsmärta");
-    expect(svSentence(severe("EyeDischargeSymptom"))).toBe("Svårt ögonsekret");
-    expect(svSentence(severe("GumSwellingSymptom"))).toBe("Svårt svullet tandkött");
+    expect(svSentence(severe("ThumbPainSymptom"))).toBe("Svår tumsmärta.");
+    expect(svSentence(severe("EyeDischargeSymptom"))).toBe("Svårt ögonsekret.");
+    expect(svSentence(severe("GumSwellingSymptom"))).toBe("Svårt svullet tandkött.");
+  });
+
+  it("writes positive findings as verbless noun phrases and omits 'present'", () => {
+    const present = (topic: string, extra: (s: ReturnType<typeof emptyFormState>) => ReturnType<typeof emptyFormState> = (s) => s) => {
+      const form = formOf(topic)!;
+      return svSentence(findingsFromForm(form, setFormSummary(extra(emptyFormState(form)), "presence"))[0]);
+    };
+    expect(present("ThumbPainSymptom")).toBe("Tumsmärta.");
+    expect(present("ThumbPainSymptom", (s) => {
+      s = { ...s, laterality: ["right"] };
+      return setQuantity(s, "QuantityDuration", "TemporalValue", 3, "day");
+    })).toBe("Tumsmärta, höger sida, sedan 3 dagar.");
+    expect(present("AbdominalPainSymptom")).toBe("Buksmärta.");
+    expect(present("ThumbPainSymptom")).not.toMatch(/förekom/i);
+  });
+
+  it("writes negations as Ingen/Inget/Inga with the noun's gender", () => {
+    const absent = (topic: string, side?: "left" | "right") => {
+      const form = formOf(topic)!;
+      let state = emptyFormState(form);
+      if (side) state = { ...state, laterality: [side] };
+      return svSentence(findingsFromForm(form, setFormSummary(state, "absence"))[0]);
+    };
+    expect(absent("ThumbPainSymptom")).toBe("Ingen tumsmärta.");
+    expect(absent("ThumbPainSymptom", "right")).toBe("Ingen tumsmärta, höger sida.");
+    expect(absent("EyeDischargeSymptom")).toBe("Inget ögonsekret.");
+    expect(absent("GumSwellingSymptom")).toBe("Inget svullet tandkött.");
+    expect(absent("AnkleSwellingSymptom", "left")).toBe("Ingen svullen fotled, vänster sida.");
+  });
+
+  it("says 'utesluten' rather than leaving 'excluded' in English", () => {
+    const form = formOf("AnxietyDiagnosis")!;
+    expect(svSentence(findingsFromForm(form, setFormSummary(emptyFormState(form), "excluded"))[0])).toBe("Ångest utesluten.");
   });
 
   it("keeps Swedish output free of English words for the whole generated vocabulary", () => {
@@ -183,7 +216,7 @@ describe("Swedish examination prose", () => {
     setLanguagePack(null);
     expect(onExamination(form, state)).toBe("On Examination\nLeft thumb: normal, tenderness present");
     setLanguagePack(sv);
-    expect(onExamination(form, state)).toBe("Vid undersökning\nVänster tumme: normal, ömhet förekommer");
+    expect(onExamination(form, state)).toBe("Vid undersökning\nVänster tumme: normal, ömhet");
   });
 });
 

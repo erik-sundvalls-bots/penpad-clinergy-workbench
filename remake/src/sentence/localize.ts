@@ -56,6 +56,7 @@ export class Localiser {
   /** A function word or fixed phrase, agreeing in gender where the pack says so. */
   word(en: string, gender: Gender): string {
     const entry = this.entry(en);
+    if (entry === "") return "";
     if (typeof entry === "string") return entry;
     if (entry && isGenderForms(entry)) {
       const hit = this.byGender(entry, gender);
@@ -88,6 +89,7 @@ export class Localiser {
       if (forms.c !== undefined) return this.inflect(forms.c, gender);
     }
     const entry = this.entry(en);
+    if (entry === "") return "";
     if (typeof entry === "string") return this.inflect(entry, gender);
     if (entry && isGenderForms(entry)) {
       const hit = this.byGender(entry, gender);
@@ -110,11 +112,12 @@ export class Localiser {
   }
 
   noun(en: string): { text: string; forms: TermForms | null } {
-    const forms = termForms(en);
-    if (forms) return { text: forms.s, forms };
     const entry = this.entry(en);
+    if (entry === "") return { text: "", forms: null };
     if (typeof entry === "string") return { text: entry, forms: null };
     if (entry && isGenderForms(entry) && entry.c) return { text: entry.c, forms: null };
+    const forms = termForms(en);
+    if (forms) return { text: forms.s, forms };
     this.miss(en);
     return { text: en, forms: null };
   }
@@ -277,10 +280,47 @@ export class Localiser {
 
 export function localiseParts(parts: SentenceParts, lang: SentenceLanguage, missing: string[]): string {
   const loc = new Localiser(lang, missing);
-  const head = loc.head(parts.head);
-  const before = parts.before.map((p) => loc.phrase(p, head.gender)).filter(Boolean).join(", ");
-  const after = parts.after.map((p) => loc.phrase(p, head.gender)).filter(Boolean).join(", ");
-  return [before, head.text, after].filter((p) => p.length > 0).join(" ");
+  const templates = lang.pack.sentence?.templates ?? {};
+  const head = compoundHeadOf(loc, parts, templates) ?? loc.head(parts.head);
+  const beforeJoin = templates.beforeJoin ?? ", ";
+  const afterJoin = templates.afterJoin ?? ", ";
+  const beforeSep = templates.beforeSeparator ?? " ";
+  const afterSep = templates.afterSeparator ?? " ";
+  const tightAfter = new Set((templates.tightAfter ?? []).map((w) => w.toLowerCase()));
+  const before = parts.before.map((p) => loc.phrase(p, head.gender)).filter(Boolean).join(beforeJoin);
+  const afterPhrases = parts.after.map((p) => ({
+    text: loc.phrase(p, head.gender),
+    tight: p.some((s) => tightAfter.has((s.key ?? s.en).toLowerCase()) || tightAfter.has(s.en.toLowerCase())),
+  })).filter((p) => p.text);
+  let text = "";
+  if (before) text += before + beforeSep;
+  text += head.text;
+  afterPhrases.forEach((p, i) => {
+    const sep = p.tight ? " " : (i === 0 ? afterSep : afterJoin);
+    text += sep + p.text;
+  });
+  text = text.replace(/[ ,;:]+$/u, "").trim();
+  const end = templates.sentenceEnd ?? "";
+  if (end && text && !/[.!?…]$/u.test(text)) text += end;
+  return text;
+}
+
+/** Use templates.compoundSide when the pack has a translation of the pre-coordinated topic. */
+function compoundHeadOf(
+  loc: Localiser,
+  parts: SentenceParts,
+  templates: NonNullable<SentenceSection["templates"]>,
+): { text: string; gender: Gender } | null {
+  const tmpl = templates.compoundSide;
+  const compound = parts.compoundHead;
+  if (!tmpl || !compound) return null;
+  if (!termForms(compound)) return null;
+  const sideEn = parts.head.find((s) => s.k === "side")?.en ?? parts.head.find((s) => s.side)?.side;
+  if (!sideEn) return null;
+  const lead = loc.noun(compound);
+  const side = loc.word(sideEn, "c");
+  if (!lead.text || !side) return null;
+  return { text: fillTemplate(tmpl, { term: lead.text, side }), gender: genderOfNoun(lead.forms, lead.text) };
 }
 
 /** Phrase helpers for other prose (examination block); null when the language is English. */
@@ -290,7 +330,10 @@ export function makeLocaliser(missing: string[] = []): Localiser | null {
 }
 
 /** Layout template of the active language, or the English default. */
-export function sentenceTemplate(name: "sideAfter" | "onExamination" | "examinationLine" | "signPresent", fallback: string): string {
+export function sentenceTemplate(
+  name: "sideAfter" | "onExamination" | "examinationLine" | "signPresent" | "compoundSide",
+  fallback: string,
+): string {
   const pack = activeLanguagePack();
   const value = (pack?.sentence?.templates as Record<string, string | undefined> | undefined)?.[name];
   return value ?? fallback;

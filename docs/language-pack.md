@@ -124,7 +124,10 @@ All optional; each missing piece falls back to the English rule.
   wrap forms `{pre, post, one, ordinal}` for words placed around a number group
   (`"ago": {"pre": "för", "post": "sedan"}` gives "för 2 veckor sedan";
   `"every": {"pre": "var", "ordinal": true, "one": "varje"}` gives "var 2:a dag",
-  "varje dag").
+  "varje dag"). An **empty string** omits that English word from the sentence
+  (and wins over a `terms` entry for the same key). Use `"present": ""` if a
+  positive finding should be a verbless noun phrase rather than ending in a
+  presence verb.
 - `units` – unit nouns keyed by English unit (`second`, `days`, …) as term
   entries. Kept apart from `terms` because "second" is also an ordinal.
 - `adjectives` – gender forms of adjectives. Adjectives that agree with the head
@@ -134,8 +137,25 @@ All optional; each missing piece falls back to the English rule.
 - `prepositionByHead` / `defaultOf` – the preposition that replaces "of" in a
   locative, per English head noun (`"pain": "i"`).
 - `ordinal` – `{ "suffix": ":a", "lastDigits": [1, 2], "otherSuffix": ":e" }`.
-- `templates` – layout strings: `sideAfter` (`{term} {side}`), `onExamination`
-  (block heading), `examinationLine` (`{site}: {parts}`), `signPresent`.
+- `templates` – layout strings:
+  - `sideAfter` (`{term} {side}`) – side added after a topic that cannot take a locative
+  - `onExamination` – heading of the examination block
+  - `examinationLine` (`{site}: {parts}`)
+  - `signPresent` – compact presence of a sign (`{name} present`); use `{name}`
+    if the language does not need a presence verb
+  - `compoundSide` (`{term}, {side} sida`) – when the English head is a locative
+    rewrite of a pre-coordinated topic only to attach laterality, keep the
+    translated compound and add the side as a trailing phrase
+  - `beforeJoin` / `afterJoin` – joiner between before- or after-the-head
+    phrases (default `", "`)
+  - `beforeSeparator` – between the before-phrases and the head (default `" "`)
+  - `afterSeparator` – between the head and the after-phrases (default `" "`;
+    use `", "` for a journal-style noun phrase)
+  - `sentenceEnd` – appended to a finished finding sentence if it does not
+    already end in punctuation (for example `"."`)
+  - `tightAfter` – English words whose after-the-head phrase should be joined
+    with a space rather than `afterSeparator` (for example `"ago"`, `"every"`,
+    `"excluded"` → "Fotledsfraktur för 2 veckor sedan.")
 
 ## Tooling
 
@@ -159,7 +179,12 @@ the command fail below a threshold, e.g. in CI.
 
 ## Swedish pack
 
-`sv` covers 100 % of those keys. It uses clinical Swedish terminology, `i`/`för …
-sedan` for duration/ago, definite site forms ("smärta i tummen"), adjective
-agreement ("svår smärta", "svårt ögonsekret") and ordinals ("var 2:a dag").
-Contributions and corrections are welcome under CC0-1.0.
+`sv` covers 100 % of those keys. Positive findings are verbless noun phrases in
+Swedish journal style ("Tumsmärta, höger sida, sedan 3 dagar."), with a full
+stop, commas before trailing qualifiers, `sedan` for duration and `för …
+sedan` for ago. The English word "present" is omitted; a standalone form
+label uses "föreligger". Negations are "Ingen/Inget/Inga X." using the
+existing `g`/`pl` term forms. A laterality-only rewrite of a pre-coordinated
+topic keeps the compound and adds "{side} sida". Adjective agreement
+("svår smärta", "svårt ögonsekret") and ordinals ("var 2:a dag") are
+unchanged. Contributions and corrections are welcome under CC0-1.0.
