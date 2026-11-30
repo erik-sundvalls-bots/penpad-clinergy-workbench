@@ -169,11 +169,29 @@ describe("Swedish sentences", () => {
     expect(svSentence(findingsFromForm(form, state)[0])).toBe("Måttligt svår svullnad i vänster tumme sedan 2 veckor.");
   });
 
-  it("falls back to the pre-coordinated term when a finding noun is missing", () => {
-    // "fracture" is not a base term in the pack; laterality keeps Fotledsfraktur + side.
+  it("composes a finding+site locative once the finding noun is in the pack", () => {
+    const present = (topic: string, side: "left" | "right" = "left") =>
+      svSentence({ topic, laterality: side, qualifiers: [], summary: "presence" });
+    expect(present("AnkleFracture")).toBe("Fraktur i vänster fotled.");
+    expect(present("AnkleSprain")).toBe("Distorsion i vänster fotled.");
+    expect(present("AnkleDislocation")).toBe("Luxation i vänster fotled.");
+    expect(present("LargeBreastSymptom")).toBe("Förstoring av vänster bröst.");
+    expect(present("SmallBreastSymptom")).toBe("Förminskning av vänster bröst.");
+    expect(present("PittingAnkleOedemaSign")).toBe("Pittingödem i vänster fotled.");
+    expect(present("AbsentTesticleSymptom")).toBe("Avsaknad av vänster testikel.");
+    expect(present("TornCartilageKnee")).toBe("Meniskskada i vänster knä.");
+    expect(present("ClearCellCarcinoma")).toBe("Klarcellscancer i vänster slida.");
+    expect(present("Frenulum")).toBe("Tungband på vänster tunga.");
+    expect(present("Tragus")).toBe("Tragus på vänster yttre öra.");
+    expect(present("Antitragus")).toBe("Antitragus på vänster yttre öra.");
+    expect(present("HepaticFlexure")).toBe("Hepatisk flexur i vänster tjocktarm.");
+    expect(present("SplenicFlexure")).toBe("Mjältflexur i vänster tjocktarm.");
+    expect(present("PosteriorThigh")).toBe("Baksida av vänster lår.");
+    expect(present("AnteriorTwoThirdsOfTongue")).toBe("Främre två tredjedelar av vänster tunga.");
+    expect(present("PosteriorThirdOfTongue")).toBe("Bakre tredjedel av vänster tunga.");
+    // Without laterality the pre-coordinated term is kept.
     const form = formOf("AnkleFracture")!;
-    const state = { ...emptyFormState(form), laterality: ["left" as const] };
-    expect(svSentence(findingsFromForm(form, setFormSummary(state, "presence"))[0])).toBe("Fotledsfraktur, vänster sida.");
+    expect(svSentence(findingsFromForm(form, setFormSummary(emptyFormState(form), "presence"))[0])).toBe("Fotledsfraktur.");
   });
 
   it("agrees adjectives with the gender of the head noun", () => {
@@ -293,7 +311,8 @@ describe("terminology and coverage", () => {
     expect(base.sites).toEqual(expect.arrayContaining(["thumb", "ankle", "breast"]));
     expect(cov.base.total).toBe(new Set([...base.findings, ...base.sites]).size);
     expect(cov.base.total).toBeGreaterThan(10);
-    expect(cov.base.missing).toEqual(expect.arrayContaining(["fracture"]));
+    expect(cov.base.missing).toEqual([]);
+    expect(cov.base.covered).toBe(cov.base.total);
   });
 
   it("template lists exactly the keys that coverage counts", () => {
