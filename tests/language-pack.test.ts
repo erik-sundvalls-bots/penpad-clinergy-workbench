@@ -217,6 +217,39 @@ describe("Swedish sentences", () => {
     expect(svSentence(findingsFromForm(form, setFormSummary(emptyFormState(form), "excluded"))[0])).toBe("Ångest utesluten.");
   });
 
+  it("uses trötthet for lethargy and omits föreligger on AbsentPresent findings", () => {
+    const form = formOf("LethargySymptom")!;
+    const state = setFormSummary(emptyFormState(form, { location: "HeartValve" }), "presence");
+    const sentence = svSentence(findingsFromForm(form, state)[0]);
+    expect(sentence).toBe("Trötthet i hjärtklaffen.");
+    expect(sentence).not.toMatch(/slöhet/i);
+    expect(sentence).not.toMatch(/föreligg/i);
+  });
+
+  it("moves onset after the head and keeps frequency in front", () => {
+    const form = formOf("MalaiseSymptom")!;
+    let state = emptyFormState(form, { location: "HeartValve" });
+    state = setFeatureValue(state, "AbsoluteFrequency", "frequent", false);
+    state = setFeatureValue(state, "AbsoluteOnset", "rapid", false);
+    state = setFormSummary(state, "presence");
+    const sentence = svSentence(findingsFromForm(form, state)[0]);
+    expect(sentence).toBe("Frekvent sjukdomskänsla i hjärtklaffen med snabb debut.");
+    expect(sentence).not.toMatch(/föreligg/i);
+    const swelling = formOf("ThumbSwellingSymptom")!;
+    let sw = setFeatureValue(emptyFormState(swelling), "AbsoluteOnset", "gradual", false);
+    sw = setFeatureValue(sw, "AbsoluteSeverity", "moderate", false);
+    expect(svSentence(findingsFromForm(swelling, sw)[0])).toBe("Måttligt svår svullen tumme med gradvis debut.");
+  });
+
+  it("keeps the arrhythmia progress line as blir sämre", () => {
+    const form = formOf("Arrhythmia")!;
+    let state = emptyFormState(form, { location: "HeartValve" });
+    state = setFeatureValue(state, "AbsoluteSeverity", "moderate", false);
+    state = setQuantity(state, "QuantityDuration", "TemporalValue", 2, "month");
+    state = setFeatureValue(state, "AbsoluteProgress", "worse", false);
+    expect(svSentence(findingsFromForm(form, state)[0])).toBe("Måttligt svår arytmi sedan 2 månader, blir sämre.");
+  });
+
   it("keeps Swedish output free of English words for the whole generated vocabulary", () => {
     const missing = collectSentenceKeys().filter((k) => !languageCoverageHas(k));
     expect(missing).toEqual([]);

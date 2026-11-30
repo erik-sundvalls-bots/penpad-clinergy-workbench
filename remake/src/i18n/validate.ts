@@ -48,7 +48,7 @@ export function validateLanguagePack(raw: unknown): LanguageIssue[] {
       for (const k of ["words", "adjectives", "prepositionByHead", "prepositionBySite", "templates"]) {
         if (s[k] !== undefined && !isRecord(s[k])) add(`sentence.${k}`, "must be an object");
       }
-      for (const k of ["neuterSuffixes", "invariantSuffixes", "neuterSameSuffixes"]) {
+      for (const k of ["neuterSuffixes", "invariantSuffixes", "neuterSameSuffixes", "afterNounQualifiers"]) {
         const v = s[k];
         if (v !== undefined && !(Array.isArray(v) && v.every((x) => typeof x === "string"))) {
           add(`sentence.${k}`, "must be a list of strings");

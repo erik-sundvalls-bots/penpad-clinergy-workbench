@@ -140,6 +140,10 @@ All optional; each missing piece falls back to the English rule.
   (`"skin": "på"`, `"thumb": "i"`), overriding `prepositionByHead` and
   `defaultOf` (and also replacing "in"/"on" when a site needs a different
   word, such as *i* / *på* / *över*).
+- `afterNounQualifiers` – English descriptor nouns (for example `"onset"`)
+  whose qualifier should follow the head instead of preceding it. Frequency
+  and severity adjectives stay in front; "rapid onset malaise" becomes
+  "sjukdomskänsla med snabb debut", not "snabb debut sjukdomskänsla".
 - `ordinal` – `{ "suffix": ":a", "lastDigits": [1, 2], "otherSuffix": ":e" }`.
 - `templates` – layout strings:
   - `sideAfter` (`{term} {side}`) – side added after a topic that cannot take a locative
@@ -162,6 +166,8 @@ All optional; each missing piece falls back to the English rule.
     with a space rather than `afterSeparator` (for example `"ago"`, `"every"`,
     `"excluded"`, `"for"` → "Fotledsfraktur för 2 veckor sedan.",
     "Tumsmärta sedan 2 veckor.")
+  - `nounQualifier` (`med {phrase}`) – how a qualifier listed in
+    `afterNounQualifiers` is attached once it has been moved after the head
 
 ### Composing a finding with a site
 
@@ -227,6 +233,10 @@ tumme.", "Knöl i vänster bröst."). Without laterality or a sub-location
 the pre-coordinated term is kept ("Svår tumsmärta.", "Ingen tumsmärta.",
 "Buksmärta."). If a base term is missing (for example "fracture"), the
 compound is kept and `compoundSide` adds the side ("Fotledsfraktur,
-vänster sida."). Adjective agreement ("svår smärta", "svårt ögonsekret")
-and ordinals ("var 2:a dag") are unchanged. Contributions and corrections
-are welcome under CC0-1.0.
+vänster sida."). Qualifiers whose English descriptor is a noun listed in
+`afterNounQualifiers` (currently "onset") move after the head: "Frekvent
+sjukdomskänsla med snabb debut", not "Frekvent, snabb debut
+sjukdomskänsla". AbsentPresent findings omit "present" / "föreligger"
+(a verbless noun phrase). Adjective agreement ("svår smärta", "svårt
+ögonsekret") and ordinals ("var 2:a dag") are unchanged. Contributions
+and corrections are welcome under CC0-1.0.
