@@ -5,6 +5,7 @@ import {
   findingsFromForm,
   setDuration,
   setFeatureValue,
+  setFormSummary,
   setLinkSummary,
   toggleLaterality,
 } from "../remake/src/form/engine.ts";
@@ -89,5 +90,48 @@ describe("more… popup stack", () => {
     const reset = resetTopPopup(edited);
     expect(reset[0].formState.laterality).toEqual(["left"]);
     expect(popupAcceptEnabled(reset[0])).toBe(false);
+  });
+});
+
+describe("inherited parent locations must be sanctioned", () => {
+  it("drops HeartValve on lethargy and malaise associated with arrhythmia", () => {
+    const arr = formOf("Arrhythmia")!;
+    const lethLink = arr.associatedSymptomsAndSigns.find((l) => l.concept === "LethargySymptom")!;
+    const main = emptyFormState(arr, { location: "HeartValve" });
+    const opened = openPopup(arr, main, [], "associated", lethLink, "main");
+    if ("error" in opened) throw new Error(opened.error);
+    expect(opened[0].formState.location).toBeFalsy();
+
+    const accepted = acceptTopPopup(main, updateTopPopup(opened, setFormSummary(opened[0].formState, "presence")));
+    const sentences = findingsFromForm(arr, accepted.main).map((f) => renderSentence(f, sentenceKnowledge));
+    expect(sentences).toContain("Lethargy present");
+    expect(sentences.join("\n")).not.toMatch(/heart valve/i);
+
+    const lethForm = formOf("LethargySymptom")!;
+    const malLink = lethForm.associatedSymptomsAndSigns.find((l) => l.concept === "MalaiseSymptom")!;
+    let lethState = setFormSummary(emptyFormState(lethForm, { location: "HeartValve" }), "presence");
+    const malOpened = openPopup(lethForm, lethState, [], "associated", malLink, "main");
+    if ("error" in malOpened) throw new Error(malOpened.error);
+    expect(malOpened[0].formState.location).toBeFalsy();
+    const malAccepted = acceptTopPopup(lethState, updateTopPopup(malOpened, setFormSummary(malOpened[0].formState, "presence")));
+    const malSentences = findingsFromForm(lethForm, malAccepted.main).map((f) => renderSentence(f, sentenceKnowledge));
+    expect(malSentences).toEqual(expect.arrayContaining(["Lethargy present", "Malaise present"]));
+    expect(malSentences.join("\n")).not.toMatch(/heart valve/i);
+  });
+
+  it("keeps a sanctioned site when the child topic lists it", () => {
+    const pain = formOf("ThumbPainSymptom")!;
+    const swellingLink = pain.associatedSymptomsAndSigns?.find((l) => (l.preCoordinated ?? l.concept) === "ThumbSwellingSymptom")
+      ?? pain.associatedSymptomsAndSigns?.[0];
+    if (!swellingLink) throw new Error("missing swelling link");
+    let main = emptyFormState(pain, { location: "Thumb" });
+    main = toggleLaterality(main, "right", true);
+    const opened = openPopup(pain, main, [], "associated", swellingLink, "main");
+    if ("error" in opened) throw new Error(opened.error);
+    expect(opened[0].formState.location).toBe("Thumb");
+    const accepted = acceptTopPopup(main, updateTopPopup(opened, setFormSummary(opened[0].formState, "presence")));
+    const sentences = findingsFromForm(pain, accepted.main).map((f) => renderSentence(f, sentenceKnowledge));
+    expect(sentences).toContain("Pain in right thumb");
+    expect(sentences).toContain("Thumb swelling present");
   });
 });

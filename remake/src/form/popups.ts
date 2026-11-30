@@ -1,6 +1,6 @@
 import type { FormLink, RemakeForm } from "../knowledge-data.ts";
 import { formOf } from "../knowledge-data.ts";
-import { emptyFormState, isFormDirty, type FormState, type LinkSelection } from "./engine.ts";
+import { emptyFormState, inheritSanctionedLocation, isFormDirty, type FormState, type LinkSelection } from "./engine.ts";
 import { t, tr } from "../i18n/runtime.ts";
 
 export type PopupParent = "main" | number;
@@ -49,7 +49,7 @@ export function openPopup(
   const formState = cloneFormState(
     existing ??
       emptyFormState(nested, {
-        location: link.location ?? nested.location ?? parentState.location,
+        location: inheritSanctionedLocation(topic, link.location, nested.location, parentState.location),
       }),
   );
   const popup: FormPopup = {

@@ -301,9 +301,15 @@ function displayAlreadyLocated(display: string): boolean {
   return /\b(of|in|on|from)\b/i.test(display);
 }
 
+function isSanctionedLocation(finding: Finding, knowledge: SentenceKnowledge): boolean {
+  const loc = finding.location;
+  if (!loc) return false;
+  return (knowledge.locatives[finding.topic] ?? []).some((link) => link.location === loc);
+}
+
 function shouldExpandHead(finding: Finding, knowledge: SentenceKnowledge): boolean {
   if (finding.laterality || finding.subLocation) return true;
-  if (!finding.location || isInherentLocation(finding, knowledge)) return false;
+  if (!finding.location || !isSanctionedLocation(finding, knowledge) || isInherentLocation(finding, knowledge)) return false;
   const topicDisplay = knowledge.concepts[finding.topic]?.display ?? "";
   // "adenoma of nipple" is already a locative display; do not append a second site.
   if (displayAlreadyLocated(topicDisplay)) return false;
@@ -442,6 +448,10 @@ function resolveLocation(finding: Finding, knowledge: SentenceKnowledge): string
     }
     if (!finding.location && links.length === 1) return links[0]?.location;
   }
+  if (finding.location && !links.some((link) => link.location === finding.location)) {
+    if ((finding.laterality || finding.subLocation) && links.length === 1) return links[0]?.location;
+    return undefined;
+  }
   return finding.location;
 }
 
@@ -466,9 +476,8 @@ function isRelativeSublocation(subWord: string): boolean {
 
 function hasLocativePrep(finding: Finding, knowledge: SentenceKnowledge): boolean {
   const links = knowledge.locatives[finding.topic] ?? [];
-  if (!links.length) return false;
-  if (finding.location && links.some((link) => link.location === finding.location)) return true;
-  return links.length === 1;
+  if (!finding.location) return links.length === 1;
+  return links.some((link) => link.location === finding.location);
 }
 
 /** Pre-coordinated topic display when laterality alone caused a locative rewrite. */
@@ -601,13 +610,14 @@ function trimSiteSuffix(display: string, site: string): string {
 
 function locativePreposition(finding: Finding, knowledge: SentenceKnowledge, missing: string[]): string {
   const links = knowledge.locatives[finding.topic] ?? [];
-  const match = finding.location ? links.find((l) => l.location === finding.location) : undefined;
-  const link = match ?? links[links.length - 1];
-  if (!link) {
-    missing.push(`locative:${finding.topic}`);
-    return "in";
+  const match = finding.location
+    ? links.find((l) => l.location === finding.location)
+    : (links.length === 1 ? links[0] : undefined);
+  if (!match) {
+    if (finding.location) missing.push(`locative:${finding.topic}`);
+    return "";
   }
-  return link.preposition;
+  return match.preposition;
 }
 
 function displayOf(name: string, knowledge: SentenceKnowledge, missing: string[]): string {

@@ -3,7 +3,7 @@
  "id": "sv",
  "name": "Svenska",
  "language": "sv",
- "version": "1.3.0",
+ "version": "1.4.0",
  "license": {
   "name": "CC0 1.0 Universal (public domain dedication)",
   "spdx": "CC0-1.0",
@@ -2113,7 +2113,7 @@
   "frequency": "frekvens",
   "frequency trend": "frekvenstrend",
   "frequency value": "frekvens",
-  "frequent": "frekvent",
+  "frequent": "frekvent återkommande",
   "frequent infections": {
    "s": "täta infektioner",
    "g": "p"
@@ -5546,7 +5546,7 @@
    "s": "vertikalt läge",
    "g": "n"
   },
-  "vertigo": "svindel",
+  "vertigo": "yrsel",
   "very loud": "mycket hög",
   "vesicular": "vesikulär",
   "vestibulocochlear nerve": {
