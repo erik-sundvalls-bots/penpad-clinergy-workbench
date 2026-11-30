@@ -3,7 +3,9 @@ import { formOf, sentenceKnowledge } from "../remake/src/knowledge-data.ts";
 import {
   emptyFormState,
   findingsFromForm,
+  inheritSanctionedLocation,
   setDuration,
+  setExamStatus,
   setFeatureValue,
   setFormSummary,
   setLinkSummary,
@@ -133,5 +135,22 @@ describe("inherited parent locations must be sanctioned", () => {
     const sentences = findingsFromForm(pain, accepted.main).map((f) => renderSentence(f, sentenceKnowledge));
     expect(sentences).toContain("Pain in right thumb");
     expect(sentences).toContain("Thumb swelling present");
+  });
+
+  it("uses the topic's usual site when the map location is not sanctioned", () => {
+    const pain = formOf("ThumbPainSymptom")!;
+    expect(inheritSanctionedLocation(pain.topic, "HeartValve", pain.location)).toBe("Thumb");
+    const leth = formOf("LethargySymptom")!;
+    expect(inheritSanctionedLocation(leth.topic, "HeartValve", leth.location)).toBeFalsy();
+  });
+
+  it("does not put an unsanctioned map site on exam findings", () => {
+    const leth = formOf("LethargySymptom")!;
+    let state = setFormSummary(emptyFormState(leth, { location: "HeartValve" }), "presence");
+    state = setExamStatus(state, "GeneralInspection", "all", "abnormal");
+    const findings = findingsFromForm(leth, state);
+    expect(findings.some((f) => f.summary === "abnormal")).toBe(true);
+    expect(findings.every((f) => f.location !== "HeartValve")).toBe(true);
+    expect(findings.map((f) => renderSentence(f, sentenceKnowledge)).join("\n")).not.toMatch(/heart valve/i);
   });
 });

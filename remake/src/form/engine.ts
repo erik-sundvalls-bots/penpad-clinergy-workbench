@@ -424,7 +424,11 @@ function findingsFromExams(form: RemakeForm, state: FormState): Finding[] {
     const sel = state.exams?.[entry.exam];
     if (!sel) continue;
     const definition = examOf(entry.exam);
-    const examLocation = definition?.baseLocation || state.location || undefined;
+    // The exam's own site is authoritative. A map/form location is inherited
+    // only when this exam's base sign lists it in the locative table.
+    const examLocation = definition?.baseLocation
+      || inheritSanctionedLocation(definition?.baseSign || entry.exam, state.location)
+      || undefined;
     for (const [side, sideState] of Object.entries(sel.sides ?? {}) as Array<[ExamSideKey, ExamSideState]>) {
       if (!isExamSideDirty(sideState)) continue;
       const laterality: Finding["laterality"] = side === "left" || side === "right" ? side : lateralityOf(state.laterality);
@@ -438,7 +442,7 @@ function findingsFromExams(form: RemakeForm, state: FormState): Finding[] {
         for (const sign of signs) {
           const signState = getExamSign(sideState, sign, siteExam);
           if (!signState || !isFormDirty(signState)) continue;
-          const loc = signState.location ?? location ?? examLocation ?? state.location;
+          const loc = signState.location ?? location ?? examLocation;
           const signForm = formOf(sign);
           if (!signForm) {
             out.push({
@@ -453,13 +457,13 @@ function findingsFromExams(form: RemakeForm, state: FormState): Finding[] {
           }
           const localized: FormState = {
             ...signState,
-            location: loc,
+            location: loc ?? null,
             laterality: laterality ? [laterality] : signState.laterality,
           };
           const nested = findingsFromForm(signForm, localized, { includeExams: false });
           for (const f of nested) {
             if (!f.laterality && laterality) f.laterality = laterality;
-            if (!f.location && localized.location) f.location = localized.location;
+            if (!f.location) f.location = inheritSanctionedLocation(f.topic, localized.location);
             if (!f.summary && signState.summary) f.summary = signState.summary;
           }
           out.push(...nested);
