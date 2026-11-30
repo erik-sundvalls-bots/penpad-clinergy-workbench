@@ -345,8 +345,40 @@ body, #app { background: var(--desktop); }
   cursor: move;
   user-select: none;
 }
+.win-title-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.win-title-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.win-accept { font-weight: 650; padding: 2px 12px; }
 .win-close { padding: 0 8px; line-height: 1.2; background: var(--btn); color: var(--ink); }
 .win-body { padding: 8px 10px 10px; }
+.win-gp, .win-popup {
+  max-height: calc(100vh - 3.5rem);
+  display: flex;
+  flex-direction: column;
+}
+.win-gp .win-body, .win-popup .win-body {
+  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.win-footer {
+  padding: 8px 10px 10px;
+  border-top: 1px solid var(--line);
+  background: var(--win-face);
+  flex-shrink: 0;
+}
+.win-footer .actions { margin-top: 0; }
+.form-actions { justify-content: flex-end; }
 .win-host {
   position: relative;
   width: min(34rem, 100%);

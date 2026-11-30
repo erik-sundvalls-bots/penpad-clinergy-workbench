@@ -50,6 +50,7 @@ import {
   getExamSign,
   hasMoreLayer,
   isExamSideDirty,
+  isFormDirty,
   lateralityPhrase,
   linkAllowedOnForm,
   linkLabel,
@@ -126,6 +127,7 @@ interface Confirm {
   title: string;
   message: string;
   yes: string;
+  yesKind?: "primary" | "danger";
   onYes: () => void;
 }
 
@@ -354,6 +356,8 @@ interface WindowOpts {
   className: string;
   fill: HTMLElement;
   close: (() => void) | null;
+  headerActions?: HTMLElement[];
+  footer?: HTMLElement;
   inert?: boolean;
   top?: string;
   left?: string;
@@ -381,6 +385,11 @@ function windowFrame(opts: WindowOpts): HTMLElement {
     title.append(sys);
   }
   title.append(el("span", { class: "win-title-text" }, opts.title));
+  if (opts.headerActions?.length) {
+    const actions = el("div", { class: "win-title-actions" });
+    for (const action of opts.headerActions) actions.append(action);
+    title.append(actions);
+  }
   if (opts.close) {
     const x = btn("×", opts.close);
     x.classList.add("win-close");
@@ -391,6 +400,11 @@ function windowFrame(opts: WindowOpts): HTMLElement {
   const body = el("div", { class: "win-body" });
   body.append(opts.fill);
   win.append(title, body);
+  if (opts.footer) {
+    const footer = el("div", { class: "win-footer" });
+    footer.append(opts.footer);
+    win.append(footer);
+  }
   return win;
 }
 
@@ -418,6 +432,85 @@ function makeDraggable(win: HTMLElement, handle: HTMLElement): void {
   });
 }
 
+
+function mainFormIsDirty(): boolean {
+  return !!state.form && !!state.formState && isFormDirty(state.formState);
+}
+
+function confirmDiscardIfDirty(dirty: boolean, onDiscard: () => void): void {
+  if (!dirty) {
+    onDiscard();
+    return;
+  }
+  state.confirm = {
+    title: t("Discard unsaved changes?"),
+    message: t("The entries in this window have not been accepted. They will be lost if you close it."),
+    yes: t("Discard changes"),
+    yesKind: "danger",
+    onYes: onDiscard,
+  };
+  render();
+}
+
+function confirmClearForm(onYes: () => void): void {
+  state.confirm = {
+    title: t("Clear this form?"),
+    message: t("Clear the values on this form only. Saved records and the other patient's data are left alone. This is not Reset demo."),
+    yes: t("Clear form"),
+    onYes,
+  };
+  render();
+}
+
+function confirmUndoChanges(onYes: () => void): void {
+  state.confirm = {
+    title: t("Undo changes?"),
+    message: t("This window goes back to how it was when you opened it. The parent form is left alone."),
+    yes: t("Undo changes"),
+    onYes,
+  };
+  render();
+}
+
+function headerAcceptButton(onAccept: () => void, enabled: boolean): HTMLButtonElement {
+  const accept = btn(t("Accept"), onAccept, "primary");
+  accept.disabled = !enabled;
+  accept.classList.add("win-accept");
+  return accept;
+}
+
+function formActionButtons(opts: {
+  onAccept: () => void;
+  acceptEnabled: boolean;
+  resetLabel: string;
+  resetEnabled: boolean;
+  onReset: () => void;
+  onCancel: () => void;
+}): { accept: HTMLButtonElement; footer: HTMLElement } {
+  const accept = btn(t("Accept"), opts.onAccept, "primary");
+  accept.disabled = !opts.acceptEnabled;
+  accept.classList.add("form-accept");
+  const reset = btn(opts.resetLabel, opts.onReset);
+  reset.disabled = !opts.resetEnabled;
+  const footer = el("div", { class: "actions form-actions" });
+  footer.append(reset, btn(t("Cancel"), opts.onCancel), accept);
+  return { accept, footer };
+}
+
+function cancelTopPopupIfAllowed(): void {
+  if (!state.popups.length) return;
+  const top = state.popups[state.popups.length - 1];
+  confirmDiscardIfDirty(popupAcceptEnabled(top), () => {
+    state.popups = cancelTopPopup(state.popups);
+    render();
+  });
+}
+
+function cancelExamPopupIfAllowed(): void {
+  if (!state.examPopup) return;
+  confirmDiscardIfDirty(examPopupAcceptEnabled(state.examPopup), () => cancelExamPopup());
+}
+
 function gpWindow(): HTMLElement {
   const fill = el("div");
   const tabs = el("div", { class: "win-tabs" });
@@ -440,19 +533,27 @@ function gpWindow(): HTMLElement {
     tabs.append(stub);
   }
   fill.append(tabs);
-  fill.append(state.gpTab === "form" && state.form && state.formState ? formView() : selectorView());
+  const formOpen = state.gpTab === "form" && !!state.form && !!state.formState;
+  fill.append(formOpen ? formView() : selectorView());
+  const formActions = formOpen ? mainFormActions() : null;
   return windowFrame({
     title: t("Data entry"),
     className: "win-gp",
     fill,
     close: () => closeGpWindow(),
+    headerActions: formActions ? [headerAcceptButton(() => acceptForm(), true)] : undefined,
+    footer: formActions?.footer,
     inert: state.popups.length > 0 || !!state.examPopup || state.packWindowOpen || state.langWindowOpen,
     z: 3,
     menuItems: windowMenuItems(),
   });
 }
 
-function closeGpWindow(): void {
+function closeGpWindow(force = false): void {
+  if (!force && mainFormIsDirty()) {
+    confirmDiscardIfDirty(true, () => closeGpWindow(true));
+    return;
+  }
   state.gpOpen = false;
   state.gpTab = "topics";
   state.form = null;
@@ -470,29 +571,26 @@ function popupWindow(popup: FormPopup, index: number): HTMLElement {
     state.popups = updateTopPopup(state.popups, fs);
     render();
   }, index));
-  const actions = el("div", { class: "actions" });
-  const accept = btn(t("Accept"), () => acceptPopup(), "primary");
-  accept.disabled = !top || !popupAcceptEnabled(popup);
-  actions.append(
-    accept,
-    btn(t("Reset"), () => {
+  const dirty = popupAcceptEnabled(popup);
+  const acceptEnabled = top && dirty;
+  const actions = formActionButtons({
+    onAccept: () => acceptPopup(),
+    acceptEnabled,
+    resetLabel: t("Undo changes"),
+    resetEnabled: top && dirty,
+    onReset: () => {
       if (!top) return;
-      state.confirm = {
-        title: t("Reset this window?"),
-        message: t("Clear the values in this more… window only. The parent form is left alone."),
-        yes: t("Reset"),
-        onYes: () => { state.popups = resetTopPopup(state.popups); },
-      };
-      render();
-    }),
-    btn(t("Cancel"), () => { if (top) { state.popups = cancelTopPopup(state.popups); render(); } }),
-  );
-  fill.append(actions);
+      confirmUndoChanges(() => { state.popups = resetTopPopup(state.popups); });
+    },
+    onCancel: () => { if (top) cancelTopPopupIfAllowed(); },
+  });
   const win = windowFrame({
     title: popupTitle(popup.form),
     className: "win-popup",
     fill,
-    close: top ? () => { state.popups = cancelTopPopup(state.popups); render(); } : null,
+    close: top ? () => cancelTopPopupIfAllowed() : null,
+    headerActions: [headerAcceptButton(() => acceptPopup(), acceptEnabled)],
+    footer: actions.footer,
     inert: !top,
     top: `${88 + index * 28}px`,
     left: `${240 + index * 28}px`,
@@ -641,7 +739,7 @@ function hostView(): HTMLElement {
     btn(t("Reset demo"), () => {
       state.confirm = {
         title: t("Reset demo?"),
-        message: t("This clears every saved record for Lars and Eva in this browser (localStorage). It does not change a form you are mid-edit — use Reset on the form for that."),
+        message: t("This clears every saved record for Lars and Eva in this browser (localStorage). It does not change a form you are mid-edit — use Clear form on the form for that."),
         yes: t("Reset demo"),
         onYes: () => {
           state.store = resetDemo();
@@ -1557,6 +1655,22 @@ function openSelectedForm(): void {
   render();
 }
 
+function mainFormActions(): { footer: HTMLElement } {
+  const fs = state.formState!;
+  return formActionButtons({
+    onAccept: () => acceptForm(),
+    acceptEnabled: true,
+    resetLabel: t("Clear form"),
+    resetEnabled: mainFormIsDirty(),
+    onReset: () => {
+      confirmClearForm(() => {
+        if (state.form) state.formState = emptyFormState(state.form, { location: fs.location });
+      });
+    },
+    onCancel: () => cancelForm(),
+  });
+}
+
 function formView(): HTMLElement {
   const form = state.form;
   const fs = state.formState;
@@ -1568,23 +1682,6 @@ function formView(): HTMLElement {
     summaryPane(form, fs),
   );
   panel.append(grid);
-  const actions = el("div", { class: "actions" });
-  actions.append(
-    btn(t("Accept"), () => acceptForm(), "primary"),
-    btn(t("Reset"), () => {
-      state.confirm = {
-        title: t("Reset this form?"),
-        message: t("Clear the values on this form only. Saved records and the other patient's data are left alone. This is not Reset demo."),
-        yes: t("Reset form"),
-        onYes: () => {
-          if (state.form) state.formState = emptyFormState(state.form, { location: fs.location });
-        },
-      };
-      render();
-    }),
-    btn(t("Cancel"), () => cancelForm()),
-  );
-  panel.append(actions);
   return panel;
 }
 
@@ -1879,28 +1976,22 @@ function examPopupWindow(popup: ExamPopup): HTMLElement {
     }
     fill.append(sec);
   }
-  const actions = el("div", { class: "actions" });
-  const accept = btn(t("Accept"), () => acceptExamPopup(), "primary");
-  accept.disabled = !examPopupAcceptEnabled(popup);
-  actions.append(
-    accept,
-    btn(t("Reset"), () => {
-      state.confirm = {
-        title: t("Reset this window?"),
-        message: t("Clear the values in this examination window only. The parent form is left alone."),
-        yes: t("Reset"),
-        onYes: () => { resetExamPopup(); },
-      };
-      render();
-    }),
-    btn(t("Cancel"), () => cancelExamPopup()),
-  );
-  fill.append(actions);
+  const dirty = examPopupAcceptEnabled(popup);
+  const actions = formActionButtons({
+    onAccept: () => acceptExamPopup(),
+    acceptEnabled: dirty,
+    resetLabel: t("Undo changes"),
+    resetEnabled: dirty,
+    onReset: () => confirmUndoChanges(() => { resetExamPopup(); }),
+    onCancel: () => cancelExamPopupIfAllowed(),
+  });
   const win = windowFrame({
     title: examTitle(definition, popup.entry, popup.side),
     className: "win-popup win-exam",
     fill,
-    close: () => cancelExamPopup(),
+    close: () => cancelExamPopupIfAllowed(),
+    headerActions: [headerAcceptButton(() => acceptExamPopup(), dirty)],
+    footer: actions.footer,
     inert: false,
     top: "96px",
     left: "220px",
@@ -2167,13 +2258,12 @@ function acceptForm(): void {
   const pid = state.store.currentPatientId;
   state.store.patients[pid].records = [...state.store.patients[pid].records, rec];
   persist();
-  closeGpWindow();
+  closeGpWindow(true);
 }
 
 function cancelForm(): void {
   if (state.popups.length) {
-    state.popups = cancelTopPopup(state.popups);
-    render();
+    cancelTopPopupIfAllowed();
     return;
   }
   closeGpWindow();
@@ -2307,10 +2397,11 @@ function confirmView(): HTMLElement {
   const row = el("div", { class: "actions" });
   row.append(
     btn(c.yes, () => {
-      c.onYes();
+      const go = c.onYes;
       state.confirm = null;
+      go();
       render();
-    }, "primary"),
+    }, c.yesKind ?? "primary"),
     btn(t("Cancel"), () => {
       state.confirm = null;
       render();
@@ -2344,8 +2435,8 @@ function onKey(ev: KeyboardEvent): void {
   if (ev.key === "Escape") {
     if (state.menu) { state.menu = null; render(); ev.preventDefault(); return; }
     if (state.confirm) { state.confirm = null; render(); ev.preventDefault(); return; }
-    if (state.examPopup) { cancelExamPopup(); ev.preventDefault(); return; }
-    if (state.popups.length) { state.popups = cancelTopPopup(state.popups); render(); ev.preventDefault(); return; }
+    if (state.examPopup) { cancelExamPopupIfAllowed(); ev.preventDefault(); return; }
+    if (state.popups.length) { cancelTopPopupIfAllowed(); ev.preventDefault(); return; }
     if (state.langWindowOpen) { state.langWindowOpen = false; render(); ev.preventDefault(); return; }
     if (state.packWindowOpen) { state.packWindowOpen = false; render(); ev.preventDefault(); return; }
     if (state.aboutOpen) { state.aboutOpen = false; render(); ev.preventDefault(); return; }
