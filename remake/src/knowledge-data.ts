@@ -16,6 +16,8 @@ import examSignForms from "./form/exam-sign-forms.json";
 
 import { sentenceKnowledgeFromGenerated, type GeneratedSentenceKnowledge } from "./sentence/generate.ts";
 import { languageCode, t, tr } from "./i18n/runtime.ts";
+import { commonTopicsForSex, type ResolvedCommonTopic } from "./selector/common-topics.ts";
+import { filterTopicsBySex, type PatientSex } from "./selector/sex.ts";
 
 export interface MapSublocation {
   label: string | null;
@@ -204,6 +206,41 @@ export function formOf(topic: string): RemakeForm | null {
   return next;
 }
 
+function categoryFromConceptLabel(label: string | null | undefined): string | undefined {
+  if (!label) return undefined;
+  const m = /(?:complete|incomplete)\s+(.+)/i.exec(label.trim());
+  if (m) return m[1].replace(/\s+/g, "").toLowerCase();
+  return undefined;
+}
+
+/**
+ * A catalogue form, or a minimal form for a concept that has no generated
+ * definition (incomplete findings used on Common Topics locative rows).
+ */
+export function formForTopic(topic: string, location?: string | null): RemakeForm | null {
+  const existing = formOf(topic);
+  if (existing) {
+    if (location && !existing.location) return { ...existing, location };
+    return existing;
+  }
+  const concept = getSentenceKnowledge().concepts[topic];
+  const info = topics[topic];
+  if (!concept && !info) return null;
+  const category = info?.category ?? categoryFromConceptLabel(concept?.category) ?? undefined;
+  return {
+    topic,
+    display: topicDisplay(topic),
+    category,
+    summaryType: concept?.summaryType && concept.summaryType !== "No Summary" ? concept.summaryType : "AbsentPresent",
+    location: location ?? null,
+    firstLayer: [],
+    moreLayer: [],
+    associatedSymptomsAndSigns: [],
+    diagnoses: [],
+    examinations: [],
+  };
+}
+
 export function topicDisplay(topic: string): string {
   return topics[topic]?.display || sentenceKnowledge.concepts[topic]?.display || topic.replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase();
 }
@@ -238,25 +275,55 @@ export const diseaseTopics: string[] = sortTopicsByDisplayedName(
   "en",
 );
 
-export function topicsForSelector(kind: SelectorKind, location: string | null, system: string | null): string[] {
+export interface TopicsForSelectorOpts {
+  sex?: PatientSex | null;
+  /** When true, Diseases under All still return the full list (used by search). */
+  includeAllDiseases?: boolean;
+  /** Optional override of the (already resolved) Common Topics list. */
+  commonTopics?: ResolvedCommonTopic[];
+}
+
+/** True when the disease selector has no system chosen (the All / Functional icon). */
+export function isAllSystem(system: string | null | undefined): boolean {
+  return !system || system === "FunctionalSystem" || system === "DisabledSystem";
+}
+
+export function topicsForSelector(
+  kind: SelectorKind,
+  location: string | null,
+  system: string | null,
+  opts: TopicsForSelectorOpts = {},
+): string[] {
   let pool: string[];
-  if (kind === "SYM") pool = symptomTopics;
-  else if (kind === "DIS") pool = diseaseTopics;
-  else if (kind === "QDE") {
-    const labels = new Set((quickLists["Comtopic.ini"] ?? []).map((r) => r.label.toLowerCase()));
-    pool = Object.keys(topics).filter((id) => labels.has(topicDisplay(id).toLowerCase()) || labels.has(id.toLowerCase()));
-    if (!pool.length) pool = symptomTopics.slice(0, 40);
+  if (kind === "SYM") pool = [...symptomTopics];
+  else if (kind === "DIS") {
+    // The original showed no diseases until a system icon was chosen.
+    if (isAllSystem(system) && !opts.includeAllDiseases) return [];
+    pool = [...diseaseTopics];
+  } else if (kind === "QDE") {
+    const rows = opts.commonTopics ?? commonTopicsForSex(opts.sex);
+    pool = [...new Set(rows.map((r) => r.id))];
+  } else if (kind === "INT") {
+    pool = Object.keys(topics).filter((id) => {
+      const cat = topics[id].category;
+      return cat === "procedure" || cat === "action";
+    });
   } else {
     pool = Object.keys(topics).filter((id) => topics[id].category === categoryOf(kind));
   }
   if (location && locationTopicIndex[location]) {
     const allowed = new Set(locationTopicIndex[location].tsLinks);
-    pool = pool.filter((id) => allowed.has(id) || formMatchesLocation(id, location));
+    const qdeLoc = new Map(
+      (opts.commonTopics ?? (kind === "QDE" ? commonTopicsForSex(opts.sex) : [])).map((r) => [r.id, r.location]),
+    );
+    pool = pool.filter((id) =>
+      allowed.has(id) || formMatchesLocation(id, location) || qdeLoc.get(id) === location,
+    );
   }
-  if (system && system !== "FunctionalSystem" && system !== "DisabledSystem") {
+  if (kind !== "QDE" && system && !isAllSystem(system)) {
     pool = pool.filter((id) => (topicSystemIndex[id] ?? []).includes(system));
   }
-  return pool;
+  return filterTopicsBySex(pool, opts.sex);
 }
 
 function formMatchesLocation(topic: string, location: string): boolean {

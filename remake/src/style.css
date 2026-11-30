@@ -478,3 +478,59 @@ body, #app { background: var(--desktop); }
 .rec-extra { margin-top: 0.15rem; font-size: 0.85rem; color: #5c564c; }
 .rec-extra-name { font-weight: 600; }
 .extra-lang-row { display: block; margin: 0.2rem 0; }
+
+/* Help, common-topic customisation, and All… picker. */
+.desktop .mast .btn {
+  font-weight: 650;
+  color: var(--ink);
+  background: var(--btn);
+}
+.desktop .mast .btn.primary { color: #f6f1e6; background: var(--accent); }
+.win-help, .win-customise, .win-all-picker { min-width: 28rem; max-width: 40rem; }
+.win-help, .win-customise, .win-all-picker {
+  max-height: calc(100vh - 3.5rem);
+  display: flex;
+  flex-direction: column;
+}
+.win-help .win-body, .win-customise .win-body, .win-all-picker .win-body {
+  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.help-panel { max-height: none; }
+.help-section { margin: 0 0 12px; }
+.help-section h3 { margin: 0 0 4px; font-size: 0.95rem; }
+.help-section p { margin: 0; line-height: 1.4; }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.section-head h3 { margin: 0; }
+.btn.all-btn { font-weight: 650; }
+.topic-row {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+.topic-row .topic-name {
+  flex: 1;
+  text-align: left;
+}
+.topic-row .topic-accept {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+}
+.topics .topic-section {
+  margin: 8px 0 4px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.topic-name.has-children { font-weight: 650; }
+.customise-add { margin-top: 12px; }
+.customise-add h3 { margin: 0 0 6px; }
+.customise-list { margin-top: 8px; max-height: 16rem; overflow: auto; }
