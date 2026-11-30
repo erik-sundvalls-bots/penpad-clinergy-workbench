@@ -186,11 +186,11 @@ else `prepositionByHead`, else `defaultOf` for English "of", else the
 translated "in"/"on"/….
 
 When laterality and sub-location are absent, or either base term is
-missing, the pre-coordinated term is kept ("tumsmärta", "svullen tumme",
-"Fotledsfraktur, vänster sida." if "fracture" has not been translated).
-A new finding+site concept therefore only needs the finding noun and the
-body part (with gender and a definite form). Do not hand-rename compounds
-one at a time.
+missing, the pre-coordinated term is kept ("tumsmärta", "svullen tumme").
+If a finding noun is still untranslated, laterality is added with
+`compoundSide` ("Fotledsfraktur, vänster sida."). A new finding+site
+concept therefore only needs the finding noun and the body part (with
+gender and a definite form). Do not hand-rename compounds one at a time.
 
 ## Tooling
 
@@ -229,11 +229,11 @@ are "Ingen/Inget/Inga X." using the existing `g`/`pl` term forms.
 When laterality or a sub-location is present, a finding+site topic is
 composed from the base terms ("Måttligt svår svullnad i vänster tumme
 sedan 2 veckor.", "Ingen svullnad i vänster fotled.", "Smärta i höger
-tumme.", "Knöl i vänster bröst."). Without laterality or a sub-location
-the pre-coordinated term is kept ("Svår tumsmärta.", "Ingen tumsmärta.",
-"Buksmärta."). If a base term is missing (for example "fracture"), the
-compound is kept and `compoundSide` adds the side ("Fotledsfraktur,
-vänster sida."). Qualifiers whose English descriptor is a noun listed in
+tumme.", "Knöl i vänster bröst.", "Fraktur i vänster fotled."). Without
+laterality or a sub-location the pre-coordinated term is kept ("Svår
+tumsmärta.", "Ingen tumsmärta.", "Buksmärta.", "Fotledsfraktur."). If a
+base term is missing, the compound is kept and `compoundSide` adds the
+side ("Fotledsfraktur, vänster sida."). Qualifiers whose English descriptor is a noun listed in
 `afterNounQualifiers` (currently "onset") move after the head: "Frekvent
 sjukdomskänsla med snabb debut", not "Frekvent, snabb debut
 sjukdomskänsla". AbsentPresent findings omit "present" / "föreligger"

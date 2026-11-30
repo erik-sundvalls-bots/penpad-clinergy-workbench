@@ -3,7 +3,7 @@
  "id": "sv",
  "name": "Svenska",
  "language": "sv",
- "version": "1.4.0",
+ "version": "1.5.0",
  "license": {
   "name": "CC0 1.0 Universal (public domain dedication)",
   "spdx": "CC0-1.0",
@@ -252,6 +252,11 @@
   "abnormal texture": "onormal konsistens",
   "abnormality Status": "avvikelsestatus",
   "abscess": "abscess",
+  "absence": {
+   "s": "avsaknad",
+   "d": "avsaknaden",
+   "g": "c"
+  },
   "absences": {
    "s": "frånvaroattacker",
    "g": "p"
@@ -463,6 +468,11 @@
    "d": "främre skenbensartären"
   },
   "anterior triangle": "främre halstriangeln",
+  "anterior two thirds": {
+   "s": "främre två tredjedelar",
+   "d": "främre två tredjedelarna",
+   "g": "p"
+  },
   "anterior vaginal wall prolapse": "framfall av främre slidväggen",
   "anterior wall": "framvägg",
   "anteverted": "anteverterad",
@@ -472,6 +482,11 @@
    "g": "n"
   },
   "anticoagulant therapy": "antikoagulantiabehandling",
+  "antitragus": {
+   "s": "antitragus",
+   "d": "antitragusen",
+   "g": "c"
+  },
   "anus": {
    "s": "anus",
    "d": "anus"
@@ -1074,6 +1089,11 @@
   "clean": "ren",
   "cleanliness": "renhet",
   "clear": "klar",
+  "clear cell carcinoma": {
+   "s": "klarcellscancer",
+   "d": "klarcellscancern",
+   "g": "c"
+  },
   "cleft palate": "kluven gom",
   "click": {
    "s": "klick",
@@ -1337,6 +1357,11 @@
   "days": "dagar",
   "decrease in dosage of medication": "sänkt läkemedelsdos",
   "decreased": "minskad",
+  "decreased size": {
+   "s": "förminskning",
+   "d": "förminskningen",
+   "g": "c"
+  },
   "decreasing": "minskande",
   "deep": "djup",
   "deep vein thrombosis": "djup ventrombos",
@@ -1419,6 +1444,11 @@
    "g": "n"
   },
   "discolouration": "missfärgning",
+  "dislocation": {
+   "s": "luxation",
+   "d": "luxationen",
+   "g": "c"
+  },
   "displaced": "förskjuten",
   "displaced urethral meatus": "förskjuten urinrörsmynning",
   "displacement": "förskjutning",
@@ -1622,6 +1652,11 @@
   "endogenous": "endogen",
   "endometriosis": "endometrios",
   "endoscopy": "endoskopi",
+  "enlargement": {
+   "s": "förstoring",
+   "d": "förstoringen",
+   "g": "c"
+  },
   "enophthalmos": "enoftalmus",
   "ENT System": {
    "s": "öron-näsa-hals-systemet",
@@ -2109,7 +2144,17 @@
    "s": "ersättningsanspråk FP 1002",
    "g": "n"
   },
+  "fracture": {
+   "s": "fraktur",
+   "d": "frakturen",
+   "g": "c"
+  },
   "fracture type": "frakturtyp",
+  "frenulum": {
+   "s": "tungband",
+   "d": "tungbandet",
+   "g": "n"
+  },
   "frequency": "frekvens",
   "frequency trend": "frekvenstrend",
   "frequency value": "frekvens",
@@ -2428,6 +2473,11 @@
   "hemiparetic": "hemiparetisk",
   "hemiplegic": "hemiplegisk",
   "hepatic failure": "leversvikt",
+  "hepatic flexure": {
+   "s": "hepatisk flexur",
+   "d": "hepatiska flexuren",
+   "g": "c"
+  },
   "hepatic vessels": {
    "s": "leverkärl",
    "d": "leverkärlen",
@@ -3613,7 +3663,7 @@
   "otosclerosis": "otoskleros",
   "out patient referral": "remiss till öppenvård",
   "outer ear": {
-   "s": "yttre örat",
+   "s": "yttre öra",
    "d": "yttre örat",
    "g": "n"
   },
@@ -3811,6 +3861,11 @@
   "pitted nail": "grop-nagel",
   "pitting ankle oedema": {
    "s": "gropbildande ödem vid fotleden",
+   "g": "n"
+  },
+  "pitting oedema": {
+   "s": "pittingödem",
+   "d": "pittingödemet",
    "g": "n"
   },
   "pituitary function test": {
@@ -4142,6 +4197,11 @@
    "g": "n"
   },
   "post-coital": "efter samlag",
+  "posterior aspect": {
+   "s": "baksida",
+   "d": "baksidan",
+   "g": "c"
+  },
   "posterior rib": {
    "s": "bakre revben",
    "d": "bakre revbenet",
@@ -4163,6 +4223,11 @@
    "g": "p"
   },
   "posterior taste bud": "bakre smaklök",
+  "posterior third": {
+   "s": "bakre tredjedel",
+   "d": "bakre tredjedelen",
+   "g": "c"
+  },
   "posterior tibial artery": {
    "s": "bakre skenbensartär",
    "d": "bakre skenbensartären"
@@ -4860,6 +4925,11 @@
    "s": "mjälte",
    "d": "mjälten"
   },
+  "splenic flexure": {
+   "s": "mjältflexur",
+   "d": "mjältflexuren",
+   "g": "c"
+  },
   "splenic vessels": {
    "s": "mjältkärl",
    "d": "mjältkärlen",
@@ -4873,6 +4943,11 @@
   "spontaneous": "spontan",
   "spontaneous abortion": "spontan abort",
   "sports injury clinic referral": "remiss till idrottsskademottagning",
+  "sprain": {
+   "s": "distorsion",
+   "d": "distorsionen",
+   "g": "c"
+  },
   "sputum": "upphostning",
   "sputum AFBs": "sputumprov för syrafasta stavar",
   "sputum C+S": "sputumodling och resistens",
@@ -5264,6 +5339,11 @@
   },
   "tooth decay": "tandröta",
   "toothache": "tandvärk",
+  "torn cartilage": {
+   "s": "meniskskada",
+   "d": "meniskskadan",
+   "g": "c"
+  },
   "torn frenulum": {
    "s": "sprucket tungband",
    "g": "n"
@@ -5276,6 +5356,11 @@
   "trachea": {
    "s": "luftstrupe",
    "d": "luftstrupen"
+  },
+  "tragus": {
+   "s": "tragus",
+   "d": "tragusen",
+   "g": "c"
   },
   "transient ischaemic attack": "transitorisk ischemisk attack",
   "translucency": "genomskinlighet",
@@ -5943,7 +6028,17 @@
     "p": "utan läkning"
    }
   },
-  "prepositionByHead": {},
+  "prepositionByHead": {
+   "absence": "av",
+   "anterior two thirds": "av",
+   "antitragus": "på",
+   "decreased size": "av",
+   "enlargement": "av",
+   "frenulum": "på",
+   "posterior aspect": "av",
+   "posterior third": "av",
+   "tragus": "på"
+  },
   "defaultOf": "i",
   "afterNounQualifiers": [
    "onset"
