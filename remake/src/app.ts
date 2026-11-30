@@ -1,16 +1,31 @@
 import {
+  allExamDefinitions,
   conceptDisplay,
   examOf,
+  formForTopic,
   formOf,
+  isAllSystem,
   selectorTitle,
   sortTopicsByDisplayedName,
   summaryOptions,
   topicDisplay,
+  topics,
   topicsForSelector,
   type SelectorKind,
   type MapRegion,
   type BodyMapData,
 } from "./knowledge-data.ts";
+import { searchIsActive, searchTopics, type LateralityToken } from "./selector/search.ts";
+import {
+  commonTopicsForSex,
+  isCustomCommonTopics,
+  locationForCommonTopic,
+  resetCommonTopics,
+  saveCommonTopics,
+  type ResolvedCommonTopic,
+} from "./selector/common-topics.ts";
+import { hierarchicalList, isHierarchicalKind } from "./selector/hierarchy.ts";
+import { topicAllowedForSex } from "./selector/sex.ts";
 import { hitTest, insetForConcept, regionsOf, type Hotspot } from "./selector/hit.ts";
 import { DEFAULT_SYSTEM, mapNameForSelector, tsFlagForKind } from "./selector/anatomy-map.ts";
 import { getActivePack, imageSize, imageUrl, setActivePack } from "./images/source.ts";
@@ -67,8 +82,13 @@ import {
   toggleLaterality,
   valueKey,
   valueLabel,
+  addExtraExam,
+  addExtraLink,
+  linkFromTopic,
+  linksForBag,
   type ExamSideKey,
   type ExamSideState,
+  type ExtraLinkBag,
   type FormState,
   type LateralityChoice,
 } from "./form/engine.ts";
@@ -152,6 +172,13 @@ interface AppState {
   hover: Hover | null;
   topicQuery: string;
   selectedTopic: string | null;
+  /** Hierarchical list parent (FH / PMH / INT). */
+  listParent: string | null;
+  helpOpen: boolean;
+  customiseOpen: boolean;
+  allPicker: { kind: ExtraLinkBag | "exams"; query: string } | null;
+  searchLaterality: LateralityToken | null;
+  searchLocation: string | null;
   form: RemakeForm | null;
   formState: FormState | null;
   popups: FormPopup[];
@@ -240,6 +267,12 @@ export async function mountAsync(el: HTMLElement): Promise<void> {
     hover: null,
     topicQuery: "",
     selectedTopic: null,
+    listParent: null,
+    helpOpen: false,
+    customiseOpen: false,
+    allPicker: null,
+    searchLaterality: null,
+    searchLocation: null,
     form: null,
     formState: null,
     popups: [],
@@ -301,7 +334,7 @@ function render(): void {
     className: "win-host",
     fill: hostView(),
     close: null,
-    inert: state.popups.length > 0 || !!state.examPopup || state.packWindowOpen || state.langWindowOpen,
+    inert: state.popups.length > 0 || !!state.examPopup || state.packWindowOpen || state.langWindowOpen || state.helpOpen || state.customiseOpen || !!state.allPicker,
     menuItems: windowMenuItems(),
   });
   stage.append(host);
@@ -314,7 +347,7 @@ function render(): void {
       className: "win-about",
       fill: aboutView(),
       close: () => { state.aboutOpen = false; render(); },
-      inert: state.popups.length > 0 || !!state.examPopup || state.packWindowOpen || state.langWindowOpen,
+      inert: state.popups.length > 0 || !!state.examPopup || state.packWindowOpen || state.langWindowOpen || state.helpOpen || state.customiseOpen || !!state.allPicker,
     }));
   }
   if (state.packWindowOpen) {
@@ -344,6 +377,45 @@ function render(): void {
     langWin.setAttribute("aria-modal", "true");
     trapFocus(langWin, !state.langList && !state.langBusy);
     stage.append(langWin);
+  }
+  if (state.helpOpen) {
+    const helpWin = windowFrame({
+      title: t("Help"),
+      className: "win-pack win-help",
+      fill: helpWindowView(),
+      close: () => { state.helpOpen = false; render(); },
+      z: 8,
+    });
+    helpWin.setAttribute("role", "dialog");
+    helpWin.setAttribute("aria-modal", "true");
+    trapFocus(helpWin);
+    stage.append(helpWin);
+  }
+  if (state.customiseOpen) {
+    const win = windowFrame({
+      title: t("Customise common topics"),
+      className: "win-pack win-customise",
+      fill: customiseWindowView(),
+      close: () => { state.customiseOpen = false; render(); },
+      z: 8,
+    });
+    win.setAttribute("role", "dialog");
+    win.setAttribute("aria-modal", "true");
+    trapFocus(win, false);
+    stage.append(win);
+  }
+  if (state.allPicker) {
+    const win = windowFrame({
+      title: t("All…"),
+      className: "win-pack win-all-picker",
+      fill: allPickerView(),
+      close: () => { state.allPicker = null; render(); },
+      z: 9,
+    });
+    win.setAttribute("role", "dialog");
+    win.setAttribute("aria-modal", "true");
+    trapFocus(win, false);
+    stage.append(win);
   }
   desktop.append(stage);
   if (state.menu) desktop.append(menuView());
@@ -634,6 +706,7 @@ function mast(): HTMLElement {
   const right = el("div", { class: "row" });
   right.append(
     btn(t("Image pack…"), () => { void openPackWindow(); }, "primary"),
+    btn(t("Help"), () => { state.helpOpen = true; render(); }),
     btn(t("Language…"), () => { void openLangWindow(); }),
     btn(state.aboutOpen ? t("Back to host") : t("About / credits"), () => {
       state.aboutOpen = !state.aboutOpen;
@@ -777,6 +850,7 @@ function applyPack(next: ActivePack): void {
 function windowMenuItems(): MenuItem[] {
   return [
     { label: t("Image pack…"), action: () => { void openPackWindow(); } },
+    { label: t("Help"), action: () => { state.helpOpen = true; } },
     { label: t("Language…"), action: () => { void openLangWindow(); } },
     { label: t("About / credits"), action: () => { state.aboutOpen = true; } },
   ];
@@ -1314,6 +1388,9 @@ function openSelector(kind: SelectorKind): void {
   state.hover = null;
   state.topicQuery = "";
   state.selectedTopic = null;
+  state.listParent = null;
+  state.searchLaterality = null;
+  state.searchLocation = null;
   state.gpOpen = true;
   state.gpTab = "topics";
   render();
@@ -1356,8 +1433,22 @@ function selectorView(): HTMLElement {
   const actions = el("div", { class: "actions" });
   const formBtn = btn(t("Form"), () => openSelectedForm(), "primary");
   if (!state.selectedTopic) formBtn.disabled = true;
+  const acceptBtn = btn(t("Accept"), () => {
+    if (state.selectedTopic) acceptBareTopic(state.selectedTopic);
+  });
+  if (!state.selectedTopic) acceptBtn.disabled = true;
+  acceptBtn.title = t("Accept this topic without opening its form.");
+  actions.append(formBtn, acceptBtn);
+  if (state.selectorKind === "QDE") {
+    actions.append(btn(t("Customise…"), () => { state.customiseOpen = true; render(); }));
+  }
+  if (state.listParent) {
+    actions.append(btn(t("Back"), () => {
+      state.listParent = null;
+      render();
+    }));
+  }
   actions.append(
-    formBtn,
     btn(t("None (clear location)"), () => {
       state.location = null;
       state.openInset = null;
@@ -1594,7 +1685,8 @@ function topicList(): HTMLElement {
   const pane = el("div", { class: "list-pane" });
   const search = document.createElement("input");
   search.type = "search";
-  search.placeholder = t("Search topics (keyboard)");
+  search.placeholder = t("Search (e.g. lum r sho)");
+  search.setAttribute("aria-label", t("Search topics (keyboard)"));
   search.value = state.topicQuery;
   search.addEventListener("input", () => {
     state.topicQuery = search.value;
@@ -1606,35 +1698,125 @@ function topicList(): HTMLElement {
     }
   });
   pane.append(search);
+
+  const searching = searchIsActive(state.topicQuery);
+  const sex = patient().sex;
+  const system = isAllSystem(state.system) ? null : state.system;
   const list = el("div", { class: "topics" });
-  const q = state.topicQuery.trim().toLowerCase();
-  const system = state.system === "FunctionalSystem" ? null : state.system;
-  let ids = topicsForSelector(state.selectorKind, state.location, system);
-  if (q) ids = ids.filter((id) => td(id).toLowerCase().includes(q) || topicDisplay(id).toLowerCase().includes(q) || id.toLowerCase().includes(q));
-  // Purely alphabetical by the name on screen, in the active language
-  // (Swedish under ?lang=sv). Do not pin a demo path such as thumb pain.
-  ids = sortTopicsByDisplayedName(ids);
-  if (!ids.length) list.append(el("p", { class: "empty" }, t("No topics match this location, system, or search.")));
-  for (const id of ids) {
-    const implemented = !!formOf(id);
-    const b = el("button", { type: "button" }, td(id) + (implemented ? "" : "  " + t("(stub)"))) as HTMLButtonElement;
+
+  type Row = { id: string; hasChildren?: boolean; section?: string; kind?: SelectorKind | null; location?: string | null; laterality?: LateralityToken | null };
+  let rows: Row[] = [];
+  let hint: string | null = null;
+
+  if (searching) {
+    const hits = searchTopics(state.topicQuery, { include: (id) => topicAllowedForSex(id, sex) });
+    rows = hits.map((h) => ({ id: h.id, kind: h.kind, location: h.location, laterality: h.laterality }));
+    state.searchLocation = hits[0]?.location ?? null;
+    state.searchLaterality = hits[0]?.laterality ?? null;
+    if (!rows.length) hint = t("No topics match this location, system, or search.");
+  } else if (state.selectorKind === "DIS" && isAllSystem(state.system)) {
+    hint = t("Choose a body system to see diseases.");
+    state.searchLocation = null;
+    state.searchLaterality = null;
+  } else if (isHierarchicalKind(state.selectorKind)) {
+    state.searchLocation = null;
+    state.searchLaterality = null;
+    const entries = hierarchicalList(state.selectorKind, state.listParent);
+    const sexFiltered = entries.filter((e) => topicAllowedForSex(e.id, sex));
+    rows = sexFiltered.map((e) => ({ id: e.id, hasChildren: e.hasChildren, section: e.section }));
+    if (!rows.length) hint = t("No topics match this location, system, or search.");
+  } else {
+    state.searchLocation = null;
+    state.searchLaterality = null;
+    let ids = topicsForSelector(state.selectorKind, state.location, system, { sex });
+    ids = sortTopicsByDisplayedName(ids);
+    rows = ids.map((id) => ({ id }));
+    if (!rows.length) hint = t("No topics match this location, system, or search.");
+  }
+
+  if (!searching && isHierarchicalKind(state.selectorKind) && rows.length) {
+    // Keep authored grouping (actions above procedures); sort only within a section.
+    const bySection = new Map<string, Row[]>();
+    for (const row of rows) {
+      const key = row.section ?? "";
+      const listFor = bySection.get(key) ?? [];
+      listFor.push(row);
+      bySection.set(key, listFor);
+    }
+    rows = [];
+    for (const [section, group] of bySection) {
+      const sorted = sortTopicsByDisplayedName(group.map((r) => r.id));
+      const map = new Map(group.map((r) => [r.id, r]));
+      if (section === "action" || section === "procedure") {
+        rows.push({ id: `__section:${section}`, hasChildren: false, section });
+      }
+      for (const id of sorted) rows.push(map.get(id)!);
+    }
+  } else if (searching) {
+    // Hits already have a relevance order; do not re-sort alphabetically.
+  } else {
+    rows = sortTopicsByDisplayedName(rows.map((r) => r.id)).map((id) => rows.find((r) => r.id === id)!);
+  }
+
+  if (hint) list.append(el("p", { class: "empty" }, hint));
+  for (const row of rows) {
+    if (row.id.startsWith("__section:")) {
+      const title = row.section === "action" ? t("Actions") : t("Procedures");
+      list.append(el("h3", { class: "topic-section" }, title));
+      continue;
+    }
+    const implemented = !!formForTopic(row.id);
+    const kindNote = searching && row.kind && row.kind !== state.selectorKind
+      ? `  · ${selectorTitle(row.kind)}`
+      : "";
+    const childMark = row.hasChildren && !searching ? "  ▸" : "";
+    const label = td(row.id) + childMark + kindNote + (implemented ? "" : "  " + t("(stub)"));
+    const wrap = el("div", { class: "topic-row" });
+    const b = el("button", { type: "button", class: "topic-name" }, label) as HTMLButtonElement;
     if (!implemented) b.classList.add("stub");
-    if (state.selectedTopic === id) b.classList.add("sel");
+    if (state.selectedTopic === row.id) b.classList.add("sel");
+    if (row.hasChildren && !searching) b.classList.add("has-children");
     b.addEventListener("click", () => {
-      state.selectedTopic = id;
+      state.selectedTopic = row.id;
+      if (searching) {
+        state.searchLocation = row.location ?? state.searchLocation;
+        state.searchLaterality = row.laterality ?? state.searchLaterality;
+      }
+      if (row.hasChildren && !searching) {
+        state.listParent = row.id;
+        render();
+        return;
+      }
       openSelectedForm();
     });
-    list.append(b);
+    const accept = btn(t("Accept"), () => acceptBareTopic(row.id));
+    accept.classList.add("topic-accept");
+    accept.title = t("Accept this topic without opening its form.");
+    wrap.append(b, accept);
+    list.append(wrap);
   }
-  pane.append(el("p", { class: "note" }, state.location ? t("{n} topics at {place}", { n: ids.length, place: cd(state.location) }) : t("{n} topics", { n: ids.length })));
+
+  const count = rows.filter((r) => !r.id.startsWith("__section:")).length;
+  pane.append(el("p", { class: "note" }, state.location ? t("{n} topics at {place}", { n: count, place: cd(state.location) }) : t("{n} topics", { n: count })));
   pane.append(list);
   return pane;
+}
+
+function openLocationFor(id: string): string | null {
+  const qde = locationForCommonTopic(id, commonTopicsForSex(patient().sex));
+  const form = formForTopic(id);
+  return inheritSanctionedLocation(id, state.location, state.searchLocation, qde, form?.location) ?? null;
+}
+
+function openLaterality(): LateralityChoice[] {
+  return state.searchLaterality ? [state.searchLaterality] : [];
 }
 
 function openSelectedForm(): void {
   const id = state.selectedTopic;
   if (!id) return;
-  const form = formOf(id);
+  const location = openLocationFor(id);
+  const form = formForTopic(id, location);
   if (!form) {
     state.confirm = {
       title: t("Form not in this slice"),
@@ -1647,12 +1829,37 @@ function openSelectedForm(): void {
   }
   state.form = form;
   state.formState = emptyFormState(form, {
-    location: inheritSanctionedLocation(form.topic, state.location, form.location),
+    location,
+    laterality: openLaterality(),
   });
   state.popups = []; state.examPopup = null;
   state.gpOpen = true;
   state.gpTab = "form";
   render();
+}
+
+function acceptBareTopic(id: string): void {
+  state.selectedTopic = id;
+  const location = openLocationFor(id);
+  const form = formForTopic(id, location);
+  if (!form) {
+    state.confirm = {
+      title: t("Form not in this slice"),
+      message: t("“{name}” is in the topic catalogue, but no form definition is loaded for it.", { name: td(id) }),
+      yes: t("OK"),
+      onYes: () => {},
+    };
+    render();
+    return;
+  }
+  state.form = form;
+  state.formState = emptyFormState(form, {
+    location,
+    laterality: openLaterality(),
+  });
+  state.popups = [];
+  state.examPopup = null;
+  acceptForm();
 }
 
 function mainFormActions(): { footer: HTMLElement } {
@@ -1733,8 +1940,12 @@ function examTitle(definition: ExamDefinition | null, entry: FormExam, side: Exa
 
 function examSection(form: RemakeForm, fs: FormState, commit: (next: FormState) => void): HTMLElement {
   const sec = el("section", { class: "section" });
-  sec.append(el("h3", {}, t("Examinations")));
-  for (const entry of form.examinations) {
+  const examHead = el("div", { class: "section-head" });
+  examHead.append(el("h3", {}, t("Examinations")));
+  examHead.append(allButton("exams"));
+  sec.append(examHead);
+  const examEntries = [...(form.examinations ?? []), ...(fs.extraExams ?? [])];
+  for (const entry of examEntries) {
     const definition = examOf(entry.exam);
     if (!definition) {
       const row = el("div", { class: "link-row exam-row" });
@@ -2023,20 +2234,16 @@ function formFields(form: RemakeForm, fs: FormState, commit: (next: FormState) =
   col.append(desc);
 
   const location = form.location;
-  const associated = (form.associatedSymptomsAndSigns ?? []).filter((link) => linkAllowedOnForm(link, location));
-  const diagnoses = (form.diagnoses ?? []).filter((link) => linkAllowedOnForm(link, location));
-  if (associated.length) {
-    col.append(linkSection(t("Associated symptoms and signs"), "associated", associated, fs, commit, from));
-  }
-  if (diagnoses.length) {
-    col.append(linkSection(t("Diagnoses"), "diagnoses", diagnoses, fs, commit, from));
-  }
+  const associated = linksForBag(form, fs, "associated").filter((link) => linkAllowedOnForm(link, location));
+  const diagnoses = linksForBag(form, fs, "diagnoses").filter((link) => linkAllowedOnForm(link, location));
+  col.append(linkSection(t("Associated symptoms and signs"), "associated", associated, fs, commit, from, true));
+  col.append(linkSection(t("Diagnoses"), "diagnoses", diagnoses, fs, commit, from, true));
   if (form.otherLinks?.length) {
-    col.append(linkSection(t("Other"), "associated", form.otherLinks, fs, commit, from));
+    col.append(linkSection(t("Other"), "associated", form.otherLinks, fs, commit, from, false));
   }
-  if (form.examinations?.length) {
-    col.append(examSection(form, fs, commit));
-  }
+  col.append(linkSection(t("Further history"), "history", fs.extraHistory ?? [], fs, commit, from, true));
+  col.append(linkSection(t("Interventions"), "interventions", fs.extraInterventions ?? [], fs, commit, from, true));
+  col.append(examSection(form, fs, commit));
 
   const com = el("section", { class: "section" });
   com.append(el("h3", {}, t("Comment")));
@@ -2188,17 +2395,44 @@ function featureRow(form: RemakeForm, fs: FormState, row: FormRow, commit: (next
   return wrap;
 }
 
-function linkSection(title: string, bag: "associated" | "diagnoses", links: FormLink[], fs: FormState, commit: (next: FormState) => void, from: PopupParent): HTMLElement {
+function selectionOf(fs: FormState, bag: ExtraLinkBag, item: string) {
+  if (bag === "interventions") return fs.interventions?.[item];
+  if (bag === "history") return fs.history?.[item];
+  return fs[bag][item];
+}
+
+function allButton(kind: ExtraLinkBag | "exams"): HTMLButtonElement {
+  const b = btn(t("All…"), () => {
+    state.allPicker = { kind, query: "" };
+    render();
+  });
+  b.classList.add("all-btn");
+  b.title = t("Add an item that is not already on this section.");
+  return b;
+}
+
+function linkSection(
+  title: string,
+  bag: ExtraLinkBag,
+  links: FormLink[],
+  fs: FormState,
+  commit: (next: FormState) => void,
+  from: PopupParent,
+  showAll = false,
+): HTMLElement {
   const sec = el("section", { class: "section" });
-  sec.append(el("h3", {}, title));
+  const head = el("div", { class: "section-head" });
+  head.append(el("h3", {}, title));
+  if (showAll) head.append(allButton(bag));
+  sec.append(head);
   const summaries = bag === "diagnoses"
     ? ["presence", "possible", "excluded"]
     : ["presence", "absence"];
   for (const link of links) {
     const row = el("div", { class: "link-row" });
     row.append(el("span", { class: "lab" }, ll(link, fs.location ?? null)));
-    const cur = fs[bag][link.item]?.summary;
-    const kind = link.category ?? (bag === "diagnoses" ? "disease" : "symptom");
+    const cur = selectionOf(fs, bag, link.item)?.summary;
+    const kind = link.category ?? (bag === "diagnoses" ? "disease" : bag === "interventions" ? "procedure" : bag === "history" ? "familyhistory" : "symptom");
     for (const s of summaries) {
       const b = btn(summaryChipLabel(s, kind), () => {
         commit(setLinkSummary(fs, bag, link.item, cur === s ? undefined : s));
@@ -2206,10 +2440,12 @@ function linkSection(title: string, bag: "associated" | "diagnoses", links: Form
       if (cur === s) b.classList.add("on");
       row.append(b);
     }
-    const more = btn(t("more…"), () => openNested(bag, link, from));
-    if (linkHasAcceptedForm(fs, bag, link.item)) more.classList.add("on");
-    if (!formOf(link.preCoordinated ?? link.concept)) more.disabled = true;
-    row.append(more);
+    if (bag === "associated" || bag === "diagnoses") {
+      const more = btn(t("more…"), () => openNested(bag, link, from));
+      if (linkHasAcceptedForm(fs, bag, link.item)) more.classList.add("on");
+      if (!formForTopic(link.preCoordinated ?? link.concept)) more.disabled = true;
+      row.append(more);
+    }
     sec.append(row);
   }
   return sec;
@@ -2417,6 +2653,186 @@ function confirmView(): HTMLElement {
   return back;
 }
 
+
+function helpWindowView(): HTMLElement {
+  const panel = el("div", { class: "panel help-panel" });
+  panel.append(el("h2", {}, t("Help")));
+  panel.append(el("p", { class: "note" }, t("These notes describe features that are easy to miss. They follow the original data-entry tools, with the remake’s layout and language packs.")));
+
+  const sections: Array<[string, string]> = [
+    [t("Word search"), t("Type in the topic search box to filter names. A plain word still matches any part of a name (cough, wheez). Shorthand uses short prefixes, a site, and optional side or history flags, and searches every list — not only the one on screen. Examples: “lum r sho” finds a lump on the right shoulder; “ras bac” finds a rash on the back; “hyp fh” finds a family-history topic; “ver ph” finds a past-history topic. r and l set laterality; fh and ph (or pmh) limit the search to family or past history. Opening or accepting a hit applies the site and side from the query.")],
+    [t("Common topics"), t("Quick data entry lists a short set of commonly used topics. Some labels are locative phrases such as “lump in breast”; the remake resolves them to the catalogue topic and, where the list names a site, applies that site when you open or accept the item. Customise… (also available here) lets you add or remove topics for the current patient’s sex. The change is kept in this browser until you reset to the default list.")],
+    [t("Two-step lists"), t("Family history, past history and interventions start with a general list. Choosing a heading that has more specific topics opens that second list (the general topic itself stays available at the top). Interventions are shown as two groups: actions above procedures. Search, or the Back button, returns you to the general list or to a flat result list.")],
+    [t("Diseases under All"), t("The disease list stays empty until you choose a body system. Symptoms, health checks and common topics do not need a system first.")],
+    [t("All… on a form"), t("Each of Associated symptoms and signs, Diagnoses, Further history, Interventions and Examinations has an All… control on the section heading. Use it to add a topic or examination that is not already on the form. Interventions and further history start empty and are filled this way.")],
+    [t("Accept without a form"), t("A single click still opens the form. To record the topic with its usual defaults and no further detail, press Accept on the row or Accept in the selector footer (with a topic selected).")],
+    [t("Body map"), t("Hover highlights a region and shows its name. A click selects the smallest region under the pointer. If that region has a closer inset, the inset opens (body → arm → hand → thumb). Clicking empty space clears the location and closes the inset.")],
+    [t("Keyboard"), t("Esc closes a menu, a confirmation, a popup, Help, Language, or the selector list, in that order. Enter accepts a changed popup, or opens the selected topic from the list. From the host, F4 opens common topics; S, D, C, F, P and I open the other selectors.")],
+    [t("Unsaved forms"), t("Closing a form or popup that you have changed asks you to confirm before the entries are discarded. Accept writes them to the record. Clear form wipes only the values on that form; Reset demo clears saved records for both patients in this browser.")],
+    [t("Languages"), t("Language… sets the language of the screens and of the generated sentences. English is the default. You can upload a language pack, download an English template, and optionally stack extra languages under the summary. Anything a pack does not translate stays in English. Packs are stored in this browser.")],
+  ];
+  for (const [title, body] of sections) {
+    const sec = el("section", { class: "help-section" });
+    sec.append(el("h3", {}, title));
+    sec.append(el("p", {}, body));
+    panel.append(sec);
+  }
+  const actions = el("div", { class: "actions" });
+  actions.append(btn(t("Close"), () => { state.helpOpen = false; render(); }, "primary"));
+  panel.append(actions);
+  return panel;
+}
+
+function customiseWindowView(): HTMLElement {
+  const sex = patient().sex;
+  const panel = el("div", { class: "panel" });
+  panel.append(el("h2", {}, t("Customise common topics")));
+  panel.append(el("p", { class: "note" }, t("This list is kept for {sex} patients in this browser. Reset restores the default set.", { sex: t(sex) })));
+  const current = commonTopicsForSex(sex);
+  const list = el("div", { class: "topics customise-list" });
+  if (!current.length) list.append(el("p", { class: "empty" }, t("No common topics in this list.")));
+  for (const row of current) {
+    const item = el("div", { class: "topic-row" });
+    const loc = row.location ? `  · ${cd(row.location)}` : "";
+    item.append(el("span", { class: "topic-name" }, `${td(row.id)}${loc}`));
+    item.append(btn(t("Remove"), () => {
+      saveCommonTopics(sex, current.filter((r) => !(r.id === row.id && r.location === row.location)));
+      render();
+    }, "danger"));
+    list.append(item);
+  }
+  panel.append(list);
+
+  const addBox = el("div", { class: "customise-add" });
+  addBox.append(el("h3", {}, t("Add a topic")));
+  const input = document.createElement("input");
+  input.type = "search";
+  input.placeholder = t("Search (e.g. lum r sho)");
+  input.value = "";
+  const results = el("div", { class: "topics" });
+  const drawHits = () => {
+    results.innerHTML = "";
+    const q = input.value.trim();
+    if (!q) return;
+    const already = new Set(current.map((r) => r.id));
+    const hits = searchTopics(q, { include: (id) => topicAllowedForSex(id, sex) }).filter((h) => !already.has(h.id));
+    for (const hit of hits.slice(0, 30)) {
+      const b = btn(td(hit.id), () => {
+        const next: ResolvedCommonTopic[] = [...current, { id: hit.id, location: hit.location, label: topicDisplay(hit.id) }];
+        saveCommonTopics(sex, next);
+        render();
+      });
+      results.append(b);
+    }
+    if (!hits.length) results.append(el("p", { class: "empty" }, t("No topics match this location, system, or search.")));
+  };
+  input.addEventListener("input", drawHits);
+  addBox.append(input, results);
+  panel.append(addBox);
+
+  const actions = el("div", { class: "actions" });
+  const reset = btn(t("Reset to default"), () => {
+    resetCommonTopics(sex);
+    render();
+  });
+  if (!isCustomCommonTopics(sex)) reset.disabled = true;
+  actions.append(
+    reset,
+    btn(t("Close"), () => { state.customiseOpen = false; render(); }, "primary"),
+  );
+  panel.append(actions);
+  return panel;
+}
+
+function allPickerPool(kind: ExtraLinkBag | "exams"): Array<{ id: string; label: string; exam?: true }> {
+  const sex = patient().sex;
+  if (kind === "exams") {
+    return allExamDefinitions()
+      .map((exam) => ({ id: exam.name, label: tr(exam.display || exam.name), exam: true as const }))
+      .sort((a, b) => a.label.localeCompare(b.label, languageCode(), { sensitivity: "base" }));
+  }
+  const kindMap: Record<ExtraLinkBag, SelectorKind[] | "all"> = {
+    associated: ["SYM"],
+    diagnoses: ["DIS"],
+    interventions: ["INT"],
+    history: ["FH", "PMH"],
+  };
+  const kinds = kindMap[kind];
+  const ids: string[] = [];
+  if (kinds === "all") {
+    ids.push(...Object.keys(topics));
+  } else {
+    for (const k of kinds) {
+      ids.push(...topicsForSelector(k, null, k === "DIS" ? "CardiovascularSystem" : null, {
+        sex,
+        includeAllDiseases: k === "DIS",
+      }));
+      if (k === "SYM") {
+        ids.push(...Object.keys(topics).filter((id) => topics[id].category === "sign" && topicAllowedForSex(id, sex)));
+      }
+    }
+  }
+  const unique = [...new Set(ids)];
+  return sortTopicsByDisplayedName(unique).map((id) => ({ id, label: td(id) }));
+}
+
+function allPickerView(): HTMLElement {
+  const picker = state.allPicker!;
+  const panel = el("div", { class: "panel" });
+  panel.append(el("h2", {}, t("All…")));
+  panel.append(el("p", { class: "note" }, t("Choose a topic to add it to this section of the form.")));
+  const search = document.createElement("input");
+  search.type = "search";
+  search.placeholder = t("Search (e.g. lum r sho)");
+  search.value = picker.query;
+  search.addEventListener("input", () => {
+    if (state.allPicker) state.allPicker.query = search.value;
+    render();
+    const again = root.querySelector<HTMLInputElement>(".win-all-picker input[type=search]");
+    if (again) {
+      again.focus();
+      again.setSelectionRange(state.allPicker?.query.length ?? 0, state.allPicker?.query.length ?? 0);
+    }
+  });
+  panel.append(search);
+  const pool = allPickerPool(picker.kind);
+  const q = picker.query.trim().toLowerCase();
+  const hits = q
+    ? pool.filter((item) => item.label.toLowerCase().includes(q) || item.id.toLowerCase().includes(q) || topicDisplay(item.id).toLowerCase().includes(q))
+    : pool;
+  const list = el("div", { class: "topics" });
+  if (!hits.length) list.append(el("p", { class: "empty" }, t("No topics match this location, system, or search.")));
+  const shown = hits.slice(0, 200);
+  for (const item of shown) {
+    const b = btn(item.label, () => {
+      if (!state.formState) return;
+      if (picker.kind === "exams") {
+        const definition = examOf(item.id);
+        state.formState = addExtraExam(state.formState, {
+          exam: item.id,
+          perSide: definition?.lateral ? ["left", "right"] : null,
+          signs: definition?.signs,
+          subExams: definition?.subExams,
+        });
+      } else {
+        const category = topics[item.id]?.category ?? null;
+        state.formState = addExtraLink(state.formState, picker.kind, linkFromTopic(item.id, category));
+      }
+      state.allPicker = null;
+      render();
+    });
+    list.append(b);
+  }
+  if (hits.length > shown.length) {
+    list.append(el("p", { class: "note" }, t("{n} topics", { n: hits.length })));
+  }
+  panel.append(list);
+  const actions = el("div", { class: "actions" });
+  actions.append(btn(t("Close"), () => { state.allPicker = null; render(); }));
+  panel.append(actions);
+  return panel;
+}
+
 function banner(text: string): HTMLElement {
   return el("div", { class: "banner" }, text);
 }
@@ -2442,6 +2858,9 @@ function onKey(ev: KeyboardEvent): void {
     if (state.confirm) { state.confirm = null; render(); ev.preventDefault(); return; }
     if (state.examPopup) { cancelExamPopupIfAllowed(); ev.preventDefault(); return; }
     if (state.popups.length) { cancelTopPopupIfAllowed(); ev.preventDefault(); return; }
+    if (state.allPicker) { state.allPicker = null; render(); ev.preventDefault(); return; }
+    if (state.customiseOpen) { state.customiseOpen = false; render(); ev.preventDefault(); return; }
+    if (state.helpOpen) { state.helpOpen = false; render(); ev.preventDefault(); return; }
     if (state.langWindowOpen) { state.langWindowOpen = false; render(); ev.preventDefault(); return; }
     if (state.packWindowOpen) { state.packWindowOpen = false; render(); ev.preventDefault(); return; }
     if (state.aboutOpen) { state.aboutOpen = false; render(); ev.preventDefault(); return; }
@@ -2465,7 +2884,7 @@ function onKey(ev: KeyboardEvent): void {
     }
   }
   if (typing) return;
-  if (!state.gpOpen && !state.aboutOpen && !state.packWindowOpen && !state.langWindowOpen) {
+  if (!state.gpOpen && !state.aboutOpen && !state.packWindowOpen && !state.langWindowOpen && !state.helpOpen && !state.customiseOpen && !state.allPicker) {
     if (ev.key === "F4") { openSelector("QDE"); ev.preventDefault(); }
     else if (ev.key === "s" || ev.key === "S") openSelector("SYM");
     else if (ev.key === "d" || ev.key === "D") openSelector("DIS");

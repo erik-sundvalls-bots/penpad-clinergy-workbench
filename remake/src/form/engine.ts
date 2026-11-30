@@ -1,5 +1,5 @@
 import type { Finding, Qualifier } from "../sentence/types.ts";
-import type { FormLink, FormRow, RemakeForm } from "../knowledge-data.ts";
+import type { FormExam, FormLink, FormRow, RemakeForm } from "../knowledge-data.ts";
 import { conceptDisplay, examOf, formOf, sentenceKnowledge, topicDisplay } from "../knowledge-data.ts";
 import { FEATURE_CAPTIONS, featureCaption } from "./quantities.ts";
 
@@ -62,6 +62,14 @@ export interface FormState {
   exams: Record<string, ExamSelection>;
   comment: string;
   moreOpen: boolean;
+  /** Items added with All… that are not on the authored form. */
+  extraAssociated?: FormLink[];
+  extraDiagnoses?: FormLink[];
+  extraInterventions?: FormLink[];
+  extraHistory?: FormLink[];
+  extraExams?: FormExam[];
+  interventions?: Record<string, LinkSelection>;
+  history?: Record<string, LinkSelection>;
 }
 
 export function emptyFormState(form: RemakeForm, extras?: Partial<FormState>): FormState {
@@ -298,15 +306,23 @@ export function setDuration(state: FormState, feature: string, number: number | 
   return { ...state, features: { ...state.features, [feature]: next } };
 }
 
-export function setLinkSummary(state: FormState, bag: "associated" | "diagnoses", key: string, summary: string | undefined): FormState {
-  const current = { ...(state[bag][key] ?? {}) };
+export function setLinkSummary(state: FormState, bag: ExtraLinkBag, key: string, summary: string | undefined): FormState {
+  const currentBag: Record<string, LinkSelection> = bag === "interventions"
+    ? { ...(state.interventions ?? {}) }
+    : bag === "history"
+      ? { ...(state.history ?? {}) }
+      : { ...state[bag] };
   if (!summary) {
-    const { [key]: _, ...rest } = state[bag];
+    const { [key]: _, ...rest } = currentBag;
     void _;
+    if (bag === "interventions") return { ...state, interventions: rest };
+    if (bag === "history") return { ...state, history: rest };
     return { ...state, [bag]: rest };
   }
-  current.summary = summary;
-  return { ...state, [bag]: { ...state[bag], [key]: current } };
+  currentBag[key] = { ...(currentBag[key] ?? {}), summary };
+  if (bag === "interventions") return { ...state, interventions: currentBag };
+  if (bag === "history") return { ...state, history: currentBag };
+  return { ...state, [bag]: currentBag };
 }
 
 export function lateralityOf(sides: LateralityChoice[]): Finding["laterality"] {
@@ -410,8 +426,10 @@ export function findingsFromForm(form: RemakeForm, state: FormState, opts?: { in
       });
     }
   };
-  addLinks(form.associatedSymptomsAndSigns ?? [], state.associated);
-  addLinks(form.diagnoses ?? [], state.diagnoses);
+  addLinks([...(form.associatedSymptomsAndSigns ?? []), ...(state.extraAssociated ?? [])], state.associated);
+  addLinks([...(form.diagnoses ?? []), ...(state.extraDiagnoses ?? [])], state.diagnoses);
+  addLinks(state.extraInterventions ?? [], state.interventions ?? {});
+  addLinks(state.extraHistory ?? [], state.history ?? {});
   if (opts?.includeExams !== false) {
     findings.push(...findingsFromExams(form, state));
   }
@@ -420,7 +438,7 @@ export function findingsFromForm(form: RemakeForm, state: FormState, opts?: { in
 
 function findingsFromExams(form: RemakeForm, state: FormState): Finding[] {
   const out: Finding[] = [];
-  for (const entry of form.examinations ?? []) {
+  for (const entry of [...(form.examinations ?? []), ...(state.extraExams ?? [])]) {
     const sel = state.exams?.[entry.exam];
     if (!sel) continue;
     const definition = examOf(entry.exam);
@@ -495,6 +513,13 @@ export function isFormDirty(state: FormState): boolean {
     Object.values(state.features).some((f) => f.values.length > 0 || (f.number ?? 0) > 0) ||
     Object.keys(state.associated).length > 0 ||
     Object.keys(state.diagnoses).length > 0 ||
+    Object.keys(state.interventions ?? {}).length > 0 ||
+    Object.keys(state.history ?? {}).length > 0 ||
+    (state.extraAssociated?.length ?? 0) > 0 ||
+    (state.extraDiagnoses?.length ?? 0) > 0 ||
+    (state.extraInterventions?.length ?? 0) > 0 ||
+    (state.extraHistory?.length ?? 0) > 0 ||
+    (state.extraExams?.length ?? 0) > 0 ||
     Object.values(state.exams ?? {}).some((ex) => Object.values(ex.sides).some((s) => isExamSideDirty(s)))
   );
 }
@@ -697,4 +722,61 @@ export function rowsOf(form: RemakeForm, moreOpen: boolean, state?: FormState): 
 
 export function hasMoreLayer(form: RemakeForm): boolean {
   return (form.moreLayer?.length ?? 0) > 0;
+}
+
+export type ExtraLinkBag = "associated" | "diagnoses" | "interventions" | "history";
+
+function extraListKey(bag: ExtraLinkBag): "extraAssociated" | "extraDiagnoses" | "extraInterventions" | "extraHistory" {
+  switch (bag) {
+    case "associated": return "extraAssociated";
+    case "diagnoses": return "extraDiagnoses";
+    case "interventions": return "extraInterventions";
+    case "history": return "extraHistory";
+  }
+}
+
+function selectionBag(state: FormState, bag: ExtraLinkBag): Record<string, LinkSelection> {
+  if (bag === "interventions") return state.interventions ?? {};
+  if (bag === "history") return state.history ?? {};
+  return state[bag];
+}
+
+export function linkFromTopic(topic: string, category: string | null): FormLink {
+  return {
+    item: topic,
+    concept: topic,
+    preposition: null,
+    location: null,
+    preCoordinated: topic,
+    summaryType: null,
+    category,
+  };
+}
+
+/** Add a topic chosen with All… to the form, if it is not already listed. */
+export function addExtraLink(state: FormState, bag: ExtraLinkBag, link: FormLink): FormState {
+  const key = extraListKey(bag);
+  const current = state[key] ?? [];
+  if (current.some((l) => l.item === link.item)) return state;
+  const next: FormState = { ...state, [key]: [...current, link] };
+  if (bag === "interventions") next.interventions = { ...(state.interventions ?? {}) };
+  if (bag === "history") next.history = { ...(state.history ?? {}) };
+  return next;
+}
+
+export function addExtraExam(state: FormState, exam: FormExam): FormState {
+  const current = state.extraExams ?? [];
+  if (current.some((e) => e.exam === exam.exam)) return state;
+  return { ...state, extraExams: [...current, exam] };
+}
+
+export function linksForBag(
+  form: RemakeForm,
+  state: FormState,
+  bag: "associated" | "diagnoses",
+): FormLink[] {
+  const authored = bag === "diagnoses" ? (form.diagnoses ?? []) : (form.associatedSymptomsAndSigns ?? []);
+  const extra = bag === "diagnoses" ? (state.extraDiagnoses ?? []) : (state.extraAssociated ?? []);
+  const seen = new Set(authored.map((l) => l.item));
+  return [...authored, ...extra.filter((l) => !seen.has(l.item))];
 }
