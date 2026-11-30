@@ -136,6 +136,10 @@ All optional; each missing piece falls back to the English rule.
 - `neuterSuffixes` – translated head nouns ending with one of these are neuter.
 - `prepositionByHead` / `defaultOf` – the preposition that replaces "of" in a
   locative, per English head noun (`"pain": "i"`).
+- `prepositionBySite` – the preposition used with this English body-site name
+  (`"skin": "på"`, `"thumb": "i"`), overriding `prepositionByHead` and
+  `defaultOf` (and also replacing "in"/"on" when a site needs a different
+  word, such as *i* / *på* / *över*).
 - `ordinal` – `{ "suffix": ":a", "lastDigits": [1, 2], "otherSuffix": ":e" }`.
 - `templates` – layout strings:
   - `sideAfter` (`{term} {side}`) – side added after a topic that cannot take a locative
@@ -143,9 +147,10 @@ All optional; each missing piece falls back to the English rule.
   - `examinationLine` (`{site}: {parts}`)
   - `signPresent` – compact presence of a sign (`{name} present`); use `{name}`
     if the language does not need a presence verb
-  - `compoundSide` (`{term}, {side} sida`) – when the English head is a locative
-    rewrite of a pre-coordinated topic only to attach laterality, keep the
-    translated compound and add the side as a trailing phrase
+  - `compoundSide` (`{term}, {side} sida`) – fallback when a laterality
+    locative cannot be composed from a finding noun and a site term (the
+    finding or the site is missing from `terms`). Keeps the translated
+    pre-coordinated topic and adds the side as a trailing phrase
   - `beforeJoin` / `afterJoin` – joiner between before- or after-the-head
     phrases (default `", "`)
   - `beforeSeparator` – between the before-phrases and the head (default `" "`)
@@ -155,7 +160,31 @@ All optional; each missing piece falls back to the English rule.
     already end in punctuation (for example `"."`)
   - `tightAfter` – English words whose after-the-head phrase should be joined
     with a space rather than `afterSeparator` (for example `"ago"`, `"every"`,
-    `"excluded"` → "Fotledsfraktur för 2 veckor sedan.")
+    `"excluded"`, `"for"` → "Fotledsfraktur för 2 veckor sedan.",
+    "Tumsmärta sedan 2 veckor.")
+
+### Composing a finding with a site
+
+The English sentence generator already decomposes a topic into a finding
+noun, a locative preposition, an optional laterality and a body site
+("thumb swelling" + left → "swelling of left thumb"). The language pack
+does not list a new compound for each such combination. When **laterality
+or a sub-location** is present and the pack has translations for both the
+finding noun and the site, the locative is composed:
+
+`{finding} {prep} {side} {site}` → "svullnad i vänster tumme"
+
+The site is indefinite after a side ("vänster tumme") and definite when
+there is no side ("tummen"). The preposition comes from `prepositionBySite`,
+else `prepositionByHead`, else `defaultOf` for English "of", else the
+translated "in"/"on"/….
+
+When laterality and sub-location are absent, or either base term is
+missing, the pre-coordinated term is kept ("tumsmärta", "svullen tumme",
+"Fotledsfraktur, vänster sida." if "fracture" has not been translated).
+A new finding+site concept therefore only needs the finding noun and the
+body part (with gender and a definite form). Do not hand-rename compounds
+one at a time.
 
 ## Tooling
 
@@ -167,24 +196,37 @@ npm run i18n:coverage -- pack.json [--missing] [--min 95]
 
 `i18n:scan` reads the literal `t("…")`/`tr("…")` calls in `remake/src` and must
 be re-run after adding one (a test fails otherwise). `i18n:coverage` reports
-key presence for three groups and an overall percentage:
+key presence for three groups and an overall percentage, plus a fourth group
+that is listed but not counted in the overall figure:
 
 - interface strings (every `t()` key in the source),
 - clinical terms (everything in the topic, form, examination and lexicon catalogues),
 - sentence words (found by rendering a corpus of forms and values with an empty
-  non-English pack and collecting what is missing).
+  non-English pack and collecting what is missing),
+- base terms (finding nouns and body-site terms needed to compose locatives;
+  `--missing` prints each one that is still absent, which is the usual
+  extension path as the ontology grows).
 
 Coverage counts keys that exist in the pack, not their quality. `--min` makes
-the command fail below a threshold, e.g. in CI.
+the command fail below a threshold, e.g. in CI (it uses the overall percentage,
+which does not include base terms).
 
 ## Swedish pack
 
-`sv` covers 100 % of those keys. Positive findings are verbless noun phrases in
-Swedish journal style ("Tumsmärta, höger sida, sedan 3 dagar."), with a full
-stop, commas before trailing qualifiers, `sedan` for duration and `för …
-sedan` for ago. The English word "present" is omitted; a standalone form
-label uses "föreligger". Negations are "Ingen/Inget/Inga X." using the
-existing `g`/`pl` term forms. A laterality-only rewrite of a pre-coordinated
-topic keeps the compound and adds "{side} sida". Adjective agreement
-("svår smärta", "svårt ögonsekret") and ordinals ("var 2:a dag") are
-unchanged. Contributions and corrections are welcome under CC0-1.0.
+`sv` covers 100 % of the interface, term and sentence-word keys. Positive
+findings are verbless noun phrases in Swedish journal style, with a full
+stop, commas before trailing qualifiers other than duration, `sedan` for
+duration (joined with a space) and `för … sedan` for ago. The English word
+"present" is omitted; a standalone form label uses "föreligger". Negations
+are "Ingen/Inget/Inga X." using the existing `g`/`pl` term forms.
+
+When laterality or a sub-location is present, a finding+site topic is
+composed from the base terms ("Måttligt svår svullnad i vänster tumme
+sedan 2 veckor.", "Ingen svullnad i vänster fotled.", "Smärta i höger
+tumme.", "Knöl i vänster bröst."). Without laterality or a sub-location
+the pre-coordinated term is kept ("Svår tumsmärta.", "Ingen tumsmärta.",
+"Buksmärta."). If a base term is missing (for example "fracture"), the
+compound is kept and `compoundSide` adds the side ("Fotledsfraktur,
+vänster sida."). Adjective agreement ("svår smärta", "svårt ögonsekret")
+and ordinals ("var 2:a dag") are unchanged. Contributions and corrections
+are welcome under CC0-1.0.

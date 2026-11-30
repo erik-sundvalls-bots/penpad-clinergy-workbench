@@ -45,7 +45,7 @@ export function validateLanguagePack(raw: unknown): LanguageIssue[] {
     if (!isRecord(raw.sentence)) add("sentence", "sentence must be an object");
     else {
       const s = raw.sentence;
-      for (const k of ["words", "adjectives", "prepositionByHead", "templates"]) {
+      for (const k of ["words", "adjectives", "prepositionByHead", "prepositionBySite", "templates"]) {
         if (s[k] !== undefined && !isRecord(s[k])) add(`sentence.${k}`, "must be an object");
       }
       for (const k of ["neuterSuffixes", "invariantSuffixes", "neuterSameSuffixes"]) {

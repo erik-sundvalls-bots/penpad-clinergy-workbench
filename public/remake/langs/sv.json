@@ -3,7 +3,7 @@
  "id": "sv",
  "name": "Svenska",
  "language": "sv",
- "version": "1.1.0",
+ "version": "1.2.0",
  "license": {
   "name": "CC0 1.0 Universal (public domain dedication)",
   "spdx": "CC0-1.0",
@@ -159,8 +159,8 @@
   "How to create or update a language pack": "Så skapar eller uppdaterar du ett språkpaket",
   "English text is the key in every pack. Translate the values, not the keys. Anything you leave out stays in English.": "Den engelska texten är nyckel i varje paket. Översätt värdena, inte nycklarna. Det du utelämnar förblir på engelska.",
   "Download the English template. It lists every interface string, clinical term and sentence word the remake currently uses, each with its English text as the value.": "Ladda ner den engelska mallen. Den räknar upp varje gränssnittstext, klinisk term och meningsord som återskapandet använder just nu, med den engelska texten som värde.",
-  "Translate the values. Keep {placeholders} such as {name} unchanged. Under “terms”, a value may be a string, or an object with s (indefinite singular), d (definite singular, used for a site without a side), pl (plural) and g (gender: c common, n neuter, p plural). Under “sentence”, fill in words, units, adjectives and templates so generated sentences follow the grammar of your language (word order, agreement, and phrases such as “ago” and “for”). An empty string under “sentence.words” omits that English word (use this for “present” if a positive finding should be a verbless noun phrase). templates.sentenceEnd, templates.afterSeparator, templates.compoundSide and templates.signPresent control punctuation, how a side is added to a pre-coordinated topic, and the compact examination phrase.": "Översätt värdena. Låt {placeholders} som {name} stå oförändrade. Under ”terms” kan ett värde vara en sträng, eller ett objekt med s (obestämd singular), d (bestämd singular, används för en plats utan sida), pl (plural) och g (genus: c utrum, n neutrum, p plural). Under ”sentence” fyller du i words, units, adjectives och templates så att de genererade meningarna följer språkets grammatik (ordföljd, kongruens och uttryck som ”sedan” och ”i”). En tom sträng under ”sentence.words” utelämnar det engelska ordet (använd det för ”present” om ett positivt fynd ska vara en verblös nominalfras). templates.sentenceEnd, templates.afterSeparator, templates.compoundSide och templates.signPresent styr interpunktion, hur en sida läggs till ett sammansatt ämne, och den korta undersökningsfrasen.",
-  "Check coverage with “npm run i18n:coverage -- your-pack.json --missing”. It reports which keys are still missing. A missing key is not an error at runtime: that string stays in English.": "Kontrollera täckningen med ”npm run i18n:coverage -- your-pack.json --missing”. Kommandot visar vilka nycklar som fortfarande saknas. En saknad nyckel är inte ett fel när paketet används: den texten förblir på engelska.",
+  "Translate the values. Keep {placeholders} such as {name} unchanged. Under “terms”, a value may be a string, or an object with s (indefinite singular), d (definite singular, used for a site without a side), pl (plural) and g (gender: c common, n neuter, p plural). Under “sentence”, fill in words, units, adjectives and templates so generated sentences follow the grammar of your language (word order, agreement, and phrases such as “ago” and “for”). An empty string under “sentence.words” omits that English word (use this for “present” if a positive finding should be a verbless noun phrase). When a finding has laterality or a sub-location, the pack composes “{finding} {prep} {side} {site}” from the finding noun and the body-site term (“swelling” + “thumb” → “svullnad i vänster tumme”) instead of a pre-coordinated compound, provided both base terms exist; otherwise it keeps the compound and uses templates.compoundSide. prepositionBySite, prepositionByHead and defaultOf choose i/på/över and similar. templates.sentenceEnd, templates.afterSeparator, templates.compoundSide and templates.signPresent control punctuation, the fallback for a side on a pre-coordinated topic, and the compact examination phrase.": "Översätt värdena. Låt {placeholders} som {name} stå oförändrade. Under ”terms” kan ett värde vara en sträng, eller ett objekt med s (obestämd singular), d (bestämd singular, används för en plats utan sida), pl (plural) och g (genus: c utrum, n neutrum, p plural). Under ”sentence” fyller du i words, units, adjectives och templates så att de genererade meningarna följer språkets grammatik (ordföljd, kongruens och uttryck som ”sedan” och ”i”). En tom sträng under ”sentence.words” utelämnar det engelska ordet (använd det för ”present” om ett positivt fynd ska vara en verblös nominalfras). När ett fynd har sidighet eller en del-lokalisation sätter paketet ihop ”{finding} {prep} {side} {site}” från fyndsubstantivet och kroppsdelstermen (”swelling” + ”thumb” → ”svullnad i vänster tumme”) i stället för en sammansatt term, om båda bastermerna finns; annars behålls den sammansatta termen och templates.compoundSide används. prepositionBySite, prepositionByHead och defaultOf väljer i/på/över och liknande. templates.sentenceEnd, templates.afterSeparator, templates.compoundSide och templates.signPresent styr interpunktion, reservformen när en sida läggs till ett sammansatt ämne, och den korta undersökningsfrasen.",
+  "Check coverage with “npm run i18n:coverage -- your-pack.json --missing”. It reports which keys are still missing, including finding nouns and body-site terms needed to compose locatives. A missing key is not an error at runtime: that string stays in English, and a locative falls back to the pre-coordinated term.": "Kontrollera täckningen med ”npm run i18n:coverage -- your-pack.json --missing”. Kommandot visar vilka nycklar som fortfarande saknas, även fyndsubstantiv och kroppsdelstermer som behövs för att sätta ihop lokativer. En saknad nyckel är inte ett fel när paketet används: den texten förblir på engelska, och en lokativ faller tillbaka till den sammansatta termen.",
   "Upload the finished .json in this window (drop or choose a file) and press Use this language.": "Ladda upp den färdiga .json-filen i det här fönstret (släpp eller välj en fil) och tryck på Använd det här språket.",
   "To update a pack after the remake gains new keys, download the pack you are using (or a fresh English template), merge in any new keys, translate them, and upload the file again. Uploading a pack with the same id replaces the previous copy in this browser.": "När återskapandet har fått nya nycklar uppdaterar du ett paket genom att ladda ner paketet du använder (eller en ny engelsk mall), föra in de nya nycklarna, översätta dem och ladda upp filen igen. Om du laddar upp ett paket med samma id ersätts den tidigare kopian i den här webbläsaren.",
   "The format is documented in the language pack guide.": "Formatet beskrivs i vägledningen för språkpaket.",
@@ -5945,6 +5945,10 @@
   },
   "prepositionByHead": {},
   "defaultOf": "i",
+  "prepositionBySite": {
+   "skin": "på",
+   "scalp": "på"
+  },
   "neuterSuffixes": [
    "ödem",
    "ljud",
@@ -5999,7 +6003,7 @@
    "compoundSide": "{term}, {side} sida",
    "afterSeparator": ", ",
    "sentenceEnd": ".",
-   "tightAfter": ["ago", "every", "excluded"]
+   "tightAfter": ["ago", "every", "excluded", "for"]
   },
   "units": {
    "second": {

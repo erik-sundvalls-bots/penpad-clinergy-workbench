@@ -46,9 +46,10 @@ if (cmd === "scan") {
   console.log(line("interface strings", cov.ui));
   console.log(line("clinical terms", cov.terms));
   console.log(line("sentence words", cov.sentence));
+  console.log(line("base terms", cov.base));
   console.log(`overall            ${cov.percent.toFixed(1)}%`);
   if (rest.includes("--missing")) {
-    for (const [name, s] of [["ui", cov.ui], ["terms", cov.terms], ["sentence", cov.sentence]] as const) {
+    for (const [name, s] of [["ui", cov.ui], ["terms", cov.terms], ["sentence", cov.sentence], ["base", cov.base]] as const) {
       for (const k of s.missing) console.log(`missing ${name}: ${k}`);
     }
   }

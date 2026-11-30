@@ -101,15 +101,17 @@ export function tr(term: string): string {
     const siteForms = termIndex.get(lower(locative[3]));
     const site = siteForms ? siteForms.d ?? siteForms.s : tr(locative[3]);
     if (head && site !== locative[3]) {
-      return matchCase(term, `${head.s} ${prepositionFor(locative[2].toLowerCase(), locative[1])} ${site}`);
+      return matchCase(term, `${head.s} ${prepositionFor(locative[2].toLowerCase(), locative[1], locative[3])} ${site}`);
     }
   }
   return term;
 }
 
-/** Preposition word for a locative in the active language ("of" depends on the head noun). */
-export function prepositionFor(prep: string, headEn: string): string {
+/** Preposition word for a locative in the active language (site, then head, then default). */
+export function prepositionFor(prep: string, headEn: string, siteEn?: string): string {
   const sentence = active?.sentence;
+  const bySite = siteEn ? sentence?.prepositionBySite?.[lower(siteEn.trim())] : undefined;
+  if (bySite) return bySite;
   if (prep === "of") {
     const byHead = sentence?.prepositionByHead?.[lower(headEn.trim())];
     if (byHead) return byHead;
