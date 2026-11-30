@@ -43,6 +43,7 @@ import {
   emptyExamSideState,
   emptyFormState,
   examSignKey,
+  inheritSanctionedLocation,
   featureLabel,
   findingsFromForm,
   getExamSide,
@@ -1548,7 +1549,7 @@ function openSelectedForm(): void {
   }
   state.form = form;
   state.formState = emptyFormState(form, {
-    location: state.location ?? form.location,
+    location: inheritSanctionedLocation(form.topic, state.location, form.location),
   });
   state.popups = []; state.examPopup = null;
   state.gpOpen = true;
