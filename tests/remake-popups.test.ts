@@ -79,7 +79,7 @@ describe("more… popup stack", () => {
     );
   });
 
-  it("Reset on a popup restores the state from when it was opened", () => {
+  it("Undo changes on a popup restores the state from when it was opened", () => {
     let main = emptyFormState(pain, { location: "Thumb" });
     main = setLinkSummary(main, "associated", swellingLink.item, "presence");
     // Pretend a previous accept stored a child form
