@@ -249,12 +249,24 @@ function topicKind(id: string): SelectorKind | null {
   return kindOfCategory(cat || null);
 }
 
+/** True when `id` is a dedicated, complete topic anchored to `site` (e.g. EyeLumpSymptom at Eye). */
+function isSiteSpecificForm(id: string, site: string): boolean {
+  const form = formOf(id);
+  if (form?.location === site) return true;
+  const cat = getSentenceKnowledge().concepts[id]?.category ?? "";
+  const complete = /complete/i.test(cat) && !/incomplete/i.test(cat);
+  if (!complete) return false;
+  const locs = getSentenceKnowledge().locatives[id] ?? [];
+  if (locs.some((l) => l.location === site)) return true;
+  const siteWords = new Set(siteDisplayInActiveLanguage(site).words);
+  return wordsOfTopic(id).some((w) => siteWords.has(w));
+}
+
 /** Whether this topic belongs at the shorthand site (link, form location, or name). */
 function topicAssociatedWithSite(id: string, site: string): boolean {
   const links = locationTopicIndex[site]?.tsLinks ?? [];
   if (links.includes(id)) return true;
-  const formLocation = formOf(id)?.location;
-  if (formLocation === site) return true;
+  if (isSiteSpecificForm(id, site)) return true;
   const siteWords = new Set(siteDisplayInActiveLanguage(site).words);
   return wordsOfTopic(id).some((w) => siteWords.has(w));
 }
@@ -281,8 +293,16 @@ function wordsOfTopic(id: string): string[] {
   return [...new Set([...nameWords(id), ...nameWords(en), ...nameWords(shown), ...nameWords(extra)])];
 }
 
-function prefixMatches(tokens: string[], words: string[]): boolean {
-  return tokens.every((tok) => words.some((w) => w.startsWith(tok) || (tok.startsWith(w) && w.length >= 3)));
+function tokenMatchesWord(tok: string, w: string, allowCompound: boolean): boolean {
+  if (w.startsWith(tok)) return true;
+  if (tok.startsWith(w) && w.length >= 3) return true;
+  // Support localized compound nouns at a named site (e.g. Swedish "smä h knä" → "knäsmärta").
+  if (allowCompound && tok.length >= 3 && w.includes(tok)) return true;
+  return false;
+}
+
+function prefixMatches(tokens: string[], words: string[], allowCompound = false): boolean {
+  return tokens.every((tok) => words.some((w) => tokenMatchesWord(tok, w, allowCompound)));
 }
 
 function substringMatches(q: string, id: string): boolean {
@@ -295,27 +315,32 @@ function substringMatches(q: string, id: string): boolean {
   return shown.includes(q) || en.includes(q) || id.toLowerCase().includes(q);
 }
 
-function prefixDensity(tokens: string[], words: string[]): number {
+function prefixDensity(tokens: string[], words: string[], allowCompound = false): number {
   let score = 0;
   for (const tok of tokens) {
     let best = 0;
     for (const w of words) {
       if (w.startsWith(tok)) best = Math.max(best, (tok.length / Math.max(w.length, 1)) * 8);
       else if (tok.startsWith(w) && w.length >= 3) best = Math.max(best, (w.length / Math.max(tok.length, 1)) * 4);
+      else if (allowCompound && tok.length >= 3 && w.includes(tok)) best = Math.max(best, (tok.length / Math.max(w.length, 1)) * 6);
     }
     score += best;
   }
   return score;
 }
 
-function scoreHit(id: string, parsed: ParsedSearch, words: string[]): number {
+function scoreHit(id: string, parsed: ParsedSearch, words: string[], siteSpecific: boolean): number {
   const shown = displayedTopicName(id).toLowerCase();
   const primary = isLocalized() ? shown : topicDisplay(id).toLowerCase();
-  let score = prefixDensity(parsed.topicTokens, words);
+  const allowCompound = isLocalized() && siteSpecific;
+  let score = prefixDensity(parsed.topicTokens, words, allowCompound);
   if (shown === parsed.substring || primary === parsed.substring) score += 50;
   if (shown.startsWith(parsed.substring) || primary.startsWith(parsed.substring)) score += 10;
   if (parsed.topicTokens[0] && nameWords(primary)[0]?.startsWith(parsed.topicTokens[0])) score += 5;
   if (parsed.location && topicAssociatedWithSite(id, parsed.location)) score += 20;
+  // Prefer dedicated site-specific forms (e.g. EyeLumpSymptom over generic LumpSymptom)
+  // because they offer site-tailored descriptors, diagnoses, and examinations.
+  if (siteSpecific) score += 15;
   score -= Math.min(primary.length, 40) / 40;
   return score;
 }
@@ -348,11 +373,13 @@ export function searchTopics(query: string, opts: TopicSearchOpts = {}): SearchH
     if (kind && itemKind !== kind && categoryOfKind(kind) !== topics[id]?.category) continue;
 
     const words = wordsOfTopic(id);
+    const siteSpecific = Boolean(parsed.location && isSiteSpecificForm(id, parsed.location));
+    const allowCompound = isLocalized() && siteSpecific;
     let ok: boolean;
     if (parsed.shorthand) {
-      ok = prefixMatches(parsed.topicTokens, words);
+      ok = prefixMatches(parsed.topicTokens, words, allowCompound);
     } else {
-      ok = substringMatches(parsed.substring, id) || prefixMatches(parsed.topicTokens, words);
+      ok = substringMatches(parsed.substring, id) || prefixMatches(parsed.topicTokens, words, allowCompound);
     }
     if (!ok) continue;
     hits.push({
@@ -360,7 +387,7 @@ export function searchTopics(query: string, opts: TopicSearchOpts = {}): SearchH
       kind: itemKind,
       location: parsed.location,
       laterality: parsed.laterality,
-      score: scoreHit(id, parsed, words),
+      score: scoreHit(id, parsed, words, siteSpecific),
     });
   }
 

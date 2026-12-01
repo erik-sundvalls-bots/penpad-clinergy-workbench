@@ -184,6 +184,43 @@ describe("per-language search examples and isolation", () => {
     expect(parseTopicSearch("hyp fh").history).toBeNull();
     expect(parseTopicSearch("ver ph").history).toBeNull();
   });
+
+  it("ranks dedicated site-specific forms above generic incomplete forms in English and Swedish", () => {
+    // English: dedicated forms exist for eye lump, breast lump, knee pain, thumb pain.
+    const eyeLump = searchTopics("eye lump r");
+    expect(eyeLump[0]?.id).toBe("EyeLumpSymptom");
+    expect(eyeLump[0]?.location).toBe("Eye");
+    expect(eyeLump[0]?.laterality).toBe("right");
+    expect(eyeLump.some((h) => h.id === "LumpSymptom")).toBe(true);
+
+    expect(searchTopics("lum r eye")[0]?.id).toBe("EyeLumpSymptom");
+    expect(searchTopics("lump eye")[0]?.id).toBe("EyeLumpSymptom");
+    expect(searchTopics("breast lump l")[0]?.id).toBe("BreastLumpSymptom");
+    expect(searchTopics("knee pain r")[0]?.id).toBe("KneePainSymptom");
+    expect(searchTopics("pai r thu")[0]?.id).toBe("ThumbPainSymptom");
+
+    // Sites without a dedicated lump/rash form still fall back cleanly to the generic form.
+    expect(searchTopics("lum r sho")[0]?.id).toBe("LumpSymptom");
+    expect(searchTopics("ras bac")[0]?.id).toBe("RashSymptom");
+    // Queries without a body site keep normal ranking.
+    expect(searchTopics("cough")[0]?.id).toBe("CoughSymptom");
+
+    // Swedish: dedicated site-specific forms (including compound nouns) outrank generic ones.
+    setLanguagePack(sv);
+    const svEyeLump = searchTopics("knö h öga");
+    expect(svEyeLump[0]?.id).toBe("EyeLumpSymptom");
+    expect(svEyeLump[0]?.location).toBe("Eye");
+    expect(svEyeLump[0]?.laterality).toBe("right");
+    expect(searchTopics("öga knöl h")[0]?.id).toBe("EyeLumpSymptom");
+    expect(searchTopics("knö v bröst")[0]?.id).toBe("BreastLumpSymptom");
+    expect(searchTopics("smä h knä")[0]?.id).toBe("KneePainSymptom");
+    expect(searchTopics("smä h tum")[0]?.id).toBe("ThumbPainSymptom");
+
+    // Generic Swedish fallback still works when no site-specific form exists.
+    expect(searchTopics("knö h axe")[0]?.id).toBe("LumpSymptom");
+    expect(searchTopics("uts ryg")[0]?.id).toBe("RashSymptom");
+    expect(searchTopics("hosta")[0]?.id).toBe("CoughSymptom");
+  });
 });
 
 describe("searchCheatsheet and cheatsheetInfoButton DOM", () => {
