@@ -288,6 +288,26 @@ export function isAllSystem(system: string | null | undefined): boolean {
   return !system || system === "FunctionalSystem" || system === "DisabledSystem";
 }
 
+/**
+ * True when a `healthcheck`-categorised concept is actually an examination's
+ * InspectionFinding base-sign (e.g. `AsthmaCheckSign`, `DiabetesCheckSign`)
+ * rather than a top-level `HealthCheckAct`.
+ *
+ * Original Clinergy's Health Check Selector (`Onelist.ini`) used
+ * `SelectorStyle=Hierarchy` with only ListBoxOne enabled (`DefineListBoxTwo=0,0,0,0`),
+ * so only the direct children of `HealthCheckAct` appeared in the selector;
+ * the `*CheckSign` subtypes are empty `Normal` signs used as `baseSign` on
+ * health-check examinations (`AsthmaExam`, `ContraceptionExam`, etc.).
+ */
+export function isHealthCheckSign(id: string): boolean {
+  if (topics[id]?.category !== "healthcheck") return false;
+  const supers = getSentenceKnowledge().concepts[id]?.supers;
+  if (supers?.length) {
+    return supers.includes("InspectionFinding") || !supers.includes("HealthCheckAct");
+  }
+  return /CheckSign$/.test(id);
+}
+
 export function topicsForSelector(
   kind: SelectorKind,
   location: string | null,
@@ -308,6 +328,8 @@ export function topicsForSelector(
       const cat = topics[id].category;
       return cat === "procedure" || cat === "action";
     });
+  } else if (kind === "CHK") {
+    pool = Object.keys(topics).filter((id) => topics[id].category === "healthcheck" && !isHealthCheckSign(id));
   } else {
     pool = Object.keys(topics).filter((id) => topics[id].category === categoryOf(kind));
   }
