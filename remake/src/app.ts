@@ -68,6 +68,7 @@ import {
   type RemakeStore,
 } from "./storage.ts";
 import { canPromptInstall, initPwa, promptInstall } from "./pwa.ts";
+import { captureScrollPositions, restoreScrollPositions, shouldAutofocusDialog } from "./scroll-restore.ts";
 import {
   DURATION_UNITS,
   emptyExamSideState,
@@ -400,7 +401,28 @@ function clampWindowsToStage(stage: HTMLElement): void {
   }
 }
 
+let lastTopDialogKey: string | null = null;
+
+function topDialogKey(): string | null {
+  if (state.examPopup) return `exam:${state.examPopup.exam}:${state.examPopup.side ?? "none"}`;
+  if (state.popups.length) {
+    const i = state.popups.length - 1;
+    return `popup:${i}:${state.popups[i].form.topic}`;
+  }
+  if (state.allPicker) return `all-picker:${state.allPicker.kind}`;
+  if (state.customiseOpen) return "customise";
+  if (state.helpOpen) return "help";
+  if (state.langWindowOpen) return "lang";
+  if (state.packWindowOpen) return "pack";
+  return null;
+}
+
 function render(): void {
+  const scrollSnap = captureScrollPositions(root);
+  const prevDialogKey = lastTopDialogKey;
+  const curDialogKey = topDialogKey();
+  const autoFocusFor = (key: string) => shouldAutofocusDialog(prevDialogKey, curDialogKey, key);
+
   root.innerHTML = "";
   const desktop = el("div", { class: "desktop" });
   desktop.append(menubar());
@@ -410,6 +432,7 @@ function render(): void {
   const host = windowFrame({
     title: t("Host system — mock-up"),
     className: "win-host",
+    scrollKey: "host",
     fill: hostView(),
     close: null,
     inert: state.popups.length > 0 || !!state.examPopup || state.packWindowOpen || state.langWindowOpen || state.helpOpen || state.customiseOpen || !!state.allPicker,
@@ -417,13 +440,14 @@ function render(): void {
   });
   stage.append(host);
   if (state.gpOpen) stage.append(gpWindow());
-  state.popups.forEach((popup, i) => stage.append(popupWindow(popup, i)));
-  if (state.examPopup) stage.append(examPopupWindow(state.examPopup));
+  state.popups.forEach((popup, i) => stage.append(popupWindow(popup, i, autoFocusFor(`popup:${i}:${popup.form.topic}`))));
+  if (state.examPopup) stage.append(examPopupWindow(state.examPopup, autoFocusFor(`exam:${state.examPopup.exam}:${state.examPopup.side ?? "none"}`)));
   if (state.aboutOpen) {
     const about = aboutView();
     stage.append(windowFrame({
       title: t("About / credits"),
       className: "win-about",
+      scrollKey: "about",
       fill: about.fill,
       footer: about.footer,
       close: () => { state.aboutOpen = false; render(); },
@@ -435,6 +459,7 @@ function render(): void {
     const packWin = windowFrame({
       title: t("Image pack"),
       className: "win-pack",
+      scrollKey: "pack",
       fill: packDialog.fill,
       footer: packDialog.footer,
       close: () => { state.packWindowOpen = false; render(); },
@@ -443,7 +468,7 @@ function render(): void {
     });
     packWin.setAttribute("role", "dialog");
     packWin.setAttribute("aria-modal", "true");
-    trapFocus(packWin, !state.packList && !state.packBusy);
+    trapFocus(packWin, autoFocusFor("pack") && !state.packList && !state.packBusy);
     stage.append(packWin);
   }
   if (state.langWindowOpen) {
@@ -451,6 +476,7 @@ function render(): void {
     const langWin = windowFrame({
       title: t("Language"),
       className: "win-pack win-lang",
+      scrollKey: "lang",
       fill: langDialog.fill,
       footer: langDialog.footer,
       close: () => { state.langWindowOpen = false; render(); },
@@ -459,7 +485,7 @@ function render(): void {
     });
     langWin.setAttribute("role", "dialog");
     langWin.setAttribute("aria-modal", "true");
-    trapFocus(langWin, !state.langList && !state.langBusy);
+    trapFocus(langWin, autoFocusFor("lang") && !state.langList && !state.langBusy);
     stage.append(langWin);
   }
   if (state.helpOpen) {
@@ -467,6 +493,7 @@ function render(): void {
     const helpWin = windowFrame({
       title: t("Help"),
       className: "win-pack win-help",
+      scrollKey: "help",
       fill: helpDialog.fill,
       footer: helpDialog.footer,
       close: () => { state.helpOpen = false; render(); },
@@ -474,7 +501,7 @@ function render(): void {
     });
     helpWin.setAttribute("role", "dialog");
     helpWin.setAttribute("aria-modal", "true");
-    trapFocus(helpWin);
+    trapFocus(helpWin, autoFocusFor("help"));
     stage.append(helpWin);
   }
   if (state.customiseOpen) {
@@ -482,6 +509,7 @@ function render(): void {
     const win = windowFrame({
       title: t("Customise common topics"),
       className: "win-pack win-customise",
+      scrollKey: "customise",
       fill: customiseDialog.fill,
       footer: customiseDialog.footer,
       close: () => { state.customiseOpen = false; render(); },
@@ -497,6 +525,7 @@ function render(): void {
     const win = windowFrame({
       title: t("All…"),
       className: "win-pack win-all-picker",
+      scrollKey: `all-picker:${state.allPicker.kind}`,
       fill: pickerDialog.fill,
       footer: pickerDialog.footer,
       close: () => { state.allPicker = null; render(); },
@@ -512,11 +541,14 @@ function render(): void {
   if (state.confirm) desktop.append(confirmView());
   root.append(desktop);
   clampWindowsToStage(stage);
+  restoreScrollPositions(root, scrollSnap);
+  lastTopDialogKey = curDialogKey;
 }
 
 interface WindowOpts {
   title: string;
   className: string;
+  scrollKey?: string;
   fill: HTMLElement;
   close: (() => void) | null;
   headerActions?: HTMLElement[];
@@ -560,7 +592,7 @@ function windowFrame(opts: WindowOpts): HTMLElement {
     title.append(x);
   }
   if (!opts.inert) makeDraggable(win, title);
-  const body = el("div", { class: "win-body" });
+  const body = el("div", opts.scrollKey ? { class: "win-body", "data-scroll-key": `${opts.scrollKey}:body` } : { class: "win-body" });
   body.append(opts.fill);
   win.append(title, body);
   if (opts.footer) {
@@ -719,6 +751,7 @@ function gpWindow(): HTMLElement {
   return windowFrame({
     title: t("Data entry"),
     className: formOpen ? "win-gp win-gp-form" : "win-gp win-gp-topics",
+    scrollKey: formOpen ? `gp-form:${state.form!.topic}` : `gp-topics:${state.selectorKind}`,
     fill,
     close: () => closeGpWindow(),
     headerActions: formActions ? [headerAcceptButton(() => acceptForm(), true)] : undefined,
@@ -743,7 +776,7 @@ function closeGpWindow(force = false): void {
   render();
 }
 
-function popupWindow(popup: FormPopup, index: number): HTMLElement {
+function popupWindow(popup: FormPopup, index: number, autofocus: boolean): HTMLElement {
   const top = index === state.popups.length - 1;
   const fill = el("div");
   fill.append(formFields(popup.form, popup.formState, (fs) => {
@@ -769,6 +802,7 @@ function popupWindow(popup: FormPopup, index: number): HTMLElement {
   const win = windowFrame({
     title: popupTitle(popup.form),
     className: "win-popup",
+    scrollKey: `popup:${index}:${popup.form.topic}`,
     fill,
     close: top ? () => cancelTopPopupIfAllowed() : null,
     headerActions: [headerAcceptButton(() => acceptPopup(), acceptEnabled, popupAccept)],
@@ -781,7 +815,7 @@ function popupWindow(popup: FormPopup, index: number): HTMLElement {
   if (top) {
     win.setAttribute("role", "dialog");
     win.setAttribute("aria-modal", "true");
-    trapFocus(win);
+    trapFocus(win, autofocus);
   }
   return win;
 }
@@ -803,7 +837,11 @@ function trapFocus(box: HTMLElement, autofocus = true): void {
       ev.preventDefault();
     }
   });
-  if (autofocus) setTimeout(() => focusables()[0]?.focus(), 0);
+  if (autofocus) {
+    setTimeout(() => {
+      if (box.isConnected) focusables()[0]?.focus({ preventScroll: true });
+    }, 0);
+  }
 }
 
 function configMenuItems(): MenuItem[] {
@@ -931,7 +969,7 @@ function hostView(): HTMLElement {
     ),
   );
 
-  const recs = el("div", { class: "records" });
+  const recs = el("div", { class: "records", "data-scroll-key": "host:records" });
   recs.append(el("h2", {}, t("Record")));
   const list = state.store.patients[p.id]?.records ?? [];
   if (!list.length) {
@@ -1944,7 +1982,7 @@ function topicList(): HTMLElement {
   const searching = searchIsActive(state.topicQuery);
   const sex = patient().sex;
   const system = isAllSystem(state.system) ? null : state.system;
-  const list = el("div", { class: "topics" });
+  const list = el("div", { class: "topics", "data-scroll-key": `gp-topics:${state.selectorKind}:list` });
 
   type Row = { id: string; hasChildren?: boolean; section?: string; kind?: SelectorKind | null; location?: string | null; laterality?: LateralityToken | null };
   let rows: Row[] = [];
@@ -2452,7 +2490,7 @@ function examSignBlock(
   return wrap;
 }
 
-function examPopupWindow(popup: ExamPopup): HTMLElement {
+function examPopupWindow(popup: ExamPopup, autofocus: boolean): HTMLElement {
   const definition = examOf(popup.exam);
   const fill = el("div", { class: "exam-dialog" });
   const baseType = formOf(definition?.baseSign ?? "")?.summaryType ?? "NormalNotEx";
@@ -2520,6 +2558,7 @@ function examPopupWindow(popup: ExamPopup): HTMLElement {
   const win = windowFrame({
     title: examTitle(definition, popup.entry, popup.side),
     className: "win-popup win-exam",
+    scrollKey: `exam:${popup.exam}:${popup.side ?? "none"}`,
     fill,
     close: () => cancelExamPopupIfAllowed(),
     headerActions: [headerAcceptButton(() => acceptExamPopup(), dirty, popupAccept)],
@@ -2531,12 +2570,13 @@ function examPopupWindow(popup: ExamPopup): HTMLElement {
   });
   win.setAttribute("role", "dialog");
   win.setAttribute("aria-modal", "true");
-  trapFocus(win);
+  trapFocus(win, autofocus);
   return win;
 }
 
 function formFields(form: RemakeForm, fs: FormState, commit: (next: FormState) => void, from: PopupParent): HTMLElement {
-  const col = el("div", { class: "form-fields-col" });
+  const scrollKey = from === "main" ? `gp-form:${form.topic}:fields` : `popup:${from}:${form.topic}:fields`;
+  const col = el("div", { class: "form-fields-col", "data-scroll-key": scrollKey });
   const desc = el("section", { class: "section" });
   desc.append(el("h3", {}, t("Descriptors")));
   for (const row of rowsOf(form, fs.moreOpen, fs)) {
@@ -2842,7 +2882,7 @@ function cancelForm(): void {
 }
 
 function summaryPane(form: RemakeForm, fs: FormState): HTMLElement {
-  const pane = el("div", { class: "summary-pane" });
+  const pane = el("div", { class: "summary-pane", "data-scroll-key": `gp-form:${form.topic}:summary` });
   pane.append(el("h3", {}, t("Summary")));
   const findings = findingsFromForm(form, fs, { includeExams: false });
   const examBlock = onExamination(form, fs);
@@ -3057,7 +3097,7 @@ function customiseWindowView(): { fill: HTMLElement; footer: HTMLElement } {
   panel.append(el("h2", {}, t("Customise common topics")));
   panel.append(el("p", { class: "note" }, t("This list is kept for {sex} patients in this browser. Reset restores the default set.", { sex: t(sex) })));
   const current = commonTopicsForSex(sex);
-  const list = el("div", { class: "topics customise-list" });
+  const list = el("div", { class: "topics customise-list", "data-scroll-key": "customise:list" });
   if (!current.length) list.append(el("p", { class: "empty" }, t("No common topics in this list.")));
 
   let dragFrom: number | null = null;
@@ -3153,7 +3193,7 @@ function customiseWindowView(): { fill: HTMLElement; footer: HTMLElement } {
   input.type = "search";
   input.placeholder = searchPlaceholder(t);
   input.value = "";
-  const results = el("div", { class: "topics customise-results" });
+  const results = el("div", { class: "topics customise-results", "data-scroll-key": "customise:results" });
   const drawHits = () => {
     results.innerHTML = "";
     const q = input.value.trim();
@@ -3243,7 +3283,7 @@ function allPickerView(): { fill: HTMLElement; footer: HTMLElement } {
   const hits = q
     ? pool.filter((item) => item.label.toLowerCase().includes(q) || item.id.toLowerCase().includes(q) || topicDisplay(item.id).toLowerCase().includes(q))
     : pool;
-  const list = el("div", { class: "topics all-picker-list" });
+  const list = el("div", { class: "topics all-picker-list", "data-scroll-key": `all-picker:${picker.kind}:list` });
   if (!hits.length) list.append(el("p", { class: "empty" }, t("No topics match this location, system, or search.")));
   const shown = hits.slice(0, 200);
   for (const item of shown) {
