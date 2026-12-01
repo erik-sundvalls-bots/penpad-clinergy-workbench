@@ -2,7 +2,7 @@
   "schema": "penpad-image-pack/v1",
   "id": "cc0-davinci-2x",
   "name": "CC0 Da Vinci Anatomical Folio (2x WebP)",
-  "version": "1.2.4",
+  "version": "1.3.0",
   "pixelRatio": 2,
   "license": {
     "name": "CC0 1.0 Universal",
@@ -10,7 +10,7 @@
     "url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "notice": "Original CC0 1.0 Leonardo da Vinci folio artwork made with Google Antigravity (newly created, not copied or traced from the 1998 original)."
   },
-  "description": "Original hand-drawn Leonardo da Vinci sepia & sanguine anatomical body-map pack in 2x HiDPI WebP on warm parchment (#FBF8F1), logical 240x330 canvas, with draped Renaissance surface defaults (defaultBody: draped), matched left/right split-vessel cardiovascular male overview (previous combined plate kept as Cvsmain_combined) and female overview, calibrated VisualAnatomy eye hitboxes and Mus_m_head/Mus_f_head muscle sublocation hitboxes, updated Da Vinci filter icons with a text-only All button, and the 1.2.3 back-view and body-part zone retunes.",
+  "description": "Original hand-drawn Leonardo da Vinci sepia & sanguine anatomical body-map pack in 2x HiDPI WebP on warm parchment (#FBF8F1), logical 240x330 canvas, rebased on PR #72 (1.2.4) with faceless split-vessel male Cvsmain (Cvsmain_combined preserved), updated Da Vinci filter buttons (Vitruvian Gen, hip-joint Ske, eye Eye, brain+Psi Psy, text-only All), and calibrated Eye3, Mus_m_head/Mus_f_head, and pelvic-region hitboxes.",
   "attribution": "Original CC0 1.0 artwork made with Google Antigravity for the PEN&PAD-style body map.",
   "coordinates": {
     "hotspot": "top,bottom,left,right",
@@ -1954,10 +1954,10 @@
           "concept": "Mouth",
           "label": null,
           "hotspot": [
-            67,
-            90,
             68,
-            90
+            82,
+            68,
+            88
           ],
           "inset": {
             "image": "B_mth",
@@ -2035,8 +2035,8 @@
               "hotspot": [
                 68,
                 154,
-                20,
-                46
+                18,
+                42
               ]
             },
             {
@@ -2045,8 +2045,8 @@
               "hotspot": [
                 68,
                 154,
-                130,
-                156
+                136,
+                158
               ]
             },
             {
@@ -2098,7 +2098,7 @@
             43,
             90,
             56,
-            101
+            100
           ],
           "inset": {
             "image": "M_head",
@@ -2124,19 +2124,19 @@
               "concept": "Eyelid",
               "label": null,
               "hotspot": [
-                84,
-                110,
+                79,
+                92,
                 18,
-                50
+                52
               ]
             },
             {
               "concept": "Eye",
               "label": null,
               "hotspot": [
-                90,
+                92,
                 108,
-                22,
+                20,
                 48
               ]
             },
@@ -2144,8 +2144,8 @@
               "concept": "ParanasalSinus",
               "label": null,
               "hotspot": [
-                68,
-                92,
+                64,
+                79,
                 16,
                 42
               ]
@@ -2249,7 +2249,7 @@
             90,
             169,
             22,
-            58
+            56
           ],
           "inset": {
             "image": "M_arm",
@@ -2348,9 +2348,9 @@
           "label": null,
           "hotspot": [
             90,
-            142,
-            50,
-            110
+            140,
+            56,
+            98
           ],
           "inset": {
             "image": "M_ches",
@@ -2468,10 +2468,10 @@
           "concept": "Pelvis",
           "label": null,
           "hotspot": [
-            176,
+            174,
             200,
-            50,
-            106
+            54,
+            100
           ],
           "inset": {
             "image": "M_pelv",
@@ -2487,40 +2487,40 @@
               "concept": "Penis",
               "label": null,
               "hotspot": [
-                43,
-                130,
-                6,
-                38
+                76,
+                148,
+                16,
+                42
               ]
             },
             {
               "concept": "Perineum",
               "label": null,
               "hotspot": [
-                86,
-                122,
-                71,
-                119
+                104,
+                132,
+                70,
+                110
               ]
             },
             {
               "concept": "Scrotum",
               "label": null,
               "hotspot": [
-                99,
-                151,
-                37,
-                72
+                104,
+                152,
+                42,
+                74
               ]
             },
             {
               "concept": "Anus",
               "label": null,
               "hotspot": [
-                79,
-                109,
-                118,
-                142
+                96,
+                126,
+                104,
+                134
               ]
             },
             {
@@ -2528,9 +2528,9 @@
               "label": null,
               "hotspot": [
                 38,
-                85,
-                111,
-                153
+                96,
+                110,
+                152
               ]
             },
             {
@@ -2550,9 +2550,9 @@
           "label": null,
           "hotspot": [
             140,
-            186,
-            50,
-            106
+            174,
+            56,
+            98
           ],
           "inset": {
             "image": "M_abdo",
@@ -2680,8 +2680,8 @@
           "concept": "LowerExtremity",
           "label": null,
           "hotspot": [
-            178,
-            291,
+            200,
+            288,
             50,
             106
           ],
@@ -2822,7 +2822,7 @@
           "concept": "Foot",
           "label": null,
           "hotspot": [
-            285,
+            286,
             324,
             137,
             193
@@ -2841,50 +2841,50 @@
               "concept": "FifthToe",
               "label": null,
               "hotspot": [
-                103,
-                125,
-                63,
-                81
+                100,
+                124,
+                70,
+                83
               ]
             },
             {
               "concept": "FourthToe",
               "label": null,
               "hotspot": [
-                120,
-                143,
-                63,
-                79
+                114,
+                142,
+                67,
+                77
               ]
             },
             {
               "concept": "ThirdToe",
               "label": null,
               "hotspot": [
-                124,
-                156,
+                122,
+                154,
                 57,
-                72
+                67
               ]
             },
             {
               "concept": "SecondToe",
               "label": null,
               "hotspot": [
-                130,
+                128,
                 165,
-                47,
-                63
+                46,
+                57
               ]
             },
             {
               "concept": "GreatToe",
               "label": null,
               "hotspot": [
-                134,
-                173,
-                28,
-                50
+                132,
+                172,
+                24,
+                46
               ]
             },
             {
@@ -2942,10 +2942,10 @@
               "concept": "Palm",
               "label": null,
               "hotspot": [
-                37,
-                94,
-                32,
-                91
+                38,
+                92,
+                34,
+                86
               ]
             },
             {
@@ -2962,19 +2962,19 @@
               "concept": "IndexFinger",
               "label": null,
               "hotspot": [
-                90,
-                136,
+                92,
+                140,
                 26,
-                43
+                44
               ]
             },
             {
               "concept": "MiddleFinger",
               "label": null,
               "hotspot": [
-                90,
-                145,
-                42,
+                92,
+                144,
+                44,
                 58
               ]
             },
@@ -2982,20 +2982,20 @@
               "concept": "RingFinger",
               "label": null,
               "hotspot": [
-                89,
-                144,
-                57,
-                73
+                92,
+                142,
+                58,
+                72
               ]
             },
             {
               "concept": "LittleFinger",
               "label": null,
               "hotspot": [
-                83,
+                86,
                 129,
                 72,
-                88
+                86
               ]
             },
             {
@@ -3003,7 +3003,7 @@
               "label": null,
               "hotspot": [
                 0,
-                152,
+                148,
                 0,
                 96
               ]
@@ -3085,10 +3085,10 @@
           "concept": "Back",
           "label": null,
           "hotspot": [
-            79,
-            191,
-            135,
-            192
+            86,
+            166,
+            142,
+            186
           ],
           "inset": {
             "image": "M_back",
@@ -3247,7 +3247,7 @@
           "label": null,
           "hotspot": [
             40,
-            88,
+            86,
             148,
             180
           ],
@@ -3275,19 +3275,19 @@
               "concept": "Eyelid",
               "label": null,
               "hotspot": [
-                84,
-                110,
+                79,
+                92,
                 18,
-                50
+                52
               ]
             },
             {
               "concept": "Eye",
               "label": null,
               "hotspot": [
-                90,
+                92,
                 108,
-                22,
+                20,
                 48
               ]
             },
@@ -3295,8 +3295,8 @@
               "concept": "ParanasalSinus",
               "label": null,
               "hotspot": [
-                68,
-                92,
+                64,
+                79,
                 16,
                 42
               ]
@@ -3397,10 +3397,10 @@
           "concept": "UpperExtremity",
           "label": null,
           "hotspot": [
-            96,
-            172,
+            92,
+            168,
             122,
-            144
+            142
           ],
           "inset": {
             "image": "M_arm",
@@ -3498,10 +3498,10 @@
           "concept": "UpperExtremity",
           "label": null,
           "hotspot": [
-            96,
+            92,
             168,
             186,
-            212
+            210
           ],
           "inset": {
             "image": "M_arm",
@@ -3618,40 +3618,40 @@
               "concept": "Penis",
               "label": null,
               "hotspot": [
-                43,
-                130,
-                6,
-                38
+                76,
+                148,
+                16,
+                42
               ]
             },
             {
               "concept": "Perineum",
               "label": null,
               "hotspot": [
-                86,
-                122,
-                71,
-                119
+                104,
+                132,
+                70,
+                110
               ]
             },
             {
               "concept": "Scrotum",
               "label": null,
               "hotspot": [
-                99,
-                151,
-                37,
-                72
+                104,
+                152,
+                42,
+                74
               ]
             },
             {
               "concept": "Anus",
               "label": null,
               "hotspot": [
-                79,
-                109,
-                118,
-                142
+                96,
+                126,
+                104,
+                134
               ]
             },
             {
@@ -3659,9 +3659,9 @@
               "label": null,
               "hotspot": [
                 38,
-                85,
-                111,
-                153
+                96,
+                110,
+                152
               ]
             },
             {
@@ -3680,10 +3680,10 @@
           "concept": "LowerExtremity",
           "label": null,
           "hotspot": [
-            192,
-            288,
-            136,
-            194
+            196,
+            286,
+            138,
+            192
           ],
           "inset": {
             "image": "B_aleg",
@@ -3837,6 +3837,198 @@
               ]
             }
           ]
+        },
+        {
+          "concept": "UpperExtremity",
+          "label": null,
+          "hotspot": [
+            90,
+            169,
+            98,
+            118
+          ],
+          "inset": {
+            "image": "M_arm",
+            "rect": [
+              4,
+              30,
+              116,
+              240
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "Shoulder",
+              "label": null,
+              "hotspot": [
+                19,
+                43,
+                57,
+                109
+              ]
+            },
+            {
+              "concept": "Arm",
+              "label": null,
+              "hotspot": [
+                42,
+                103,
+                64,
+                101
+              ]
+            },
+            {
+              "concept": "Axilla",
+              "label": null,
+              "hotspot": [
+                58,
+                110,
+                91,
+                108
+              ]
+            },
+            {
+              "concept": "Elbow",
+              "label": null,
+              "hotspot": [
+                102,
+                130,
+                46,
+                93
+              ]
+            },
+            {
+              "concept": "Forearm",
+              "label": null,
+              "hotspot": [
+                129,
+                170,
+                37,
+                85
+              ]
+            },
+            {
+              "concept": "Wrist",
+              "label": null,
+              "hotspot": [
+                169,
+                192,
+                14,
+                64
+              ]
+            },
+            {
+              "concept": "Hand",
+              "label": null,
+              "hotspot": [
+                191,
+                234,
+                6,
+                58
+              ]
+            },
+            {
+              "concept": "UpperExtremity",
+              "label": null,
+              "hotspot": [
+                0,
+                240,
+                0,
+                116
+              ]
+            }
+          ]
+        },
+        {
+          "concept": "Hand",
+          "label": null,
+          "hotspot": [
+            169,
+            202,
+            100,
+            118
+          ],
+          "inset": {
+            "image": "B_fhnd",
+            "rect": [
+              7,
+              95,
+              96,
+              148
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "Palm",
+              "label": null,
+              "hotspot": [
+                38,
+                92,
+                34,
+                86
+              ]
+            },
+            {
+              "concept": "Thumb",
+              "label": null,
+              "hotspot": [
+                42,
+                99,
+                7,
+                37
+              ]
+            },
+            {
+              "concept": "IndexFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                140,
+                26,
+                44
+              ]
+            },
+            {
+              "concept": "MiddleFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                144,
+                44,
+                58
+              ]
+            },
+            {
+              "concept": "RingFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                142,
+                58,
+                72
+              ]
+            },
+            {
+              "concept": "LittleFinger",
+              "label": null,
+              "hotspot": [
+                86,
+                129,
+                72,
+                86
+              ]
+            },
+            {
+              "concept": "Hand",
+              "label": null,
+              "hotspot": [
+                0,
+                148,
+                0,
+                96
+              ]
+            }
+          ]
         }
       ]
     },
@@ -3860,10 +4052,10 @@
           "concept": "Mouth",
           "label": null,
           "hotspot": [
-            65,
-            88,
-            70,
-            92
+            66,
+            80,
+            69,
+            89
           ],
           "inset": {
             "image": "B_mth",
@@ -3941,8 +4133,8 @@
               "hotspot": [
                 68,
                 154,
-                20,
-                46
+                18,
+                42
               ]
             },
             {
@@ -3951,8 +4143,8 @@
               "hotspot": [
                 68,
                 154,
-                130,
-                156
+                136,
+                158
               ]
             },
             {
@@ -4004,7 +4196,7 @@
             41,
             88,
             58,
-            103
+            102
           ],
           "inset": {
             "image": "F_head",
@@ -4040,28 +4232,28 @@
               "concept": "Eyelid",
               "label": null,
               "hotspot": [
-                80,
-                108,
+                74,
+                88,
                 22,
-                56
+                54
               ]
             },
             {
               "concept": "Eye",
               "label": null,
               "hotspot": [
-                86,
+                88,
                 104,
-                26,
-                54
+                24,
+                52
               ]
             },
             {
               "concept": "ParanasalSinus",
               "label": null,
               "hotspot": [
-                62,
-                88,
+                58,
+                74,
                 18,
                 46
               ]
@@ -4163,7 +4355,7 @@
           "label": null,
           "hotspot": [
             88,
-            167,
+            169,
             22,
             58
           ],
@@ -4264,9 +4456,9 @@
           "label": null,
           "hotspot": [
             88,
-            140,
-            50,
-            110
+            138,
+            58,
+            97
           ],
           "inset": {
             "image": "F_chest",
@@ -4386,8 +4578,8 @@
           "hotspot": [
             170,
             198,
-            50,
-            110
+            54,
+            102
           ],
           "inset": {
             "image": "F_pelv",
@@ -4403,70 +4595,70 @@
               "concept": "Vagina",
               "label": null,
               "hotspot": [
-                58,
-                110,
-                93,
-                112
+                62,
+                100,
+                86,
+                114
               ]
             },
             {
               "concept": "Clitoris",
               "label": null,
               "hotspot": [
-                85,
-                104,
+                82,
+                100,
                 54,
-                73
+                70
               ]
             },
             {
               "concept": "FemaleUrethralMeatus",
               "label": null,
               "hotspot": [
-                73,
-                107,
-                78,
-                94
+                74,
+                100,
+                70,
+                86
               ]
             },
             {
               "concept": "Vulva",
               "label": null,
               "hotspot": [
-                103,
+                100,
                 120,
-                59,
-                122
+                56,
+                98
               ]
             },
             {
               "concept": "Anus",
               "label": null,
               "hotspot": [
-                93,
-                111,
-                109,
-                127
+                90,
+                118,
+                116,
+                140
               ]
             },
             {
               "concept": "Rectum",
               "label": null,
               "hotspot": [
-                65,
-                94,
-                112,
-                144
+                38,
+                90,
+                116,
+                150
               ]
             },
             {
               "concept": "Perineum",
               "label": null,
               "hotspot": [
-                99,
-                130,
-                80,
-                150
+                100,
+                120,
+                98,
+                116
               ]
             },
             {
@@ -4485,10 +4677,10 @@
           "concept": "Abdomen",
           "label": null,
           "hotspot": [
-            140,
-            186,
-            50,
-            110
+            138,
+            170,
+            58,
+            97
           ],
           "inset": {
             "image": "F_abdo",
@@ -4616,8 +4808,8 @@
           "concept": "LowerExtremity",
           "label": null,
           "hotspot": [
-            178,
-            291,
+            198,
+            288,
             50,
             106
           ],
@@ -4758,7 +4950,7 @@
           "concept": "Foot",
           "label": null,
           "hotspot": [
-            285,
+            286,
             324,
             137,
             193
@@ -4777,50 +4969,50 @@
               "concept": "FifthToe",
               "label": null,
               "hotspot": [
-                103,
-                125,
-                63,
-                81
+                100,
+                124,
+                70,
+                83
               ]
             },
             {
               "concept": "FourthToe",
               "label": null,
               "hotspot": [
-                120,
-                143,
-                63,
-                79
+                114,
+                142,
+                67,
+                77
               ]
             },
             {
               "concept": "ThirdToe",
               "label": null,
               "hotspot": [
-                124,
-                156,
+                122,
+                154,
                 57,
-                72
+                67
               ]
             },
             {
               "concept": "SecondToe",
               "label": null,
               "hotspot": [
-                130,
+                128,
                 165,
-                47,
-                63
+                46,
+                57
               ]
             },
             {
               "concept": "GreatToe",
               "label": null,
               "hotspot": [
-                134,
-                173,
-                28,
-                50
+                132,
+                172,
+                24,
+                46
               ]
             },
             {
@@ -4878,10 +5070,10 @@
               "concept": "Palm",
               "label": null,
               "hotspot": [
-                37,
-                94,
-                32,
-                91
+                38,
+                92,
+                34,
+                86
               ]
             },
             {
@@ -4898,19 +5090,19 @@
               "concept": "IndexFinger",
               "label": null,
               "hotspot": [
-                90,
-                136,
+                92,
+                140,
                 26,
-                43
+                44
               ]
             },
             {
               "concept": "MiddleFinger",
               "label": null,
               "hotspot": [
-                90,
-                145,
-                42,
+                92,
+                144,
+                44,
                 58
               ]
             },
@@ -4918,20 +5110,20 @@
               "concept": "RingFinger",
               "label": null,
               "hotspot": [
-                89,
-                144,
-                57,
-                73
+                92,
+                142,
+                58,
+                72
               ]
             },
             {
               "concept": "LittleFinger",
               "label": null,
               "hotspot": [
-                83,
+                86,
                 129,
                 72,
-                88
+                86
               ]
             },
             {
@@ -4939,7 +5131,7 @@
               "label": null,
               "hotspot": [
                 0,
-                152,
+                148,
                 0,
                 96
               ]
@@ -5021,10 +5213,10 @@
           "concept": "Back",
           "label": null,
           "hotspot": [
-            83,
-            191,
-            135,
-            192
+            86,
+            166,
+            142,
+            186
           ],
           "inset": {
             "image": "F_back",
@@ -5130,20 +5322,20 @@
               "concept": "Loin",
               "label": null,
               "hotspot": [
-                147,
-                195,
-                36,
-                67
+                146,
+                194,
+                40,
+                68
               ]
             },
             {
               "concept": "Loin",
               "label": null,
               "hotspot": [
-                148,
+                146,
                 194,
-                100,
-                132
+                98,
+                126
               ]
             },
             {
@@ -5183,7 +5375,7 @@
           "label": null,
           "hotspot": [
             40,
-            88,
+            86,
             148,
             186
           ],
@@ -5221,28 +5413,28 @@
               "concept": "Eyelid",
               "label": null,
               "hotspot": [
-                80,
-                108,
+                74,
+                88,
                 22,
-                56
+                54
               ]
             },
             {
               "concept": "Eye",
               "label": null,
               "hotspot": [
-                86,
+                88,
                 104,
-                26,
-                54
+                24,
+                52
               ]
             },
             {
               "concept": "ParanasalSinus",
               "label": null,
               "hotspot": [
-                62,
-                88,
+                58,
+                74,
                 18,
                 46
               ]
@@ -5343,10 +5535,10 @@
           "concept": "UpperExtremity",
           "label": null,
           "hotspot": [
-            96,
-            172,
+            92,
+            168,
             122,
-            144
+            142
           ],
           "inset": {
             "image": "F_arm",
@@ -5444,10 +5636,10 @@
           "concept": "UpperExtremity",
           "label": null,
           "hotspot": [
-            96,
+            92,
             168,
             186,
-            212
+            210
           ],
           "inset": {
             "image": "F_arm",
@@ -5564,70 +5756,70 @@
               "concept": "Vagina",
               "label": null,
               "hotspot": [
-                58,
-                110,
-                93,
-                112
+                62,
+                100,
+                86,
+                114
               ]
             },
             {
               "concept": "Clitoris",
               "label": null,
               "hotspot": [
-                85,
-                104,
+                82,
+                100,
                 54,
-                73
+                70
               ]
             },
             {
               "concept": "FemaleUrethralMeatus",
               "label": null,
               "hotspot": [
-                73,
-                107,
-                78,
-                94
+                74,
+                100,
+                70,
+                86
               ]
             },
             {
               "concept": "Vulva",
               "label": null,
               "hotspot": [
-                103,
+                100,
                 120,
-                59,
-                122
+                56,
+                98
               ]
             },
             {
               "concept": "Anus",
               "label": null,
               "hotspot": [
-                93,
-                111,
-                109,
-                127
+                90,
+                118,
+                116,
+                140
               ]
             },
             {
               "concept": "Rectum",
               "label": null,
               "hotspot": [
-                65,
-                94,
-                112,
-                144
+                38,
+                90,
+                116,
+                150
               ]
             },
             {
               "concept": "Perineum",
               "label": null,
               "hotspot": [
-                99,
-                130,
-                80,
-                150
+                100,
+                120,
+                98,
+                116
               ]
             },
             {
@@ -5646,10 +5838,10 @@
           "concept": "LowerExtremity",
           "label": null,
           "hotspot": [
-            192,
-            288,
-            136,
-            194
+            196,
+            286,
+            138,
+            192
           ],
           "inset": {
             "image": "B_aleg",
@@ -5803,6 +5995,198 @@
               ]
             }
           ]
+        },
+        {
+          "concept": "UpperExtremity",
+          "label": null,
+          "hotspot": [
+            88,
+            169,
+            97,
+            118
+          ],
+          "inset": {
+            "image": "F_arm",
+            "rect": [
+              4,
+              30,
+              116,
+              240
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "Shoulder",
+              "label": null,
+              "hotspot": [
+                21,
+                47,
+                58,
+                109
+              ]
+            },
+            {
+              "concept": "Arm",
+              "label": null,
+              "hotspot": [
+                46,
+                108,
+                61,
+                100
+              ]
+            },
+            {
+              "concept": "Axilla",
+              "label": null,
+              "hotspot": [
+                59,
+                108,
+                90,
+                107
+              ]
+            },
+            {
+              "concept": "Elbow",
+              "label": null,
+              "hotspot": [
+                107,
+                132,
+                50,
+                92
+              ]
+            },
+            {
+              "concept": "Forearm",
+              "label": null,
+              "hotspot": [
+                131,
+                175,
+                37,
+                81
+              ]
+            },
+            {
+              "concept": "Wrist",
+              "label": null,
+              "hotspot": [
+                174,
+                195,
+                17,
+                55
+              ]
+            },
+            {
+              "concept": "Hand",
+              "label": null,
+              "hotspot": [
+                194,
+                238,
+                5,
+                54
+              ]
+            },
+            {
+              "concept": "UpperExtremity",
+              "label": null,
+              "hotspot": [
+                0,
+                240,
+                0,
+                116
+              ]
+            }
+          ]
+        },
+        {
+          "concept": "Hand",
+          "label": null,
+          "hotspot": [
+            169,
+            202,
+            100,
+            118
+          ],
+          "inset": {
+            "image": "B_fhnd",
+            "rect": [
+              7,
+              95,
+              96,
+              148
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "Palm",
+              "label": null,
+              "hotspot": [
+                38,
+                92,
+                34,
+                86
+              ]
+            },
+            {
+              "concept": "Thumb",
+              "label": null,
+              "hotspot": [
+                42,
+                99,
+                7,
+                37
+              ]
+            },
+            {
+              "concept": "IndexFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                140,
+                26,
+                44
+              ]
+            },
+            {
+              "concept": "MiddleFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                144,
+                44,
+                58
+              ]
+            },
+            {
+              "concept": "RingFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                142,
+                58,
+                72
+              ]
+            },
+            {
+              "concept": "LittleFinger",
+              "label": null,
+              "hotspot": [
+                86,
+                129,
+                72,
+                86
+              ]
+            },
+            {
+              "concept": "Hand",
+              "label": null,
+              "hotspot": [
+                0,
+                148,
+                0,
+                96
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5826,10 +6210,10 @@
           "concept": "Heart",
           "label": null,
           "hotspot": [
-            93,
-            121,
-            109,
-            130
+            92,
+            122,
+            104,
+            138
           ],
           "inset": {
             "image": "Heart",
@@ -5967,10 +6351,10 @@
           "concept": "Head",
           "label": null,
           "hotspot": [
-            35,
-            70,
-            99,
-            137
+            18,
+            66,
+            96,
+            140
           ],
           "sublocations": []
         },
@@ -5978,10 +6362,10 @@
           "concept": "Neck",
           "label": null,
           "hotspot": [
-            69,
-            93,
-            99,
-            137
+            66,
+            86,
+            98,
+            138
           ],
           "inset": {
             "image": "Neckcvs2",
@@ -6079,10 +6463,10 @@
           "concept": "Thorax",
           "label": null,
           "hotspot": [
-            80,
+            86,
             126,
-            93,
-            146
+            92,
+            148
           ],
           "inset": {
             "image": "Thoraxcv",
@@ -6192,8 +6576,8 @@
           "hotspot": [
             126,
             174,
-            93,
-            144
+            92,
+            146
           ],
           "inset": {
             "image": "Abdcvs",
@@ -6331,9 +6715,9 @@
           "concept": "ArmVein",
           "label": null,
           "hotspot": [
-            81,
-            190,
-            54,
+            80,
+            206,
+            36,
             92
           ],
           "inset": {
@@ -6493,9 +6877,9 @@
           "label": null,
           "hotspot": [
             80,
-            196,
-            146,
-            181
+            206,
+            148,
+            204
           ],
           "inset": {
             "image": "Arm_art2",
@@ -6653,10 +7037,10 @@
           "concept": "LegVein",
           "label": null,
           "hotspot": [
-            175,
-            314,
-            90,
-            117
+            174,
+            326,
+            86,
+            119
           ],
           "inset": {
             "image": "Legvein2",
@@ -6754,10 +7138,10 @@
           "concept": "LegArtery",
           "label": null,
           "hotspot": [
-            175,
-            314,
+            174,
+            326,
             119,
-            145
+            152
           ],
           "inset": {
             "image": "Leg_art2",
@@ -6933,10 +7317,10 @@
           "concept": "UpperAirway",
           "label": null,
           "hotspot": [
-            97,
+            76,
             185,
-            53,
-            145
+            52,
+            146
           ],
           "inset": {
             "image": "Upresp",
@@ -6952,49 +7336,49 @@
               "concept": "ParanasalSinus",
               "label": null,
               "hotspot": [
-                101,
-                133,
-                42,
-                73
+                74,
+                106,
+                46,
+                98
               ]
             },
             {
               "concept": "Epiglottis",
               "label": null,
               "hotspot": [
-                132,
-                152,
-                95,
-                113
+                154,
+                174,
+                98,
+                120
               ]
             },
             {
               "concept": "Nasopharynx",
               "label": null,
               "hotspot": [
-                94,
-                134,
-                57,
-                118
+                106,
+                136,
+                86,
+                126
               ]
             },
             {
               "concept": "Oropharynx",
               "label": null,
               "hotspot": [
-                132,
-                161,
-                46,
-                125
+                136,
+                164,
+                86,
+                122
               ]
             },
             {
               "concept": "Larynx",
               "label": null,
               "hotspot": [
-                161,
-                201,
-                94,
+                174,
+                204,
+                96,
                 134
               ]
             },
@@ -7002,9 +7386,9 @@
               "concept": "Trachea",
               "label": null,
               "hotspot": [
-                201,
-                250,
-                107,
+                204,
+                248,
+                104,
                 136
               ]
             },
@@ -7012,10 +7396,10 @@
               "concept": "UpperAirway",
               "label": null,
               "hotspot": [
-                109,
+                0,
                 250,
-                44,
-                144
+                0,
+                220
               ]
             }
           ]
@@ -7026,8 +7410,8 @@
           "hotspot": [
             185,
             318,
-            61,
-            184
+            56,
+            192
           ],
           "inset": {
             "image": "Lowresp",
@@ -7123,10 +7507,10 @@
           "concept": "SalivaryGland",
           "label": null,
           "hotspot": [
-            75,
-            86,
-            89,
-            106
+            52,
+            76,
+            112,
+            132
           ],
           "sublocations": []
         },
@@ -7134,10 +7518,10 @@
           "concept": "SalivaryGland",
           "label": null,
           "hotspot": [
-            55,
-            75,
-            110,
-            125
+            76,
+            89,
+            90,
+            112
           ],
           "sublocations": []
         },
@@ -7145,10 +7529,10 @@
           "concept": "Mouth",
           "label": null,
           "hotspot": [
-            60,
-            82,
-            82,
-            119
+            58,
+            76,
+            80,
+            112
           ],
           "sublocations": []
         },
@@ -7178,10 +7562,10 @@
           "concept": "Pancreas",
           "label": null,
           "hotspot": [
-            197,
-            208,
-            101,
-            121
+            198,
+            214,
+            100,
+            140
           ],
           "sublocations": []
         },
@@ -7200,10 +7584,10 @@
           "concept": "Duodenum",
           "label": null,
           "hotspot": [
-            188,
-            213,
-            96,
-            124
+            184,
+            200,
+            94,
+            116
           ],
           "sublocations": []
         },
@@ -7383,8 +7767,8 @@
           "concept": "UrinaryBladder",
           "label": null,
           "hotspot": [
-            208,
-            244,
+            206,
+            238,
             94,
             144
           ],
@@ -7394,8 +7778,8 @@
           "concept": "ProstateGland",
           "label": null,
           "hotspot": [
-            240,
-            260,
+            236,
+            252,
             102,
             138
           ],
@@ -7406,7 +7790,7 @@
           "label": null,
           "hotspot": [
             250,
-            294,
+            268,
             112,
             126
           ],
@@ -7416,10 +7800,10 @@
           "concept": "Testis",
           "label": null,
           "hotspot": [
-            260,
-            286,
-            98,
-            112
+            262,
+            288,
+            99,
+            113
           ],
           "sublocations": []
         },
@@ -7427,10 +7811,10 @@
           "concept": "Testis",
           "label": null,
           "hotspot": [
-            260,
-            286,
-            126,
-            140
+            262,
+            288,
+            123,
+            137
           ],
           "sublocations": []
         },
@@ -7438,10 +7822,10 @@
           "concept": "Penis",
           "label": null,
           "hotspot": [
-            258,
+            268,
             302,
-            105,
-            134
+            112,
+            125
           ],
           "sublocations": []
         }
@@ -7533,10 +7917,10 @@
           "concept": "FallopianTube",
           "label": null,
           "hotspot": [
-            192,
-            205,
-            97,
-            147
+            162,
+            186,
+            132,
+            156
           ],
           "sublocations": []
         },
@@ -7609,7 +7993,7 @@
             43,
             90,
             56,
-            101
+            100
           ],
           "inset": {
             "image": "Mus_m_head",
@@ -7690,7 +8074,7 @@
             90,
             169,
             22,
-            58
+            56
           ],
           "inset": {
             "image": "Mus_m_arm",
@@ -7779,9 +8163,9 @@
           "label": null,
           "hotspot": [
             90,
-            142,
-            50,
-            110
+            140,
+            56,
+            98
           ],
           "inset": {
             "image": "Mus_m_ches",
@@ -7829,10 +8213,10 @@
           "concept": "PelvisMuscleGroup",
           "label": null,
           "hotspot": [
-            176,
+            174,
             200,
-            50,
-            106
+            54,
+            100
           ],
           "inset": {
             "image": "Mus_m_pelv",
@@ -7881,9 +8265,9 @@
           "label": null,
           "hotspot": [
             140,
-            186,
-            50,
-            106
+            174,
+            56,
+            98
           ],
           "inset": {
             "image": "Mus_m_abdo",
@@ -8011,8 +8395,8 @@
           "concept": "LowerExtremityMuscleGroup",
           "label": null,
           "hotspot": [
-            178,
-            291,
+            200,
+            288,
             50,
             106
           ],
@@ -8102,7 +8486,7 @@
           "concept": "FootMuscleGroup",
           "label": null,
           "hotspot": [
-            285,
+            286,
             324,
             137,
             193
@@ -8284,10 +8668,10 @@
           "concept": "BackMuscleGroup",
           "label": null,
           "hotspot": [
-            79,
-            191,
-            135,
-            192
+            86,
+            166,
+            142,
+            186
           ],
           "inset": {
             "image": "Mus_m_back",
@@ -8436,7 +8820,7 @@
           "label": null,
           "hotspot": [
             40,
-            88,
+            86,
             148,
             180
           ],
@@ -8516,10 +8900,10 @@
           "concept": "UpperExtremityMuscleGroup",
           "label": null,
           "hotspot": [
-            96,
-            172,
+            92,
+            168,
             122,
-            144
+            142
           ],
           "inset": {
             "image": "Mus_m_arm",
@@ -8607,10 +8991,10 @@
           "concept": "UpperExtremityMuscleGroup",
           "label": null,
           "hotspot": [
-            96,
+            92,
             168,
             186,
-            212
+            210
           ],
           "inset": {
             "image": "Mus_m_arm",
@@ -8749,10 +9133,10 @@
           "concept": "LowerExtremityMuscleGroup",
           "label": null,
           "hotspot": [
-            192,
-            288,
-            136,
-            194
+            196,
+            286,
+            138,
+            192
           ],
           "inset": {
             "image": "Mus_leg",
@@ -9017,6 +9401,279 @@
               ]
             }
           ]
+        },
+        {
+          "concept": "UpperExtremityMuscleGroup",
+          "label": null,
+          "hotspot": [
+            90,
+            169,
+            98,
+            118
+          ],
+          "inset": {
+            "image": "Mus_m_arm",
+            "rect": [
+              4,
+              30,
+              116,
+              240
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "ShoulderMuscleGroup",
+              "label": null,
+              "hotspot": [
+                19,
+                43,
+                57,
+                109
+              ]
+            },
+            {
+              "concept": "UpperArmMuscleGroup",
+              "label": null,
+              "hotspot": [
+                42,
+                103,
+                64,
+                101
+              ]
+            },
+            {
+              "concept": "ElbowMuscleGroup",
+              "label": null,
+              "hotspot": [
+                102,
+                130,
+                46,
+                93
+              ]
+            },
+            {
+              "concept": "ForearmMuscleGroup",
+              "label": null,
+              "hotspot": [
+                129,
+                170,
+                37,
+                85
+              ]
+            },
+            {
+              "concept": "WristMuscleGroup",
+              "label": null,
+              "hotspot": [
+                169,
+                192,
+                14,
+                64
+              ]
+            },
+            {
+              "concept": "HandMuscleGroup",
+              "label": null,
+              "hotspot": [
+                191,
+                234,
+                6,
+                58
+              ]
+            },
+            {
+              "concept": "UpperExtremityMuscleGroup",
+              "label": null,
+              "hotspot": [
+                0,
+                240,
+                0,
+                116
+              ]
+            }
+          ]
+        },
+        {
+          "concept": "HandMuscleGroup",
+          "label": null,
+          "hotspot": [
+            169,
+            202,
+            100,
+            118
+          ],
+          "inset": {
+            "image": "Mus_hand",
+            "rect": [
+              7,
+              95,
+              123,
+              158
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "PalmMuscleGroup",
+              "label": null,
+              "hotspot": [
+                39,
+                95,
+                45,
+                99
+              ]
+            },
+            {
+              "concept": "ThumbMuscleGroup",
+              "label": null,
+              "hotspot": [
+                44,
+                103,
+                12,
+                43
+              ]
+            },
+            {
+              "concept": "IndexFingerMuscleGroup",
+              "label": null,
+              "hotspot": [
+                94,
+                145,
+                32,
+                49
+              ]
+            },
+            {
+              "concept": "MiddleFingerMuscleGroup",
+              "label": null,
+              "hotspot": [
+                94,
+                151,
+                48,
+                66
+              ]
+            },
+            {
+              "concept": "RingFingerMuscleGroup",
+              "label": null,
+              "hotspot": [
+                91,
+                147,
+                64,
+                84
+              ]
+            },
+            {
+              "concept": "LittleFingerMuscleGroup",
+              "label": null,
+              "hotspot": [
+                87,
+                133,
+                79,
+                98
+              ]
+            },
+            {
+              "concept": "HandMuscleGroup",
+              "label": null,
+              "hotspot": [
+                0,
+                158,
+                0,
+                123
+              ]
+            }
+          ]
+        },
+        {
+          "concept": "FootMuscleGroup",
+          "label": null,
+          "hotspot": [
+            288,
+            324,
+            50,
+            106
+          ],
+          "inset": {
+            "image": "Mus_foot",
+            "rect": [
+              106,
+              120,
+              122,
+              189
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "FifthToeMuscleGroup",
+              "label": null,
+              "hotspot": [
+                109,
+                136,
+                89,
+                106
+              ]
+            },
+            {
+              "concept": "FourthToeMuscleGroup",
+              "label": null,
+              "hotspot": [
+                125,
+                153,
+                86,
+                104
+              ]
+            },
+            {
+              "concept": "ThirdToeMuscleGroup",
+              "label": null,
+              "hotspot": [
+                136,
+                167,
+                80,
+                96
+              ]
+            },
+            {
+              "concept": "SecondToeMuscleGroup",
+              "label": null,
+              "hotspot": [
+                146,
+                176,
+                71,
+                87
+              ]
+            },
+            {
+              "concept": "GreatToeMuscleGroup",
+              "label": null,
+              "hotspot": [
+                150,
+                182,
+                49,
+                73
+              ]
+            },
+            {
+              "concept": "SoleOfFootMuscleGroup",
+              "label": null,
+              "hotspot": [
+                82,
+                140,
+                27,
+                85
+              ]
+            },
+            {
+              "concept": "FootMuscleGroup",
+              "label": null,
+              "hotspot": [
+                0,
+                189,
+                0,
+                122
+              ]
+            }
+          ]
         }
       ]
     },
@@ -9043,7 +9700,7 @@
             41,
             88,
             58,
-            103
+            102
           ],
           "inset": {
             "image": "Mus_f_head",
@@ -9122,7 +9779,7 @@
           "label": null,
           "hotspot": [
             88,
-            167,
+            169,
             22,
             58
           ],
@@ -9213,9 +9870,9 @@
           "label": null,
           "hotspot": [
             88,
-            140,
-            50,
-            110
+            138,
+            58,
+            97
           ],
           "inset": {
             "image": "Mus_f_chest",
@@ -9265,8 +9922,8 @@
           "hotspot": [
             170,
             198,
-            50,
-            110
+            54,
+            102
           ],
           "inset": {
             "image": "Mus_f_pelv",
@@ -9314,10 +9971,10 @@
           "concept": "AbdominalMuscleGroup",
           "label": null,
           "hotspot": [
-            140,
-            186,
-            50,
-            110
+            138,
+            170,
+            58,
+            97
           ],
           "inset": {
             "image": "Mus_f_abdo",
@@ -9445,8 +10102,8 @@
           "concept": "LowerExtremityMuscleGroup",
           "label": null,
           "hotspot": [
-            178,
-            291,
+            198,
+            288,
             50,
             106
           ],
@@ -9536,7 +10193,7 @@
           "concept": "FootMuscleGroup",
           "label": null,
           "hotspot": [
-            285,
+            286,
             324,
             137,
             193
@@ -9718,10 +10375,10 @@
           "concept": "BackMuscleGroup",
           "label": null,
           "hotspot": [
-            83,
-            191,
-            135,
-            192
+            86,
+            166,
+            142,
+            186
           ],
           "inset": {
             "image": "Mus_f_back",
@@ -9880,7 +10537,7 @@
           "label": null,
           "hotspot": [
             40,
-            88,
+            86,
             148,
             180
           ],
@@ -9960,10 +10617,10 @@
           "concept": "UpperExtremityMuscleGroup",
           "label": null,
           "hotspot": [
-            96,
-            172,
+            92,
+            168,
             122,
-            144
+            142
           ],
           "inset": {
             "image": "Mus_f_arm",
@@ -10051,10 +10708,10 @@
           "concept": "UpperExtremityMuscleGroup",
           "label": null,
           "hotspot": [
-            96,
+            92,
             168,
             186,
-            212
+            210
           ],
           "inset": {
             "image": "Mus_f_arm",
@@ -10193,10 +10850,10 @@
           "concept": "LowerExtremityMuscleGroup",
           "label": null,
           "hotspot": [
-            192,
-            288,
-            136,
-            194
+            196,
+            286,
+            138,
+            192
           ],
           "inset": {
             "image": "Mus_leg",
@@ -10461,6 +11118,279 @@
               ]
             }
           ]
+        },
+        {
+          "concept": "UpperExtremityMuscleGroup",
+          "label": null,
+          "hotspot": [
+            88,
+            169,
+            97,
+            118
+          ],
+          "inset": {
+            "image": "Mus_f_arm",
+            "rect": [
+              4,
+              30,
+              116,
+              240
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "ShoulderMuscleGroup",
+              "label": null,
+              "hotspot": [
+                21,
+                47,
+                58,
+                109
+              ]
+            },
+            {
+              "concept": "UpperArmMuscleGroup",
+              "label": null,
+              "hotspot": [
+                46,
+                108,
+                61,
+                100
+              ]
+            },
+            {
+              "concept": "ElbowMuscleGroup",
+              "label": null,
+              "hotspot": [
+                107,
+                132,
+                50,
+                92
+              ]
+            },
+            {
+              "concept": "ForearmMuscleGroup",
+              "label": null,
+              "hotspot": [
+                131,
+                175,
+                37,
+                81
+              ]
+            },
+            {
+              "concept": "WristMuscleGroup",
+              "label": null,
+              "hotspot": [
+                174,
+                195,
+                17,
+                55
+              ]
+            },
+            {
+              "concept": "HandMuscleGroup",
+              "label": null,
+              "hotspot": [
+                194,
+                238,
+                5,
+                54
+              ]
+            },
+            {
+              "concept": "UpperExtremityMuscleGroup",
+              "label": null,
+              "hotspot": [
+                0,
+                240,
+                0,
+                116
+              ]
+            }
+          ]
+        },
+        {
+          "concept": "HandMuscleGroup",
+          "label": null,
+          "hotspot": [
+            169,
+            202,
+            100,
+            118
+          ],
+          "inset": {
+            "image": "Mus_hand",
+            "rect": [
+              7,
+              95,
+              123,
+              158
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "PalmMuscleGroup",
+              "label": null,
+              "hotspot": [
+                39,
+                95,
+                45,
+                99
+              ]
+            },
+            {
+              "concept": "ThumbMuscleGroup",
+              "label": null,
+              "hotspot": [
+                44,
+                103,
+                12,
+                43
+              ]
+            },
+            {
+              "concept": "IndexFingerMuscleGroup",
+              "label": null,
+              "hotspot": [
+                94,
+                145,
+                32,
+                49
+              ]
+            },
+            {
+              "concept": "MiddleFingerMuscleGroup",
+              "label": null,
+              "hotspot": [
+                94,
+                151,
+                48,
+                66
+              ]
+            },
+            {
+              "concept": "RingFingerMuscleGroup",
+              "label": null,
+              "hotspot": [
+                91,
+                147,
+                64,
+                84
+              ]
+            },
+            {
+              "concept": "LittleFingerMuscleGroup",
+              "label": null,
+              "hotspot": [
+                87,
+                133,
+                79,
+                98
+              ]
+            },
+            {
+              "concept": "HandMuscleGroup",
+              "label": null,
+              "hotspot": [
+                0,
+                158,
+                0,
+                123
+              ]
+            }
+          ]
+        },
+        {
+          "concept": "FootMuscleGroup",
+          "label": null,
+          "hotspot": [
+            288,
+            324,
+            50,
+            106
+          ],
+          "inset": {
+            "image": "Mus_foot",
+            "rect": [
+              106,
+              120,
+              122,
+              189
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "FifthToeMuscleGroup",
+              "label": null,
+              "hotspot": [
+                109,
+                136,
+                89,
+                106
+              ]
+            },
+            {
+              "concept": "FourthToeMuscleGroup",
+              "label": null,
+              "hotspot": [
+                125,
+                153,
+                86,
+                104
+              ]
+            },
+            {
+              "concept": "ThirdToeMuscleGroup",
+              "label": null,
+              "hotspot": [
+                136,
+                167,
+                80,
+                96
+              ]
+            },
+            {
+              "concept": "SecondToeMuscleGroup",
+              "label": null,
+              "hotspot": [
+                146,
+                176,
+                71,
+                87
+              ]
+            },
+            {
+              "concept": "GreatToeMuscleGroup",
+              "label": null,
+              "hotspot": [
+                150,
+                182,
+                49,
+                73
+              ]
+            },
+            {
+              "concept": "SoleOfFootMuscleGroup",
+              "label": null,
+              "hotspot": [
+                82,
+                140,
+                27,
+                85
+              ]
+            },
+            {
+              "concept": "FootMuscleGroup",
+              "label": null,
+              "hotspot": [
+                0,
+                189,
+                0,
+                122
+              ]
+            }
+          ]
         }
       ]
     },
@@ -10487,7 +11417,7 @@
             43,
             90,
             56,
-            101
+            100
           ],
           "inset": {
             "image": "M_head",
@@ -10578,7 +11508,7 @@
             90,
             169,
             22,
-            58
+            56
           ],
           "inset": {
             "image": "M_arm",
@@ -10677,9 +11607,9 @@
           "label": null,
           "hotspot": [
             90,
-            142,
-            50,
-            110
+            140,
+            56,
+            98
           ],
           "inset": {
             "image": "M_ches",
@@ -10757,10 +11687,10 @@
           "concept": "PelvicGirdle",
           "label": null,
           "hotspot": [
-            176,
+            174,
             200,
-            50,
-            106
+            54,
+            100
           ],
           "sublocations": []
         },
@@ -10768,8 +11698,8 @@
           "concept": "LowerExtremity",
           "label": null,
           "hotspot": [
-            178,
-            291,
+            200,
+            288,
             50,
             106
           ],
@@ -10940,7 +11870,7 @@
           "concept": "Foot",
           "label": null,
           "hotspot": [
-            285,
+            286,
             324,
             137,
             193
@@ -10979,50 +11909,50 @@
               "concept": "FifthToe",
               "label": null,
               "hotspot": [
-                103,
-                125,
-                63,
-                81
+                100,
+                124,
+                70,
+                83
               ]
             },
             {
               "concept": "FourthToe",
               "label": null,
               "hotspot": [
-                120,
-                143,
-                63,
-                79
+                114,
+                142,
+                67,
+                77
               ]
             },
             {
               "concept": "ThirdToe",
               "label": null,
               "hotspot": [
-                124,
-                156,
+                122,
+                154,
                 57,
-                72
+                67
               ]
             },
             {
               "concept": "SecondToe",
               "label": null,
               "hotspot": [
-                130,
+                128,
                 165,
-                47,
-                63
+                46,
+                57
               ]
             },
             {
               "concept": "GreatToe",
               "label": null,
               "hotspot": [
-                134,
-                173,
-                28,
-                50
+                132,
+                172,
+                24,
+                46
               ]
             },
             {
@@ -11090,19 +12020,19 @@
               "concept": "IndexFinger",
               "label": null,
               "hotspot": [
-                90,
-                136,
+                92,
+                140,
                 26,
-                43
+                44
               ]
             },
             {
               "concept": "MiddleFinger",
               "label": null,
               "hotspot": [
-                90,
-                145,
-                42,
+                92,
+                144,
+                44,
                 58
               ]
             },
@@ -11110,20 +12040,20 @@
               "concept": "RingFinger",
               "label": null,
               "hotspot": [
-                89,
-                144,
-                57,
-                73
+                92,
+                142,
+                58,
+                72
               ]
             },
             {
               "concept": "LittleFinger",
               "label": null,
               "hotspot": [
-                83,
+                86,
                 129,
                 72,
-                88
+                86
               ]
             },
             {
@@ -11131,7 +12061,7 @@
               "label": null,
               "hotspot": [
                 0,
-                152,
+                148,
                 0,
                 96
               ]
@@ -11213,10 +12143,10 @@
           "concept": "Back",
           "label": null,
           "hotspot": [
-            79,
-            191,
-            135,
-            192
+            86,
+            166,
+            142,
+            186
           ],
           "inset": {
             "image": "M_back",
@@ -11345,7 +12275,7 @@
           "label": null,
           "hotspot": [
             40,
-            88,
+            86,
             148,
             180
           ],
@@ -11435,10 +12365,10 @@
           "concept": "UpperExtremity",
           "label": null,
           "hotspot": [
-            96,
-            172,
+            92,
+            168,
             122,
-            144
+            142
           ],
           "inset": {
             "image": "M_arm",
@@ -11536,10 +12466,10 @@
           "concept": "UpperExtremity",
           "label": null,
           "hotspot": [
-            96,
+            92,
             168,
             186,
-            212
+            210
           ],
           "inset": {
             "image": "M_arm",
@@ -11648,10 +12578,10 @@
           "concept": "LowerExtremity",
           "label": null,
           "hotspot": [
-            192,
-            288,
-            136,
-            194
+            196,
+            286,
+            138,
+            192
           ],
           "inset": {
             "image": "B_aleg",
@@ -11815,6 +12745,208 @@
               ]
             }
           ]
+        },
+        {
+          "concept": "UpperExtremity",
+          "label": null,
+          "hotspot": [
+            90,
+            169,
+            98,
+            118
+          ],
+          "inset": {
+            "image": "M_arm",
+            "rect": [
+              4,
+              30,
+              116,
+              240
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "ShoulderJoint",
+              "label": null,
+              "hotspot": [
+                19,
+                43,
+                57,
+                109
+              ]
+            },
+            {
+              "concept": "Humerus",
+              "label": null,
+              "hotspot": [
+                42,
+                103,
+                64,
+                101
+              ]
+            },
+            {
+              "concept": "ElbowJoint",
+              "label": null,
+              "hotspot": [
+                102,
+                130,
+                46,
+                93
+              ]
+            },
+            {
+              "concept": "Radius",
+              "label": null,
+              "hotspot": [
+                117,
+                180,
+                35,
+                60
+              ]
+            },
+            {
+              "concept": "Ulna",
+              "label": null,
+              "hotspot": [
+                123,
+                180,
+                55,
+                80
+              ]
+            },
+            {
+              "concept": "WristJoint",
+              "label": null,
+              "hotspot": [
+                169,
+                192,
+                14,
+                64
+              ]
+            },
+            {
+              "concept": "Hand",
+              "label": null,
+              "hotspot": [
+                191,
+                234,
+                6,
+                58
+              ]
+            },
+            {
+              "concept": "UpperExtremity",
+              "label": null,
+              "hotspot": [
+                0,
+                240,
+                0,
+                116
+              ]
+            }
+          ]
+        },
+        {
+          "concept": "Hand",
+          "label": null,
+          "hotspot": [
+            169,
+            202,
+            100,
+            118
+          ],
+          "inset": {
+            "image": "B_fhnd",
+            "rect": [
+              7,
+              95,
+              96,
+              148
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "CarpalBone",
+              "label": null,
+              "hotspot": [
+                24,
+                48,
+                34,
+                89
+              ]
+            },
+            {
+              "concept": "Metacarpal",
+              "label": null,
+              "hotspot": [
+                48,
+                94,
+                35,
+                88
+              ]
+            },
+            {
+              "concept": "Thumb",
+              "label": null,
+              "hotspot": [
+                42,
+                99,
+                7,
+                37
+              ]
+            },
+            {
+              "concept": "IndexFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                140,
+                26,
+                44
+              ]
+            },
+            {
+              "concept": "MiddleFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                144,
+                44,
+                58
+              ]
+            },
+            {
+              "concept": "RingFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                142,
+                58,
+                72
+              ]
+            },
+            {
+              "concept": "LittleFinger",
+              "label": null,
+              "hotspot": [
+                86,
+                129,
+                72,
+                86
+              ]
+            },
+            {
+              "concept": "Hand",
+              "label": null,
+              "hotspot": [
+                0,
+                148,
+                0,
+                96
+              ]
+            }
+          ]
         }
       ]
     },
@@ -11841,7 +12973,7 @@
             41,
             88,
             58,
-            103
+            102
           ],
           "inset": {
             "image": "F_head",
@@ -11930,7 +13062,7 @@
           "label": null,
           "hotspot": [
             88,
-            167,
+            169,
             22,
             58
           ],
@@ -12031,9 +13163,9 @@
           "label": null,
           "hotspot": [
             88,
-            140,
-            50,
-            110
+            138,
+            58,
+            97
           ],
           "inset": {
             "image": "F_chest",
@@ -12113,8 +13245,8 @@
           "hotspot": [
             170,
             198,
-            50,
-            110
+            54,
+            102
           ],
           "sublocations": []
         },
@@ -12122,8 +13254,8 @@
           "concept": "LowerExtremity",
           "label": null,
           "hotspot": [
-            178,
-            291,
+            198,
+            288,
             50,
             106
           ],
@@ -12294,7 +13426,7 @@
           "concept": "Foot",
           "label": null,
           "hotspot": [
-            285,
+            286,
             324,
             137,
             193
@@ -12333,50 +13465,50 @@
               "concept": "FifthToe",
               "label": null,
               "hotspot": [
-                103,
-                125,
-                63,
-                81
+                100,
+                124,
+                70,
+                83
               ]
             },
             {
               "concept": "FourthToe",
               "label": null,
               "hotspot": [
-                120,
-                143,
-                63,
-                79
+                114,
+                142,
+                67,
+                77
               ]
             },
             {
               "concept": "ThirdToe",
               "label": null,
               "hotspot": [
-                124,
-                156,
+                122,
+                154,
                 57,
-                72
+                67
               ]
             },
             {
               "concept": "SecondToe",
               "label": null,
               "hotspot": [
-                130,
+                128,
                 165,
-                47,
-                63
+                46,
+                57
               ]
             },
             {
               "concept": "GreatToe",
               "label": null,
               "hotspot": [
-                134,
-                173,
-                28,
-                50
+                132,
+                172,
+                24,
+                46
               ]
             },
             {
@@ -12444,19 +13576,19 @@
               "concept": "IndexFinger",
               "label": null,
               "hotspot": [
-                90,
-                136,
+                92,
+                140,
                 26,
-                43
+                44
               ]
             },
             {
               "concept": "MiddleFinger",
               "label": null,
               "hotspot": [
-                90,
-                145,
-                42,
+                92,
+                144,
+                44,
                 58
               ]
             },
@@ -12464,20 +13596,20 @@
               "concept": "RingFinger",
               "label": null,
               "hotspot": [
-                89,
-                144,
-                57,
-                73
+                92,
+                142,
+                58,
+                72
               ]
             },
             {
               "concept": "LittleFinger",
               "label": null,
               "hotspot": [
-                83,
+                86,
                 129,
                 72,
-                88
+                86
               ]
             },
             {
@@ -12485,7 +13617,7 @@
               "label": null,
               "hotspot": [
                 0,
-                152,
+                148,
                 0,
                 96
               ]
@@ -12567,10 +13699,10 @@
           "concept": "Back",
           "label": null,
           "hotspot": [
-            83,
-            191,
-            135,
-            192
+            86,
+            166,
+            142,
+            186
           ],
           "inset": {
             "image": "F_back",
@@ -12699,7 +13831,7 @@
           "label": null,
           "hotspot": [
             40,
-            88,
+            86,
             148,
             186
           ],
@@ -12789,10 +13921,10 @@
           "concept": "UpperExtremity",
           "label": null,
           "hotspot": [
-            96,
-            172,
+            92,
+            168,
             122,
-            144
+            142
           ],
           "inset": {
             "image": "F_arm",
@@ -12890,10 +14022,10 @@
           "concept": "UpperExtremity",
           "label": null,
           "hotspot": [
-            96,
+            92,
             168,
             186,
-            212
+            210
           ],
           "inset": {
             "image": "F_arm",
@@ -13002,10 +14134,10 @@
           "concept": "LowerExtremity",
           "label": null,
           "hotspot": [
-            192,
-            288,
-            136,
-            194
+            196,
+            286,
+            138,
+            192
           ],
           "inset": {
             "image": "B_aleg",
@@ -13169,6 +14301,208 @@
               ]
             }
           ]
+        },
+        {
+          "concept": "UpperExtremity",
+          "label": null,
+          "hotspot": [
+            88,
+            169,
+            97,
+            118
+          ],
+          "inset": {
+            "image": "F_arm",
+            "rect": [
+              4,
+              30,
+              116,
+              240
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "ShoulderJoint",
+              "label": null,
+              "hotspot": [
+                19,
+                43,
+                57,
+                109
+              ]
+            },
+            {
+              "concept": "Humerus",
+              "label": null,
+              "hotspot": [
+                42,
+                103,
+                64,
+                101
+              ]
+            },
+            {
+              "concept": "ElbowJoint",
+              "label": null,
+              "hotspot": [
+                102,
+                130,
+                46,
+                93
+              ]
+            },
+            {
+              "concept": "Radius",
+              "label": null,
+              "hotspot": [
+                117,
+                180,
+                35,
+                60
+              ]
+            },
+            {
+              "concept": "Ulna",
+              "label": null,
+              "hotspot": [
+                123,
+                180,
+                55,
+                80
+              ]
+            },
+            {
+              "concept": "WristJoint",
+              "label": null,
+              "hotspot": [
+                169,
+                192,
+                14,
+                64
+              ]
+            },
+            {
+              "concept": "Hand",
+              "label": null,
+              "hotspot": [
+                191,
+                234,
+                6,
+                58
+              ]
+            },
+            {
+              "concept": "UpperExtremity",
+              "label": null,
+              "hotspot": [
+                0,
+                240,
+                0,
+                116
+              ]
+            }
+          ]
+        },
+        {
+          "concept": "Hand",
+          "label": null,
+          "hotspot": [
+            169,
+            202,
+            100,
+            118
+          ],
+          "inset": {
+            "image": "B_fhnd",
+            "rect": [
+              7,
+              95,
+              96,
+              148
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "CarpalBone",
+              "label": null,
+              "hotspot": [
+                24,
+                48,
+                34,
+                89
+              ]
+            },
+            {
+              "concept": "Metacarpal",
+              "label": null,
+              "hotspot": [
+                48,
+                94,
+                35,
+                88
+              ]
+            },
+            {
+              "concept": "Thumb",
+              "label": null,
+              "hotspot": [
+                42,
+                99,
+                7,
+                37
+              ]
+            },
+            {
+              "concept": "IndexFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                140,
+                26,
+                44
+              ]
+            },
+            {
+              "concept": "MiddleFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                144,
+                44,
+                58
+              ]
+            },
+            {
+              "concept": "RingFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                142,
+                58,
+                72
+              ]
+            },
+            {
+              "concept": "LittleFinger",
+              "label": null,
+              "hotspot": [
+                86,
+                129,
+                72,
+                86
+              ]
+            },
+            {
+              "concept": "Hand",
+              "label": null,
+              "hotspot": [
+                0,
+                148,
+                0,
+                96
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13192,10 +14526,10 @@
           "concept": "Mouth",
           "label": null,
           "hotspot": [
-            67,
-            90,
             68,
-            90
+            82,
+            68,
+            88
           ],
           "inset": {
             "image": "B_mth",
@@ -13273,8 +14607,8 @@
               "hotspot": [
                 68,
                 154,
-                20,
-                46
+                18,
+                42
               ]
             },
             {
@@ -13283,8 +14617,8 @@
               "hotspot": [
                 68,
                 154,
-                130,
-                156
+                136,
+                158
               ]
             },
             {
@@ -13336,7 +14670,7 @@
             43,
             90,
             56,
-            101
+            100
           ],
           "inset": {
             "image": "M_head",
@@ -13362,9 +14696,9 @@
               "concept": "Eye",
               "label": null,
               "hotspot": [
-                90,
+                92,
                 108,
-                22,
+                20,
                 48
               ]
             },
@@ -13372,8 +14706,8 @@
               "concept": "ParanasalSinus",
               "label": null,
               "hotspot": [
-                68,
-                92,
+                64,
+                79,
                 16,
                 42
               ]
@@ -13535,10 +14869,10 @@
           "concept": "NAMEDCranialNerve",
           "label": null,
           "hotspot": [
-            62,
-            82,
-            152,
-            176
+            64,
+            84,
+            150,
+            178
           ],
           "inset": {
             "image": "Crannerv",
@@ -13604,8 +14938,8 @@
               "concept": "OculomotorNerve",
               "label": null,
               "hotspot": [
-                139,
-                147,
+                137,
+                148,
                 144,
                 166
               ]
@@ -13624,9 +14958,9 @@
               "concept": "TrochlearNerve",
               "label": null,
               "hotspot": [
-                145,
-                153,
-                140,
+                143,
+                154,
+                134,
                 150
               ]
             },
@@ -13664,10 +14998,10 @@
               "concept": "AbducensNerve",
               "label": null,
               "hotspot": [
-                156,
-                164,
-                148,
-                162
+                154,
+                165,
+                146,
+                166
               ]
             },
             {
@@ -13684,9 +15018,9 @@
               "concept": "FacialNerve",
               "label": null,
               "hotspot": [
-                160,
-                167,
-                136,
+                158,
+                169,
+                134,
                 150
               ]
             },
@@ -13704,9 +15038,9 @@
               "concept": "VestibuloCochlearNerve",
               "label": null,
               "hotspot": [
-                166,
-                173,
-                134,
+                164,
+                175,
+                130,
                 148
               ]
             },
@@ -13724,10 +15058,10 @@
               "concept": "GlossopharyngealNerve",
               "label": null,
               "hotspot": [
-                171,
-                176,
+                168,
+                178,
                 138,
-                150
+                156
               ]
             },
             {
@@ -13744,10 +15078,10 @@
               "concept": "VagusNerve",
               "label": null,
               "hotspot": [
-                175,
-                181,
-                140,
-                152
+                173,
+                183,
+                138,
+                156
               ]
             },
             {
@@ -13764,10 +15098,10 @@
               "concept": "AccessoryNerve",
               "label": null,
               "hotspot": [
-                181,
-                192,
-                144,
-                154
+                180,
+                194,
+                142,
+                164
               ]
             },
             {
@@ -13785,9 +15119,9 @@
               "label": null,
               "hotspot": [
                 176,
-                186,
-                151,
-                162
+                188,
+                148,
+                166
               ]
             }
           ]
@@ -13796,10 +15130,10 @@
           "concept": "ArmNerve",
           "label": null,
           "hotspot": [
-            90,
+            92,
             174,
             186,
-            216
+            214
           ],
           "inset": {
             "image": "Armnrv2",
@@ -13898,9 +15232,9 @@
           "label": null,
           "hotspot": [
             90,
-            142,
-            50,
-            110
+            140,
+            56,
+            98
           ],
           "inset": {
             "image": "M_ches",
@@ -14018,10 +15352,10 @@
           "concept": "Pelvis",
           "label": null,
           "hotspot": [
-            176,
+            174,
             200,
-            50,
-            106
+            54,
+            100
           ],
           "inset": {
             "image": "M_pelv",
@@ -14037,40 +15371,40 @@
               "concept": "Penis",
               "label": null,
               "hotspot": [
-                43,
-                130,
-                6,
-                38
+                76,
+                148,
+                16,
+                42
               ]
             },
             {
               "concept": "Perineum",
               "label": null,
               "hotspot": [
-                86,
-                122,
-                71,
-                119
+                104,
+                132,
+                70,
+                110
               ]
             },
             {
               "concept": "Scrotum",
               "label": null,
               "hotspot": [
-                99,
-                151,
-                37,
-                72
+                104,
+                152,
+                42,
+                74
               ]
             },
             {
               "concept": "Anus",
               "label": null,
               "hotspot": [
-                79,
-                109,
-                118,
-                142
+                96,
+                126,
+                104,
+                134
               ]
             },
             {
@@ -14078,9 +15412,9 @@
               "label": null,
               "hotspot": [
                 38,
-                85,
-                111,
-                153
+                96,
+                110,
+                152
               ]
             },
             {
@@ -14100,9 +15434,9 @@
           "label": null,
           "hotspot": [
             140,
-            186,
-            50,
-            106
+            174,
+            56,
+            98
           ],
           "inset": {
             "image": "M_abdo",
@@ -14230,8 +15564,8 @@
           "concept": "LowerExtremity",
           "label": null,
           "hotspot": [
-            178,
-            291,
+            200,
+            288,
             50,
             106
           ],
@@ -14321,8 +15655,8 @@
           "concept": "LegNerve",
           "label": null,
           "hotspot": [
-            168,
-            288,
+            196,
+            286,
             164,
             194
           ],
@@ -14473,7 +15807,7 @@
           "concept": "Foot",
           "label": null,
           "hotspot": [
-            285,
+            286,
             324,
             137,
             193
@@ -14492,50 +15826,50 @@
               "concept": "FifthToe",
               "label": null,
               "hotspot": [
-                103,
-                125,
-                63,
-                81
+                100,
+                124,
+                70,
+                83
               ]
             },
             {
               "concept": "FourthToe",
               "label": null,
               "hotspot": [
-                120,
-                143,
-                63,
-                79
+                114,
+                142,
+                67,
+                77
               ]
             },
             {
               "concept": "ThirdToe",
               "label": null,
               "hotspot": [
-                124,
-                156,
+                122,
+                154,
                 57,
-                72
+                67
               ]
             },
             {
               "concept": "SecondToe",
               "label": null,
               "hotspot": [
-                130,
+                128,
                 165,
-                47,
-                63
+                46,
+                57
               ]
             },
             {
               "concept": "GreatToe",
               "label": null,
               "hotspot": [
-                134,
-                173,
-                28,
-                50
+                132,
+                172,
+                24,
+                46
               ]
             },
             {
@@ -14593,10 +15927,10 @@
               "concept": "Palm",
               "label": null,
               "hotspot": [
-                37,
-                94,
-                32,
-                91
+                38,
+                92,
+                34,
+                86
               ]
             },
             {
@@ -14613,19 +15947,19 @@
               "concept": "IndexFinger",
               "label": null,
               "hotspot": [
-                90,
-                136,
+                92,
+                140,
                 26,
-                43
+                44
               ]
             },
             {
               "concept": "MiddleFinger",
               "label": null,
               "hotspot": [
-                90,
-                145,
-                42,
+                92,
+                144,
+                44,
                 58
               ]
             },
@@ -14633,20 +15967,20 @@
               "concept": "RingFinger",
               "label": null,
               "hotspot": [
-                89,
-                144,
-                57,
-                73
+                92,
+                142,
+                58,
+                72
               ]
             },
             {
               "concept": "LittleFinger",
               "label": null,
               "hotspot": [
-                83,
+                86,
                 129,
                 72,
-                88
+                86
               ]
             },
             {
@@ -14654,7 +15988,7 @@
               "label": null,
               "hotspot": [
                 0,
-                152,
+                148,
                 0,
                 96
               ]
@@ -14736,10 +16070,10 @@
           "concept": "Back",
           "label": null,
           "hotspot": [
-            79,
-            191,
-            135,
-            192
+            86,
+            166,
+            142,
+            186
           ],
           "inset": {
             "image": "Bckspc",
@@ -14910,7 +16244,7 @@
             90,
             169,
             22,
-            58
+            56
           ],
           "inset": {
             "image": "M_arm",
@@ -15008,10 +16342,10 @@
           "concept": "ArmNerve",
           "label": null,
           "hotspot": [
-            96,
+            92,
             172,
             122,
-            144
+            142
           ],
           "inset": {
             "image": "Armnrv2",
@@ -15109,8 +16443,8 @@
           "concept": "LegNerve",
           "label": null,
           "hotspot": [
-            168,
-            288,
+            196,
+            286,
             136,
             164
           ],
@@ -15211,7 +16545,7 @@
           "label": null,
           "hotspot": [
             40,
-            88,
+            86,
             148,
             180
           ],
@@ -15239,9 +16573,9 @@
               "concept": "Eye",
               "label": null,
               "hotspot": [
-                90,
+                92,
                 108,
-                22,
+                20,
                 48
               ]
             },
@@ -15249,8 +16583,8 @@
               "concept": "ParanasalSinus",
               "label": null,
               "hotspot": [
-                68,
-                92,
+                64,
+                79,
                 16,
                 42
               ]
@@ -15370,40 +16704,40 @@
               "concept": "Penis",
               "label": null,
               "hotspot": [
-                43,
-                130,
-                6,
-                38
+                76,
+                148,
+                16,
+                42
               ]
             },
             {
               "concept": "Perineum",
               "label": null,
               "hotspot": [
-                86,
-                122,
-                71,
-                119
+                104,
+                132,
+                70,
+                110
               ]
             },
             {
               "concept": "Scrotum",
               "label": null,
               "hotspot": [
-                99,
-                151,
-                37,
-                72
+                104,
+                152,
+                42,
+                74
               ]
             },
             {
               "concept": "Anus",
               "label": null,
               "hotspot": [
-                79,
-                109,
-                118,
-                142
+                96,
+                126,
+                104,
+                134
               ]
             },
             {
@@ -15411,9 +16745,9 @@
               "label": null,
               "hotspot": [
                 38,
-                85,
-                111,
-                153
+                96,
+                110,
+                152
               ]
             },
             {
@@ -15498,6 +16832,198 @@
               ]
             }
           ]
+        },
+        {
+          "concept": "UpperExtremity",
+          "label": null,
+          "hotspot": [
+            90,
+            169,
+            98,
+            118
+          ],
+          "inset": {
+            "image": "M_arm",
+            "rect": [
+              4,
+              30,
+              116,
+              240
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "Shoulder",
+              "label": null,
+              "hotspot": [
+                19,
+                43,
+                57,
+                109
+              ]
+            },
+            {
+              "concept": "Arm",
+              "label": null,
+              "hotspot": [
+                42,
+                103,
+                64,
+                101
+              ]
+            },
+            {
+              "concept": "Axilla",
+              "label": null,
+              "hotspot": [
+                58,
+                110,
+                91,
+                108
+              ]
+            },
+            {
+              "concept": "Elbow",
+              "label": null,
+              "hotspot": [
+                102,
+                130,
+                46,
+                93
+              ]
+            },
+            {
+              "concept": "Forearm",
+              "label": null,
+              "hotspot": [
+                129,
+                170,
+                37,
+                85
+              ]
+            },
+            {
+              "concept": "Wrist",
+              "label": null,
+              "hotspot": [
+                169,
+                192,
+                14,
+                64
+              ]
+            },
+            {
+              "concept": "Hand",
+              "label": null,
+              "hotspot": [
+                191,
+                234,
+                6,
+                58
+              ]
+            },
+            {
+              "concept": "UpperExtremity",
+              "label": null,
+              "hotspot": [
+                0,
+                240,
+                0,
+                116
+              ]
+            }
+          ]
+        },
+        {
+          "concept": "Hand",
+          "label": null,
+          "hotspot": [
+            169,
+            202,
+            100,
+            118
+          ],
+          "inset": {
+            "image": "B_fhnd",
+            "rect": [
+              7,
+              95,
+              96,
+              148
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "Palm",
+              "label": null,
+              "hotspot": [
+                38,
+                92,
+                34,
+                86
+              ]
+            },
+            {
+              "concept": "Thumb",
+              "label": null,
+              "hotspot": [
+                42,
+                99,
+                7,
+                37
+              ]
+            },
+            {
+              "concept": "IndexFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                140,
+                26,
+                44
+              ]
+            },
+            {
+              "concept": "MiddleFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                144,
+                44,
+                58
+              ]
+            },
+            {
+              "concept": "RingFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                142,
+                58,
+                72
+              ]
+            },
+            {
+              "concept": "LittleFinger",
+              "label": null,
+              "hotspot": [
+                86,
+                129,
+                72,
+                86
+              ]
+            },
+            {
+              "concept": "Hand",
+              "label": null,
+              "hotspot": [
+                0,
+                148,
+                0,
+                96
+              ]
+            }
+          ]
         }
       ]
     },
@@ -15521,10 +17047,10 @@
           "concept": "Mouth",
           "label": null,
           "hotspot": [
-            65,
-            88,
-            70,
-            92
+            66,
+            80,
+            69,
+            89
           ],
           "inset": {
             "image": "B_mth",
@@ -15602,8 +17128,8 @@
               "hotspot": [
                 68,
                 154,
-                20,
-                46
+                18,
+                42
               ]
             },
             {
@@ -15612,8 +17138,8 @@
               "hotspot": [
                 68,
                 154,
-                130,
-                156
+                136,
+                158
               ]
             },
             {
@@ -15665,7 +17191,7 @@
             41,
             88,
             58,
-            103
+            102
           ],
           "inset": {
             "image": "F_head",
@@ -15701,28 +17227,28 @@
               "concept": "Eyelid",
               "label": null,
               "hotspot": [
-                80,
-                108,
+                74,
+                88,
                 22,
-                56
+                54
               ]
             },
             {
               "concept": "Eye",
               "label": null,
               "hotspot": [
-                86,
+                88,
                 104,
-                26,
-                54
+                24,
+                52
               ]
             },
             {
               "concept": "ParanasalSinus",
               "label": null,
               "hotspot": [
-                62,
-                88,
+                58,
+                74,
                 18,
                 46
               ]
@@ -15884,10 +17410,10 @@
           "concept": "NAMEDCranialNerve",
           "label": null,
           "hotspot": [
-            62,
-            82,
-            152,
-            176
+            64,
+            84,
+            150,
+            178
           ],
           "inset": {
             "image": "Crannerv",
@@ -15953,8 +17479,8 @@
               "concept": "OculomotorNerve",
               "label": null,
               "hotspot": [
-                139,
-                147,
+                137,
+                148,
                 144,
                 166
               ]
@@ -15973,9 +17499,9 @@
               "concept": "TrochlearNerve",
               "label": null,
               "hotspot": [
-                145,
-                153,
-                140,
+                143,
+                154,
+                134,
                 150
               ]
             },
@@ -16013,10 +17539,10 @@
               "concept": "AbducensNerve",
               "label": null,
               "hotspot": [
-                156,
-                164,
-                148,
-                162
+                154,
+                165,
+                146,
+                166
               ]
             },
             {
@@ -16033,9 +17559,9 @@
               "concept": "FacialNerve",
               "label": null,
               "hotspot": [
-                160,
-                167,
-                136,
+                158,
+                169,
+                134,
                 150
               ]
             },
@@ -16053,9 +17579,9 @@
               "concept": "VestibuloCochlearNerve",
               "label": null,
               "hotspot": [
-                166,
-                173,
-                134,
+                164,
+                175,
+                130,
                 148
               ]
             },
@@ -16073,10 +17599,10 @@
               "concept": "GlossopharyngealNerve",
               "label": null,
               "hotspot": [
-                171,
-                176,
+                168,
+                178,
                 138,
-                150
+                156
               ]
             },
             {
@@ -16093,10 +17619,10 @@
               "concept": "VagusNerve",
               "label": null,
               "hotspot": [
-                175,
-                181,
-                140,
-                152
+                173,
+                183,
+                138,
+                156
               ]
             },
             {
@@ -16113,10 +17639,10 @@
               "concept": "AccessoryNerve",
               "label": null,
               "hotspot": [
-                181,
-                192,
-                144,
-                154
+                180,
+                194,
+                142,
+                164
               ]
             },
             {
@@ -16134,9 +17660,9 @@
               "label": null,
               "hotspot": [
                 176,
-                186,
-                151,
-                162
+                188,
+                148,
+                166
               ]
             }
           ]
@@ -16146,7 +17672,7 @@
           "label": null,
           "hotspot": [
             88,
-            167,
+            169,
             22,
             58
           ],
@@ -16246,8 +17772,8 @@
           "concept": "ArmNerve",
           "label": null,
           "hotspot": [
-            96,
-            178,
+            92,
+            174,
             186,
             214
           ],
@@ -16348,9 +17874,9 @@
           "label": null,
           "hotspot": [
             88,
-            140,
-            50,
-            110
+            138,
+            58,
+            97
           ],
           "inset": {
             "image": "F_chest",
@@ -16470,8 +17996,8 @@
           "hotspot": [
             170,
             198,
-            50,
-            110
+            54,
+            102
           ],
           "inset": {
             "image": "F_pelv",
@@ -16487,70 +18013,70 @@
               "concept": "Vagina",
               "label": null,
               "hotspot": [
-                58,
-                110,
-                93,
-                112
+                62,
+                100,
+                86,
+                114
               ]
             },
             {
               "concept": "Clitoris",
               "label": null,
               "hotspot": [
-                85,
-                104,
+                82,
+                100,
                 54,
-                73
+                70
               ]
             },
             {
               "concept": "FemaleUrethralMeatus",
               "label": null,
               "hotspot": [
-                73,
-                107,
-                78,
-                94
+                74,
+                100,
+                70,
+                86
               ]
             },
             {
               "concept": "Vulva",
               "label": null,
               "hotspot": [
-                103,
+                100,
                 120,
-                59,
-                122
+                56,
+                98
               ]
             },
             {
               "concept": "Anus",
               "label": null,
               "hotspot": [
-                93,
-                111,
-                109,
-                127
+                90,
+                118,
+                116,
+                140
               ]
             },
             {
               "concept": "Rectum",
               "label": null,
               "hotspot": [
-                65,
-                94,
-                112,
-                144
+                38,
+                90,
+                116,
+                150
               ]
             },
             {
               "concept": "Perineum",
               "label": null,
               "hotspot": [
-                99,
-                130,
-                80,
-                150
+                100,
+                120,
+                98,
+                116
               ]
             },
             {
@@ -16569,10 +18095,10 @@
           "concept": "Abdomen",
           "label": null,
           "hotspot": [
-            140,
-            186,
-            50,
-            110
+            138,
+            170,
+            58,
+            97
           ],
           "inset": {
             "image": "F_abdo",
@@ -16700,8 +18226,8 @@
           "concept": "LowerExtremity",
           "label": null,
           "hotspot": [
-            178,
-            291,
+            198,
+            288,
             50,
             106
           ],
@@ -16791,8 +18317,8 @@
           "concept": "LegNerve",
           "label": null,
           "hotspot": [
-            168,
-            288,
+            196,
+            286,
             164,
             194
           ],
@@ -16943,7 +18469,7 @@
           "concept": "Foot",
           "label": null,
           "hotspot": [
-            285,
+            286,
             324,
             137,
             193
@@ -16962,50 +18488,50 @@
               "concept": "FifthToe",
               "label": null,
               "hotspot": [
-                103,
-                125,
-                63,
-                81
+                100,
+                124,
+                70,
+                83
               ]
             },
             {
               "concept": "FourthToe",
               "label": null,
               "hotspot": [
-                120,
-                143,
-                63,
-                79
+                114,
+                142,
+                67,
+                77
               ]
             },
             {
               "concept": "ThirdToe",
               "label": null,
               "hotspot": [
-                124,
-                156,
+                122,
+                154,
                 57,
-                72
+                67
               ]
             },
             {
               "concept": "SecondToe",
               "label": null,
               "hotspot": [
-                130,
+                128,
                 165,
-                47,
-                63
+                46,
+                57
               ]
             },
             {
               "concept": "GreatToe",
               "label": null,
               "hotspot": [
-                134,
-                173,
-                28,
-                50
+                132,
+                172,
+                24,
+                46
               ]
             },
             {
@@ -17063,10 +18589,10 @@
               "concept": "Palm",
               "label": null,
               "hotspot": [
-                37,
-                94,
-                32,
-                91
+                38,
+                92,
+                34,
+                86
               ]
             },
             {
@@ -17083,19 +18609,19 @@
               "concept": "IndexFinger",
               "label": null,
               "hotspot": [
-                90,
-                136,
+                92,
+                140,
                 26,
-                43
+                44
               ]
             },
             {
               "concept": "MiddleFinger",
               "label": null,
               "hotspot": [
-                90,
-                145,
-                42,
+                92,
+                144,
+                44,
                 58
               ]
             },
@@ -17103,20 +18629,20 @@
               "concept": "RingFinger",
               "label": null,
               "hotspot": [
-                89,
-                144,
-                57,
-                73
+                92,
+                142,
+                58,
+                72
               ]
             },
             {
               "concept": "LittleFinger",
               "label": null,
               "hotspot": [
-                83,
+                86,
                 129,
                 72,
-                88
+                86
               ]
             },
             {
@@ -17124,7 +18650,7 @@
               "label": null,
               "hotspot": [
                 0,
-                152,
+                148,
                 0,
                 96
               ]
@@ -17206,10 +18732,10 @@
           "concept": "Back",
           "label": null,
           "hotspot": [
-            80,
-            188,
-            135,
-            192
+            86,
+            166,
+            142,
+            186
           ],
           "inset": {
             "image": "Bckspc",
@@ -17377,10 +18903,10 @@
           "concept": "ArmNerve",
           "label": null,
           "hotspot": [
-            96,
-            176,
+            92,
+            172,
             122,
-            144
+            142
           ],
           "inset": {
             "image": "Armnrv2",
@@ -17478,8 +19004,8 @@
           "concept": "LegNerve",
           "label": null,
           "hotspot": [
-            168,
-            288,
+            196,
+            286,
             136,
             164
           ],
@@ -17580,7 +19106,7 @@
           "label": null,
           "hotspot": [
             40,
-            88,
+            86,
             148,
             186
           ],
@@ -17618,28 +19144,28 @@
               "concept": "Eyelid",
               "label": null,
               "hotspot": [
-                80,
-                108,
+                74,
+                88,
                 22,
-                56
+                54
               ]
             },
             {
               "concept": "Eye",
               "label": null,
               "hotspot": [
-                86,
+                88,
                 104,
-                26,
-                54
+                24,
+                52
               ]
             },
             {
               "concept": "ParanasalSinus",
               "label": null,
               "hotspot": [
-                62,
-                88,
+                58,
+                74,
                 18,
                 46
               ]
@@ -17759,70 +19285,70 @@
               "concept": "Vagina",
               "label": null,
               "hotspot": [
-                58,
-                110,
-                93,
-                112
+                62,
+                100,
+                86,
+                114
               ]
             },
             {
               "concept": "Clitoris",
               "label": null,
               "hotspot": [
-                85,
-                104,
+                82,
+                100,
                 54,
-                73
+                70
               ]
             },
             {
               "concept": "FemaleUrethralMeatus",
               "label": null,
               "hotspot": [
-                73,
-                107,
-                78,
-                94
+                74,
+                100,
+                70,
+                86
               ]
             },
             {
               "concept": "Vulva",
               "label": null,
               "hotspot": [
-                103,
+                100,
                 120,
-                59,
-                122
+                56,
+                98
               ]
             },
             {
               "concept": "Anus",
               "label": null,
               "hotspot": [
-                93,
-                111,
-                109,
-                127
+                90,
+                118,
+                116,
+                140
               ]
             },
             {
               "concept": "Rectum",
               "label": null,
               "hotspot": [
-                65,
-                94,
-                112,
-                144
+                38,
+                90,
+                116,
+                150
               ]
             },
             {
               "concept": "Perineum",
               "label": null,
               "hotspot": [
-                99,
-                130,
-                80,
-                150
+                100,
+                120,
+                98,
+                116
               ]
             },
             {
@@ -17907,6 +19433,198 @@
               ]
             }
           ]
+        },
+        {
+          "concept": "UpperExtremity",
+          "label": null,
+          "hotspot": [
+            88,
+            169,
+            97,
+            118
+          ],
+          "inset": {
+            "image": "F_arm",
+            "rect": [
+              4,
+              30,
+              116,
+              240
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "Shoulder",
+              "label": null,
+              "hotspot": [
+                21,
+                47,
+                58,
+                109
+              ]
+            },
+            {
+              "concept": "Arm",
+              "label": null,
+              "hotspot": [
+                46,
+                108,
+                61,
+                100
+              ]
+            },
+            {
+              "concept": "Axilla",
+              "label": null,
+              "hotspot": [
+                59,
+                108,
+                90,
+                107
+              ]
+            },
+            {
+              "concept": "Elbow",
+              "label": null,
+              "hotspot": [
+                107,
+                132,
+                50,
+                92
+              ]
+            },
+            {
+              "concept": "Forearm",
+              "label": null,
+              "hotspot": [
+                131,
+                175,
+                37,
+                81
+              ]
+            },
+            {
+              "concept": "Wrist",
+              "label": null,
+              "hotspot": [
+                174,
+                195,
+                17,
+                55
+              ]
+            },
+            {
+              "concept": "Hand",
+              "label": null,
+              "hotspot": [
+                194,
+                238,
+                5,
+                54
+              ]
+            },
+            {
+              "concept": "UpperExtremity",
+              "label": null,
+              "hotspot": [
+                0,
+                240,
+                0,
+                116
+              ]
+            }
+          ]
+        },
+        {
+          "concept": "Hand",
+          "label": null,
+          "hotspot": [
+            169,
+            202,
+            100,
+            118
+          ],
+          "inset": {
+            "image": "B_fhnd",
+            "rect": [
+              7,
+              95,
+              96,
+              148
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "Palm",
+              "label": null,
+              "hotspot": [
+                38,
+                92,
+                34,
+                86
+              ]
+            },
+            {
+              "concept": "Thumb",
+              "label": null,
+              "hotspot": [
+                42,
+                99,
+                7,
+                37
+              ]
+            },
+            {
+              "concept": "IndexFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                140,
+                26,
+                44
+              ]
+            },
+            {
+              "concept": "MiddleFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                144,
+                44,
+                58
+              ]
+            },
+            {
+              "concept": "RingFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                142,
+                58,
+                72
+              ]
+            },
+            {
+              "concept": "LittleFinger",
+              "label": null,
+              "hotspot": [
+                86,
+                129,
+                72,
+                86
+              ]
+            },
+            {
+              "concept": "Hand",
+              "label": null,
+              "hotspot": [
+                0,
+                148,
+                0,
+                96
+              ]
+            }
+          ]
         }
       ]
     },
@@ -17929,25 +19647,25 @@
         {
           "concept": "Cornea",
           "hotspot": [
-            164,
-            248,
-            22,
-            45
+            178,
+            240,
+            20,
+            43
           ]
         },
         {
           "concept": "Iris",
           "hotspot": [
-            168,
-            242,
-            45,
+            176,
+            240,
+            43,
             56
           ]
         },
         {
           "concept": "Lens",
           "hotspot": [
-            170,
+            176,
             240,
             56,
             80
@@ -17956,64 +19674,64 @@
         {
           "concept": "Conjunctiva",
           "hotspot": [
-            148,
-            168,
-            28,
-            66
+            156,
+            178,
+            26,
+            62
           ]
         },
         {
           "concept": "Conjunctiva",
           "hotspot": [
-            244,
-            264,
-            28,
-            66
+            240,
+            260,
+            26,
+            62
           ]
         },
         {
           "concept": "VitreousHumour",
           "hotspot": [
-            144,
+            148,
             266,
-            82,
-            164
+            80,
+            166
           ]
         },
         {
           "concept": "Retina",
           "hotspot": [
-            142,
+            144,
             268,
-            164,
+            166,
             198
           ]
         },
         {
           "concept": "Sclera",
           "hotspot": [
-            126,
-            144,
-            72,
+            128,
+            148,
+            68,
             174
           ]
         },
         {
           "concept": "Sclera",
           "hotspot": [
-            266,
+            264,
             284,
-            72,
+            68,
             170
           ]
         },
         {
           "concept": "EyeMuscleGroup",
           "hotspot": [
-            108,
-            128,
-            72,
-            138
+            110,
+            130,
+            66,
+            146
           ]
         },
         {
@@ -18021,17 +19739,17 @@
           "hotspot": [
             284,
             308,
-            76,
-            142
+            72,
+            148
           ]
         },
         {
           "concept": "OpticNerve",
           "hotspot": [
             206,
-            258,
-            192,
-            236
+            256,
+            194,
+            238
           ]
         },
         {
@@ -18039,32 +19757,32 @@
           "hotspot": [
             146,
             266,
-            20,
+            18,
             82
           ]
         },
         {
           "concept": "Globe",
           "hotspot": [
-            124,
+            126,
             286,
-            20,
-            202
+            18,
+            200
           ]
         },
         {
           "concept": "Eyelid",
           "hotspot": [
-            32,
+            30,
             46,
-            34,
+            32,
             102
           ]
         },
         {
           "concept": "Eyelid",
           "hotspot": [
-            32,
+            30,
             46,
             140,
             208
@@ -18075,7 +19793,7 @@
           "hotspot": [
             46,
             78,
-            34,
+            32,
             106
           ]
         },
@@ -18085,7 +19803,7 @@
             46,
             78,
             138,
-            208
+            210
           ]
         },
         {
@@ -18212,10 +19930,10 @@
           "concept": "AdrenalGland",
           "label": null,
           "hotspot": [
-            158,
-            178,
-            94,
-            116
+            156,
+            173,
+            90,
+            112
           ],
           "sublocations": []
         },
@@ -18224,7 +19942,7 @@
           "label": null,
           "hotspot": [
             156,
-            178,
+            173,
             130,
             152
           ],
@@ -18234,10 +19952,10 @@
           "concept": "Kidney",
           "label": null,
           "hotspot": [
-            170,
-            204,
-            86,
-            110
+            173,
+            206,
+            84,
+            108
           ],
           "sublocations": []
         },
@@ -18245,9 +19963,9 @@
           "concept": "Kidney",
           "label": null,
           "hotspot": [
-            168,
-            202,
-            134,
+            173,
+            206,
+            136,
             158
           ],
           "sublocations": []
@@ -18256,10 +19974,10 @@
           "concept": "Pancreas",
           "label": null,
           "hotspot": [
-            172,
-            198,
-            108,
-            148
+            176,
+            200,
+            106,
+            138
           ],
           "sublocations": []
         },
@@ -18307,10 +20025,10 @@
           "concept": "AdrenalGland",
           "label": null,
           "hotspot": [
-            158,
-            178,
-            94,
-            116
+            156,
+            173,
+            90,
+            112
           ],
           "sublocations": []
         },
@@ -18319,7 +20037,7 @@
           "label": null,
           "hotspot": [
             156,
-            178,
+            173,
             130,
             152
           ],
@@ -18329,10 +20047,10 @@
           "concept": "Kidney",
           "label": null,
           "hotspot": [
-            170,
-            204,
-            86,
-            110
+            173,
+            206,
+            84,
+            108
           ],
           "sublocations": []
         },
@@ -18340,9 +20058,9 @@
           "concept": "Kidney",
           "label": null,
           "hotspot": [
-            168,
-            202,
-            134,
+            173,
+            206,
+            136,
             158
           ],
           "sublocations": []
@@ -18351,10 +20069,10 @@
           "concept": "Pancreas",
           "label": null,
           "hotspot": [
-            172,
-            198,
-            108,
-            148
+            176,
+            200,
+            106,
+            138
           ],
           "sublocations": []
         },
@@ -18424,10 +20142,10 @@
           "concept": "AdrenalGland",
           "label": null,
           "hotspot": [
-            158,
-            178,
-            94,
-            116
+            156,
+            173,
+            90,
+            112
           ],
           "sublocations": []
         },
@@ -18436,7 +20154,7 @@
           "label": null,
           "hotspot": [
             156,
-            178,
+            173,
             130,
             152
           ],
@@ -18446,10 +20164,10 @@
           "concept": "Kidney",
           "label": null,
           "hotspot": [
-            170,
-            204,
-            86,
-            110
+            173,
+            206,
+            84,
+            108
           ],
           "sublocations": []
         },
@@ -18457,9 +20175,9 @@
           "concept": "Kidney",
           "label": null,
           "hotspot": [
-            168,
-            202,
-            134,
+            173,
+            206,
+            136,
             158
           ],
           "sublocations": []
@@ -18468,10 +20186,10 @@
           "concept": "Pancreas",
           "label": null,
           "hotspot": [
-            172,
-            198,
-            108,
-            148
+            176,
+            200,
+            106,
+            138
           ],
           "sublocations": []
         },
@@ -18541,10 +20259,10 @@
           "concept": "Mouth",
           "label": null,
           "hotspot": [
-            67,
-            90,
             68,
-            90
+            82,
+            68,
+            88
           ],
           "sublocations": []
         },
@@ -18555,7 +20273,7 @@
             43,
             90,
             56,
-            101
+            100
           ],
           "inset": {
             "image": "M_head",
@@ -18581,19 +20299,19 @@
               "concept": "Eyelid",
               "label": null,
               "hotspot": [
-                84,
-                110,
+                79,
+                92,
                 18,
-                50
+                52
               ]
             },
             {
               "concept": "Eye",
               "label": null,
               "hotspot": [
-                90,
+                92,
                 108,
-                22,
+                20,
                 48
               ]
             },
@@ -18686,7 +20404,7 @@
             90,
             169,
             22,
-            58
+            56
           ],
           "inset": {
             "image": "M_arm",
@@ -18785,9 +20503,9 @@
           "label": null,
           "hotspot": [
             90,
-            142,
-            50,
-            110
+            140,
+            56,
+            98
           ],
           "inset": {
             "image": "M_ches",
@@ -18905,10 +20623,10 @@
           "concept": "Pelvis",
           "label": null,
           "hotspot": [
-            176,
+            174,
             200,
-            50,
-            106
+            54,
+            100
           ],
           "inset": {
             "image": "M_pelv",
@@ -18924,40 +20642,40 @@
               "concept": "Penis",
               "label": null,
               "hotspot": [
-                43,
-                130,
-                6,
-                38
+                76,
+                148,
+                16,
+                42
               ]
             },
             {
               "concept": "Perineum",
               "label": null,
               "hotspot": [
-                86,
-                122,
-                71,
-                119
+                104,
+                132,
+                70,
+                110
               ]
             },
             {
               "concept": "Scrotum",
               "label": null,
               "hotspot": [
-                99,
-                151,
-                37,
-                72
+                104,
+                152,
+                42,
+                74
               ]
             },
             {
               "concept": "Anus",
               "label": null,
               "hotspot": [
-                79,
-                109,
-                118,
-                142
+                96,
+                126,
+                104,
+                134
               ]
             },
             {
@@ -18977,9 +20695,9 @@
           "label": null,
           "hotspot": [
             140,
-            186,
-            50,
-            106
+            174,
+            56,
+            98
           ],
           "inset": {
             "image": "M_abdo",
@@ -19107,8 +20825,8 @@
           "concept": "LowerExtremity",
           "label": null,
           "hotspot": [
-            178,
-            291,
+            200,
+            288,
             50,
             106
           ],
@@ -19249,7 +20967,7 @@
           "concept": "Foot",
           "label": null,
           "hotspot": [
-            285,
+            286,
             324,
             137,
             193
@@ -19268,50 +20986,50 @@
               "concept": "FifthToe",
               "label": null,
               "hotspot": [
-                103,
-                125,
-                63,
-                81
+                100,
+                124,
+                70,
+                83
               ]
             },
             {
               "concept": "FourthToe",
               "label": null,
               "hotspot": [
-                120,
-                143,
-                63,
-                79
+                114,
+                142,
+                67,
+                77
               ]
             },
             {
               "concept": "ThirdToe",
               "label": null,
               "hotspot": [
-                124,
-                156,
+                122,
+                154,
                 57,
-                72
+                67
               ]
             },
             {
               "concept": "SecondToe",
               "label": null,
               "hotspot": [
-                130,
+                128,
                 165,
-                47,
-                63
+                46,
+                57
               ]
             },
             {
               "concept": "GreatToe",
               "label": null,
               "hotspot": [
-                134,
-                173,
-                28,
-                50
+                132,
+                172,
+                24,
+                46
               ]
             },
             {
@@ -19369,10 +21087,10 @@
               "concept": "Palm",
               "label": null,
               "hotspot": [
-                37,
-                94,
-                32,
-                91
+                38,
+                92,
+                34,
+                86
               ]
             },
             {
@@ -19389,19 +21107,19 @@
               "concept": "IndexFinger",
               "label": null,
               "hotspot": [
-                90,
-                136,
+                92,
+                140,
                 26,
-                43
+                44
               ]
             },
             {
               "concept": "MiddleFinger",
               "label": null,
               "hotspot": [
-                90,
-                145,
-                42,
+                92,
+                144,
+                44,
                 58
               ]
             },
@@ -19409,20 +21127,20 @@
               "concept": "RingFinger",
               "label": null,
               "hotspot": [
-                89,
-                144,
-                57,
-                73
+                92,
+                142,
+                58,
+                72
               ]
             },
             {
               "concept": "LittleFinger",
               "label": null,
               "hotspot": [
-                83,
+                86,
                 129,
                 72,
-                88
+                86
               ]
             },
             {
@@ -19430,7 +21148,7 @@
               "label": null,
               "hotspot": [
                 0,
-                152,
+                148,
                 0,
                 96
               ]
@@ -19492,10 +21210,10 @@
           "concept": "Back",
           "label": null,
           "hotspot": [
-            79,
-            191,
-            135,
-            192
+            86,
+            166,
+            142,
+            186
           ],
           "inset": {
             "image": "M_back",
@@ -19654,7 +21372,7 @@
           "label": null,
           "hotspot": [
             40,
-            88,
+            86,
             148,
             180
           ],
@@ -19682,19 +21400,19 @@
               "concept": "Eyelid",
               "label": null,
               "hotspot": [
-                84,
-                110,
+                79,
+                92,
                 18,
-                50
+                52
               ]
             },
             {
               "concept": "Eye",
               "label": null,
               "hotspot": [
-                90,
+                92,
                 108,
-                22,
+                20,
                 48
               ]
             },
@@ -19784,10 +21502,10 @@
           "concept": "UpperExtremity",
           "label": null,
           "hotspot": [
-            96,
-            172,
+            92,
+            168,
             122,
-            144
+            142
           ],
           "inset": {
             "image": "M_arm",
@@ -19885,10 +21603,10 @@
           "concept": "UpperExtremity",
           "label": null,
           "hotspot": [
-            96,
+            92,
             168,
             186,
-            212
+            210
           ],
           "inset": {
             "image": "M_arm",
@@ -20005,40 +21723,40 @@
               "concept": "Penis",
               "label": null,
               "hotspot": [
-                43,
-                130,
-                6,
-                38
+                76,
+                148,
+                16,
+                42
               ]
             },
             {
               "concept": "Perineum",
               "label": null,
               "hotspot": [
-                86,
-                122,
-                71,
-                119
+                104,
+                132,
+                70,
+                110
               ]
             },
             {
               "concept": "Scrotum",
               "label": null,
               "hotspot": [
-                99,
-                151,
-                37,
-                72
+                104,
+                152,
+                42,
+                74
               ]
             },
             {
               "concept": "Anus",
               "label": null,
               "hotspot": [
-                79,
-                109,
-                118,
-                142
+                96,
+                126,
+                104,
+                134
               ]
             },
             {
@@ -20057,10 +21775,10 @@
           "concept": "LowerExtremity",
           "label": null,
           "hotspot": [
-            192,
-            288,
-            136,
-            194
+            196,
+            286,
+            138,
+            192
           ],
           "inset": {
             "image": "B_aleg",
@@ -20194,6 +21912,198 @@
               ]
             }
           ]
+        },
+        {
+          "concept": "UpperExtremity",
+          "label": null,
+          "hotspot": [
+            90,
+            169,
+            98,
+            118
+          ],
+          "inset": {
+            "image": "M_arm",
+            "rect": [
+              4,
+              30,
+              116,
+              240
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "Shoulder",
+              "label": null,
+              "hotspot": [
+                19,
+                43,
+                57,
+                109
+              ]
+            },
+            {
+              "concept": "Arm",
+              "label": null,
+              "hotspot": [
+                42,
+                103,
+                64,
+                101
+              ]
+            },
+            {
+              "concept": "Axilla",
+              "label": null,
+              "hotspot": [
+                58,
+                110,
+                91,
+                108
+              ]
+            },
+            {
+              "concept": "Elbow",
+              "label": null,
+              "hotspot": [
+                102,
+                130,
+                46,
+                93
+              ]
+            },
+            {
+              "concept": "Forearm",
+              "label": null,
+              "hotspot": [
+                129,
+                170,
+                37,
+                85
+              ]
+            },
+            {
+              "concept": "Wrist",
+              "label": null,
+              "hotspot": [
+                169,
+                192,
+                14,
+                64
+              ]
+            },
+            {
+              "concept": "Hand",
+              "label": null,
+              "hotspot": [
+                191,
+                234,
+                6,
+                58
+              ]
+            },
+            {
+              "concept": "UpperExtremity",
+              "label": null,
+              "hotspot": [
+                0,
+                240,
+                0,
+                116
+              ]
+            }
+          ]
+        },
+        {
+          "concept": "Hand",
+          "label": null,
+          "hotspot": [
+            169,
+            202,
+            100,
+            118
+          ],
+          "inset": {
+            "image": "B_fhnd",
+            "rect": [
+              7,
+              95,
+              96,
+              148
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "Palm",
+              "label": null,
+              "hotspot": [
+                38,
+                92,
+                34,
+                86
+              ]
+            },
+            {
+              "concept": "Thumb",
+              "label": null,
+              "hotspot": [
+                42,
+                99,
+                7,
+                37
+              ]
+            },
+            {
+              "concept": "IndexFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                140,
+                26,
+                44
+              ]
+            },
+            {
+              "concept": "MiddleFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                144,
+                44,
+                58
+              ]
+            },
+            {
+              "concept": "RingFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                142,
+                58,
+                72
+              ]
+            },
+            {
+              "concept": "LittleFinger",
+              "label": null,
+              "hotspot": [
+                86,
+                129,
+                72,
+                86
+              ]
+            },
+            {
+              "concept": "Hand",
+              "label": null,
+              "hotspot": [
+                0,
+                148,
+                0,
+                96
+              ]
+            }
+          ]
         }
       ]
     },
@@ -20217,10 +22127,10 @@
           "concept": "Mouth",
           "label": null,
           "hotspot": [
-            65,
-            88,
-            70,
-            92
+            66,
+            80,
+            69,
+            89
           ],
           "sublocations": []
         },
@@ -20231,7 +22141,7 @@
             41,
             88,
             58,
-            103
+            102
           ],
           "inset": {
             "image": "F_head",
@@ -20267,28 +22177,28 @@
               "concept": "Eyelid",
               "label": null,
               "hotspot": [
-                80,
-                108,
+                74,
+                88,
                 22,
-                56
+                54
               ]
             },
             {
               "concept": "Eye",
               "label": null,
               "hotspot": [
-                86,
+                88,
                 104,
-                26,
-                54
+                24,
+                52
               ]
             },
             {
               "concept": "ParanasalSinus",
               "label": null,
               "hotspot": [
-                62,
-                88,
+                58,
+                74,
                 18,
                 46
               ]
@@ -20390,7 +22300,7 @@
           "label": null,
           "hotspot": [
             88,
-            167,
+            169,
             22,
             58
           ],
@@ -20491,9 +22401,9 @@
           "label": null,
           "hotspot": [
             88,
-            140,
-            50,
-            110
+            138,
+            58,
+            97
           ],
           "inset": {
             "image": "F_chest",
@@ -20613,8 +22523,8 @@
           "hotspot": [
             170,
             198,
-            50,
-            110
+            54,
+            102
           ],
           "inset": {
             "image": "F_pelv",
@@ -20630,40 +22540,40 @@
               "concept": "Clitoris",
               "label": null,
               "hotspot": [
-                85,
-                104,
+                82,
+                100,
                 54,
-                73
+                70
               ]
             },
             {
               "concept": "Vulva",
               "label": null,
               "hotspot": [
-                103,
+                100,
                 120,
-                59,
-                122
+                56,
+                98
               ]
             },
             {
               "concept": "Anus",
               "label": null,
               "hotspot": [
-                93,
-                111,
-                109,
-                127
+                90,
+                118,
+                116,
+                140
               ]
             },
             {
               "concept": "Perineum",
               "label": null,
               "hotspot": [
-                99,
-                130,
-                80,
-                150
+                100,
+                120,
+                98,
+                116
               ]
             },
             {
@@ -20682,10 +22592,10 @@
           "concept": "Abdomen",
           "label": null,
           "hotspot": [
-            140,
-            186,
-            50,
-            110
+            138,
+            170,
+            58,
+            97
           ],
           "inset": {
             "image": "F_abdo",
@@ -20813,8 +22723,8 @@
           "concept": "LowerExtremity",
           "label": null,
           "hotspot": [
-            178,
-            291,
+            198,
+            288,
             50,
             106
           ],
@@ -20955,7 +22865,7 @@
           "concept": "Foot",
           "label": null,
           "hotspot": [
-            285,
+            286,
             324,
             137,
             193
@@ -20974,50 +22884,50 @@
               "concept": "FifthToe",
               "label": null,
               "hotspot": [
-                103,
-                125,
-                63,
-                81
+                100,
+                124,
+                70,
+                83
               ]
             },
             {
               "concept": "FourthToe",
               "label": null,
               "hotspot": [
-                120,
-                143,
-                63,
-                79
+                114,
+                142,
+                67,
+                77
               ]
             },
             {
               "concept": "ThirdToe",
               "label": null,
               "hotspot": [
-                124,
-                156,
+                122,
+                154,
                 57,
-                72
+                67
               ]
             },
             {
               "concept": "SecondToe",
               "label": null,
               "hotspot": [
-                130,
+                128,
                 165,
-                47,
-                63
+                46,
+                57
               ]
             },
             {
               "concept": "GreatToe",
               "label": null,
               "hotspot": [
-                134,
-                173,
-                28,
-                50
+                132,
+                172,
+                24,
+                46
               ]
             },
             {
@@ -21075,10 +22985,10 @@
               "concept": "Palm",
               "label": null,
               "hotspot": [
-                37,
-                94,
-                32,
-                91
+                38,
+                92,
+                34,
+                86
               ]
             },
             {
@@ -21095,19 +23005,19 @@
               "concept": "IndexFinger",
               "label": null,
               "hotspot": [
-                90,
-                136,
+                92,
+                140,
                 26,
-                43
+                44
               ]
             },
             {
               "concept": "MiddleFinger",
               "label": null,
               "hotspot": [
-                90,
-                145,
-                42,
+                92,
+                144,
+                44,
                 58
               ]
             },
@@ -21115,20 +23025,20 @@
               "concept": "RingFinger",
               "label": null,
               "hotspot": [
-                89,
-                144,
-                57,
-                73
+                92,
+                142,
+                58,
+                72
               ]
             },
             {
               "concept": "LittleFinger",
               "label": null,
               "hotspot": [
-                83,
+                86,
                 129,
                 72,
-                88
+                86
               ]
             },
             {
@@ -21136,7 +23046,7 @@
               "label": null,
               "hotspot": [
                 0,
-                152,
+                148,
                 0,
                 96
               ]
@@ -21198,10 +23108,10 @@
           "concept": "Back",
           "label": null,
           "hotspot": [
-            83,
-            191,
-            135,
-            192
+            86,
+            166,
+            142,
+            186
           ],
           "inset": {
             "image": "F_back",
@@ -21307,20 +23217,20 @@
               "concept": "Loin",
               "label": null,
               "hotspot": [
-                147,
-                195,
-                36,
-                67
+                146,
+                194,
+                40,
+                68
               ]
             },
             {
               "concept": "Loin",
               "label": null,
               "hotspot": [
-                148,
+                146,
                 194,
-                100,
-                132
+                98,
+                126
               ]
             },
             {
@@ -21360,7 +23270,7 @@
           "label": null,
           "hotspot": [
             40,
-            88,
+            86,
             148,
             186
           ],
@@ -21398,28 +23308,28 @@
               "concept": "Eyelid",
               "label": null,
               "hotspot": [
-                80,
-                108,
+                74,
+                88,
                 22,
-                56
+                54
               ]
             },
             {
               "concept": "Eye",
               "label": null,
               "hotspot": [
-                86,
+                88,
                 104,
-                26,
-                54
+                24,
+                52
               ]
             },
             {
               "concept": "ParanasalSinus",
               "label": null,
               "hotspot": [
-                62,
-                88,
+                58,
+                74,
                 18,
                 46
               ]
@@ -21520,10 +23430,10 @@
           "concept": "UpperExtremity",
           "label": null,
           "hotspot": [
-            96,
-            172,
+            92,
+            168,
             122,
-            144
+            142
           ],
           "inset": {
             "image": "F_arm",
@@ -21621,10 +23531,10 @@
           "concept": "UpperExtremity",
           "label": null,
           "hotspot": [
-            96,
+            92,
             168,
             186,
-            212
+            210
           ],
           "inset": {
             "image": "F_arm",
@@ -21741,40 +23651,40 @@
               "concept": "Clitoris",
               "label": null,
               "hotspot": [
-                85,
-                104,
+                82,
+                100,
                 54,
-                73
+                70
               ]
             },
             {
               "concept": "Vulva",
               "label": null,
               "hotspot": [
-                103,
+                100,
                 120,
-                59,
-                122
+                56,
+                98
               ]
             },
             {
               "concept": "Anus",
               "label": null,
               "hotspot": [
-                93,
-                111,
-                109,
-                127
+                90,
+                118,
+                116,
+                140
               ]
             },
             {
               "concept": "Perineum",
               "label": null,
               "hotspot": [
-                99,
-                130,
-                80,
-                150
+                100,
+                120,
+                98,
+                116
               ]
             },
             {
@@ -21793,10 +23703,10 @@
           "concept": "LowerExtremity",
           "label": null,
           "hotspot": [
-            192,
-            288,
-            136,
-            194
+            196,
+            286,
+            138,
+            192
           ],
           "inset": {
             "image": "B_aleg",
@@ -21930,6 +23840,198 @@
               ]
             }
           ]
+        },
+        {
+          "concept": "UpperExtremity",
+          "label": null,
+          "hotspot": [
+            88,
+            169,
+            97,
+            118
+          ],
+          "inset": {
+            "image": "F_arm",
+            "rect": [
+              4,
+              30,
+              116,
+              240
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "Shoulder",
+              "label": null,
+              "hotspot": [
+                21,
+                47,
+                58,
+                109
+              ]
+            },
+            {
+              "concept": "Arm",
+              "label": null,
+              "hotspot": [
+                46,
+                108,
+                61,
+                100
+              ]
+            },
+            {
+              "concept": "Axilla",
+              "label": null,
+              "hotspot": [
+                59,
+                108,
+                90,
+                107
+              ]
+            },
+            {
+              "concept": "Elbow",
+              "label": null,
+              "hotspot": [
+                107,
+                132,
+                50,
+                92
+              ]
+            },
+            {
+              "concept": "Forearm",
+              "label": null,
+              "hotspot": [
+                131,
+                175,
+                37,
+                81
+              ]
+            },
+            {
+              "concept": "Wrist",
+              "label": null,
+              "hotspot": [
+                174,
+                195,
+                17,
+                55
+              ]
+            },
+            {
+              "concept": "Hand",
+              "label": null,
+              "hotspot": [
+                194,
+                238,
+                5,
+                54
+              ]
+            },
+            {
+              "concept": "UpperExtremity",
+              "label": null,
+              "hotspot": [
+                0,
+                240,
+                0,
+                116
+              ]
+            }
+          ]
+        },
+        {
+          "concept": "Hand",
+          "label": null,
+          "hotspot": [
+            169,
+            202,
+            100,
+            118
+          ],
+          "inset": {
+            "image": "B_fhnd",
+            "rect": [
+              7,
+              95,
+              96,
+              148
+            ]
+          },
+          "sublocations": [
+            {
+              "concept": "Palm",
+              "label": null,
+              "hotspot": [
+                38,
+                92,
+                34,
+                86
+              ]
+            },
+            {
+              "concept": "Thumb",
+              "label": null,
+              "hotspot": [
+                42,
+                99,
+                7,
+                37
+              ]
+            },
+            {
+              "concept": "IndexFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                140,
+                26,
+                44
+              ]
+            },
+            {
+              "concept": "MiddleFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                144,
+                44,
+                58
+              ]
+            },
+            {
+              "concept": "RingFinger",
+              "label": null,
+              "hotspot": [
+                92,
+                142,
+                58,
+                72
+              ]
+            },
+            {
+              "concept": "LittleFinger",
+              "label": null,
+              "hotspot": [
+                86,
+                129,
+                72,
+                86
+              ]
+            },
+            {
+              "concept": "Hand",
+              "label": null,
+              "hotspot": [
+                0,
+                148,
+                0,
+                96
+              ]
+            }
+          ]
         }
       ]
     },
@@ -22015,8 +24117,7 @@
             324,
             3,
             236
-          ],
-          "sublocations": []
+          ]
         }
       ]
     },
@@ -22044,8 +24145,7 @@
             324,
             3,
             236
-          ],
-          "sublocations": []
+          ]
         }
       ]
     }

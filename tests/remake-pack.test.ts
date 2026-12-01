@@ -204,7 +204,7 @@ describe("built-in CC0 Leonardo-style folio pack (default)", () => {
     expect(pack.license.spdx).toBe("CC0-1.0");
     expect(pack.pixelRatio).toBe(2);
     expect(Object.keys(pack.images)).toHaveLength(116);
-    expect(pack.version).toBe("1.2.4");
+    expect(pack.version).toBe("1.3.0");
     expect(pack.attribution).toMatch(/Google Antigravity/i);
     expect(pack.license.notice).toMatch(/Google Antigravity/i);
     const text = [
@@ -657,5 +657,121 @@ describe("CC0 packs: DIS All is one BodyAsAWhole zone", () => {
       expect(regs[0].concept, name).toBe("BodyAsAWhole");
       expect(hitTest(120, 160, regs, null).concept).toBe("BodyAsAWhole");
     }
+  });
+});
+
+describe("Da Vinci 1.3.0 hitbox calibration (PR #72 plus Eye3, head-muscle, and pelvic retunes)", () => {
+  const pack = assertValidPack(parseYaml(readFileSync(join(DAVINCI, "pack.yaml"), "utf8")));
+  const data = bodyMapFromPack(pack);
+
+  it("keeps every main and inset hotspot within bounds and at least 10x10 logical px", () => {
+    for (const [mapName, map] of Object.entries(pack.maps)) {
+      for (const r of map.regions) {
+        const [t, b, l, rgt] = r.hotspot;
+        expect(l, `${mapName}:${r.concept} left`).toBeGreaterThanOrEqual(0);
+        expect(t, `${mapName}:${r.concept} top`).toBeGreaterThanOrEqual(0);
+        expect(rgt, `${mapName}:${r.concept} right`).toBeLessThanOrEqual(pack.canvas.width);
+        expect(b, `${mapName}:${r.concept} bottom`).toBeLessThanOrEqual(pack.canvas.height);
+        expect(rgt - l, `${mapName}:${r.concept} width`).toBeGreaterThanOrEqual(10);
+        expect(b - t, `${mapName}:${r.concept} height`).toBeGreaterThanOrEqual(10);
+        if (r.inset && r.sublocations) {
+          const [, , iw, ih] = r.inset.rect;
+          for (const s of r.sublocations) {
+            const [st, sb, sl, sr] = s.hotspot;
+            expect(sl, `${mapName}:${r.inset.image}:${s.concept} left`).toBeGreaterThanOrEqual(0);
+            expect(st, `${mapName}:${r.inset.image}:${s.concept} top`).toBeGreaterThanOrEqual(0);
+            expect(sr, `${mapName}:${r.inset.image}:${s.concept} right`).toBeLessThanOrEqual(iw);
+            expect(sb, `${mapName}:${r.inset.image}:${s.concept} bottom`).toBeLessThanOrEqual(ih);
+            expect(sr - sl, `${mapName}:${r.inset.image}:${s.concept} width`).toBeGreaterThanOrEqual(10);
+            expect(sb - st, `${mapName}:${r.inset.image}:${s.concept} height`).toBeGreaterThanOrEqual(10);
+          }
+        }
+      }
+    }
+  });
+
+  it("untangles Eye3 frontal eyes (Eyelid, FrontOfEye, Iris) and sagittal eye structures", () => {
+    const eye = regionsOf(data, "VisualAnatomy");
+    // Frontal upper eyelid, sclera (front of eye), and iris are each cleanly clickable.
+    expect(hitTest(60, 36, eye, null).concept).toBe("Eyelid");
+    expect(hitTest(36, 60, eye, null).concept).toBe("FrontOfEye");
+    expect(hitTest(62, 62, eye, null).concept).toBe("Iris");
+    expect(hitTest(178, 36, eye, null).concept).toBe("Eyelid");
+    expect(hitTest(152, 60, eye, null).concept).toBe("FrontOfEye");
+    expect(hitTest(178, 62, eye, null).concept).toBe("Iris");
+    // Sagittal cross-section muscles, sclera, conjunctiva, cornea, iris, lens, retina, optic nerve.
+    expect(hitTest(106, 120, eye, null).concept).toBe("EyeMuscleGroup");
+    expect(hitTest(106, 140, eye, null).concept).toBe("Sclera");
+    expect(hitTest(38, 174, eye, null).concept).toBe("Conjunctiva");
+    expect(hitTest(28, 210, eye, null).concept).toBe("Cornea");
+    expect(hitTest(46, 208, eye, null).concept).toBe("Iris");
+    expect(hitTest(64, 208, eye, null).concept).toBe("Lens");
+    expect(hitTest(180, 208, eye, null).concept).toBe("Retina");
+    expect(hitTest(220, 230, eye, null).concept).toBe("OpticNerve");
+  });
+
+  it("makes front-view right arms and hands clickable on male and female body maps, plus front muscular feet", () => {
+    // SelectSystem is a single BodyAsAWhole zone (DIS All), so it is not in this list.
+    for (const mapName of [
+      "MaleSurfaceAnatomy",
+      "FemaleSurfaceAnatomy",
+      "MaleSkeletalAnatomy",
+      "FemaleSkeletalAnatomy",
+      "MaleDermSurfaceAnatomy",
+      "FemaleDermSurfaceAnatomy",
+      "MaleNervousSystemAnatomy",
+      "FemaleNervousSystemAnatomy",
+    ]) {
+      const regs = regionsOf(data, mapName);
+      expect(hitTest(108, 130, regs, null).concept, `${mapName} front-right arm`).toBe("UpperExtremity");
+      expect(hitTest(108, 184, regs, null).concept, `${mapName} front-right hand`).toBe("Hand");
+    }
+    for (const mapName of ["MaleMuscularAnatomy", "FemaleMuscularAnatomy"]) {
+      const regs = regionsOf(data, mapName);
+      expect(hitTest(108, 130, regs, null).concept, `${mapName} front-right arm`).toBe("UpperExtremityMuscleGroup");
+      expect(hitTest(108, 184, regs, null).concept, `${mapName} front-right hand`).toBe("HandMuscleGroup");
+      expect(hitTest(78, 306, regs, null).concept, `${mapName} front foot`).toBe("FootMuscleGroup");
+    }
+  });
+
+  it("aligns male and female pelvis insets, head eyelids, and shared CVS/respiratory regions", () => {
+    const male = regionsOf(data, "MaleSurfaceAnatomy");
+    const female = regionsOf(data, "FemaleSurfaceAnatomy");
+
+    const mPelv = insetForConcept(male, "Pelvis")!;
+    const [mpl, mpt] = mPelv.insetRect!;
+    expect(hitTest(mpl + 28, mpt + 116, male, mPelv).concept).toBe("Penis");
+    expect(hitTest(mpl + 56, mpt + 132, male, mPelv).concept).toBe("Scrotum");
+    // Visually verified on M_pelv: the 1.3.0 Perineum box is [104,132,70,110].
+    // The #72 point at mpt+136 sits below that box, in empty parchment; mpt+120
+    // lands on the drawn perineum inside the box.
+    expect(hitTest(mpl + 90, mpt + 120, male, mPelv).concept).toBe("Perineum");
+    expect(hitTest(mpl + 122, mpt + 120, male, mPelv).concept).toBe("Anus");
+    expect(hitTest(mpl + 132, mpt + 76, male, mPelv).concept).toBe("Rectum");
+
+    const fPelv = insetForConcept(female, "Pelvis")!;
+    const [fpl, fpt] = fPelv.insetRect!;
+    expect(hitTest(fpl + 56, fpt + 90, female, fPelv).concept).toBe("Clitoris");
+    expect(hitTest(fpl + 74, fpt + 90, female, fPelv).concept).toBe("FemaleUrethralMeatus");
+    expect(hitTest(fpl + 98, fpt + 84, female, fPelv).concept).toBe("Vagina");
+    expect(hitTest(fpl + 74, fpt + 114, female, fPelv).concept).toBe("Vulva");
+    expect(hitTest(fpl + 108, fpt + 114, female, fPelv).concept).toBe("Perineum");
+    expect(hitTest(fpl + 130, fpt + 106, female, fPelv).concept).toBe("Anus");
+    expect(hitTest(fpl + 134, fpt + 66, female, fPelv).concept).toBe("Rectum");
+
+    const mHead = insetForConcept(male, "Head")!;
+    const [mhl, mht] = mHead.insetRect!;
+    expect(hitTest(mhl + 35, mht + 85, male, mHead).concept).toBe("Eyelid");
+    expect(hitTest(mhl + 35, mht + 99, male, mHead).concept).toBe("Eye");
+
+    const fHead = insetForConcept(female, "Head")!;
+    const [fhl, fht] = fHead.insetRect!;
+    expect(hitTest(fhl + 38, fht + 80, female, fHead).concept).toBe("Eyelid");
+    expect(hitTest(fhl + 40, fht + 95, female, fHead).concept).toBe("Eye");
+
+    const cvs = regionsOf(data, "CardiovascularAnatomy");
+    expect(hitTest(118, 28, cvs, null).concept).toBe("Head");
+    expect(hitTest(46, 190, cvs, null).concept).toBe("ArmVein");
+    expect(hitTest(192, 190, cvs, null).concept).toBe("ArmArtery");
   });
 });
