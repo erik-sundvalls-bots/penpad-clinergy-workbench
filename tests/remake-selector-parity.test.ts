@@ -4,8 +4,12 @@ import {
   defaultCommonTopics,
   resolveCommonTopic,
   resetCommonTopics,
+  resetCommonTopicsOrder,
+  reorderCommonTopics,
   saveCommonTopics,
+  saveCommonTopicsOrder,
   commonTopicsForSex,
+  commonTopicsOrder,
   isCustomCommonTopics,
   type CommonTopicRow,
 } from "../remake/src/selector/common-topics.ts";
@@ -15,6 +19,7 @@ import { topicAllowedForSex, topicSexSpecificity } from "../remake/src/selector/
 
 afterEach(() => {
   resetCommonTopics();
+  resetCommonTopicsOrder();
 });
 
 const MISSING_COMMON: CommonTopicRow[] = [
@@ -100,6 +105,24 @@ describe("Common Topics resolution", () => {
     resetCommonTopics("male");
     expect(isCustomCommonTopics("male")).toBe(false);
     expect(commonTopicsForSex("male").length).toBeGreaterThan(2);
+  });
+
+  it("reorders common topics cleanly and persists custom vs alphabetical QDE order", () => {
+    const start = [
+      { id: "CoughSymptom", location: null, label: "Cough" },
+      { id: "HeadacheSymptom", location: "Head", label: "Headache" },
+      { id: "RashSymptom", location: null, label: "Rash" },
+    ];
+    const moved = reorderCommonTopics(start, 2, 0);
+    expect(moved.map((r) => r.id)).toEqual(["RashSymptom", "CoughSymptom", "HeadacheSymptom"]);
+    // Original list is not mutated.
+    expect(start.map((r) => r.id)).toEqual(["CoughSymptom", "HeadacheSymptom", "RashSymptom"]);
+
+    expect(commonTopicsOrder()).toBe("custom");
+    saveCommonTopicsOrder("alphabetical");
+    expect(commonTopicsOrder()).toBe("alphabetical");
+    saveCommonTopicsOrder("custom");
+    expect(commonTopicsOrder()).toBe("custom");
   });
 });
 

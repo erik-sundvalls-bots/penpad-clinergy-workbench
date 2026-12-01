@@ -14,7 +14,13 @@ import {
   setQuantity,
 } from "../remake/src/form/engine.ts";
 import { acceptTopPopup, openPopup, updateTopPopup } from "../remake/src/form/popups.ts";
-import { linkMorePreview, moreLayerCaptions, moreLayerHint } from "../remake/src/form/more-hints.ts";
+import {
+  linkMorePreview,
+  moreLayerCaptions,
+  moreLayerHint,
+  moreLayerSelections,
+  moreLayerSelectionSummary,
+} from "../remake/src/form/more-hints.ts";
 import { examSideMorePreview } from "../remake/src/exam/prose.ts";
 
 const sv = JSON.parse(readFileSync(join(import.meta.dirname, "../public/remake/langs/sv.json"), "utf8")) as LanguagePack;
@@ -35,6 +41,30 @@ describe("moreLayerHint (>> more / << hide)", () => {
     expect(moreLayerCaptions(absences, collapsed)).toEqual(["svårighetsgrad", "förlopp"]);
     expect(moreLayerHint(absences, collapsed)).toBe("svårighetsgrad + förlopp");
     expect(moreLayerHint(absences, expanded)).toBe("döljer svårighetsgrad + förlopp");
+  });
+
+  it("shows selected values in small text when hidden (collapsed) and omits them when expanded", () => {
+    const absences = formOf("AbsencesSymptom")!;
+    let fs = emptyFormState(absences);
+    expect(moreLayerSelectionSummary(absences, fs)).toBe("");
+
+    // Select severity = severe and progress = worse inside the moreLayer, then collapse.
+    const sevRow = absences.moreLayer.find((r) => r.feature === "AbsoluteSeverity")!;
+    const progRow = absences.moreLayer.find((r) => r.feature !== "AbsoluteSeverity")!;
+    fs = setFeatureValue(fs, sevRow.feature!, "severe", false);
+    fs = setFeatureValue(fs, progRow.feature!, String(progRow.values![progRow.values!.length - 1]), false);
+
+    // Expanded: fields are visible, so no redundant summary line.
+    expect(moreLayerSelectionSummary(absences, { ...fs, moreOpen: true })).toBe("");
+
+    // Collapsed: shows what was selected in English and Swedish.
+    const enItems = moreLayerSelections(absences, { ...fs, moreOpen: false });
+    expect(enItems).toHaveLength(2);
+    expect(enItems[0]).toBe("severity: severe");
+    expect(moreLayerSelectionSummary(absences, { ...fs, moreOpen: false })).toMatch(/^Selected: severity: severe · progress: /);
+
+    setLanguagePack(sv);
+    expect(moreLayerSelectionSummary(absences, { ...fs, moreOpen: false })).toMatch(/^Valt: svårighetsgrad: svår · förlopp: /);
   });
 
   it("works on multi-descriptor more layers like thumb pain and returns empty when no more layer exists", () => {
