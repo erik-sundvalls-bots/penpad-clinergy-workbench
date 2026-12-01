@@ -2798,14 +2798,14 @@ function acceptForm(): void {
     acceptPopup();
     return;
   }
-  const findings = findingsFromForm(form, fs);
+  const findings = findingsFromForm(form, fs, { includeExams: false });
   const sentences = findings.map((f) => renderSentence(f, getSentenceKnowledge()));
   const examBlock = onExamination(form, fs);
   if (examBlock) sentences.push(examBlock);
   if (fs.comment.trim()) sentences.push(fs.comment.trim());
   // The same finding in each extra language, kept with the record (labelled with the pack name).
   const extra = activeExtraLanguages().map((e) => withLanguagePack(e.pack, () => {
-    const lines = findingsFromForm(form, fs).map((f) => renderSentence(f, getSentenceKnowledge()));
+    const lines = findingsFromForm(form, fs, { includeExams: false }).map((f) => renderSentence(f, getSentenceKnowledge()));
     const block = onExamination(form, fs);
     if (block) lines.push(block);
     if (fs.comment.trim()) lines.push(fs.comment.trim());
@@ -2836,8 +2836,9 @@ function cancelForm(): void {
 function summaryPane(form: RemakeForm, fs: FormState): HTMLElement {
   const pane = el("div", { class: "summary-pane" });
   pane.append(el("h3", {}, t("Summary")));
-  const findings = findingsFromForm(form, fs);
-  if (!findings.length) pane.append(el("p", { class: "empty" }, t("Nothing entered yet.")));
+  const findings = findingsFromForm(form, fs, { includeExams: false });
+  const examBlock = onExamination(form, fs);
+  if (!findings.length && !examBlock) pane.append(el("p", { class: "empty" }, t("Nothing entered yet.")));
   for (const f of findings) {
     pane.append(el("p", {}, renderSentence(f, getSentenceKnowledge())));
   }
@@ -2845,7 +2846,6 @@ function summaryPane(form: RemakeForm, fs: FormState): HTMLElement {
   if (sides === "left-and-right") {
     pane.append(el("p", { class: "note" }, t("Both sides are selected, so the remake writes one sentence per side (the generator has no “both” token).")));
   }
-  const examBlock = onExamination(form, fs);
   if (examBlock) {
     const pre = el("pre", { class: "exam-prose" }, examBlock);
     pane.append(pre);
@@ -2860,10 +2860,10 @@ function extraSummary(form: RemakeForm, fs: FormState, extra: ExtraLanguage): HT
   box.setAttribute("lang", extra.language);
   box.append(el("h4", { class: "summary-extra-title" }, extra.name));
   withLanguagePack(extra.pack, () => {
-    const findings = findingsFromForm(form, fs);
-    if (!findings.length) box.append(el("p", { class: "empty" }, t("Nothing entered yet.")));
-    for (const f of findings) box.append(el("p", {}, renderSentence(f, getSentenceKnowledge())));
+    const findings = findingsFromForm(form, fs, { includeExams: false });
     const examBlock = onExamination(form, fs);
+    if (!findings.length && !examBlock) box.append(el("p", { class: "empty" }, t("Nothing entered yet.")));
+    for (const f of findings) box.append(el("p", {}, renderSentence(f, getSentenceKnowledge())));
     if (examBlock) box.append(el("pre", { class: "exam-prose" }, examBlock));
   });
   return box;
