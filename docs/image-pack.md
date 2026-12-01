@@ -255,7 +255,7 @@ default, change that one line to `nude`.
 | Pack | Labels |
 | --- | --- |
 | `cc0-clinical-vector` | Arm and leg arteries, veins and nerves and the neck (`Arm_art2`, `Armvein2`, `Armnrv2`, `Leg_art2`, `Legvein2`, `Legnrv2`, `Neckcvs2`) are text-free, with badges and leader lines drawn by the remake. The other pictures that still carry text are flagged `bakedLabels: true`. |
-| `cc0-davinci-2x` | Version 1.2.4 (116 pictures): the eleven labelled insets stay text-free, with 65 badges and leader lines drawn by the remake. Female variants of the shared overviews (`Endomain_F`, `Cvsmain_F`, `Digmain_F`, and unused `Endmain_F`) are linked with `variants`, as are the skinless muscle overviews and insets. The male cardiovascular overview (`Cvsmain`) is a left/right split-vessel plate (veins on the figure's right, arteries on the left); the previous combined plate is kept as `Cvsmain_combined`. `M_main` / `F_main` are clothed Renaissance plates used for SYM and the disease-selector "all" view (`defaultBody: draped`); the previous nudes are kept as `M_main_nude` / `F_main_nude` for skeletal and derm maps, and for a `defaultBody: nude` switch (which also covers Level1). The muscle filter uses the skinless full-body overviews (`Musmain` / `F_musmain`) and skinless insets for head, arm, chest, abdomen, back and pelvis. The system filter's All button is text-only (no icon art). |
+| `cc0-davinci-2x` | Version 1.3.0 (116 pictures): the eleven labelled insets stay text-free, with 65 badges and leader lines drawn by the remake. Female variants of the shared overviews (`Endomain_F`, `Cvsmain_F`, `Digmain_F`, and unused `Endmain_F`) are linked with `variants`, as are the skinless muscle overviews and insets. The male cardiovascular overview (`Cvsmain`) is a left/right split-vessel plate (veins on the figure's right, arteries on the left); the previous combined plate is kept as `Cvsmain_combined`. `M_main` / `F_main` are clothed Renaissance plates used for SYM and the disease-selector "all" view (`defaultBody: draped`); the previous nudes are kept as `M_main_nude` / `F_main_nude` for skeletal and derm maps, and for a `defaultBody: nude` switch (which also covers Level1). The muscle filter uses the skinless full-body overviews (`Musmain` / `F_musmain`) and skinless insets for head, arm, chest, abdomen, back and pelvis. The system filter's All button is text-only (no icon art). |
 | `cc0-placeholders` | `bakedLabels: true`: the outlines carry only their own placeholder caption. |
 
 In 1.1.0 the hotspot boxes were redrawn together with the pictures: each badge
@@ -342,6 +342,16 @@ clearing the box brings it back. Image hitbox overlays are outline-only
 1.2.3 back-view and body-part zone retunes on the surface, derm, skeletal,
 muscular and nervous maps are unchanged. Coordinates stay in pack.yaml /
 pack.json.
+
+In 1.3.0 the pack keeps the 1.2.4 artwork (split-vessel `Cvsmain`, text-only All,
+updated system-filter icons) and folds in the hitbox calibration from pull request
+#72, plus further Eye3, skinless head-muscle, and pelvic-region retunes. The
+disease-selector Psyche filter still uses `MaleLevel1` / `FemaleLevel1`, and
+disease-selector All still has a single `BodyAsAWhole` zone on SelectSystem, as
+in 1.2.4 — those selector decisions are not in the upstream 1.3.0 snapshot and
+are re-applied here. Antigravity owns minor version bumps; remake-only follow-ups
+are patch bumps (the next remake patch would be 1.3.1; their next folio delivery
+would be 1.4.0). Coordinates stay in pack.yaml / pack.json.
 
 
 ## How the remake uses a pack
