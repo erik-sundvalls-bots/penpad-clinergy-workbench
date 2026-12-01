@@ -60,6 +60,25 @@ describe("previewBareTopicSentence", () => {
     expect(rash[0]?.id).toBe("RashSymptom");
     expect(previewBareTopicSentence(rash[0].id, rash[0].location, rash[0].laterality)).toBe("Utslag på ryggen.");
   });
+
+  it("previews the dedicated site-specific topic cleanly for eye lump r and knö h öga", () => {
+    const enHits = searchTopics("eye lump r");
+    expect(enHits[0]?.id).toBe("EyeLumpSymptom");
+    const enPreview = previewBareTopicSentence(enHits[0].id, enHits[0].location, enHits[0].laterality);
+    expect(enPreview).toBeTruthy();
+    expect(enPreview).toMatch(/lump/i);
+    expect(enPreview).toMatch(/right/i);
+    expect(enPreview).toMatch(/eye/i);
+
+    setLanguagePack(sv);
+    const svHits = searchTopics("knö h öga");
+    expect(svHits[0]?.id).toBe("EyeLumpSymptom");
+    const svPreview = previewBareTopicSentence(svHits[0].id, svHits[0].location, svHits[0].laterality);
+    expect(svPreview).toBeTruthy();
+    expect(svPreview).toMatch(/knöl/i);
+    expect(svPreview).toMatch(/höger/i);
+    expect(svPreview).toMatch(/öga/i);
+  });
 });
 
 describe("moveSearchHighlight", () => {
