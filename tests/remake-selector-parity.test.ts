@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { formForTopic, formOf, topics, topicsForSelector, topicDisplay } from "../remake/src/knowledge-data.ts";
+import { formForTopic, formOf, locationTopicIndex, topics, topicsForSelector, topicDisplay } from "../remake/src/knowledge-data.ts";
 import {
   defaultCommonTopics,
   resolveCommonTopic,
@@ -255,5 +255,60 @@ describe("minimal forms for incomplete findings", () => {
     expect(form?.topic).toBe("CatarrhSymptom");
     expect(form?.location).toBe("Chest");
     expect(form?.summaryType).toBeTruthy();
+  });
+});
+
+describe("location narrows the selector list", () => {
+  it("includes liver diseases and excludes unrelated digestive diseases at Liver", () => {
+    expect(locationTopicIndex.Liver?.tsLinks).toEqual(expect.arrayContaining([
+      "AcuteHepatitis",
+      "AlcoholicCirrhosis",
+      "Cirrhosis",
+      "ViralHepatitis",
+    ]));
+    const ids = topicsForSelector("DIS", "Liver", "DigestiveSystem");
+    expect(ids).toContain("AcuteHepatitis");
+    expect(ids).toContain("AlcoholicCirrhosis");
+    expect(ids).toContain("Cirrhosis");
+    expect(ids).toContain("ChronicHepatitis");
+    expect(ids).toContain("ViralHepatitis");
+    expect(ids).toContain("HepaticFailure");
+    expect(ids).toContain("LiverMetastases");
+    expect(ids).toContain("PrimaryBiliaryCirrhosis");
+    expect(ids).not.toContain("AcuteAppendicitis");
+    expect(ids).not.toContain("AcuteGingivitis");
+    expect(ids).not.toContain("AnalFissureDiagnosis");
+    expect(ids).not.toContain("Aerophagy");
+    expect(ids).not.toContain("AphthousUlceration");
+    expect(ids.length).toBe(locationTopicIndex.Liver.tsLinks.filter((id) => topics[id]?.category === "disease").length);
+  });
+
+  it("does not fall back to the system-wide list when a site has no topic-selector links", () => {
+    const digest = topicsForSelector("DIS", null, "DigestiveSystem");
+    expect(digest.length).toBeGreaterThan(20);
+    expect(digest).toContain("AcuteAppendicitis");
+    const unknown = topicsForSelector("DIS", "NotABodySite", "DigestiveSystem");
+    expect(unknown).not.toContain("AcuteAppendicitis");
+    expect(unknown).not.toContain("AcuteHepatitis");
+    expect(unknown.length).toBeLessThan(digest.length);
+  });
+
+  it("applies the same site filter in SYM and other mapped modes", () => {
+    const liverSym = topicsForSelector("SYM", "Liver", "DigestiveSystem");
+    expect(liverSym).not.toContain("ToothacheSymptom");
+    expect(liverSym).not.toContain("MouthUlcerSymptom");
+    const digestSym = topicsForSelector("SYM", null, "DigestiveSystem");
+    expect(digestSym.length).toBeGreaterThan(liverSym.length);
+
+    const stomach = topicsForSelector("DIS", "Stomach", "DigestiveSystem");
+    expect(stomach).toContain("Aerophagy");
+    expect(stomach).toContain("Gastritis");
+    expect(stomach).not.toContain("AcuteHepatitis");
+    expect(stomach).not.toContain("AcuteAppendicitis");
+
+    const heart = topicsForSelector("DIS", "Heart", "CardiovascularSystem");
+    expect(heart).toContain("AnginaPectoris");
+    expect(heart).not.toContain("Pneumonia");
+    expect(heart).not.toContain("AcuteHepatitis");
   });
 });

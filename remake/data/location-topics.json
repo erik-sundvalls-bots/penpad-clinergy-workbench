@@ -125,6 +125,63 @@
     ],
     "systemLinks": []
   },
+  "AbdominalAorta": {
+    "tsLinks": [
+      "Arteriosclerosis",
+      "AorticAneurysm"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "AbdominalMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "AbducensNerve": {
+    "tsLinks": [
+      "NervePalsy"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "AccessoryNerve": {
+    "tsLinks": [
+      "NervePalsy"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "AdrenalGland": {
+    "tsLinks": [
+      "CushingsDisease",
+      "AddisonsDisease"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Alveolus": {
+    "tsLinks": [
+      "FibrosingAlveolitis",
+      "Emphysema"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "AnalMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Myopathy",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Ankle": {
     "tsLinks": [
       "Vitiligo",
@@ -228,6 +285,43 @@
     ],
     "systemLinks": []
   },
+  "AnkleJoint": {
+    "tsLinks": [
+      "TraumaticDislocationDiagnosis",
+      "Synovitis",
+      "SprainDiagnosis",
+      "SeronegativeArthritis",
+      "RheumatoidArthritis",
+      "Osteoarthritis",
+      "Gout",
+      "FractureDiagnosis",
+      "Bursitis",
+      "JointEffusionDiagnosis"
+    ],
+    "exams": [
+      "AnkleExam"
+    ],
+    "systemLinks": []
+  },
+  "AnkleMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "OveruseInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "AnteriorRib": {
+    "tsLinks": [
+      "FractureDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "AnteriorRibsRegion": {
     "tsLinks": [
       "Vitiligo",
@@ -328,6 +422,26 @@
     ],
     "systemLinks": []
   },
+  "AnteriorRibsRegionMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "AnteriorTibialArtery": {
+    "tsLinks": [
+      "Arteriosclerosis",
+      "BuergersDisease",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Anus": {
     "tsLinks": [
       "SubcutaneousInfection",
@@ -408,6 +522,13 @@
       "AnalExam",
       "PerinealExam"
     ],
+    "systemLinks": []
+  },
+  "AortoIliacBifurcation": {
+    "tsLinks": [
+      "Arteriosclerosis"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "Arm": {
@@ -512,6 +633,33 @@
     ],
     "systemLinks": []
   },
+  "ArmArtery": {
+    "tsLinks": [
+      "RaynaudsDisease",
+      "Arteriosclerosis",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "ArmNerve": {
+    "tsLinks": [
+      "PeripheralNerveLesion",
+      "Neuralgia",
+      "NervePalsy",
+      "DiabeticNeuropathy"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "ArmVein": {
+    "tsLinks": [
+      "VenousObstruction",
+      "SuperficialThrombophlebitisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Axilla": {
     "tsLinks": [
       "Vitiligo",
@@ -611,6 +759,29 @@
       "LymphaticExam",
       "ArmExam"
     ],
+    "systemLinks": []
+  },
+  "AxillaryArtery": {
+    "tsLinks": [
+      "Arteriosclerosis",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "AxillaryNerve": {
+    "tsLinks": [
+      "PeripheralNerveLesion",
+      "NervePalsy"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "AxillaryVein": {
+    "tsLinks": [
+      "VenousObstruction"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "Back": {
@@ -729,6 +900,274 @@
     ],
     "systemLinks": []
   },
+  "BackMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Polymyositis",
+      "Polymyalgia",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
+    ],
+    "exams": [
+      "BackExam"
+    ],
+    "systemLinks": []
+  },
+  "BasilicVein": {
+    "tsLinks": [
+      "VenousObstruction",
+      "SuperficialThrombophlebitisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "BodyAsAWhole": {
+    "tsLinks": [
+      "StressReaction",
+      "Schizophrenia",
+      "RecurrentEndogenousDepression",
+      "PsychoticReactiveDepression",
+      "PsychosexualProblem",
+      "PsychogenicPolydipsia",
+      "PostnatalDepression",
+      "PersonalityDisorder",
+      "OrganicPsychosis",
+      "NonOrganicPsychosis",
+      "NeuroticReactiveDepression",
+      "Neurosis",
+      "ManicDepression",
+      "Insomnia",
+      "Hypomania",
+      "HyperventilationDiagnosis",
+      "GlobusHystericus",
+      "FirstEndogenousDepression",
+      "DrugAbuse",
+      "DisturbedSleep",
+      "ComfortEating",
+      "Bulimia",
+      "AnxietyDiagnosis",
+      "AnorexiaNervosa",
+      "AlcoholAbuse",
+      "Vitiligo",
+      "ViralExanthem",
+      "Urticaria",
+      "TineaCorporis",
+      "SystemicLupusErythematosus",
+      "SunBurnDiagnosis",
+      "StevensJohnsonSyndrome",
+      "SecondarySyphilisOfSkin",
+      "Psoriasis",
+      "PityriasisVersicolor",
+      "PityriasisRosea",
+      "Photosensitivity",
+      "Ichthyosis",
+      "FleaBites",
+      "ErythemaToxicum",
+      "ErythemaMultiforme",
+      "Eczema",
+      "DrugEruption",
+      "AtopicEczema",
+      "AllergicEczema",
+      "SickleCellAnaemia",
+      "SecondaryPolycythaemia",
+      "PrimaryPolycythaemia",
+      "NonHodgkinsLymphoma",
+      "Neutropenia",
+      "Lymphoma",
+      "Lymphoedema",
+      "Leukaemia",
+      "Immunosuppression",
+      "HodgkinsDisease",
+      "HereditarySpherocytosis",
+      "HaemolyticAnaemia",
+      "DietaryAnaemia",
+      "ClottingDefect",
+      "BloodLossAnaemia",
+      "Obesity",
+      "IncreasedFoodIntake",
+      "Hypocalcaemia",
+      "Hyperlipidaemia",
+      "TicDiagnosis",
+      "ParkinsonsDisease",
+      "MyastheniaGravis",
+      "MultipleSclerosis",
+      "Meningitis",
+      "GuillainBarreSyndrome",
+      "GrandMalEpilepsy",
+      "FebrileConvulsion",
+      "BenignEssentialTremor",
+      "RheumatoidArthritis",
+      "Osteoarthritis",
+      "Dermatomyositis",
+      "PremenstrualSyndrome",
+      "PrematureMenopause",
+      "Menopause",
+      "CoitalFailure",
+      "DietaryIndiscretion",
+      "TraumaticShock",
+      "SimpleFaint",
+      "PosturalHypotension",
+      "Hypotension",
+      "HypertensionDiagnosis",
+      "CoughSyncope",
+      "GeneralisedArteriosclerosis",
+      "AnticoagulantTherapy",
+      "AnaphylacticShock",
+      "WeightLoss",
+      "Tuberculosis",
+      "Tetanus",
+      "Septicaemia",
+      "ScarletFever",
+      "Sarcoidosis",
+      "Rubella",
+      "Polio",
+      "Measles",
+      "Influenza",
+      "Immobility",
+      "Hypovolaemia",
+      "Hypoproteinaemia",
+      "Herpangina",
+      "HandFootAndMouth",
+      "GlandularFever",
+      "FluLikeIllness",
+      "ErythemaInfectiosum",
+      "DrugSideEffect",
+      "Dehydration",
+      "Chickenpox",
+      "CarcinoidSyndrome",
+      "AngioNeuroticOedema",
+      "AIDS",
+      "WorryingSymptom",
+      "VomitingProcessSymptom",
+      "UnableToConceiveSymptom",
+      "TremorSymptom",
+      "TirednessSymptom",
+      "TicSymptom",
+      "SyncopeSymptom",
+      "SweatingSymptom",
+      "SpeechDisturbanceSymptom",
+      "SmallBodyAsAWholeSymptom",
+      "SensitivityToColdSymptom",
+      "RigorSymptom",
+      "RashSymptom",
+      "PyrexiaSymptom",
+      "PolydipsiaSymptom",
+      "PlaqueSymptom",
+      "PallorSymptom",
+      "NauseaSymptom",
+      "MuscularSpasmSymptom",
+      "MuscularAtrophySymptom",
+      "MalaiseSymptom",
+      "LymphadenopathySymptom",
+      "LossOfMemorySymptom",
+      "LossOfLibidoSymptom",
+      "LossOfAppetiteSymptom",
+      "LargeBodyAsAWholeSymptom",
+      "LethargySymptom",
+      "LackOfSleepSymptom",
+      "JointStiffnessSymptom",
+      "JaundiceSymptom",
+      "ItchingSymptom",
+      "IrritabilitySymptom",
+      "HyperhidrosisSymptom",
+      "HotFlushesSymptom",
+      "HirsutismSymptom",
+      "HeatIntoleranceSymptom",
+      "HallucinationSymptom",
+      "GeneralisedTremorSymptom",
+      "GeneralisedTicSymptom",
+      "GeneralisedSweatingSymptom",
+      "GeneralisedMuscularSpasmSymptom",
+      "GeneralisedMuscularAtrophySymptom",
+      "GeneralisedLymphadenopathySymptom",
+      "GeneralisedJointStiffnessSymptom",
+      "GeneralisedJointPainSymptom",
+      "GeneralisedAchingSymptom",
+      "FrequentInfectionProcessSymptom",
+      "FoodAppetiteIncreaseSymptom",
+      "FeverSymptom",
+      "FatigueSymptom",
+      "ExcessiveSleepSymptom",
+      "EarlyMorningWakeningSymptom",
+      "DisturbedSleepWakeCycleSymptom",
+      "DepressionSymptom",
+      "DelusionSymptom",
+      "DeformitySymptom",
+      "CryingSymptom",
+      "ConvulsionSymptom",
+      "ConfusionSymptom",
+      "ChangeOfAppearanceSymptom",
+      "BruiseSymptom",
+      "BodyWeightLossSymptom",
+      "BodyWeightGainSymptom",
+      "BodilyWeaknessSymptom",
+      "BodilyCollapseSymptom",
+      "BlisterSymptom",
+      "AnxietySymptom",
+      "AgitationSymptom",
+      "AbsencesSymptom",
+      "Syphilis",
+      "PrimarySyphilis",
+      "BriefDepressiveReaction",
+      "DepressionDiagnosis",
+      "Lice",
+      "InsulinDependantDiabetesMellitus",
+      "NonInsulinDependantDiabetesMellitus",
+      "Osteoporosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "BrachialArtery": {
+    "tsLinks": [
+      "Arteriosclerosis",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "BrachialPlexus": {
+    "tsLinks": [
+      "NervePalsy",
+      "BrachialPlexusInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "BrachialVein": {
+    "tsLinks": [
+      "VenousObstruction"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Brain": {
+    "tsLinks": [
+      "VertebroBasilarInsufficiency",
+      "Stroke",
+      "MotorNeuroneDisease",
+      "TransientIschaemicAttack",
+      "SubarachnoidHaemorrhage",
+      "SenileDementia",
+      "PetitMalEpilepsy",
+      "ParkinsonsDisease",
+      "MultipleSclerosis",
+      "MotionSickness",
+      "Meningitis",
+      "GrandMalEpilepsy",
+      "FebrileConvulsion",
+      "Epilepsy",
+      "Dementia",
+      "CerebralTumour",
+      "CerebellarStroke",
+      "CerebellarDisease"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Breast": {
     "tsLinks": [
       "Vitiligo",
@@ -841,6 +1280,24 @@
     ],
     "systemLinks": []
   },
+  "Bronchiole": {
+    "tsLinks": [
+      "Bronchiolitis",
+      "Bronchiectasis",
+      "Asthma"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Bronchus": {
+    "tsLinks": [
+      "ChronicBronchitis",
+      "BronchialCarcinoma",
+      "AcuteBronchitis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Buttock": {
     "tsLinks": [
       "Vitiligo",
@@ -940,6 +1397,94 @@
     "exams": [
       "LowBackExam"
     ],
+    "systemLinks": []
+  },
+  "ButtockMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
+    ],
+    "exams": [
+      "LowBackExam"
+    ],
+    "systemLinks": []
+  },
+  "Calcaneus": {
+    "tsLinks": [
+      "BoneCyst",
+      "Exostosis",
+      "FractureDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "CardiacConductionPathway": {
+    "tsLinks": [
+      "StokesAdamsAttacks",
+      "SinusTachycardia",
+      "ParoxysmalAtrialTachycardia",
+      "Extrasystoles",
+      "Arrhythmia"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "CardiacMuscle": {
+    "tsLinks": [
+      "MyocardialInfarction",
+      "LeftVentricularFailure",
+      "CongestiveCardiacFailure",
+      "CardiacFailure",
+      "Cardiomyopathy"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "CarotidArtery": {
+    "tsLinks": [
+      "Arteriosclerosis",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "CarpalBone": {
+    "tsLinks": [
+      "BoneCyst",
+      "Exostosis",
+      "FractureDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Cecum": {
+    "tsLinks": [
+      "Intussusception",
+      "AppendixAbscess",
+      "AcuteAppendicitis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "CephalicVein": {
+    "tsLinks": [
+      "VenousObstruction",
+      "SuperficialThrombophlebitisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Cerebellum": {
+    "tsLinks": [
+      "VertebroBasilarInsufficiency",
+      "BenignEssentialTremor",
+      "CerebellarStroke",
+      "CerebellarDisease"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "CervicalRegion": {
@@ -1044,6 +1589,55 @@
     "exams": [
       "NeckExam"
     ],
+    "systemLinks": []
+  },
+  "CervicalRegionMuscleGroup": {
+    "tsLinks": [
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Polymyositis",
+      "Polymyalgia",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
+    ],
+    "exams": [
+      "NeckExam"
+    ],
+    "systemLinks": []
+  },
+  "CervicalSpine": {
+    "tsLinks": [
+      "TraumaticDislocationDiagnosis",
+      "Synovitis",
+      "SeronegativeArthritis",
+      "RheumatoidArthritis",
+      "ProlapsedIntervertebralDisc",
+      "OsteoporoticCollapse",
+      "Osteoarthritis",
+      "FractureDiagnosis",
+      "CervicalSpondylosis",
+      "AnkylosingSpondylitis",
+      "BoneCyst",
+      "Bursitis"
+    ],
+    "exams": [
+      "NeckExam"
+    ],
+    "systemLinks": []
+  },
+  "CervixUteri": {
+    "tsLinks": [
+      "BleedingDueToIUD",
+      "UterinePolyp",
+      "HostileCervicalMucus",
+      "CervicalErosion",
+      "CervicalCarcinomaInSitu",
+      "CervicalDysplasia"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "Chest": {
@@ -1162,6 +1756,21 @@
     ],
     "systemLinks": []
   },
+  "ChestMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Polymyositis",
+      "Polymyalgia",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
+    ],
+    "exams": [
+      "ChestExam"
+    ],
+    "systemLinks": []
+  },
   "Chin": {
     "tsLinks": [
       "Vitiligo",
@@ -1257,6 +1866,16 @@
     "exams": [
       "ChinExam"
     ],
+    "systemLinks": []
+  },
+  "Clavicle": {
+    "tsLinks": [
+      "FractureDiagnosis",
+      "Exostosis",
+      "BoneCyst",
+      "AcromioClavicularJointDislocation"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "ClavicularRegion": {
@@ -1515,6 +2134,86 @@
     ],
     "systemLinks": []
   },
+  "Coccyx": {
+    "tsLinks": [
+      "FractureDiagnosis",
+      "BoneCyst",
+      "Exostosis",
+      "Coccydynia"
+    ],
+    "exams": [
+      "CoccyxExam"
+    ],
+    "systemLinks": []
+  },
+  "Colon": {
+    "tsLinks": [
+      "UlcerativeColitisDiagnosis",
+      "SigmoidVolvulus",
+      "IrritableBowelSyndrome",
+      "FaecalImpactionDiagnosis",
+      "Enteritis",
+      "Diverticulitis",
+      "CrohnsDisease",
+      "ConstipationDiagnosis",
+      "CarcinomaOfColon"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "CommonPeronealNerve": {
+    "tsLinks": [
+      "PeripheralNerveLesion",
+      "NervePalsy"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Conjunctiva": {
+    "tsLinks": [
+      "ChronicConjunctivitisDiagnosis",
+      "AllergicConjunctivitis",
+      "AcuteConjunctivitisDiagnosis",
+      "Hayfever"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Cornea": {
+    "tsLinks": [
+      "Pterygium",
+      "ArcEye"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "CoronaryArtery": {
+    "tsLinks": [
+      "MyocardialInfarction",
+      "AnginaPectoris",
+      "ArterialThrombosisDiagnosis",
+      "Arteriosclerosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Cranium": {
+    "tsLinks": [
+      "Exostosis",
+      "FractureDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "DorsalisPedisArtery": {
+    "tsLinks": [
+      "Arteriosclerosis",
+      "BuergersDisease",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "DorsumOfFoot": {
     "tsLinks": [
       "Vitiligo",
@@ -1610,6 +2309,115 @@
     "exams": [
       "FootExam"
     ],
+    "systemLinks": []
+  },
+  "DorsumOfHand": {
+    "tsLinks": [
+      "Vitiligo",
+      "ViralExanthem",
+      "Urticaria",
+      "SystemicLupusErythematosus",
+      "SunBurnDiagnosis",
+      "SubcutaneousInfection",
+      "SolarKeratosis",
+      "SeborrhoeicWart",
+      "SeborrhoeicEczema",
+      "Scabies",
+      "PyogenicGranuloma",
+      "Psoriasis",
+      "PityriasisVersicolor",
+      "PityriasisRosea",
+      "Photosensitivity",
+      "Pediculosis",
+      "Melanoma",
+      "LichenPlanus",
+      "JunctionalNaevus",
+      "Impetigo",
+      "Ichthyosis",
+      "Furunculosis",
+      "FungalInfection",
+      "ForeignBodyDiagnosis",
+      "FleaBites",
+      "ErythemaMultiforme",
+      "Eczema",
+      "DrugEruption",
+      "Dermatofibroma",
+      "DermatitisDiagnosis",
+      "CutaneousAbscess",
+      "ContactEczema",
+      "CompoundNaevus",
+      "Cellulitis",
+      "BlueNaevus",
+      "AtopicEczema",
+      "SquamousCarcinoma",
+      "Keratoacanthoma",
+      "BasalCellCarcinoma",
+      "SebaceousCyst",
+      "Papilloma",
+      "Neurofibroma",
+      "MolluscumContagiosum",
+      "Lipoma",
+      "IntradermalNaevus",
+      "Histiocytoma",
+      "Haemangioma",
+      "ErythemaToxicum",
+      "DermoidCyst",
+      "PilonidalSinus",
+      "AllergicEczema",
+      "PostHerpeticNeuralgia",
+      "DiabeticNeuropathy",
+      "Neuralgia",
+      "Tumour",
+      "MetastaticLesion",
+      "MalignantTumour",
+      "BenignTumour",
+      "HerpesZoster",
+      "UlcerSymptom",
+      "TicSymptom",
+      "TendernessSymptom",
+      "SwellingSymptom",
+      "SunBurnSymptom",
+      "StingLesionSymptom",
+      "SpotSymptom",
+      "SorenessSymptom",
+      "SkinDrynessSymptom",
+      "SkinDiscolourationSymptom",
+      "ScaldSymptom",
+      "RashSymptom",
+      "PlaqueSymptom",
+      "ParaesthesiaSymptom",
+      "NAMEDBodyPartPainSymptom",
+      "NumbnessSymptom",
+      "NonNormalSkinTextureSymptom",
+      "NonNormalHairLossSymptom",
+      "MoleSymptom",
+      "LumpSymptom",
+      "ItchingSymptom",
+      "ForeignBodySymptom",
+      "ErythemaSymptom",
+      "DeformitySymptom",
+      "CutSymptom",
+      "BurnSymptom",
+      "BruiseSymptom",
+      "BlisterSymptom",
+      "BiteLesionSymptom",
+      "AbrasionSymptom",
+      "Boil",
+      "Ringworm",
+      "SkinWartDiagnosis"
+    ],
+    "exams": [
+      "HandExam"
+    ],
+    "systemLinks": []
+  },
+  "Duodenum": {
+    "tsLinks": [
+      "PepticUlcer",
+      "Duodenitis",
+      "DuodenalUlcer"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "Ear": {
@@ -1829,6 +2637,49 @@
     ],
     "systemLinks": []
   },
+  "ElbowJoint": {
+    "tsLinks": [
+      "TraumaticDislocationDiagnosis",
+      "Synovitis",
+      "SprainDiagnosis",
+      "SeronegativeArthritis",
+      "RheumatoidNodule",
+      "RheumatoidArthritis",
+      "PulledElbow",
+      "Osteoarthritis",
+      "Gout",
+      "FractureDiagnosis",
+      "OlecranonBursitis",
+      "Bursitis",
+      "JointEffusionDiagnosis"
+    ],
+    "exams": [
+      "ElbowExam"
+    ],
+    "systemLinks": []
+  },
+  "ElbowMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "TennisElbow",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "PulledElbow",
+      "OveruseInjury",
+      "GolfersElbow",
+      "Fibrositis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Endocardium": {
+    "tsLinks": [
+      "SubacuteBacterialEndocarditis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Epigastrium": {
     "tsLinks": [
       "Vitiligo",
@@ -1938,6 +2789,43 @@
     ],
     "systemLinks": []
   },
+  "EpigastriumMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Epiglottis": {
+    "tsLinks": [
+      "AcuteEpiglottitis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Esophagus": {
+    "tsLinks": [
+      "PlummerVinsonSyndrome",
+      "Oesophagitis",
+      "OesophagealVarices",
+      "OesophagealStricture",
+      "OesophagealReflux",
+      "OesophagealCarcinoma",
+      "MalloryWeissSyndrome",
+      "HiatusHernia"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "ExternalJugularVein": {
+    "tsLinks": [
+      "VenousObstruction"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Eye": {
     "tsLinks": [
       "PostHerpeticNeuralgia",
@@ -1981,6 +2869,16 @@
     "exams": [
       "WholeEyeExam"
     ],
+    "systemLinks": []
+  },
+  "EyeMuscleGroup": {
+    "tsLinks": [
+      "Amblyopia",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "Eyelid": {
@@ -2194,6 +3092,36 @@
     ],
     "systemLinks": []
   },
+  "FacialMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [
+      "FaceExam"
+    ],
+    "systemLinks": []
+  },
+  "FacialNerve": {
+    "tsLinks": [
+      "Neuralgia",
+      "NervePalsy"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "FallopianTube": {
+    "tsLinks": [
+      "TubalObstruction",
+      "Salpingitis",
+      "EctopicPregnancy",
+      "ChronicSalpingitis",
+      "PelvicInflammatoryDisease"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "FemaleUrethralMeatus": {
     "tsLinks": [
       "UrinaryIncontinenceSymptom",
@@ -2208,6 +3136,43 @@
     "exams": [
       "VulvaExam"
     ],
+    "systemLinks": []
+  },
+  "FemoralArtery": {
+    "tsLinks": [
+      "Arteriosclerosis",
+      "FemoralAneurysm",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "FemoralVein": {
+    "tsLinks": [
+      "VenousObstruction",
+      "SaphenaVarix",
+      "DeepVeinThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Femur": {
+    "tsLinks": [
+      "BoneCyst",
+      "Exostosis",
+      "FractureDiagnosis",
+      "Osteoporosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Fibula": {
+    "tsLinks": [
+      "BoneCyst",
+      "Exostosis",
+      "FractureDiagnosis"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "FifthToe": {
@@ -2327,6 +3292,17 @@
     "exams": [
       "FifthToeExam"
     ],
+    "systemLinks": []
+  },
+  "FifthToeMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "FingerNail": {
@@ -2491,6 +3467,30 @@
     ],
     "systemLinks": []
   },
+  "FootDigitalArtery": {
+    "tsLinks": [
+      "Arteriosclerosis",
+      "BuergersDisease",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "FootMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "PlantarFasciitis",
+      "OveruseInjury",
+      "MuscleInjury"
+    ],
+    "exams": [
+      "FootExam"
+    ],
+    "systemLinks": []
+  },
   "Forearm": {
     "tsLinks": [
       "Vitiligo",
@@ -2591,6 +3591,25 @@
       "Boil",
       "Ringworm",
       "SkinWartDiagnosis"
+    ],
+    "exams": [
+      "ForearmExam"
+    ],
+    "systemLinks": []
+  },
+  "ForearmMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Polymyositis",
+      "Polymyalgia",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Ganglion",
+      "Fibrositis"
     ],
     "exams": [
       "ForearmExam"
@@ -2716,6 +3735,57 @@
     ],
     "systemLinks": []
   },
+  "FourthToeMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "FrontOfEye": {
+    "tsLinks": [
+      "SubconjunctivalHaemorrhageDiagnosis",
+      "EyeForeignBodyDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "FrontalLobe": {
+    "tsLinks": [
+      "Stroke",
+      "CerebralTumour"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Gallbladder": {
+    "tsLinks": [
+      "Gallstones",
+      "Cholecystitis",
+      "BiliaryColic"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Globe": {
+    "tsLinks": [
+      "ChronicGlaucoma",
+      "AcuteGlaucoma"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "GlossopharyngealNerve": {
+    "tsLinks": [
+      "NervePalsy"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "GreatToe": {
     "tsLinks": [
       "Verruca",
@@ -2836,6 +3906,17 @@
     ],
     "systemLinks": []
   },
+  "GreatToeMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Groin": {
     "tsLinks": [
       "Vitiligo",
@@ -2938,6 +4019,18 @@
     ],
     "exams": [
       "LymphaticExam",
+      "GroinExam"
+    ],
+    "systemLinks": []
+  },
+  "GroinMuscleGroup": {
+    "tsLinks": [
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [
       "GroinExam"
     ],
     "systemLinks": []
@@ -3097,6 +4190,31 @@
     ],
     "systemLinks": []
   },
+  "HandDigitalArtery": {
+    "tsLinks": [
+      "Arteriosclerosis",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "HandMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Ganglion",
+      "Fibrositis"
+    ],
+    "exams": [
+      "HandExam"
+    ],
+    "systemLinks": []
+  },
   "Head": {
     "tsLinks": [
       "Vitiligo",
@@ -3224,6 +4342,41 @@
     ],
     "systemLinks": []
   },
+  "HeadMuscleGroup": {
+    "tsLinks": [
+      "SoftTissueInjury",
+      "Myopathy",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Heart": {
+    "tsLinks": [
+      "LeftVentricularFailure",
+      "CongestiveCardiacFailure",
+      "CongenitalHeartDisease",
+      "CardiacFailure",
+      "AnginaPectoris",
+      "Cardiomyopathy",
+      "PericardialEffusion",
+      "IschaemicHeartDisease",
+      "CoronaryThrombosis",
+      "CoronaryArteriosclerosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "HeartValve": {
+    "tsLinks": [
+      "MitralStenosis",
+      "AorticIncompetence",
+      "AorticStenosis",
+      "MitralIncompetence"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Heel": {
     "tsLinks": [
       "Verruca",
@@ -3320,6 +4473,14 @@
     "exams": [
       "FootExam"
     ],
+    "systemLinks": []
+  },
+  "HepaticVessels": {
+    "tsLinks": [
+      "VenousObstruction",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "Hip": {
@@ -3423,6 +4584,59 @@
     "exams": [
       "HipExam"
     ],
+    "systemLinks": []
+  },
+  "HipJoint": {
+    "tsLinks": [
+      "TraumaticDislocationDiagnosis",
+      "Synovitis",
+      "SprainDiagnosis",
+      "SeronegativeArthritis",
+      "RheumatoidArthritis",
+      "Osteoarthritis",
+      "Gout",
+      "FractureDiagnosis",
+      "Bursitis",
+      "Osteoporosis",
+      "JointEffusionDiagnosis"
+    ],
+    "exams": [
+      "HipExam"
+    ],
+    "systemLinks": []
+  },
+  "HipMuscleGroup": {
+    "tsLinks": [
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Polymyositis",
+      "Polymyalgia",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
+    ],
+    "exams": [
+      "HipExam"
+    ],
+    "systemLinks": []
+  },
+  "Humerus": {
+    "tsLinks": [
+      "BoneCyst",
+      "Exostosis",
+      "FractureDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "HypoglossalNerve": {
+    "tsLinks": [
+      "Neuralgia",
+      "NervePalsy"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "IndexFinger": {
@@ -3547,6 +4761,38 @@
     ],
     "systemLinks": []
   },
+  "IndexFingerMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "InferiorVenaCava": {
+    "tsLinks": [
+      "VenousObstruction"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "InnerEar": {
+    "tsLinks": [
+      "Tinnitus",
+      "Presbyacusis",
+      "NoiseDamage",
+      "MenieresDisease",
+      "BenignPositionalVertigo",
+      "AcuteLabyrinthitis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "InsideOfCheek": {
     "tsLinks": [
       "PostHerpeticNeuralgia",
@@ -3577,6 +4823,13 @@
       "BruiseSymptom",
       "BlisterSymptom",
       "BiteLesionSymptom"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "InternalJugularVein": {
+    "tsLinks": [
+      "VenousObstruction"
     ],
     "exams": [],
     "systemLinks": []
@@ -3612,6 +4865,13 @@
     "exams": [
       "FingerJointsExam"
     ],
+    "systemLinks": []
+  },
+  "Iris": {
+    "tsLinks": [
+      "AcuteIritis"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "Jaw": {
@@ -3725,6 +4985,33 @@
     ],
     "systemLinks": []
   },
+  "JawMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [
+      "JawExam"
+    ],
+    "systemLinks": []
+  },
+  "Kidney": {
+    "tsLinks": [
+      "DiabetesInsipidus",
+      "UrinaryTractInfection",
+      "Uraemia",
+      "RenalTumour",
+      "RenalCarcinoma",
+      "RenalColicDiagnosis",
+      "RenalCalculus",
+      "Pyelonephritis",
+      "ChronicRenalFailure",
+      "AcuteGlomerulonephritis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Knee": {
     "tsLinks": [
       "Vitiligo",
@@ -3826,6 +5113,55 @@
     "exams": [
       "KneeExam"
     ],
+    "systemLinks": []
+  },
+  "KneeJoint": {
+    "tsLinks": [
+      "TraumaticDislocationDiagnosis",
+      "TornCartilageKnee",
+      "Synovitis",
+      "SprainDiagnosis",
+      "SeronegativeArthritis",
+      "RheumatoidArthritis",
+      "Osteoarthritis",
+      "OsgoodSchlattersDisease",
+      "Gout",
+      "PrepatellarBursitis",
+      "Bursitis",
+      "JointEffusionDiagnosis"
+    ],
+    "exams": [
+      "KneeExam"
+    ],
+    "systemLinks": []
+  },
+  "KneeMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "OveruseInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Larynx": {
+    "tsLinks": [
+      "VocalCordNodules",
+      "AcuteLaryngitis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "LateralMalleolus": {
+    "tsLinks": [
+      "BoneCyst",
+      "Exostosis",
+      "FractureDiagnosis"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "LeftFlank": {
@@ -3932,6 +5268,15 @@
     ],
     "systemLinks": []
   },
+  "LeftFlankMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "LeftHypochondrium": {
     "tsLinks": [
       "Vitiligo",
@@ -4035,6 +5380,15 @@
     ],
     "systemLinks": []
   },
+  "LeftHypochondriumMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "LeftIliacFossa": {
     "tsLinks": [
       "Vitiligo",
@@ -4135,6 +5489,15 @@
     "exams": [
       "AbdomenExam"
     ],
+    "systemLinks": []
+  },
+  "LeftIliacFossaMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "Leg": {
@@ -4245,6 +5608,41 @@
     "exams": [
       "LowerLegExam"
     ],
+    "systemLinks": []
+  },
+  "LegArtery": {
+    "tsLinks": [
+      "BuergersDisease",
+      "Arteriosclerosis",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "LegNerve": {
+    "tsLinks": [
+      "PeripheralNerveLesion",
+      "Neuralgia",
+      "NervePalsy",
+      "DiabeticNeuropathy"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "LegVein": {
+    "tsLinks": [
+      "VenousObstruction",
+      "SuperficialThrombophlebitisDiagnosis",
+      "DeepVeinThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Lens": {
+    "tsLinks": [
+      "Cataract"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "Lip": {
@@ -4417,6 +5815,34 @@
     ],
     "systemLinks": []
   },
+  "LittleFingerMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Liver": {
+    "tsLinks": [
+      "PrimaryBiliaryCirrhosis",
+      "LiverMetastases",
+      "HepaticFailure",
+      "Cirrhosis",
+      "ChronicHepatitis",
+      "AlcoholicCirrhosis",
+      "AcuteHepatitis",
+      "ViralHepatitis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Loin": {
     "tsLinks": [
       "Vitiligo",
@@ -4514,6 +5940,39 @@
     "exams": [
       "LoinExam"
     ],
+    "systemLinks": []
+  },
+  "LoinMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "LongSaphenousVein": {
+    "tsLinks": [
+      "VenousObstruction",
+      "SuperficialThrombophlebitisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "LowerAirway": {
+    "tsLinks": [
+      "ChronicBronchitis",
+      "Asthma",
+      "AcuteBronchitis",
+      "LowerRespiratoryTractInfection",
+      "ChronicObstructivePulmonaryDisease",
+      "LobarPneumonia",
+      "Bronchopneumonia",
+      "AtypicalPneumonia"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "LowerExtremity": {
@@ -4627,6 +6086,42 @@
     ],
     "systemLinks": []
   },
+  "LowerExtremityMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Polymyositis",
+      "Polymyalgia",
+      "OveruseInjury",
+      "NocturnalCramps",
+      "Myopathy",
+      "MuscleInjury",
+      "Ganglion",
+      "Fibrositis"
+    ],
+    "exams": [
+      "LegExam"
+    ],
+    "systemLinks": []
+  },
+  "LowerLegMuscleGroup": {
+    "tsLinks": [
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "OveruseInjury",
+      "NocturnalCramps",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
+    ],
+    "exams": [
+      "LowerLegExam"
+    ],
+    "systemLinks": []
+  },
   "LumbarRegion": {
     "tsLinks": [
       "Vitiligo",
@@ -4731,6 +6226,164 @@
     "exams": [
       "LowBackExam"
     ],
+    "systemLinks": []
+  },
+  "LumbarRegionMuscleGroup": {
+    "tsLinks": [
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Polymyositis",
+      "Polymyalgia",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury"
+    ],
+    "exams": [
+      "LowBackExam"
+    ],
+    "systemLinks": []
+  },
+  "LumbarSpine": {
+    "tsLinks": [
+      "TraumaticDislocationDiagnosis",
+      "Synovitis",
+      "SeronegativeArthritis",
+      "RheumatoidArthritis",
+      "ProlapsedIntervertebralDisc",
+      "OsteoporoticCollapse",
+      "Osteoarthritis",
+      "FractureDiagnosis",
+      "Bursitis",
+      "BoneCyst",
+      "AnkylosingSpondylitis",
+      "Osteoporosis"
+    ],
+    "exams": [
+      "LowBackExam"
+    ],
+    "systemLinks": []
+  },
+  "Lung": {
+    "tsLinks": [
+      "PulmonaryFibrosis",
+      "PulmonaryEmbolus",
+      "Pneumonia",
+      "FibrosingAlveolitis",
+      "Emphysema",
+      "Bronchiectasis",
+      "Asthma",
+      "AcutePulmonaryOedema",
+      "ChronicObstructivePulmonaryDisease",
+      "LobarPneumonia",
+      "Bronchopneumonia",
+      "AtypicalPneumonia"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Mandible": {
+    "tsLinks": [
+      "BoneCyst",
+      "FractureDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Maxilla": {
+    "tsLinks": [
+      "FractureDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "MedialMalleolus": {
+    "tsLinks": [
+      "BoneCyst",
+      "Exostosis",
+      "FractureDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "MedianCubitalVein": {
+    "tsLinks": [
+      "VenousObstruction",
+      "SuperficialThrombophlebitisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "MedianNerve": {
+    "tsLinks": [
+      "PeripheralNerveLesion",
+      "NervePalsy"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "MedianVein": {
+    "tsLinks": [
+      "VenousObstruction",
+      "SuperficialThrombophlebitisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "MesentericVessels": {
+    "tsLinks": [
+      "VenousObstruction",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Metacarpal": {
+    "tsLinks": [
+      "BoneCyst",
+      "Exostosis",
+      "FractureDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "MetacarpoPhalangealJoint": {
+    "tsLinks": [
+      "JointEffusionDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Metatarsal": {
+    "tsLinks": [
+      "BoneCyst",
+      "Exostosis",
+      "RheumatoidNodule",
+      "FractureDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "MetatarsoPhalangealJoint": {
+    "tsLinks": [
+      "JointEffusionDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "MiddleEar": {
+    "tsLinks": [
+      "PerforatedTympanicMembrane",
+      "Otosclerosis",
+      "EustachianTubeDysfunction",
+      "ChronicSuppurativeOtitisMedia",
+      "ChronicSerousOtitisMedia",
+      "ChronicMucoidOtitisMedia",
+      "AcuteSuppurativeOtitisMedia",
+      "AcuteSerousOtitisMedia",
+      "AcuteNonSuppurativeOtitisMedia"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "MiddleFinger": {
@@ -4852,6 +6505,20 @@
     "exams": [
       "MiddleFingerExam"
     ],
+    "systemLinks": []
+  },
+  "MiddleFingerMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "Mouth": {
@@ -4986,6 +6653,43 @@
     ],
     "systemLinks": []
   },
+  "MouthMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "NAMEDCranialNerve": {
+    "tsLinks": [
+      "DummyDisease"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "NasalBone": {
+    "tsLinks": [
+      "FractureDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Nasopharynx": {
+    "tsLinks": [
+      "RhinitisMedicamentosa",
+      "NasalPolyps",
+      "LargeAdenoids",
+      "Coryza",
+      "ChronicRhinitis",
+      "AllergicRhinitis",
+      "AcuteRhinitis",
+      "Hayfever"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Neck": {
     "tsLinks": [
       "Vitiligo",
@@ -5092,6 +6796,23 @@
       "Boil",
       "Ringworm",
       "SkinWartDiagnosis"
+    ],
+    "exams": [
+      "NeckExam"
+    ],
+    "systemLinks": []
+  },
+  "NeckMuscleGroup": {
+    "tsLinks": [
+      "Torticollis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Polymyositis",
+      "Polymyalgia",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
     ],
     "exams": [
       "NeckExam"
@@ -5316,6 +7037,73 @@
     ],
     "systemLinks": []
   },
+  "OcciptalLobe": {
+    "tsLinks": [
+      "Stroke",
+      "CerebralTumour"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "OculomotorNerve": {
+    "tsLinks": [
+      "NervePalsy"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "OlfactoryNerve": {
+    "tsLinks": [
+      "HeadInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "OpticNerve": {
+    "tsLinks": [
+      "OpticNeuritis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Orbit": {
+    "tsLinks": [
+      "FractureDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Oropharynx": {
+    "tsLinks": [
+      "Tonsillitis",
+      "Quinsy",
+      "LargeTonsils",
+      "AcutePharyngitis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "OuterEar": {
+    "tsLinks": [
+      "WaxDiagnosis",
+      "ChronicOtitisExterna",
+      "AuditoryCanalForeignBodyDiagnosis",
+      "AcuteOtitisExterna"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Ovary": {
+    "tsLinks": [
+      "PolycysticOvaries",
+      "OvarianCyst",
+      "OvarianTumour",
+      "MidCyclePain",
+      "Anovulation"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Palm": {
     "tsLinks": [
       "Vitiligo",
@@ -5416,6 +7204,39 @@
     ],
     "systemLinks": []
   },
+  "PalmMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury",
+      "DupuytrensContracture",
+      "Fibrositis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "PalmarArterialArch": {
+    "tsLinks": [
+      "Arteriosclerosis",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Pancreas": {
+    "tsLinks": [
+      "Hypoglycaemia",
+      "DiabetesMellitus",
+      "Pancreatitis",
+      "PancreaticCarcinoma",
+      "InsulinDependantDiabetesMellitus",
+      "NonInsulinDependantDiabetesMellitus"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "ParanasalSinus": {
     "tsLinks": [
       "ChronicSinusitis",
@@ -5429,6 +7250,21 @@
     "exams": [
       "SinusExam"
     ],
+    "systemLinks": []
+  },
+  "ParietalLobe": {
+    "tsLinks": [
+      "Stroke",
+      "CerebralTumour"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "PelvicGirdle": {
+    "tsLinks": [
+      "FractureDiagnosis"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "Pelvis": {
@@ -5555,6 +7391,15 @@
     ],
     "systemLinks": []
   },
+  "PelvisMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Penis": {
     "tsLinks": [
       "Urticaria",
@@ -5671,6 +7516,23 @@
     ],
     "systemLinks": []
   },
+  "Pericardium": {
+    "tsLinks": [
+      "Pericarditis",
+      "PericardialEffusion"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "PerinealMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Perineum": {
     "tsLinks": [
       "SubcutaneousInfection",
@@ -5754,6 +7616,58 @@
       "AnalExam",
       "PerinealExam"
     ],
+    "systemLinks": []
+  },
+  "PituitaryGland": {
+    "tsLinks": [
+      "GrowthHormoneDeficiency",
+      "DiabetesInsipidus",
+      "Acromegaly"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "PlantarArterialArch": {
+    "tsLinks": [
+      "Arteriosclerosis",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Pleura": {
+    "tsLinks": [
+      "Pneumothorax",
+      "Pleurisy",
+      "PleuralEffusion",
+      "BornholmDisease"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "PoplitealArtery": {
+    "tsLinks": [
+      "Arteriosclerosis",
+      "BuergersDisease",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "PoplitealVein": {
+    "tsLinks": [
+      "VenousObstruction",
+      "DeepVeinThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "PosteriorRib": {
+    "tsLinks": [
+      "BoneCyst",
+      "FractureDiagnosis"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "PosteriorRibsRegion": {
@@ -5855,6 +7769,71 @@
     ],
     "systemLinks": []
   },
+  "PosteriorRibsRegionMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Polymyositis",
+      "Polymyalgia",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "PosteriorTibialArtery": {
+    "tsLinks": [
+      "Arteriosclerosis",
+      "BuergersDisease",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "ProstateGland": {
+    "tsLinks": [
+      "RupturedProstaticVein",
+      "ProstaticCarcinoma",
+      "ChronicProstatitis",
+      "BenignProstaticHypertrophy",
+      "AcuteProstatitis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "PulmonaryVessels": {
+    "tsLinks": [
+      "PulmonaryEmbolus"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "RadialArtery": {
+    "tsLinks": [
+      "Arteriosclerosis",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "RadialNerve": {
+    "tsLinks": [
+      "PeripheralNerveLesion",
+      "NervePalsy"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Radius": {
+    "tsLinks": [
+      "BoneCyst",
+      "Exostosis",
+      "FractureDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Rectum": {
     "tsLinks": [
       "RectalForeignBodyDiagnosis",
@@ -5877,6 +7856,26 @@
       "ProstateExam",
       "AnalExam"
     ],
+    "systemLinks": []
+  },
+  "RenalVessels": {
+    "tsLinks": [
+      "VenousObstruction",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Retina": {
+    "tsLinks": [
+      "SenileMacularDegeneration",
+      "RetinalVeinOcclusion",
+      "RetinalDetachment",
+      "RetinalArteryOcclusion",
+      "HypertensiveRetinopathy",
+      "DiabeticRetinopathy"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "RightFlank": {
@@ -5983,6 +7982,15 @@
     ],
     "systemLinks": []
   },
+  "RightFlankMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "RightHypochondrium": {
     "tsLinks": [
       "Vitiligo",
@@ -6086,6 +8094,15 @@
     ],
     "systemLinks": []
   },
+  "RightHypochondriumMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "RightIliacFossa": {
     "tsLinks": [
       "Vitiligo",
@@ -6186,6 +8203,15 @@
     "exams": [
       "AbdomenExam"
     ],
+    "systemLinks": []
+  },
+  "RightIliacFossaMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "RingFinger": {
@@ -6308,6 +8334,20 @@
     "exams": [
       "RingFingerExam"
     ],
+    "systemLinks": []
+  },
+  "RingFingerMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "RoofOfMouth": {
@@ -6446,6 +8486,51 @@
     ],
     "systemLinks": []
   },
+  "SacralRegionMuscleGroup": {
+    "tsLinks": [
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Polymyositis",
+      "Polymyalgia",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Sacrum": {
+    "tsLinks": [
+      "TraumaticDislocationDiagnosis",
+      "Synovitis",
+      "SeronegativeArthritis",
+      "RheumatoidArthritis",
+      "OsteoporoticCollapse",
+      "Osteoarthritis",
+      "FractureDiagnosis",
+      "Bursitis",
+      "BoneCyst",
+      "Exostosis",
+      "AnkylosingSpondylitis"
+    ],
+    "exams": [
+      "LowBackExam"
+    ],
+    "systemLinks": []
+  },
+  "SalivaryGland": {
+    "tsLinks": [
+      "Parotitis",
+      "ParotidTumour",
+      "Mumps",
+      "Sialolithiasis",
+      "Sialoadenitis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Scalp": {
     "tsLinks": [
       "Vitiligo",
@@ -6555,6 +8640,15 @@
     ],
     "systemLinks": []
   },
+  "Scapula": {
+    "tsLinks": [
+      "BoneCyst",
+      "Exostosis",
+      "FractureDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "ScapularRegion": {
     "tsLinks": [
       "Vitiligo",
@@ -6654,6 +8748,40 @@
     "exams": [
       "ScapularExam"
     ],
+    "systemLinks": []
+  },
+  "ScapularRegionMuscleGroup": {
+    "tsLinks": [
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Polymyositis",
+      "Polymyalgia",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
+    ],
+    "exams": [
+      "ScapularExam"
+    ],
+    "systemLinks": []
+  },
+  "SciaticNerve": {
+    "tsLinks": [
+      "PeripheralNerveLesion",
+      "NervePalsy",
+      "Sciatica"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Sclera": {
+    "tsLinks": [
+      "Pterygium",
+      "Pingueculum",
+      "Episcleritis"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "Scrotum": {
@@ -6856,6 +8984,25 @@
     ],
     "systemLinks": []
   },
+  "SecondToeMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "ShortSaphenousVein": {
+    "tsLinks": [
+      "VenousObstruction",
+      "SuperficialThrombophlebitisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Shoulder": {
     "tsLinks": [
       "Vitiligo",
@@ -6960,6 +9107,50 @@
     ],
     "systemLinks": []
   },
+  "ShoulderJoint": {
+    "tsLinks": [
+      "TraumaticDislocationDiagnosis",
+      "Synovitis",
+      "SprainDiagnosis",
+      "SeronegativeArthritis",
+      "RheumatoidArthritis",
+      "Osteoarthritis",
+      "Gout",
+      "FractureDiagnosis",
+      "Bursitis",
+      "AcromioClavicularJointDislocation",
+      "JointEffusionDiagnosis"
+    ],
+    "exams": [
+      "ShoulderExam"
+    ],
+    "systemLinks": []
+  },
+  "ShoulderMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Polymyositis",
+      "Polymyalgia",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
+    ],
+    "exams": [
+      "ShoulderExam"
+    ],
+    "systemLinks": []
+  },
+  "SmallIntestine": {
+    "tsLinks": [
+      "Enteritis",
+      "CrohnsDisease",
+      "CoeliacDisease"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "SoleOfFoot": {
     "tsLinks": [
       "Verruca",
@@ -7059,6 +9250,53 @@
     ],
     "systemLinks": []
   },
+  "SoleOfFootMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [
+      "FootExam"
+    ],
+    "systemLinks": []
+  },
+  "SpinalColumn": {
+    "tsLinks": [
+      "TraumaticDislocationDiagnosis",
+      "Synovitis",
+      "SeronegativeArthritis",
+      "RheumatoidArthritis",
+      "ProlapsedIntervertebralDisc",
+      "OsteoporoticCollapse",
+      "Osteoarthritis",
+      "FractureDiagnosis",
+      "Bursitis",
+      "AnkylosingSpondylitis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "SpinalCord": {
+    "tsLinks": [
+      "Syringomyelia",
+      "Stroke",
+      "SpinalInjury",
+      "CordCompression"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "SplenicVessels": {
+    "tsLinks": [
+      "VenousObstruction",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "SternalRegion": {
     "tsLinks": [
       "Vitiligo",
@@ -7154,6 +9392,43 @@
     "exams": [
       "ChestExam"
     ],
+    "systemLinks": []
+  },
+  "Sternum": {
+    "tsLinks": [
+      "BoneCyst",
+      "FractureDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Stomach": {
+    "tsLinks": [
+      "PepticUlcer",
+      "Gastroenteritis",
+      "Gastritis",
+      "GastricUlcer",
+      "GastricCarcinoma",
+      "FoodPoisoning",
+      "DysmotilitySyndrome",
+      "Aerophagy"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "SubclavianArtery": {
+    "tsLinks": [
+      "Arteriosclerosis",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "SuperiorVenaCava": {
+    "tsLinks": [
+      "VenousObstruction"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "SupraPubicRegion": {
@@ -7273,6 +9548,72 @@
     ],
     "systemLinks": []
   },
+  "SupraPubicRegionMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "SuralNerve": {
+    "tsLinks": [
+      "PeripheralNerveLesion",
+      "NervePalsy"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "TarsalBone": {
+    "tsLinks": [
+      "BoneCyst",
+      "Exostosis",
+      "FractureDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "TemporalLobe": {
+    "tsLinks": [
+      "Stroke",
+      "CerebralTumour"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "TemporoMandibularJoint": {
+    "tsLinks": [
+      "TraumaticDislocationDiagnosis",
+      "TMJDysfunction",
+      "Synovitis",
+      "SeronegativeArthritis",
+      "RheumatoidArthritis",
+      "Osteoarthritis",
+      "Bursitis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Testis": {
+    "tsLinks": [
+      "Teratoma",
+      "Seminoma",
+      "VaricoceleDiagnosis",
+      "TesticularTorsion",
+      "TesticularMaldescent",
+      "Orchitis",
+      "Monorchism",
+      "LowSpermCount",
+      "Hydrocele",
+      "Epididymitis",
+      "EpididymalCyst",
+      "CremastericReflexDiagnosis",
+      "Anorchism"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Thigh": {
     "tsLinks": [
       "Vitiligo",
@@ -7371,6 +9712,22 @@
       "SkinWartDiagnosis",
       "VaricoseLegVeinDiagnosis",
       "Sciatica"
+    ],
+    "exams": [
+      "ThighExam"
+    ],
+    "systemLinks": []
+  },
+  "ThighMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Polymyositis",
+      "Polymyalgia",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
     ],
     "exams": [
       "ThighExam"
@@ -7496,6 +9853,25 @@
     ],
     "systemLinks": []
   },
+  "ThirdToeMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "ThoracicAorta": {
+    "tsLinks": [
+      "Arteriosclerosis",
+      "AorticAneurysm"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "ThoracicRegion": {
     "tsLinks": [
       "Vitiligo",
@@ -7599,6 +9975,51 @@
     "exams": [
       "BackExam"
     ],
+    "systemLinks": []
+  },
+  "ThoracicRegionMuscleGroup": {
+    "tsLinks": [
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Polymyositis",
+      "Polymyalgia",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
+    ],
+    "exams": [
+      "BackExam"
+    ],
+    "systemLinks": []
+  },
+  "ThoracicSpine": {
+    "tsLinks": [
+      "TraumaticDislocationDiagnosis",
+      "Synovitis",
+      "SeronegativeArthritis",
+      "RheumatoidArthritis",
+      "ProlapsedIntervertebralDisc",
+      "OsteoporoticCollapse",
+      "Osteoarthritis",
+      "FractureDiagnosis",
+      "Bursitis",
+      "BoneCyst",
+      "AnkylosingSpondylitis",
+      "Osteoporosis"
+    ],
+    "exams": [
+      "BackExam"
+    ],
+    "systemLinks": []
+  },
+  "Thorax": {
+    "tsLinks": [
+      "PulmonaryEmbolus",
+      "AorticAneurysm"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "Throat": {
@@ -7765,6 +10186,49 @@
     ],
     "systemLinks": []
   },
+  "ThumbMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tenovaginitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "ThyroidGland": {
+    "tsLinks": [
+      "Hypothyroidism",
+      "Hyperthyroidism",
+      "Thyroiditis",
+      "ThyroidCarcinoma",
+      "ThyroidAdenoma",
+      "Goitre"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Tibia": {
+    "tsLinks": [
+      "BoneCyst",
+      "Exostosis",
+      "FractureDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "TibialNerve": {
+    "tsLinks": [
+      "PeripheralNerveLesion",
+      "NervePalsy"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "ToeNail": {
     "tsLinks": [
       "Whitlow",
@@ -7859,6 +10323,54 @@
     "exams": [
       "MouthExam"
     ],
+    "systemLinks": []
+  },
+  "Trachea": {
+    "tsLinks": [
+      "AcuteTracheitis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "TrigeminalNerve": {
+    "tsLinks": [
+      "TrigeminalNeuralgia",
+      "Neuralgia",
+      "NervePalsy"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "TrochlearNerve": {
+    "tsLinks": [
+      "NervePalsy"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Ulna": {
+    "tsLinks": [
+      "BoneCyst",
+      "Exostosis",
+      "FractureDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "UlnarArtery": {
+    "tsLinks": [
+      "Arteriosclerosis",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "UlnarNerve": {
+    "tsLinks": [
+      "PeripheralNerveLesion",
+      "NervePalsy"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "Umbilicus": {
@@ -7962,6 +10474,42 @@
     ],
     "exams": [
       "AbdomenExam"
+    ],
+    "systemLinks": []
+  },
+  "UmbilicusMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "MuscleInjury"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "UpperAirway": {
+    "tsLinks": [
+      "ViralURTI",
+      "URTI",
+      "InhaledForeignBody",
+      "Croup",
+      "Hayfever"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "UpperArmMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Polymyositis",
+      "Polymyalgia",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Fibrositis"
+    ],
+    "exams": [
+      "UpperArmExam"
     ],
     "systemLinks": []
   },
@@ -8074,6 +10622,73 @@
     ],
     "systemLinks": []
   },
+  "UpperExtremityMuscleGroup": {
+    "tsLinks": [
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Polymyositis",
+      "Polymyalgia",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Ganglion",
+      "Fibrositis"
+    ],
+    "exams": [
+      "ArmExam"
+    ],
+    "systemLinks": []
+  },
+  "Ureter": {
+    "tsLinks": [
+      "UretericColic",
+      "UretericCalculus"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Urethra": {
+    "tsLinks": [
+      "Urethritis",
+      "UrethralSyndrome",
+      "UrethralStricture",
+      "UrethralForeignBodyDiagnosis",
+      "UrethralCaruncle",
+      "StressIncontinenceDiagnosis",
+      "ChlamydiaLowerGUTract",
+      "Gonorrhoea"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "UrinaryBladder": {
+    "tsLinks": [
+      "UrinaryRetentionWithOverflow",
+      "EnuresisDiagnosis",
+      "Cystitis",
+      "BladderTumour",
+      "BladderInstability",
+      "BladderCalculus",
+      "AcuteUrinaryRetention"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Uterus": {
+    "tsLinks": [
+      "UterinePolyp",
+      "UterineCarcinoma",
+      "SpontaneousAbortion",
+      "PrimaryDysmenorrhoea",
+      "PregnancyDiagnosis",
+      "Fibroids",
+      "DysfunctionalUterineBleeding",
+      "BleedingDueToIUD",
+      "PelvicInflammatoryDisease"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
   "Vagina": {
     "tsLinks": [
       "Vaginitis",
@@ -8117,6 +10732,38 @@
       "VulvaExam",
       "VaginaExam"
     ],
+    "systemLinks": []
+  },
+  "VagusNerve": {
+    "tsLinks": [
+      "MotorNeuroneDisease",
+      "Polio",
+      "Syringomyelia"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "VertebralArtery": {
+    "tsLinks": [
+      "Arteriosclerosis",
+      "ArterialThrombosisDiagnosis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "VestibuloCochlearNerve": {
+    "tsLinks": [
+      "AcousticNeuroma"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "VitreousHumour": {
+    "tsLinks": [
+      "VitreousOpacities",
+      "VitreousHaemorrhage"
+    ],
+    "exams": [],
     "systemLinks": []
   },
   "Vulva": {
@@ -8299,6 +10946,51 @@
     "exams": [
       "WristExam"
     ],
+    "systemLinks": []
+  },
+  "WristJoint": {
+    "tsLinks": [
+      "TraumaticDislocationDiagnosis",
+      "Synovitis",
+      "SprainDiagnosis",
+      "SeronegativeArthritis",
+      "ScaphoidFracture",
+      "RheumatoidNodule",
+      "RheumatoidArthritis",
+      "Osteoarthritis",
+      "Gout",
+      "FractureDiagnosis",
+      "Bursitis",
+      "JointEffusionDiagnosis"
+    ],
+    "exams": [
+      "WristExam"
+    ],
+    "systemLinks": []
+  },
+  "WristMuscleGroup": {
+    "tsLinks": [
+      "Tenosynovitis",
+      "Tenovaginitis",
+      "Tendinitis",
+      "StrainDiagnosis",
+      "SoftTissueInjury",
+      "Polymyositis",
+      "Polymyalgia",
+      "OveruseInjury",
+      "Myopathy",
+      "MuscleInjury",
+      "Ganglion",
+      "Fibrositis"
+    ],
+    "exams": [],
+    "systemLinks": []
+  },
+  "Zygoma": {
+    "tsLinks": [
+      "FractureDiagnosis"
+    ],
+    "exams": [],
     "systemLinks": []
   }
 }

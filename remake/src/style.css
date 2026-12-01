@@ -239,6 +239,25 @@ button { cursor: pointer; }
   background: #f4f1ea;
   border: 1px solid #2c4a38;
 }
+/* App-drawn, pack-independent hint on the Diseases start picture. */
+.sys-hint-overlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  max-width: 86%;
+  padding: 0.55rem 0.75rem;
+  background: #f7f3eaee;
+  color: #1a1a1a;
+  border: 1px solid #2c4a38;
+  box-shadow: 0 2px 8px #0003;
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+  pointer-events: none;
+}
 /* Name badges + leader lines drawn from the pack's label data (docs/image-pack.md, "Labels"). */
 .img-labels { position: absolute; transform-origin: 0 0; pointer-events: none; }
 .img-labels .img-leaders { position: absolute; left: 0; top: 0; overflow: visible; }
