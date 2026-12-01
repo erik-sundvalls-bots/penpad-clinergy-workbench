@@ -67,6 +67,7 @@ import {
   todayIso,
   type RemakeStore,
 } from "./storage.ts";
+import { canPromptInstall, initPwa, promptInstall } from "./pwa.ts";
 import {
   DURATION_UNITS,
   emptyExamSideState,
@@ -328,6 +329,7 @@ export async function mountAsync(el: HTMLElement): Promise<void> {
   if (state.langWindowOpen) void refreshLangList();
   if (state.packWindowOpen) void refreshPackList();
   render();
+  initPwa(() => render());
   window.addEventListener("keydown", onKey);
   window.addEventListener("resize", onResize);
 }
@@ -814,12 +816,18 @@ function configMenuItems(): MenuItem[] {
 }
 
 function helpMenuItems(): MenuItem[] {
-  return [
+  const items: MenuItem[] = [
     { label: t("Help"), action: () => { state.helpOpen = true; } },
     { label: t("About / credits"), action: () => { state.aboutOpen = true; } },
+  ];
+  if (canPromptInstall()) {
+    items.push({ label: t("Install app…"), action: () => { void promptInstall(); } });
+  }
+  items.push(
     { separator: true },
     { label: t("Experimental workbench"), href: "../" },
-  ];
+  );
+  return items;
 }
 
 function menubar(): HTMLElement {
@@ -3030,6 +3038,7 @@ function helpWindowView(): { fill: HTMLElement; footer: HTMLElement } {
     [t("Keyboard"), t("Esc closes a menu, a confirmation, a popup, Help, Language, or the selector list, in that order. Enter accepts a changed popup, or opens the selected topic from the list. In the topic search box, when a shorthand site preview is shown, Enter records that topic. The arrow keys move the highlighted search hit. From the host, F4 opens common topics; S, D, C, F, P and I open the other selectors. Opening a selector puts the caret in the search box.")],
     [t("Unsaved forms"), t("Closing a form or popup that you have changed asks you to confirm before the entries are discarded. Accept writes them to the record. Clear form wipes only the values on that form; Reset demo clears saved records for both patients in this browser.")],
     [t("Languages"), t("Language… sets the language of the screens and of the generated sentences. English is the default. You can upload a language pack, download an English template, and optionally stack extra languages under the summary. Anything a pack does not translate stays in English. Packs are stored in this browser.")],
+    [t("Install as app"), t("On iPad or iPhone (Safari), tap Share and choose Add to Home Screen. On Android, Chrome, or Edge, use the browser’s install button or Help → Install app…. Once installed, PEN&PAD opens full-screen and caches its catalogues for offline use.")],
   ];
   for (const [title, body] of sections) {
     const sec = el("section", { class: "help-section" });

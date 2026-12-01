@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a829c"/>
+      <stop offset="100%" stop-color="#295266"/>
+    </linearGradient>
+    <linearGradient id="titlebar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#203a6a"/>
+      <stop offset="100%" stop-color="#2e528f"/>
+    </linearGradient>
+    <linearGradient id="penBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b4d87"/>
+      <stop offset="50%" stop-color="#1b3159"/>
+      <stop offset="100%" stop-color="#132442"/>
+    </linearGradient>
+    <linearGradient id="penGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8c362"/>
+      <stop offset="100%" stop-color="#a87c1f"/>
+    </linearGradient>
+    <filter id="shadow" x="-12%" y="-12%" width="128%" height="128%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0d1e2b" flood-opacity="0.34"/>
+    </filter>
+    <filter id="penShadow" x="-20%" y="-20%" width="145%" height="145%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0d1e2b" flood-opacity="0.36"/>
+    </filter>
+    <clipPath id="padClip">
+      <rect x="76" y="76" width="320" height="360" rx="28"/>
+    </clipPath>
+  </defs>
+
+  <!-- Opaque full-bleed PEN&PAD desktop backdrop -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- Clinical pad / window -->
+  <g filter="url(#shadow)">
+    <g clip-path="url(#padClip)">
+      <!-- Paper surface -->
+      <rect x="76" y="76" width="320" height="360" fill="#f6f1e6"/>
+      <!-- Title bar -->
+      <rect x="76" y="76" width="320" height="72" fill="url(#titlebar)"/>
+      <!-- Subtle bezel line -->
+      <rect x="76" y="148" width="320" height="6" fill="#d4cbb8"/>
+      <!-- Title bar emblem: medical cross -->
+      <rect x="108" y="96" width="12" height="32" rx="3" fill="#f6f1e6"/>
+      <rect x="98" y="106" width="32" height="12" rx="3" fill="#f6f1e6"/>
+      <!-- Title bar accent bar -->
+      <rect x="148" y="105" width="144" height="14" rx="7" fill="#f6f1e6" fill-opacity="0.88"/>
+      <!-- Classic window box dot -->
+      <rect x="348" y="100" width="24" height="24" rx="5" fill="#d4cbb8"/>
+      <rect x="354" y="106" width="12" height="12" rx="2" fill="#203a6a"/>
+
+      <!-- Structured clinical entry rows -->
+      <!-- Row 1: checked green -->
+      <rect x="108" y="182" width="42" height="42" rx="10" fill="#2c4a38"/>
+      <path d="M119 203 L127 212 L141 194" fill="none" stroke="#f6f1e6" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="168" y="191" width="176" height="14" rx="7" fill="#3a362e"/>
+      <rect x="168" y="213" width="118" height="10" rx="5" fill="#8a8374"/>
+
+      <!-- Row 2: checked green -->
+      <rect x="108" y="252" width="42" height="42" rx="10" fill="#2c4a38"/>
+      <path d="M119 273 L127 282 L141 264" fill="none" stroke="#f6f1e6" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="168" y="261" width="154" height="14" rx="7" fill="#3a362e"/>
+      <rect x="168" y="283" width="96" height="10" rx="5" fill="#8a8374"/>
+
+      <!-- Row 3: highlighted active selection (warm gold) -->
+      <rect x="98" y="316" width="276" height="62" rx="14" fill="#ecd99d" fill-opacity="0.62"/>
+      <rect x="108" y="326" width="42" height="42" rx="10" fill="#efe8d8" stroke="#8a6a28" stroke-width="5"/>
+      <circle cx="129" cy="347" r="9" fill="#8a6a28"/>
+      <rect x="168" y="335" width="128" height="14" rx="7" fill="#3a362e"/>
+      <rect x="168" y="357" width="84" height="10" rx="5" fill="#8a8374"/>
+
+      <!-- Footer note rule -->
+      <rect x="108" y="398" width="170" height="10" rx="5" fill="#c7beab"/>
+    </g>
+    <!-- Crisp outer border on pad -->
+    <rect x="76" y="76" width="320" height="360" rx="28" fill="none" stroke="#e8e0cf" stroke-width="5"/>
+  </g>
+
+  <!-- Angled clinical stylus / pen -->
+  <g filter="url(#penShadow)" transform="translate(346, 308) rotate(36)">
+    <!-- Pen cap / clip top -->
+    <rect x="-24" y="-128" width="48" height="34" rx="14" fill="url(#penGold)"/>
+    <!-- Pen barrel -->
+    <rect x="-24" y="-102" width="48" height="184" rx="8" fill="url(#penBody)"/>
+    <!-- Gold collar ring -->
+    <rect x="-24" y="-102" width="48" height="12" fill="url(#penGold)"/>
+    <rect x="-24" y="68" width="48" height="14" fill="url(#penGold)"/>
+    <!-- Specular stripe on barrel -->
+    <rect x="-12" y="-82" width="8" height="140" rx="4" fill="#ffffff" fill-opacity="0.22"/>
+    <!-- Tapered nib -->
+    <path d="M-22 82 L22 82 L4 134 C2 140 -2 140 -4 134 Z" fill="url(#penGold)"/>
+    <!-- Nib tip & slit -->
+    <path d="M-5 124 L5 124 L2 136 C1 139 -1 139 -2 136 Z" fill="#1b3159"/>
+    <line x1="0" y1="98" x2="0" y2="128" stroke="#1b3159" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="0" cy="100" r="4.5" fill="#1b3159"/>
+  </g>
+</svg>
