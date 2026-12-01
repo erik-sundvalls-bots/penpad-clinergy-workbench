@@ -55,6 +55,80 @@ export function moreLayerHint(form: RemakeForm, fs: FormState): string {
   return fs.moreOpen ? t("hides {items}", { items }) : items;
 }
 
+export interface MoreLayerItem {
+  caption: string;
+  selected: string;
+}
+
+function selectedValuesForRow(row: FormRow, fs: FormState): string[] {
+  const key = rowKey(row);
+  if (!key) return [];
+  let chosen: string[] = [];
+  if (key === "laterality") {
+    chosen = fs.laterality.map((side) => tr(side));
+  } else if (key === "sublocation") {
+    const vals = fs.features.sublocation?.values ?? (fs.subLocation ? [fs.subLocation] : []);
+    chosen = vals.map((v) => tr(valueLabel(v)));
+  } else {
+    const sel = fs.features[key];
+    if (!sel) return [];
+    const filledParts = (sel.quantities ?? []).filter((q) => q.number !== undefined && q.number > 0);
+    if (filledParts.length) {
+      chosen = filledParts.map((q) => {
+        const u = unitLabel(q.unit);
+        return u ? `${q.number} ${u}` : String(q.number);
+      });
+    } else if (sel.number !== undefined && sel.number > 0) {
+      const u = unitLabel(sel.unit);
+      chosen = [u ? `${sel.number} ${u}` : String(sel.number)];
+    } else {
+      chosen = sel.values
+        .filter((v) => !/Value$/.test(v))
+        .map((v) => tr(valueLabel(v)));
+    }
+  }
+  return chosen.map((s) => s.trim()).filter(Boolean);
+}
+
+/**
+ * Structured attribute items for the collapsed `>> more` layer:
+ * each item pairs the localized attribute caption (top line) with its
+ * currently selected answer(s), or `""` when nothing is selected (bottom line).
+ */
+export function moreLayerItems(form: RemakeForm, fs: FormState): MoreLayerItem[] {
+  const all = form.moreLayer ?? [];
+  if (!all.length) return [];
+  const visible = all.filter((row) => rowIsVisible(row, fs));
+  const baseRows = visible.length ? visible : all;
+  const source = [...baseRows];
+  const inSource = new Set(baseRows);
+  for (const row of all) {
+    if (!inSource.has(row) && selectedValuesForRow(row, fs).length > 0) {
+      source.push(row);
+    }
+  }
+
+  const byNorm = new Map<string, { caption: string; values: string[] }>();
+  const out: Array<{ caption: string; values: string[] }> = [];
+  for (const row of source) {
+    const cap = rowCaption(row);
+    if (!cap) continue;
+    const norm = cap.toLowerCase();
+    const vals = selectedValuesForRow(row, fs);
+    const existing = byNorm.get(norm);
+    if (existing) {
+      for (const v of vals) {
+        if (!existing.values.includes(v)) existing.values.push(v);
+      }
+    } else {
+      const entry = { caption: cap, values: [...vals] };
+      byNorm.set(norm, entry);
+      out.push(entry);
+    }
+  }
+  return out.map(({ caption, values }) => ({ caption, selected: values.join(", ") }));
+}
+
 /**
  * Localized list of `"caption: selected values"` entries for any descriptors in
  * `form.moreLayer` that currently have selections in `fs`.
@@ -62,35 +136,9 @@ export function moreLayerHint(form: RemakeForm, fs: FormState): string {
 export function moreLayerSelections(form: RemakeForm, fs: FormState): string[] {
   const out: string[] = [];
   for (const row of form.moreLayer ?? []) {
-    const key = rowKey(row);
-    if (!key) continue;
-    const cap = rowCaption(row);
-    let chosen: string[] = [];
-    if (key === "laterality") {
-      chosen = fs.laterality.map((side) => tr(side));
-    } else if (key === "sublocation") {
-      const vals = fs.features.sublocation?.values ?? (fs.subLocation ? [fs.subLocation] : []);
-      chosen = vals.map((v) => tr(valueLabel(v)));
-    } else {
-      const sel = fs.features[key];
-      if (!sel) continue;
-      const filledParts = (sel.quantities ?? []).filter((q) => q.number !== undefined && q.number > 0);
-      if (filledParts.length) {
-        chosen = filledParts.map((q) => {
-          const u = unitLabel(q.unit);
-          return u ? `${q.number} ${u}` : String(q.number);
-        });
-      } else if (sel.number !== undefined && sel.number > 0) {
-        const u = unitLabel(sel.unit);
-        chosen = [u ? `${sel.number} ${u}` : String(sel.number)];
-      } else {
-        chosen = sel.values
-          .filter((v) => !/Value$/.test(v))
-          .map((v) => tr(valueLabel(v)));
-      }
-    }
-    const clean = chosen.map((s) => s.trim()).filter(Boolean);
+    const clean = selectedValuesForRow(row, fs);
     if (!clean.length) continue;
+    const cap = rowCaption(row);
     out.push(cap ? `${cap}: ${clean.join(", ")}` : clean.join(", "));
   }
   return out;
