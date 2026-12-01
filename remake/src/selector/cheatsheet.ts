@@ -1,27 +1,36 @@
 /**
- * Compact word-search cheat sheet shown under the DIS All organ-system hint
- * while the topic search box is empty. Site abbreviations are derived from
- * the remake search index, using the same prefix matching as shorthand search.
+ * Compact word-search cheat sheet shown on DIS All (when search is empty),
+ * automatically on first SYM entry per session, and on demand via the blue (i)
+ * info icon. Abbreviations, site codes, and examples follow the active language.
  */
 
-import { tr } from "../i18n/runtime.ts";
+import { activeSearch, tr } from "../i18n/runtime.ts";
+import type { SearchExample } from "../i18n/types.ts";
 import { bodyMap, conceptDisplay, isAllSystem, locationTopicIndex, type SelectorKind } from "../knowledge-data.ts";
-import { nameWords, parseTopicSearch, searchIsActive } from "./search.ts";
+import {
+  activeHistoryMap,
+  activeLateralityMap,
+  activeReservedTokens,
+  parseTopicSearch,
+  searchIsActive,
+  siteDisplayInActiveLanguage,
+} from "./search.ts";
 
 export interface SiteCode {
   code: string;
   id: string;
 }
 
-export const SEARCH_CHEATSHEET_EXAMPLES = [
+export const SEARCH_CHEATSHEET_EXAMPLES: readonly SearchExample[] = [
   { query: "lum r sho", meaning: "lump on the right shoulder" },
   { query: "ras bac", meaning: "rash on the back" },
   { query: "hyp fh", meaning: "a family-history topic" },
   { query: "ver ph", meaning: "a past-history topic" },
   { query: "urti", meaning: "a name that contains urti" },
-] as const;
+];
 
-const RESERVED = new Set(["r", "l", "right", "left", "fh", "ph", "pmh"]);
+export const SYM_CHEATSHEET_SEEN_KEY = "penpad-remake:sym-cheatsheet-seen";
+
 const DEFAULT_SITE_LIMIT = 16;
 /** Too-specific surface sublocations to keep the compact list to everyday body sites. */
 const NARROW_SITE = /\b(finger|toe|nail|phalanx|tooth|gum|cheek|lip|tongue)\b/i;
@@ -29,6 +38,52 @@ const NARROW_SITE = /\b(finger|toe|nail|phalanx|tooth|gum|cheek|lip|tongue)\b/i;
 const MAJOR_SUB_PARENTS = new Set(["Head", "UpperExtremity", "LowerExtremity"]);
 /** Half-body catch-alls; the useful shorthand is their parts (sho, kne, arm). */
 const BROAD_REGIONS = new Set(["UpperExtremity", "LowerExtremity"]);
+
+let symSeenMemory = false;
+
+function defaultSessionStorage(): Pick<Storage, "getItem" | "setItem"> | null {
+  try {
+    return typeof sessionStorage !== "undefined" ? sessionStorage : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Whether the SYM first-time session cheat sheet has already been shown this session. */
+export function hasSeenSymCheatsheet(storage: Pick<Storage, "getItem"> | null = defaultSessionStorage()): boolean {
+  if (storage) {
+    try {
+      return storage.getItem(SYM_CHEATSHEET_SEEN_KEY) === "1";
+    } catch {
+      // Fall back to in-memory flag.
+    }
+  }
+  return symSeenMemory;
+}
+
+/** Mark the SYM first-time cheat sheet as shown for this session. */
+export function markSymCheatsheetSeen(storage: Pick<Storage, "setItem"> | null = defaultSessionStorage()): void {
+  symSeenMemory = true;
+  if (storage) {
+    try {
+      storage.setItem(SYM_CHEATSHEET_SEEN_KEY, "1");
+    } catch {
+      // Ignore storage errors (private mode / disabled storage).
+    }
+  }
+}
+
+/** Reset in-memory session state (for tests). */
+export function resetSymCheatsheetSession(storage: Pick<Storage, "removeItem"> | null = null): void {
+  symSeenMemory = false;
+  if (storage) {
+    try {
+      storage.removeItem(SYM_CHEATSHEET_SEEN_KEY);
+    } catch {
+      // Ignore.
+    }
+  }
+}
 
 function isUsableSite(concept?: string | null): concept is string {
   if (!concept || concept === "null" || concept === "BodyAsAWhole") return false;
@@ -111,25 +166,75 @@ function siteLabel(id: string): string {
   return tr(conceptDisplay(id));
 }
 
-/** True only for the empty-list DIS All view with an empty search box. */
+export interface CheatsheetVisibilityOpts {
+  /** Explicitly open (first-time SYM session entry, or toggled on via the (i) icon). */
+  open?: boolean;
+  /** Explicitly closed by the user clicking (i) on DIS All. */
+  dismissed?: boolean;
+}
+
+/**
+ * Whether to show the search cheat sheet:
+ * - On DIS All when the search box is empty (unless explicitly dismissed via `(i)`), OR
+ * - Whenever `opts.open` is true (first-time SYM session entry, or toggled on via `(i)`).
+ */
 export function showSearchCheatsheet(
   kind: SelectorKind | null | undefined,
   system: string | null | undefined,
   query: string,
+  opts: CheatsheetVisibilityOpts = {},
 ): boolean {
+  if (opts.open) return true;
+  if (opts.dismissed) return false;
   return kind === "DIS" && isAllSystem(system) && !searchIsActive(query);
+}
+
+/** Clickable search examples in the active language. */
+export function searchCheatsheetExamples(): readonly SearchExample[] {
+  const configured = activeSearch()?.examples;
+  return configured && configured.length ? configured : SEARCH_CHEATSHEET_EXAMPLES;
+}
+
+/** Localized search-box placeholder in the active language. */
+export function searchPlaceholder(t: (text: string) => string): string {
+  return activeSearch()?.placeholder ?? t("Search (e.g. lum r sho)");
+}
+
+/** Display codes for Side flags in the active language. */
+export function searchSideCodes(): { right: string[]; left: string[] } {
+  const configured = activeSearch()?.sideCodes;
+  if (configured?.right?.length && configured?.left?.length) return configured;
+  const map = activeLateralityMap();
+  const pick = (side: "right" | "left", fallback: string): string[] => {
+    const keys = Object.entries(map).filter(([, v]) => v === side).map(([k]) => k).sort((a, b) => a.length - b.length);
+    return keys.length ? [keys[0]] : [fallback];
+  };
+  return { right: pick("right", "r"), left: pick("left", "l") };
+}
+
+/** Display codes for History flags in the active language. */
+export function searchHistoryCodes(): { FH: string[]; PMH: string[] } {
+  const configured = activeSearch()?.historyCodes;
+  if (configured?.FH?.length && configured?.PMH?.length) return configured;
+  const map = activeHistoryMap();
+  const fh = Object.entries(map).filter(([, v]) => v === "FH").map(([k]) => k);
+  const pmh = Object.entries(map).filter(([, v]) => v === "PMH").map(([k]) => k);
+  return { FH: fh.length ? fh : ["fh"], PMH: pmh.length ? pmh : ["ph", "pmh"] };
 }
 
 /**
  * Short prefix that uniquely resolves to this location through the same
- * matcher shorthand search uses. Prefer three letters, like the original codes.
+ * per-language matcher shorthand search uses. Prefers 3–4 letters, allowing up
+ * to 6 when a shorter prefix collides with another site (e.g. Swedish bröst vs bröstkorg).
  */
 export function uniqueSiteCode(id: string, locationIds: Iterable<string> = Object.keys(locationTopicIndex)): string | null {
-  const words = nameWords(`${id} ${conceptDisplay(id)}`);
+  const { words } = siteDisplayInActiveLanguage(id);
+  const reserved = activeReservedTokens();
   for (const word of words) {
-    for (let n = 3; n <= Math.min(4, word.length); n++) {
+    const maxLen = Math.min(6, word.length);
+    for (let n = 3; n <= maxLen; n++) {
       const code = word.slice(0, n);
-      if (RESERVED.has(code)) continue;
+      if (reserved.has(code)) continue;
       if (parseTopicSearch(`x ${code}`, locationIds).location === id) return code;
     }
   }
@@ -145,10 +250,8 @@ function rankSiteRows(ids: Iterable<string>, allIds: string[]) {
 }
 
 /**
- * Common, combinable site codes. Surface-map regions come first (head, back,
- * chest, abdomen, hand, foot…), then first-level limb and head parts
- * (shoulder, knee, neck…), each group ranked by drawn hotspot size so the
- * everyday abbreviations surface naturally from the index and maps.
+ * Common, combinable site codes in the active language. Surface-map regions
+ * come first, then first-level limb and head parts, each ranked by drawn hotspot size.
  */
 export function commonSearchSiteCodes(limit = DEFAULT_SITE_LIMIT): SiteCode[] {
   const allIds = Object.keys(locationTopicIndex);
@@ -167,6 +270,25 @@ export function commonSearchSiteCodes(limit = DEFAULT_SITE_LIMIT): SiteCode[] {
     if (out.length >= limit) break;
   }
   return out;
+}
+
+/** Blue round (i) info button to toggle the word-search cheat sheet. */
+export function cheatsheetInfoButton(
+  t: (text: string) => string,
+  active: boolean,
+  onClick: () => void,
+  doc: Document = document,
+): HTMLButtonElement {
+  const b = doc.createElement("button");
+  b.type = "button";
+  b.className = active ? "cheatsheet-info-btn on" : "cheatsheet-info-btn";
+  const label = t("Show or hide word-search cheat sheet");
+  b.title = label;
+  b.setAttribute("aria-label", label);
+  b.setAttribute("aria-pressed", String(active));
+  b.textContent = "i";
+  b.addEventListener("click", onClick);
+  return b;
 }
 
 export function searchCheatsheet(
@@ -192,13 +314,15 @@ export function searchCheatsheet(
   exLabel.className = "cheat-label";
   exLabel.textContent = t("Examples");
   examples.append(exLabel, doc.createTextNode(" "));
-  for (const ex of SEARCH_CHEATSHEET_EXAMPLES) {
+  const configuredExamples = activeSearch()?.examples;
+  for (const ex of searchCheatsheetExamples()) {
     const b = doc.createElement("button");
     b.type = "button";
     b.className = "cheat-ex";
     b.dataset.query = ex.query;
     b.title = t("Fill the search box with {query}", { query: ex.query });
-    b.textContent = `${ex.query} — ${t(ex.meaning)}`;
+    const meaning = configuredExamples ? ex.meaning : t(ex.meaning);
+    b.textContent = `${ex.query} — ${meaning}`;
     b.addEventListener("click", () => onPickQuery(ex.query));
     examples.append(b);
   }
@@ -211,7 +335,12 @@ export function searchCheatsheet(
   siteHeading.textContent = t("Sites");
   codes.append(siteHeading, doc.createTextNode(" "));
   const sites = commonSearchSiteCodes();
-  codes.append(doc.createTextNode(sites.map((s) => `${s.code} ${siteLabel(s.id)}`).join(", ")));
+  codes.append(doc.createTextNode(
+    sites.map((s) => {
+      const label = siteLabel(s.id);
+      return s.code === label.toLowerCase() ? s.code : `${s.code} ${label}`;
+    }).join(", "),
+  ));
   box.append(codes);
 
   const flags = doc.createElement("p");
@@ -222,11 +351,13 @@ export function searchCheatsheet(
   const histLabel = doc.createElement("span");
   histLabel.className = "cheat-label";
   histLabel.textContent = t("History");
+  const side = searchSideCodes();
+  const hist = searchHistoryCodes();
   flags.append(
     sideLabel,
-    doc.createTextNode(` r ${t("right")}, l ${t("left")}. `),
+    doc.createTextNode(` ${side.right.join(" / ")} ${t("right")}, ${side.left.join(" / ")} ${t("left")}. `),
     histLabel,
-    doc.createTextNode(` fh ${t("family history")}, ph / pmh ${t("past history")}.`),
+    doc.createTextNode(` ${hist.FH.join(" / ")} ${t("family history")}, ${hist.PMH.join(" / ")} ${t("past history")}.`),
   );
   box.append(flags);
 

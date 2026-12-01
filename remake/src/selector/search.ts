@@ -7,6 +7,14 @@
  */
 
 import {
+  activeLanguagePack,
+  activeSearch,
+  languageCode,
+  t,
+  termForms,
+  tr,
+} from "../i18n/runtime.ts";
+import {
   conceptDisplay,
   displayedTopicName,
   formOf,
@@ -42,27 +50,88 @@ export interface SearchHit {
   score: number;
 }
 
-const LATERALITY: Record<string, LateralityToken> = {
+const DEFAULT_LATERALITY: Record<string, LateralityToken> = {
   r: "right",
   l: "left",
   right: "right",
   left: "left",
 };
 
-const HISTORY: Record<string, "FH" | "PMH"> = {
+const DEFAULT_HISTORY: Record<string, "FH" | "PMH"> = {
   fh: "FH",
   ph: "PMH",
   pmh: "PMH",
 };
 
-/** Split a camelCase or spaced name into lowercase words. */
+function isLocalized(): boolean {
+  return activeLanguagePack() !== null;
+}
+
+/** Per-language laterality shorthand map (active language only; never mixes English into another language). */
+export function activeLateralityMap(): Record<string, LateralityToken> {
+  const configured = activeSearch()?.laterality;
+  if (configured && Object.keys(configured).length) {
+    const out: Record<string, LateralityToken> = {};
+    for (const [k, v] of Object.entries(configured)) out[k.toLowerCase()] = v;
+    return out;
+  }
+  if (!isLocalized()) return DEFAULT_LATERALITY;
+  // Fallback for language packs without an explicit search.laterality block: derive from localized right/left words.
+  const rWord = t("right").trim().toLowerCase();
+  const lWord = t("left").trim().toLowerCase();
+  const out: Record<string, LateralityToken> = {};
+  if (rWord) out[rWord] = "right";
+  if (lWord) out[lWord] = "left";
+  if (rWord && lWord && rWord[0] !== lWord[0]) {
+    out[rWord[0]] = "right";
+    out[lWord[0]] = "left";
+  }
+  return Object.keys(out).length ? out : DEFAULT_LATERALITY;
+}
+
+/** Per-language history-mode shorthand map (active language only). */
+export function activeHistoryMap(): Record<string, "FH" | "PMH"> {
+  const configured = activeSearch()?.history;
+  if (configured && Object.keys(configured).length) {
+    const out: Record<string, "FH" | "PMH"> = {};
+    for (const [k, v] of Object.entries(configured)) out[k.toLowerCase()] = v;
+    return out;
+  }
+  return DEFAULT_HISTORY;
+}
+
+/** Tokens reserved for side or history flags in the active language. */
+export function activeReservedTokens(): Set<string> {
+  return new Set([...Object.keys(activeLateralityMap()), ...Object.keys(activeHistoryMap())]);
+}
+
+/** Split a camelCase or spaced name into lowercase Unicode words (preserving å, ä, ö, etc.). */
 export function nameWords(text: string): string[] {
   return text
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/[_-]+/g, " ")
     .toLowerCase()
-    .split(/[^a-z0-9]+/)
+    .split(/[^\p{L}\p{N}]+/u)
     .filter(Boolean);
+}
+
+/** Site display text and searchable words for a body-site id in the active language. */
+export function siteDisplayInActiveLanguage(id: string): { display: string; words: string[] } {
+  const en = conceptDisplay(id);
+  if (!isLocalized()) {
+    return {
+      display: en.toLowerCase(),
+      words: nameWords(`${id} ${en}`),
+    };
+  }
+  const translated = tr(en);
+  const forms = termForms(en);
+  const parts = [translated];
+  if (forms?.d && forms.d !== translated) parts.push(forms.d);
+  return {
+    display: translated.toLowerCase(),
+    words: [...new Set(parts.flatMap(nameWords))],
+  };
 }
 
 export function parseTopicSearch(query: string, locationIds: Iterable<string> = Object.keys(locationTopicIndex)): ParsedSearch {
@@ -73,16 +142,19 @@ export function parseTopicSearch(query: string, locationIds: Iterable<string> = 
     return { raw, shorthand: false, laterality: null, history: null, location: null, topicTokens: [], substring: "" };
   }
 
+  const lateralityMap = activeLateralityMap();
+  const historyMap = activeHistoryMap();
+
   let laterality: LateralityToken | null = null;
   let history: "FH" | "PMH" | null = null;
   const rest: string[] = [];
   for (const tok of tokens) {
-    if (LATERALITY[tok] && tok.length <= 5) {
-      laterality = LATERALITY[tok];
+    if (lateralityMap[tok]) {
+      laterality = lateralityMap[tok];
       continue;
     }
-    if (HISTORY[tok]) {
-      history = HISTORY[tok];
+    if (historyMap[tok]) {
+      history = historyMap[tok];
       continue;
     }
     rest.push(tok);
@@ -92,8 +164,8 @@ export function parseTopicSearch(query: string, locationIds: Iterable<string> = 
   let location: string | null = null;
   const topicTokens: string[] = [];
   // Prefer the last unmatched token as a location when several remain, so
-  // "lum sho" and "rash on back" (if "on" were kept) still work. Tokens that
-  // uniquely prefix a site, and are not the only topic token, become the site.
+  // "lum sho" / "knö axe" still work. Tokens that prefix a site in the active
+  // language, and are not the only topic token, become the site.
   if (rest.length >= 2) {
     for (let i = rest.length - 1; i >= 0; i--) {
       const tok = rest[i];
@@ -124,31 +196,47 @@ interface LocIndex {
   match(token: string): string | null;
 }
 
-const locIndexCache = new Map<string, LocIndex>();
+const englishLocCache = new Map<string, LocIndex>();
+const packLocCache = new WeakMap<object, Map<string, LocIndex>>();
 
 function locationPrefixIndex(locationIds: Iterable<string>): LocIndex {
   const ids = [...locationIds];
-  const key = ids.join(",");
-  const cached = locIndexCache.get(key);
+  const key = `${languageCode()}:${ids.join(",")}`;
+  const pack = activeLanguagePack();
+  let bucket = englishLocCache;
+  if (pack) {
+    let existing = packLocCache.get(pack);
+    if (!existing) {
+      existing = new Map<string, LocIndex>();
+      packLocCache.set(pack, existing);
+    }
+    bucket = existing;
+  }
+  const cached = bucket.get(key);
   if (cached) return cached;
 
-  const entries: Array<{ id: string; words: string[]; display: string }> = ids.map((id) => ({
-    id,
-    words: nameWords(`${id} ${conceptDisplay(id)}`),
-    display: conceptDisplay(id).toLowerCase(),
-  }));
+  const localized = isLocalized();
+  const entries: Array<{ id: string; words: string[]; display: string }> = ids.map((id) => {
+    const { display, words } = siteDisplayInActiveLanguage(id);
+    return { id, words, display };
+  });
 
   const index: LocIndex = {
     match(token: string): string | null {
-      const t = token.toLowerCase();
-      if (t.length < 2) return null;
-      const hits = entries.filter((e) => e.words.some((w) => w.startsWith(t)) || e.id.toLowerCase().startsWith(t) || e.display.startsWith(t));
+      const tLower = token.toLowerCase();
+      if (tLower.length < 2) return null;
+      const hits = entries.filter(
+        (e) =>
+          e.words.some((w) => w.startsWith(tLower)) ||
+          e.display.startsWith(tLower) ||
+          (!localized && e.id.toLowerCase().startsWith(tLower)),
+      );
       if (!hits.length) return null;
       hits.sort((a, b) => a.display.length - b.display.length || a.id.length - b.id.length || a.id.localeCompare(b.id));
       return hits[0].id;
     },
   };
-  locIndexCache.set(key, index);
+  bucket.set(key, index);
   return index;
 }
 
@@ -167,7 +255,7 @@ function topicAssociatedWithSite(id: string, site: string): boolean {
   if (links.includes(id)) return true;
   const formLocation = formOf(id)?.location;
   if (formLocation === site) return true;
-  const siteWords = new Set(nameWords(`${site} ${conceptDisplay(site)}`));
+  const siteWords = new Set(siteDisplayInActiveLanguage(site).words);
   return wordsOfTopic(id).some((w) => siteWords.has(w));
 }
 
@@ -182,18 +270,28 @@ function defaultSearchPool(location: string | null): string[] {
 function wordsOfTopic(id: string): string[] {
   const en = topicDisplay(id);
   const shown = displayedTopicName(id);
+  if (isLocalized()) {
+    // Match active language's displayed topic name; fall back to English only if untranslated.
+    if (shown.toLowerCase() !== en.toLowerCase()) {
+      return [...new Set(nameWords(shown))];
+    }
+    return [...new Set([...nameWords(shown), ...nameWords(en)])];
+  }
   const extra = conceptDisplay(id);
   return [...new Set([...nameWords(id), ...nameWords(en), ...nameWords(shown), ...nameWords(extra)])];
 }
 
 function prefixMatches(tokens: string[], words: string[]): boolean {
-  return tokens.every((tok) => words.some((w) => w.startsWith(tok) || tok.startsWith(w) && w.length >= 3));
+  return tokens.every((tok) => words.some((w) => w.startsWith(tok) || (tok.startsWith(w) && w.length >= 3)));
 }
 
 function substringMatches(q: string, id: string): boolean {
   if (!q) return true;
   const en = topicDisplay(id).toLowerCase();
   const shown = displayedTopicName(id).toLowerCase();
+  if (isLocalized()) {
+    return shown.includes(q) || (shown === en && en.includes(q));
+  }
   return shown.includes(q) || en.includes(q) || id.toLowerCase().includes(q);
 }
 
@@ -212,13 +310,13 @@ function prefixDensity(tokens: string[], words: string[]): number {
 
 function scoreHit(id: string, parsed: ParsedSearch, words: string[]): number {
   const shown = displayedTopicName(id).toLowerCase();
-  const en = topicDisplay(id).toLowerCase();
+  const primary = isLocalized() ? shown : topicDisplay(id).toLowerCase();
   let score = prefixDensity(parsed.topicTokens, words);
-  if (shown === parsed.substring || en === parsed.substring) score += 50;
-  if (shown.startsWith(parsed.substring) || en.startsWith(parsed.substring)) score += 10;
-  if (parsed.topicTokens[0] && nameWords(en)[0]?.startsWith(parsed.topicTokens[0])) score += 5;
+  if (shown === parsed.substring || primary === parsed.substring) score += 50;
+  if (shown.startsWith(parsed.substring) || primary.startsWith(parsed.substring)) score += 10;
+  if (parsed.topicTokens[0] && nameWords(primary)[0]?.startsWith(parsed.topicTokens[0])) score += 5;
   if (parsed.location && topicAssociatedWithSite(id, parsed.location)) score += 20;
-  score -= Math.min(en.length, 40) / 40;
+  score -= Math.min(primary.length, 40) / 40;
   return score;
 }
 
@@ -233,8 +331,8 @@ export interface TopicSearchOpts {
 }
 
 /**
- * Search the catalogue. Shorthand uses prefix tokens across all modes;
- * a plain one-word query also keeps substring matching.
+ * Search the catalogue in the active language. Shorthand uses per-language
+ * prefix tokens across all modes; a plain one-word query also keeps substring matching.
  */
 export function searchTopics(query: string, opts: TopicSearchOpts = {}): SearchHit[] {
   const parsed = parseTopicSearch(query, opts.locationIds ?? Object.keys(locationTopicIndex));

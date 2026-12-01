@@ -45,6 +45,21 @@ describe("previewBareTopicSentence", () => {
     setLanguagePack(sv);
     expect(previewBareTopicSentence(hits[0].id, hits[0].location, hits[0].laterality)).toBe("Utslag på ryggen.");
   });
+
+  it("previews Swedish shorthand directly in Swedish mode", () => {
+    setLanguagePack(sv);
+    expect(searchHasSite("knö h axe")).toBe(true);
+    expect(searchHasSite("uts ryg")).toBe(true);
+    expect(searchHasSite("lum r sho")).toBe(false);
+
+    const lump = searchTopics("knö h axe");
+    expect(lump[0]?.id).toBe("LumpSymptom");
+    expect(previewBareTopicSentence(lump[0].id, lump[0].location, lump[0].laterality)).toBe("Knöl på höger axel.");
+
+    const rash = searchTopics("uts ryg");
+    expect(rash[0]?.id).toBe("RashSymptom");
+    expect(previewBareTopicSentence(rash[0].id, rash[0].location, rash[0].laterality)).toBe("Utslag på ryggen.");
+  });
 });
 
 describe("moveSearchHighlight", () => {

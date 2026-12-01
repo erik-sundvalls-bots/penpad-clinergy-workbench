@@ -73,6 +73,66 @@ export function validateLanguagePack(raw: unknown): LanguageIssue[] {
       }
     }
   }
+  if (raw.search !== undefined) {
+    if (!isRecord(raw.search)) add("search", "search must be an object");
+    else {
+      const s = raw.search;
+      if (s.laterality !== undefined) {
+        if (!isRecord(s.laterality)) add("search.laterality", "must be an object");
+        else {
+          for (const [k, v] of Object.entries(s.laterality)) {
+            if (v !== "left" && v !== "right") add(`search.laterality.${k}`, 'must be "left" or "right"');
+          }
+        }
+      }
+      if (s.history !== undefined) {
+        if (!isRecord(s.history)) add("search.history", "must be an object");
+        else {
+          for (const [k, v] of Object.entries(s.history)) {
+            if (v !== "FH" && v !== "PMH") add(`search.history.${k}`, 'must be "FH" or "PMH"');
+          }
+        }
+      }
+      if (s.sideCodes !== undefined) {
+        if (!isRecord(s.sideCodes)) add("search.sideCodes", "must be an object");
+        else {
+          for (const side of ["right", "left"] as const) {
+            const arr = s.sideCodes[side];
+            if (!Array.isArray(arr) || !arr.length || !arr.every((v) => typeof v === "string" && v.trim().length > 0)) {
+              add(`search.sideCodes.${side}`, "must be a non-empty list of strings");
+            }
+          }
+        }
+      }
+      if (s.historyCodes !== undefined) {
+        if (!isRecord(s.historyCodes)) add("search.historyCodes", "must be an object");
+        else {
+          for (const hist of ["FH", "PMH"] as const) {
+            const arr = s.historyCodes[hist];
+            if (!Array.isArray(arr) || !arr.length || !arr.every((v) => typeof v === "string" && v.trim().length > 0)) {
+              add(`search.historyCodes.${hist}`, "must be a non-empty list of strings");
+            }
+          }
+        }
+      }
+      if (s.examples !== undefined) {
+        if (!Array.isArray(s.examples)) add("search.examples", "must be a list of { query, meaning } objects");
+        else {
+          s.examples.forEach((e, i) => {
+            if (!isRecord(e)) {
+              add(`search.examples[${i}]`, "must be an object");
+              return;
+            }
+            if (typeof e.query !== "string" || !e.query.trim()) add(`search.examples[${i}].query`, "must be a non-empty string");
+            if (typeof e.meaning !== "string" || !e.meaning.trim()) add(`search.examples[${i}].meaning`, "must be a non-empty string");
+          });
+        }
+      }
+      if (s.placeholder !== undefined && typeof s.placeholder !== "string") {
+        add("search.placeholder", "must be a string");
+      }
+    }
+  }
   return issues;
 }
 

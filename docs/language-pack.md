@@ -210,6 +210,21 @@ If a finding noun is still untranslated, laterality is added with
 concept therefore only needs the finding noun and the body part (with
 gender and a definite form). Do not hand-rename compounds one at a time.
 
+### `search`
+
+Optional. Per-language shorthand tokens and cheat-sheet configuration for topic
+search so abbreviations stay native to the active language instead of mixing
+English codes into other languages:
+
+- `laterality`: map from lowercase shorthand tokens to `"right"` or `"left"` (e.g. `{ "h": "right", "höger": "right", "v": "left", "vänster": "left" }`).
+- `history`: map from lowercase shorthand tokens to `"FH"` or `"PMH"` (e.g. `{ "her": "FH", "tid": "PMH", "ts": "PMH" }`).
+- `sideCodes` / `historyCodes`: concise display tokens shown in the word-search cheat sheet.
+- `placeholder`: localized search-box placeholder (e.g. `"Sök (t.ex. knö h axe)"`).
+- `examples`: clickable `{ "query", "meaning" }` chips shown in the cheat sheet.
+
+Body-site shorthand codes in the cheat sheet and matcher are generated
+automatically from the active language's translated body-site terms.
+
 ## Tooling
 
 ```

@@ -2,7 +2,7 @@
  * Active language: `t()` for interface strings, `tr()` for clinical terms.
  * With no pack (or a pack that lacks a key) every call returns the English text.
  */
-import type { Gender, LanguagePack, SentenceSection, TermEntry, TermForms } from "./types.ts";
+import type { Gender, LanguagePack, SearchSection, SentenceSection, TermEntry, TermForms } from "./types.ts";
 
 let active: LanguagePack | null = null;
 let termIndex = new Map<string, TermForms>();
@@ -56,6 +56,10 @@ export function languageCode(): string {
 
 export function activeSentence(): SentenceSection | null {
   return active?.sentence ?? null;
+}
+
+export function activeSearch(): SearchSection | null {
+  return active?.search ?? null;
 }
 
 function fill(text: string, params?: Record<string, string | number>): string {

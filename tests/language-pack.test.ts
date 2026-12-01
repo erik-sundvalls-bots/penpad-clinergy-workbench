@@ -68,8 +68,19 @@ describe("language pack format", () => {
     expect(paths({ ...minimalPack(), terms: { a: { d: "x" } } }).some((p) => p.startsWith("terms"))).toBe(true);
     expect(paths({ ...minimalPack(), uiByKind: "nope" })).toContain("uiByKind");
     expect(paths({ ...minimalPack(), uiByKind: { symptom: { present: 1 } } }).some((p) => p.startsWith("uiByKind"))).toBe(true);
+    expect(paths({ ...minimalPack(), search: "nope" as never })).toContain("search");
+    expect(paths({ ...minimalPack(), search: { laterality: { h: "up" as never } } })).toContain("search.laterality.h");
+    expect(paths({ ...minimalPack(), search: { history: { her: "OTHER" as never } } })).toContain("search.history.her");
+    expect(paths({ ...minimalPack(), search: { examples: [{ query: "", meaning: "ok" }] } })).toContain("search.examples[0].query");
     expect(() => assertValidLanguagePack("nope")).toThrow(/Invalid language pack/);
     expect(validateLanguagePack({ ...minimalPack(), uiByKind: { symptom: { present: "ja" } } })).toEqual([]);
+  });
+
+  it("translates the hit-list detail cue and search section in Swedish", () => {
+    expect(t("add detail")).toBe("add detail");
+    setLanguagePack(sv);
+    expect(t("add detail")).toBe("detaljera");
+    expect(sv.search?.placeholder).toBe("Sök (t.ex. knö h axe)");
   });
 
   it("accepts the English template it exports", () => {
