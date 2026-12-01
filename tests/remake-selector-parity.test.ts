@@ -335,3 +335,34 @@ describe("location narrows the selector list", () => {
     expect(heart).not.toContain("AcuteHepatitis");
   });
 });
+
+describe("health-check selector", () => {
+  it("lists only the 9 top-level HealthCheckAct topics without InspectionFinding *CheckSign duplicates", () => {
+    const checks = topicsForSelector("CHK", null, null);
+    expect(checks.sort()).toEqual([
+      "AsthmaCheck",
+      "ContraceptiveCheck",
+      "DiabetesCheck",
+      "HRTCheck",
+      "HeartDiseasePreventionCheck",
+      "HypertensionCheck",
+      "NewPatientCheck",
+      "WellManCheck",
+      "WellWomanCheck",
+    ]);
+    // Every display name is unique (no duplicate "diabetes check" / "heart disease prevention check").
+    const displays = checks.map((id) => topicDisplay(id).toLowerCase());
+    expect(new Set(displays).size).toBe(displays.length);
+
+    // Search also omits the empty *CheckSign exam base-signs while keeping the real checks.
+    for (const q of ["diabetes check", "heart disease prevention", "contraception", "asthma check"]) {
+      const hits = searchTopics(q);
+      expect(hits.some((h) => /CheckSign$/.test(h.id)), q).toBe(false);
+    }
+    expect(searchTopics("diabetes check")[0]?.id).toBe("DiabetesCheck");
+    expect(searchTopics("heart disease prevention")[0]?.id).toBe("HeartDiseasePreventionCheck");
+
+    // The *CheckSign forms themselves remain available as exam baseSign definitions.
+    expect(formOf("AsthmaCheckSign")).toBeTruthy();
+  });
+});

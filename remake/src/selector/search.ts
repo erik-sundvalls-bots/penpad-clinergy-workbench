@@ -19,6 +19,7 @@ import {
   displayedTopicName,
   formOf,
   getSentenceKnowledge,
+  isHealthCheckSign,
   locationTopicIndex,
   topicDisplay,
   topics,
@@ -272,7 +273,7 @@ function topicAssociatedWithSite(id: string, site: string): boolean {
 }
 
 function defaultSearchPool(location: string | null): string[] {
-  const ids = new Set(Object.keys(topics));
+  const ids = new Set(Object.keys(topics).filter((id) => !isHealthCheckSign(id)));
   if (location) {
     for (const id of locationTopicIndex[location]?.tsLinks ?? []) ids.add(id);
   }
