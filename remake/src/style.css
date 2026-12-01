@@ -519,14 +519,28 @@ button { cursor: pointer; }
 .link-row .lab { min-width: 10rem; }
 .more-layer-row {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 6px;
 }
+.more-layer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 12rem;
+  min-width: 0;
+  padding-top: 2px;
+}
 .more-layer-hint {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--muted);
+  line-height: 1.3;
+}
+.more-layer-selected {
+  font-size: 0.76rem;
+  color: #1f4d36;
+  font-weight: 500;
   line-height: 1.3;
 }
 .link-row .more-preview {
@@ -983,6 +997,37 @@ body, #app { background: var(--desktop); }
   color: var(--muted);
 }
 .topic-name.has-children { font-weight: 650; }
+.list-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 4px;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+}
+.qde-order-toggle {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+  background: #f3eee2;
+}
+.qde-order-btn {
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 1px 7px;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.qde-order-btn:last-child { border-right: 0; }
+.qde-order-btn:hover { background: #ebe4d4; color: var(--ink); }
+.qde-order-btn.on { background: var(--accent); color: #f6f1e6; font-weight: 600; outline: none; }
 .customise-add { margin-top: 12px; }
 .customise-add h3 { margin: 0 0 6px; }
 .customise-add input[type="search"] {
@@ -994,6 +1039,57 @@ body, #app { background: var(--desktop); }
 }
 .customise-list { margin-top: 8px; max-height: 14rem; overflow: auto; }
 .customise-results { max-height: 10rem; min-height: 0; overflow: auto; }
+.customise-row {
+  padding: 3px 6px;
+  gap: 6px;
+  background: #fffdf8;
+}
+.customise-row .drag-handle {
+  flex: 0 0 auto;
+  color: #8c8475;
+  cursor: grab;
+  user-select: none;
+  font-size: 0.92rem;
+  line-height: 1;
+  padding: 2px 3px;
+  letter-spacing: -1px;
+}
+.customise-row .drag-handle:hover { color: var(--ink); }
+.customise-row .drag-handle:active { cursor: grabbing; }
+.customise-row .customise-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+.customise-row .customise-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+}
+.customise-row .reorder-btn {
+  width: auto;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--btn);
+  color: var(--ink);
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+.customise-row .reorder-btn:hover:not(:disabled) { background: #fff3cc; }
+.customise-row .reorder-btn:disabled { opacity: 0.35; cursor: default; }
+.customise-row .customise-remove {
+  width: auto;
+  padding: 1px 7px;
+  font-size: 0.78rem;
+  border: 1px solid #d4b0b0;
+  border-radius: 2px;
+}
+.customise-row.dragging { opacity: 0.45; }
+.customise-row.drag-over-above { box-shadow: inset 0 2px 0 0 var(--accent); }
+.customise-row.drag-over-below { box-shadow: inset 0 -2px 0 0 var(--accent); }
 
 
 /* Compact word-search cheat sheet (DIS All, first SYM entry per session, or (i) toggle). */

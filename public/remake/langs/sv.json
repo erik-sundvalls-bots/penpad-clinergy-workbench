@@ -3,7 +3,7 @@
   "id": "sv",
   "name": "Svenska",
   "language": "sv",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "license": {
     "name": "CC0 1.0 Universal (public domain dedication)",
     "spdx": "CC0-1.0",
@@ -255,7 +255,15 @@
     "left": "vänster",
     "family history": "hereditet",
     "past history": "tidigare sjukdomar",
-    "hides {items}": "döljer {items}"
+    "hides {items}": "döljer {items}",
+    "Selected: {items}": "Valt: {items}",
+    "List order": "Listordning",
+    "Custom order": "Egen ordning",
+    "Alphabetical": "Alfabetisk",
+    "Drag to reorder": "Dra för att ändra ordning",
+    "Move up": "Flytta upp",
+    "Move down": "Flytta ned",
+    "⭾ add detail": "⭾ detaljera"
   },
   "uiByKind": {
     "symptom": {
@@ -270,6 +278,9 @@
     },
     "disease": {
       "present": "fastställd"
+    },
+    "popup": {
+      "Accept": "Klar"
     }
   },
   "terms": {

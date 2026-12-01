@@ -76,10 +76,15 @@ describe("language pack format", () => {
     expect(validateLanguagePack({ ...minimalPack(), uiByKind: { symptom: { present: "ja" } } })).toEqual([]);
   });
 
-  it("translates the hit-list detail cue and search section in Swedish", () => {
+  it("translates the hit-list detail cue, sub-popup accept, and search section in Swedish", () => {
     expect(t("add detail")).toBe("add detail");
+    expect(t("Accept")).toBe("Accept");
+    expect(tForKind("Accept", "popup")).toBe("Accept");
     setLanguagePack(sv);
     expect(t("add detail")).toBe("detaljera");
+    expect(t("⭾ add detail")).toBe("⭾ detaljera");
+    expect(t("Accept")).toBe("Journalför");
+    expect(tForKind("Accept", "popup")).toBe("Klar");
     expect(sv.search?.placeholder).toBe("Sök (t.ex. knö h axe)");
   });
 

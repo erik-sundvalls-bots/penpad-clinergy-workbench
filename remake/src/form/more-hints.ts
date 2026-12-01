@@ -8,14 +8,20 @@
  */
 
 import { t, tr } from "../i18n/runtime.ts";
-import { formOf, getSentenceKnowledge, type FormRow, type RemakeForm } from "../knowledge-data.ts";
+import { conceptDisplay, formOf, getSentenceKnowledge, type FormRow, type RemakeForm } from "../knowledge-data.ts";
 import { renderSentence } from "../sentence/render.ts";
 import { onExamination } from "../exam/prose.ts";
-import { featureLabel, findingsFromForm, rowIsVisible, rowKey, type FormState } from "./engine.ts";
+import { featureLabel, findingsFromForm, rowIsVisible, rowKey, valueLabel, type FormState } from "./engine.ts";
 
 function rowCaption(row: FormRow): string {
   const key = rowKey(row);
   return (row.caption ? tr(row.caption) : tr(featureLabel(row.criterialLink ?? row.feature ?? key))).trim();
+}
+
+function unitLabel(unit: string | undefined): string {
+  if (!unit) return "";
+  const disp = conceptDisplay(unit);
+  return tr(disp || unit);
 }
 
 /** Localized list of descriptor captions revealed or hidden by `>> more` / `<< hide`. */
@@ -47,6 +53,58 @@ export function moreLayerHint(form: RemakeForm, fs: FormState): string {
   if (!captions.length) return "";
   const items = captions.join(" + ");
   return fs.moreOpen ? t("hides {items}", { items }) : items;
+}
+
+/**
+ * Localized list of `"caption: selected values"` entries for any descriptors in
+ * `form.moreLayer` that currently have selections in `fs`.
+ */
+export function moreLayerSelections(form: RemakeForm, fs: FormState): string[] {
+  const out: string[] = [];
+  for (const row of form.moreLayer ?? []) {
+    const key = rowKey(row);
+    if (!key) continue;
+    const cap = rowCaption(row);
+    let chosen: string[] = [];
+    if (key === "laterality") {
+      chosen = fs.laterality.map((side) => tr(side));
+    } else if (key === "sublocation") {
+      const vals = fs.features.sublocation?.values ?? (fs.subLocation ? [fs.subLocation] : []);
+      chosen = vals.map((v) => tr(valueLabel(v)));
+    } else {
+      const sel = fs.features[key];
+      if (!sel) continue;
+      const filledParts = (sel.quantities ?? []).filter((q) => q.number !== undefined && q.number > 0);
+      if (filledParts.length) {
+        chosen = filledParts.map((q) => {
+          const u = unitLabel(q.unit);
+          return u ? `${q.number} ${u}` : String(q.number);
+        });
+      } else if (sel.number !== undefined && sel.number > 0) {
+        const u = unitLabel(sel.unit);
+        chosen = [u ? `${sel.number} ${u}` : String(sel.number)];
+      } else {
+        chosen = sel.values
+          .filter((v) => !/Value$/.test(v))
+          .map((v) => tr(valueLabel(v)));
+      }
+    }
+    const clean = chosen.map((s) => s.trim()).filter(Boolean);
+    if (!clean.length) continue;
+    out.push(cap ? `${cap}: ${clean.join(", ")}` : clean.join(", "));
+  }
+  return out;
+}
+
+/**
+ * Small-text summary of selections hidden inside the collapsed `>> more` layer,
+ * or `""` when expanded or when nothing in `moreLayer` is selected.
+ */
+export function moreLayerSelectionSummary(form: RemakeForm, fs: FormState): string {
+  if (fs.moreOpen) return "";
+  const items = moreLayerSelections(form, fs);
+  if (!items.length) return "";
+  return t("Selected: {items}", { items: items.join(" · ") });
 }
 
 /**

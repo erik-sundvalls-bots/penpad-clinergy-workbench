@@ -382,3 +382,52 @@ export function commonTopicIds(list: ResolvedCommonTopic[]): string[] {
 export function locationForCommonTopic(id: string, list: ResolvedCommonTopic[]): string | null {
   return list.find((row) => row.id === id)?.location ?? null;
 }
+
+/** Move the item at `fromIndex` to `toIndex`, returning a new array without mutating `list`. */
+export function reorderCommonTopics(
+  list: ResolvedCommonTopic[],
+  fromIndex: number,
+  toIndex: number,
+): ResolvedCommonTopic[] {
+  if (!list.length) return [];
+  const from = Math.max(0, Math.min(list.length - 1, Math.trunc(fromIndex)));
+  const to = Math.max(0, Math.min(list.length - 1, Math.trunc(toIndex)));
+  if (from === to) return [...list];
+  const next = [...list];
+  const [moved] = next.splice(from, 1);
+  next.splice(to, 0, moved);
+  return next;
+}
+
+export type CommonTopicsOrder = "custom" | "alphabetical";
+
+const ORDER_STORAGE_KEY = "penpad-remake-common-topics-order-v1";
+
+/** Saved QDE display order (`"custom"` preserves the user/authored order; `"alphabetical"` sorts A–Z). */
+export function commonTopicsOrder(): CommonTopicsOrder {
+  try {
+    if (typeof localStorage !== "undefined") {
+      const raw = localStorage.getItem(ORDER_STORAGE_KEY);
+      if (raw === "alphabetical" || raw === "custom") return raw;
+    }
+  } catch { /* ignore */ }
+  const mem = memoryStore.get(ORDER_STORAGE_KEY);
+  return mem === "alphabetical" ? "alphabetical" : "custom";
+}
+
+export function saveCommonTopicsOrder(order: CommonTopicsOrder): void {
+  try {
+    if (typeof localStorage !== "undefined") {
+      localStorage.setItem(ORDER_STORAGE_KEY, order);
+      return;
+    }
+  } catch { /* fall through to memory */ }
+  memoryStore.set(ORDER_STORAGE_KEY, order);
+}
+
+export function resetCommonTopicsOrder(): void {
+  try {
+    if (typeof localStorage !== "undefined") localStorage.removeItem(ORDER_STORAGE_KEY);
+  } catch { /* ignore */ }
+  memoryStore.delete(ORDER_STORAGE_KEY);
+}

@@ -27,10 +27,14 @@ import {
 import { moveSearchHighlight, previewBareTopicSentence, searchHasSite } from "./selector/preview.ts";
 import {
   commonTopicsForSex,
+  commonTopicsOrder,
   isCustomCommonTopics,
   locationForCommonTopic,
+  reorderCommonTopics,
   resetCommonTopics,
   saveCommonTopics,
+  saveCommonTopicsOrder,
+  type CommonTopicsOrder,
   type ResolvedCommonTopic,
 } from "./selector/common-topics.ts";
 import { hierarchicalList, isHierarchicalKind } from "./selector/hierarchy.ts";
@@ -139,7 +143,7 @@ import { formatLanguageError } from "./i18n/validate.ts";
 import { getSentenceKnowledge, sentenceKnowledge } from "./knowledge-data.ts";
 import type { RemakeForm, FormExam, FormLink, FormRow } from "./knowledge-data.ts";
 import { examSideMorePreview, examSidesFor, onExamination, sideLabel } from "./exam/prose.ts";
-import { linkMorePreview, moreLayerHint } from "./form/more-hints.ts";
+import { linkMorePreview, moreLayerHint, moreLayerSelectionSummary } from "./form/more-hints.ts";
 import type { ExamDefinition } from "./form/exams.ts";
 import { examSignTreeCaption, examSignsFor, examTreeCaption, inheritedSublocationRow, inlineExamSign, resolveExamSiteLocation, sidedExamCaption, signHasFeatureFolder } from "./form/exam-tree.ts";
 
@@ -196,6 +200,8 @@ interface AppState {
   listParent: string | null;
   helpOpen: boolean;
   customiseOpen: boolean;
+  /** Quick data entry display order: user/authored order or alphabetical. */
+  qdeOrder: CommonTopicsOrder;
   allPicker: { kind: ExtraLinkBag | "exams"; query: string } | null;
   searchLaterality: LateralityToken | null;
   searchLocation: string | null;
@@ -293,6 +299,7 @@ export async function mountAsync(el: HTMLElement): Promise<void> {
     listParent: null,
     helpOpen: false,
     customiseOpen: false,
+    qdeOrder: commonTopicsOrder(),
     allPicker: null,
     searchLaterality: null,
     searchLocation: null,
@@ -633,8 +640,8 @@ function confirmUndoChanges(onYes: () => void): void {
   render();
 }
 
-function headerAcceptButton(onAccept: () => void, enabled: boolean): HTMLButtonElement {
-  const accept = btn(t("Accept"), onAccept, "primary");
+function headerAcceptButton(onAccept: () => void, enabled: boolean, label = t("Accept")): HTMLButtonElement {
+  const accept = btn(label, onAccept, "primary");
   accept.disabled = !enabled;
   accept.classList.add("win-accept");
   return accept;
@@ -643,12 +650,13 @@ function headerAcceptButton(onAccept: () => void, enabled: boolean): HTMLButtonE
 function formActionButtons(opts: {
   onAccept: () => void;
   acceptEnabled: boolean;
+  acceptLabel?: string;
   resetLabel: string;
   resetEnabled: boolean;
   onReset: () => void;
   onCancel: () => void;
 }): { accept: HTMLButtonElement; footer: HTMLElement } {
-  const accept = btn(t("Accept"), opts.onAccept, "primary");
+  const accept = btn(opts.acceptLabel ?? t("Accept"), opts.onAccept, "primary");
   accept.disabled = !opts.acceptEnabled;
   accept.classList.add("form-accept");
   const reset = btn(opts.resetLabel, opts.onReset);
@@ -743,9 +751,11 @@ function popupWindow(popup: FormPopup, index: number): HTMLElement {
   }, index));
   const dirty = popupAcceptEnabled(popup);
   const acceptEnabled = top && dirty;
+  const popupAccept = tForKind("Accept", "popup");
   const actions = formActionButtons({
     onAccept: () => acceptPopup(),
     acceptEnabled,
+    acceptLabel: popupAccept,
     resetLabel: t("Undo changes"),
     resetEnabled: top && dirty,
     onReset: () => {
@@ -759,7 +769,7 @@ function popupWindow(popup: FormPopup, index: number): HTMLElement {
     className: "win-popup",
     fill,
     close: top ? () => cancelTopPopupIfAllowed() : null,
-    headerActions: [headerAcceptButton(() => acceptPopup(), acceptEnabled)],
+    headerActions: [headerAcceptButton(() => acceptPopup(), acceptEnabled, popupAccept)],
     footer: actions.footer,
     inert: !top,
     top: `${28 + index * 24}px`,
@@ -1957,7 +1967,9 @@ function topicList(): HTMLElement {
     state.searchLocation = null;
     state.searchLaterality = null;
     let ids = topicsForSelector(state.selectorKind, state.location, system, { sex });
-    ids = sortTopicsByDisplayedName(ids);
+    if (state.selectorKind !== "QDE" || state.qdeOrder === "alphabetical") {
+      ids = sortTopicsByDisplayedName(ids);
+    }
     rows = ids.map((id) => ({ id }));
     if (!rows.length) hint = t("No topics match this location, system, or search.");
   }
@@ -1980,8 +1992,8 @@ function topicList(): HTMLElement {
       }
       for (const id of sorted) rows.push(map.get(id)!);
     }
-  } else if (searching) {
-    // Hits already have a relevance order; do not re-sort alphabetically.
+  } else if (searching || (state.selectorKind === "QDE" && state.qdeOrder === "custom")) {
+    // Hits have relevance order and QDE custom mode keeps the user/authored order.
   } else {
     rows = sortTopicsByDisplayedName(rows.map((r) => r.id)).map((id) => rows.find((r) => r.id === id)!);
   }
@@ -2051,13 +2063,37 @@ function topicList(): HTMLElement {
     if (sentence) {
       const preview = el("div", { class: "search-preview" });
       preview.append(el("p", { class: "search-preview-sentence" }, sentence));
-      preview.append(el("span", { class: "search-preview-hint" }, t("⏎ accepts")));
+      preview.append(el("span", { class: "search-preview-hint" }, `${t("⭾ add detail")} · ${t("⏎ accepts")}`));
       pane.append(preview);
     }
   }
 
   const count = rows.filter((r) => !r.id.startsWith("__section:")).length;
-  pane.append(el("p", { class: "note" }, state.location ? t("{n} topics at {place}", { n: count, place: cd(state.location) }) : t("{n} topics", { n: count })));
+  const metaBar = el("div", { class: "list-meta-bar" });
+  metaBar.append(
+    el("span", { class: "note" }, state.location ? t("{n} topics at {place}", { n: count, place: cd(state.location) }) : t("{n} topics", { n: count })),
+  );
+  if (state.selectorKind === "QDE" && !searching) {
+    const orderToggle = el("div", { class: "qde-order-toggle", role: "group", "aria-label": t("List order") });
+    const makeOrderBtn = (mode: CommonTopicsOrder, text: string) => {
+      const b = btn(text, () => {
+        if (state.qdeOrder === mode) return;
+        state.qdeOrder = mode;
+        saveCommonTopicsOrder(mode);
+        render();
+      });
+      b.classList.add("qde-order-btn");
+      if (state.qdeOrder === mode) b.classList.add("on");
+      b.setAttribute("aria-pressed", String(state.qdeOrder === mode));
+      return b;
+    };
+    orderToggle.append(
+      makeOrderBtn("custom", t("Custom order")),
+      makeOrderBtn("alphabetical", t("Alphabetical")),
+    );
+    metaBar.append(orderToggle);
+  }
+  pane.append(metaBar);
   pane.append(list);
   if (focusTopicSearch) {
     focusTopicSearch = false;
@@ -2463,9 +2499,11 @@ function examPopupWindow(popup: ExamPopup): HTMLElement {
     fill.append(sec);
   }
   const dirty = examPopupAcceptEnabled(popup);
+  const popupAccept = tForKind("Accept", "popup");
   const actions = formActionButtons({
     onAccept: () => acceptExamPopup(),
     acceptEnabled: dirty,
+    acceptLabel: popupAccept,
     resetLabel: t("Undo changes"),
     resetEnabled: dirty,
     onReset: () => confirmUndoChanges(() => { resetExamPopup(); }),
@@ -2476,7 +2514,7 @@ function examPopupWindow(popup: ExamPopup): HTMLElement {
     className: "win-popup win-exam",
     fill,
     close: () => cancelExamPopupIfAllowed(),
-    headerActions: [headerAcceptButton(() => acceptExamPopup(), dirty)],
+    headerActions: [headerAcceptButton(() => acceptExamPopup(), dirty, popupAccept)],
     footer: actions.footer,
     inert: false,
     top: "36px",
@@ -2503,7 +2541,13 @@ function formFields(form: RemakeForm, fs: FormState, commit: (next: FormState) =
     });
     moreRow.append(more);
     const hint = moreLayerHint(form, fs);
-    if (hint) moreRow.append(el("span", { class: "more-layer-hint" }, hint));
+    const selected = moreLayerSelectionSummary(form, fs);
+    if (hint || selected) {
+      const meta = el("div", { class: "more-layer-meta" });
+      if (hint) meta.append(el("span", { class: "more-layer-hint" }, hint));
+      if (selected) meta.append(el("span", { class: "more-layer-selected" }, selected));
+      moreRow.append(meta);
+    }
     desc.append(moreRow);
   }
   col.append(desc);
@@ -3006,16 +3050,92 @@ function customiseWindowView(): { fill: HTMLElement; footer: HTMLElement } {
   const current = commonTopicsForSex(sex);
   const list = el("div", { class: "topics customise-list" });
   if (!current.length) list.append(el("p", { class: "empty" }, t("No common topics in this list.")));
-  for (const row of current) {
-    const item = el("div", { class: "topic-row" });
+
+  let dragFrom: number | null = null;
+  const clearDropMarks = () => {
+    list.querySelectorAll(".drag-over-above, .drag-over-below").forEach((n) => {
+      n.classList.remove("drag-over-above", "drag-over-below");
+    });
+  };
+  const moveRow = (from: number, to: number) => {
+    if (from === to) return;
+    const next = reorderCommonTopics(current, from, to);
+    saveCommonTopics(sex, next);
+    if (state.qdeOrder !== "custom") {
+      state.qdeOrder = "custom";
+      saveCommonTopicsOrder("custom");
+    }
+    render();
+  };
+
+  current.forEach((row, index) => {
+    const item = el("div", { class: "topic-row customise-row", draggable: "true", "data-index": String(index) });
+    const handle = el("span", { class: "drag-handle", "aria-hidden": "true", title: t("Drag to reorder") }, "⋮⋮");
     const loc = row.location ? `  · ${cd(row.location)}` : "";
-    item.append(el("span", { class: "topic-name" }, `${td(row.id)}${loc}`));
-    item.append(btn(t("Remove"), () => {
-      saveCommonTopics(sex, current.filter((r) => !(r.id === row.id && r.location === row.location)));
+    const label = el("span", { class: "customise-label" }, `${td(row.id)}${loc}`);
+
+    const controls = el("div", { class: "customise-actions" });
+    const up = btn("↑", () => moveRow(index, index - 1));
+    up.classList.add("reorder-btn");
+    up.title = t("Move up");
+    up.setAttribute("aria-label", t("Move up"));
+    up.disabled = index === 0;
+
+    const down = btn("↓", () => moveRow(index, index + 1));
+    down.classList.add("reorder-btn");
+    down.title = t("Move down");
+    down.setAttribute("aria-label", t("Move down"));
+    down.disabled = index === current.length - 1;
+
+    const rm = btn(t("Remove"), () => {
+      saveCommonTopics(sex, current.filter((_, i) => i !== index));
       render();
-    }, "danger"));
+    }, "danger");
+    rm.classList.add("customise-remove");
+
+    controls.append(up, down, rm);
+    item.append(handle, label, controls);
+
+    item.addEventListener("dragstart", (ev) => {
+      dragFrom = index;
+      item.classList.add("dragging");
+      if (ev.dataTransfer) {
+        ev.dataTransfer.effectAllowed = "move";
+        ev.dataTransfer.setData("text/plain", String(index));
+      }
+    });
+    item.addEventListener("dragover", (ev) => {
+      if (dragFrom === null || dragFrom === index) return;
+      ev.preventDefault();
+      if (ev.dataTransfer) ev.dataTransfer.dropEffect = "move";
+      clearDropMarks();
+      const rect = item.getBoundingClientRect();
+      const above = ev.clientY < rect.top + rect.height / 2;
+      item.classList.add(above ? "drag-over-above" : "drag-over-below");
+    });
+    item.addEventListener("dragleave", () => {
+      item.classList.remove("drag-over-above", "drag-over-below");
+    });
+    item.addEventListener("drop", (ev) => {
+      ev.preventDefault();
+      if (dragFrom === null) return;
+      const rect = item.getBoundingClientRect();
+      const above = ev.clientY < rect.top + rect.height / 2;
+      let target = above ? index : index + 1;
+      if (dragFrom < target) target -= 1;
+      const from = dragFrom;
+      dragFrom = null;
+      clearDropMarks();
+      moveRow(from, target);
+    });
+    item.addEventListener("dragend", () => {
+      dragFrom = null;
+      item.classList.remove("dragging");
+      clearDropMarks();
+    });
+
     list.append(item);
-  }
+  });
   panel.append(list);
 
   const addBox = el("div", { class: "customise-add" });
@@ -3165,7 +3285,9 @@ function el(tag: string, attrs: Record<string, string> = {}, text?: string): HTM
 }
 
 function handleTopicSearchKeys(ev: KeyboardEvent): boolean {
-  if (state.menu || state.confirm) return false;
+  if (state.menu || state.confirm || state.customiseOpen || state.allPicker || state.helpOpen || state.langWindowOpen || state.packWindowOpen || state.aboutOpen || state.popups.length || state.examPopup) {
+    return false;
+  }
   if (!state.gpOpen || state.gpTab !== "topics") return false;
   if (!searchIsActive(state.topicQuery)) return false;
   const sex = patient().sex;
@@ -3183,6 +3305,12 @@ function handleTopicSearchKeys(ev: KeyboardEvent): boolean {
       focusTopicSearch = true;
       render();
     }
+    return true;
+  }
+
+  if (ev.key === "Tab" && !ev.shiftKey && !ev.ctrlKey && !ev.altKey && !ev.metaKey && state.selectedTopic) {
+    ev.preventDefault();
+    openSelectedForm();
     return true;
   }
 
