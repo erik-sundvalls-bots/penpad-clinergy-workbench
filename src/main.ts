@@ -1,5 +1,8 @@
 import "./style.css";
+import { initPwa } from "../remake/src/pwa.ts";
 import handUrl from "../data/Mus_hand.png";
+
+initPwa();
 import { onExamination } from "./exam/prose.ts";
 import { buildFhirBundle } from "./fhir/bundle.ts";
 import { validateFhirBundle } from "./fhir/validate.ts";

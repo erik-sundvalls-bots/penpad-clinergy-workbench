@@ -1,0 +1,40 @@
+{
+  "id": "/penpad-clinergy-workbench/remake/",
+  "name": "PEN&PAD Clinical Workbench",
+  "short_name": "PEN&PAD",
+  "description": "PEN&PAD-style clinical data entry with interactive body map and structured EHR notes.",
+  "start_url": "/penpad-clinergy-workbench/remake/",
+  "scope": "/penpad-clinergy-workbench/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#3d6e86",
+  "theme_color": "#203a6a",
+  "categories": ["medical", "productivity"],
+  "icons": [
+    {
+      "src": "./pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./pwa/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
