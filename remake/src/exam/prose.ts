@@ -196,13 +196,12 @@ function formatExamLine(label: string, parts: string[], indent: string, joinWith
   return `${indent}${label}: ${parts.join(joinWith)}`;
 }
 
-function sideLines(
+function sideLinesForState(
   entry: FormExam,
   definition: ExamDefinition,
-  formState: FormState,
+  state: ExamSideState | undefined,
   side: ExamSideKey,
 ): string[] | null {
-  const state = sideState(formState, entry.exam, side);
   if (!state) return null;
   const place = siteName(definition);
   const label = sideLabel(side);
@@ -233,6 +232,32 @@ function sideLines(
     ? `${headerHead}:`
     : formatExamLine(headerHead, bits, "", ", ");
   return [header, ...siteLines];
+}
+
+function sideLines(
+  entry: FormExam,
+  definition: ExamDefinition,
+  formState: FormState,
+  side: ExamSideKey,
+): string[] | null {
+  return sideLinesForState(entry, definition, sideState(formState, entry.exam, side), side);
+}
+
+/** Single-line preview of what the user entered inside an examination side's `more…` dialog. */
+export function examSideMorePreview(
+  entry: FormExam,
+  definition: ExamDefinition | null,
+  state: ExamSideState | undefined,
+  side: ExamSideKey,
+): string {
+  if (!definition || !state) return "";
+  const stripped: ExamSideState = { ...state, status: undefined };
+  const lines = sideLinesForState(entry, definition, stripped, side);
+  if (!lines?.length) return "";
+  const nonEmpty = lines
+    .map((line) => capitaliseLine(line).trim())
+    .filter((line) => line.length > 0 && !line.endsWith(":"));
+  return nonEmpty.join("; ");
 }
 
 /** The whole examination block, or "" when nothing was examined. */
