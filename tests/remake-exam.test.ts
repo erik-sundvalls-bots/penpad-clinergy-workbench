@@ -3,6 +3,7 @@ import { examOf, formOf, setGeneratedExams, setGeneratedForms } from "../remake/
 import { generateRemakeExams } from "../remake/src/form/exams.ts";
 import { generateRemakeForms, loadExtractFromDir, type DirReader } from "../remake/src/form/generate.ts";
 import {
+  addExtraExam,
   emptyFormState,
   findingsFromForm,
   setExamSign,
@@ -46,6 +47,17 @@ describe("examination entry and On Examination prose", () => {
     state = setExamStatus(state, "DemoRegionExam", "left", "normal");
     const findings = findingsFromForm(form, state);
     expect(findings.some((f) => f.summary === "normal" && f.laterality === "left")).toBe(true);
+    // Summary & record rendering use includeExams: false so exam lines appear only under On Examination.
+    const withoutExams = findingsFromForm(form, state, { includeExams: false });
+    expect(withoutExams.some((f) => f.summary === "normal" && f.laterality === "left")).toBe(false);
+  });
+
+  it("includes extra exams added with All… in onExamination()", () => {
+    const form = { ...formOf("DemoBetaSign")!, examinations: [] };
+    let state = emptyFormState(form);
+    state = addExtraExam(state, { exam: "DemoRegionExam", perSide: ["left", "right"], signs: [] });
+    state = setExamStatus(state, "DemoRegionExam", "left", "normal");
+    expect(onExamination(form, state)).toBe("On Examination\nLeft demo region normal");
   });
 
   it("composes a walkthrough-shaped examination block", () => {

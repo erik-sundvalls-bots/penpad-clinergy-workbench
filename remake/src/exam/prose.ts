@@ -263,7 +263,7 @@ export function examSideMorePreview(
 /** The whole examination block, or "" when nothing was examined. */
 export function onExamination(form: RemakeForm, formState: FormState): string {
   const lines: string[] = [];
-  for (const entry of form.examinations ?? []) {
+  for (const entry of [...(form.examinations ?? []), ...(formState.extraExams ?? [])]) {
     const definition = examOf(entry.exam);
     if (!definition) continue;
     for (const side of examSidesFor(entry, definition)) {
