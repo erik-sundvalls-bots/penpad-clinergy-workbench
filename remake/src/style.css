@@ -523,28 +523,41 @@ button { cursor: pointer; }
 .link-row .lab { min-width: 10rem; }
 .more-layer-row {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 8px 10px;
   margin-top: 6px;
 }
-.more-layer-meta {
+.more-layer-attrs {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px 14px;
   flex: 1 1 12rem;
   min-width: 0;
-  padding-top: 2px;
+}
+.more-layer-attr {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  min-width: 0;
+  gap: 1px;
+}
+.more-layer-attr-name {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.2;
+}
+.more-layer-attr-val {
+  font-size: 0.78rem;
+  color: #1f4d36;
+  font-weight: 500;
+  line-height: 1.2;
 }
 .more-layer-hint {
   font-size: 0.78rem;
   color: var(--muted);
-  line-height: 1.3;
-}
-.more-layer-selected {
-  font-size: 0.76rem;
-  color: #1f4d36;
-  font-weight: 500;
   line-height: 1.3;
 }
 .link-row .more-preview {

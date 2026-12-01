@@ -145,7 +145,7 @@ import { formatLanguageError } from "./i18n/validate.ts";
 import { getSentenceKnowledge, sentenceKnowledge } from "./knowledge-data.ts";
 import type { RemakeForm, FormExam, FormLink, FormRow } from "./knowledge-data.ts";
 import { examSideMorePreview, examSidesFor, onExamination, sideLabel } from "./exam/prose.ts";
-import { linkMorePreview, moreLayerHint, moreLayerSelectionSummary } from "./form/more-hints.ts";
+import { linkMorePreview, moreLayerHint, moreLayerItems } from "./form/more-hints.ts";
 import type { ExamDefinition } from "./form/exams.ts";
 import { examSignTreeCaption, examSignsFor, examTreeCaption, inheritedSublocationRow, inlineExamSign, resolveExamSiteLocation, sidedExamCaption, signHasFeatureFolder } from "./form/exam-tree.ts";
 
@@ -2588,13 +2588,21 @@ function formFields(form: RemakeForm, fs: FormState, commit: (next: FormState) =
       commit({ ...fs, moreOpen: !fs.moreOpen });
     });
     moreRow.append(more);
-    const hint = moreLayerHint(form, fs);
-    const selected = moreLayerSelectionSummary(form, fs);
-    if (hint || selected) {
-      const meta = el("div", { class: "more-layer-meta" });
-      if (hint) meta.append(el("span", { class: "more-layer-hint" }, hint));
-      if (selected) meta.append(el("span", { class: "more-layer-selected" }, selected));
-      moreRow.append(meta);
+    if (fs.moreOpen) {
+      const hint = moreLayerHint(form, fs);
+      if (hint) moreRow.append(el("span", { class: "more-layer-hint" }, hint));
+    } else {
+      const items = moreLayerItems(form, fs);
+      if (items.length) {
+        const attrs = el("div", { class: "more-layer-attrs" });
+        for (const item of items) {
+          const box = el("span", { class: item.selected ? "more-layer-attr filled" : "more-layer-attr" });
+          box.append(el("span", { class: "more-layer-attr-name" }, item.caption));
+          if (item.selected) box.append(el("span", { class: "more-layer-attr-val" }, item.selected));
+          attrs.append(box);
+        }
+        moreRow.append(attrs);
+      }
     }
     desc.append(moreRow);
   }

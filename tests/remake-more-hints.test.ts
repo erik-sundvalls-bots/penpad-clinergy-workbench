@@ -18,6 +18,7 @@ import {
   linkMorePreview,
   moreLayerCaptions,
   moreLayerHint,
+  moreLayerItems,
   moreLayerSelections,
   moreLayerSelectionSummary,
 } from "../remake/src/form/more-hints.ts";
@@ -43,28 +44,42 @@ describe("moreLayerHint (>> more / << hide)", () => {
     expect(moreLayerHint(absences, expanded)).toBe("döljer svårighetsgrad + förlopp");
   });
 
-  it("shows selected values in small text when hidden (collapsed) and omits them when expanded", () => {
+  it("pairs each hidden attribute caption with its selected answer (if any) without redundant repetition", () => {
     const absences = formOf("AbsencesSymptom")!;
     let fs = emptyFormState(absences);
-    expect(moreLayerSelectionSummary(absences, fs)).toBe("");
 
-    // Select severity = severe and progress = worse inside the moreLayer, then collapse.
+    // Unselected: captions only, empty selected values.
+    expect(moreLayerItems(absences, fs)).toEqual([
+      { caption: "severity", selected: "" },
+      { caption: "progress", selected: "" },
+    ]);
+
+    // Partially selected: only severity has a value underneath it.
     const sevRow = absences.moreLayer.find((r) => r.feature === "AbsoluteSeverity")!;
     const progRow = absences.moreLayer.find((r) => r.feature !== "AbsoluteSeverity")!;
     fs = setFeatureValue(fs, sevRow.feature!, "severe", false);
+    expect(moreLayerItems(absences, fs)).toEqual([
+      { caption: "severity", selected: "severe" },
+      { caption: "progress", selected: "" },
+    ]);
+
+    // Both selected in English and Swedish.
     fs = setFeatureValue(fs, progRow.feature!, String(progRow.values![progRow.values!.length - 1]), false);
-
-    // Expanded: fields are visible, so no redundant summary line.
-    expect(moreLayerSelectionSummary(absences, { ...fs, moreOpen: true })).toBe("");
-
-    // Collapsed: shows what was selected in English and Swedish.
-    const enItems = moreLayerSelections(absences, { ...fs, moreOpen: false });
+    const enItems = moreLayerItems(absences, { ...fs, moreOpen: false });
     expect(enItems).toHaveLength(2);
-    expect(enItems[0]).toBe("severity: severe");
-    expect(moreLayerSelectionSummary(absences, { ...fs, moreOpen: false })).toMatch(/^Selected: severity: severe · progress: /);
+    expect(enItems[0]).toEqual({ caption: "severity", selected: "severe" });
+    expect(enItems[1]?.caption).toBe("progress");
+    expect(enItems[1]?.selected.length).toBeGreaterThan(0);
+
+    // Expanded: legacy summary helper stays empty.
+    expect(moreLayerSelectionSummary(absences, { ...fs, moreOpen: true })).toBe("");
+    expect(moreLayerSelections(absences, { ...fs, moreOpen: false })[0]).toBe("severity: severe");
 
     setLanguagePack(sv);
-    expect(moreLayerSelectionSummary(absences, { ...fs, moreOpen: false })).toMatch(/^Valt: svårighetsgrad: svår · förlopp: /);
+    const svItems = moreLayerItems(absences, { ...fs, moreOpen: false });
+    expect(svItems[0]).toEqual({ caption: "svårighetsgrad", selected: "svår" });
+    expect(svItems[1]?.caption).toBe("förlopp");
+    expect(svItems[1]?.selected.length).toBeGreaterThan(0);
   });
 
   it("works on multi-descriptor more layers like thumb pain and returns empty when no more layer exists", () => {
