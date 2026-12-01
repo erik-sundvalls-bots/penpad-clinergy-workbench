@@ -311,14 +311,11 @@ export function topicsForSelector(
   } else {
     pool = Object.keys(topics).filter((id) => topics[id].category === categoryOf(kind));
   }
-  if (location && locationTopicIndex[location]) {
-    const allowed = new Set(locationTopicIndex[location].tsLinks);
+  if (isSelectableLocation(location)) {
     const qdeLoc = new Map(
       (opts.commonTopics ?? (kind === "QDE" ? commonTopicsForSex(opts.sex) : [])).map((r) => [r.id, r.location]),
     );
-    pool = pool.filter((id) =>
-      allowed.has(id) || formMatchesLocation(id, location) || qdeLoc.get(id) === location,
-    );
+    pool = pool.filter((id) => topicAllowedAtLocation(id, location, qdeLoc.get(id)));
   }
   if (kind !== "QDE" && system && !isAllSystem(system)) {
     pool = pool.filter((id) => (topicSystemIndex[id] ?? []).includes(system));
@@ -328,7 +325,29 @@ export function topicsForSelector(
 
 function formMatchesLocation(topic: string, location: string): boolean {
   const form = formOf(topic);
-  return form?.location === location;
+  return !!form?.location && form.location === location;
+}
+
+/** Body-map "null" and empty values mean no location is selected. */
+export function isSelectableLocation(location: string | null | undefined): location is string {
+  return !!location && location !== "null";
+}
+
+/**
+ * Whether this topic is sanctioned at a body-map site. The original topic
+ * selector used the site's topic-selector links; we also keep a form whose
+ * baked location is this site, a Common Topics row with that default site,
+ * and a locative table entry naming the site. A site that has no index
+ * entry does not fall back to the unfiltered system list.
+ */
+export function topicAllowedAtLocation(topic: string, location: string, qdeLocation?: string | null): boolean {
+  if (!isSelectableLocation(location)) return true;
+  const links = locationTopicIndex[location]?.tsLinks ?? [];
+  if (links.includes(topic)) return true;
+  if (formMatchesLocation(topic, location)) return true;
+  if (qdeLocation === location) return true;
+  const locatives = getSentenceKnowledge().locatives[topic] ?? [];
+  return locatives.some((item) => item.location === location);
 }
 
 export type SelectorKind = "QDE" | "SYM" | "DIS" | "CHK" | "FH" | "PMH" | "INT";

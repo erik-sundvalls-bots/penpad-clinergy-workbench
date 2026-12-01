@@ -1591,6 +1591,15 @@ function graphic(): HTMLElement {
     plane.append(el("div", { class: "hot-label" }, state.location ? t("Location: {name}", { name: cd(state.location) }) : t("Location: none")));
   }
   wrap.append(plane);
+  if (state.selectorKind === "DIS" && isAllSystem(state.system) && !state.openInset) {
+    wrap.append(
+      el(
+        "div",
+        { class: "sys-hint-overlay" },
+        t("Please select an organ system to filter and reduce the options"),
+      ),
+    );
+  }
 
   const toLocal = (ev: MouseEvent) => {
     const r = wrap.getBoundingClientRect();
@@ -1715,7 +1724,7 @@ function topicList(): HTMLElement {
     state.searchLaterality = hits[0]?.laterality ?? null;
     if (!rows.length) hint = t("No topics match this location, system, or search.");
   } else if (state.selectorKind === "DIS" && isAllSystem(state.system)) {
-    hint = t("Choose a body system to see diseases.");
+    hint = t("Please select an organ system to filter and reduce the options");
     state.searchLocation = null;
     state.searchLaterality = null;
   } else if (isHierarchicalKind(state.selectorKind)) {
@@ -2663,7 +2672,7 @@ function helpWindowView(): HTMLElement {
     [t("Word search"), t("Type in the topic search box to filter names. A plain word still matches any part of a name (cough, wheez). Shorthand uses short prefixes, a site, and optional side or history flags, and searches every list — not only the one on screen. Examples: “lum r sho” finds a lump on the right shoulder; “ras bac” finds a rash on the back; “hyp fh” finds a family-history topic; “ver ph” finds a past-history topic. r and l set laterality; fh and ph (or pmh) limit the search to family or past history. Opening or accepting a hit applies the site and side from the query.")],
     [t("Common topics"), t("Quick data entry lists a short set of commonly used topics. Some labels are locative phrases such as “lump in breast”; the remake resolves them to the catalogue topic and, where the list names a site, applies that site when you open or accept the item. Customise… (also available here) lets you add or remove topics for the current patient’s sex. The change is kept in this browser until you reset to the default list.")],
     [t("Two-step lists"), t("Family history, past history and interventions start with a general list. Choosing a heading that has more specific topics opens that second list (the general topic itself stays available at the top). Interventions are shown as two groups: actions above procedures. Search, or the Back button, returns you to the general list or to a flat result list.")],
-    [t("Diseases under All"), t("The disease list stays empty until you choose a body system. Symptoms, health checks and common topics do not need a system first.")],
+    [t("Diseases under All"), t("Until you choose an organ system, the disease list stays empty and the start picture asks you to select a system to filter and reduce the options. Symptoms, health checks and common topics do not need a system first.")],
     [t("All… on a form"), t("Each of Associated symptoms and signs, Diagnoses, Further history, Interventions and Examinations has an All… control on the section heading. Use it to add a topic or examination that is not already on the form. Interventions and further history start empty and are filled this way.")],
     [t("Accept without a form"), t("A single click still opens the form. To record the topic with its usual defaults and no further detail, press Accept on the row or Accept in the selector footer (with a topic selected).")],
     [t("Body map"), t("Hover highlights a region and shows its name. A click selects the smallest region under the pointer. If that region has a closer inset, the inset opens (body → arm → hand → thumb). Clicking empty space clears the location and closes the inset.")],
