@@ -3,7 +3,7 @@
   "id": "sv",
   "name": "Svenska",
   "language": "sv",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "license": {
     "name": "CC0 1.0 Universal (public domain dedication)",
     "spdx": "CC0-1.0",
@@ -254,7 +254,8 @@
     "right": "höger",
     "left": "vänster",
     "family history": "hereditet",
-    "past history": "tidigare sjukdomar"
+    "past history": "tidigare sjukdomar",
+    "hides {items}": "döljer {items}"
   },
   "uiByKind": {
     "symptom": {

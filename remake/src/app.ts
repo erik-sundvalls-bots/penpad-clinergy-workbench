@@ -138,7 +138,8 @@ import {
 import { formatLanguageError } from "./i18n/validate.ts";
 import { getSentenceKnowledge, sentenceKnowledge } from "./knowledge-data.ts";
 import type { RemakeForm, FormExam, FormLink, FormRow } from "./knowledge-data.ts";
-import { examSidesFor, onExamination, sideLabel } from "./exam/prose.ts";
+import { examSideMorePreview, examSidesFor, onExamination, sideLabel } from "./exam/prose.ts";
+import { linkMorePreview, moreLayerHint } from "./form/more-hints.ts";
 import type { ExamDefinition } from "./form/exams.ts";
 import { examSignTreeCaption, examSignsFor, examTreeCaption, inheritedSublocationRow, inlineExamSign, resolveExamSiteLocation, sidedExamCaption, signHasFeatureFolder } from "./form/exam-tree.ts";
 
@@ -2235,6 +2236,10 @@ function examSection(form: RemakeForm, fs: FormState, commit: (next: FormState) 
       const more = btn(t("more…"), () => openExamPopup(entry, side));
       if (isExamSideDirty({ ...current, status: undefined })) more.classList.add("on");
       row.append(more);
+      const preview = examSideMorePreview(entry, definition, current, side);
+      if (preview) {
+        row.append(el("span", { class: "more-preview", title: preview }, preview));
+      }
       sec.append(row);
     }
   }
@@ -2488,10 +2493,14 @@ function formFields(form: RemakeForm, fs: FormState, commit: (next: FormState) =
     desc.append(featureRow(form, fs, row, commit));
   }
   if (hasMoreLayer(form)) {
+    const moreRow = el("div", { class: "more-layer-row" });
     const more = btn(fs.moreOpen ? t("<< hide") : t(">> more"), () => {
       commit({ ...fs, moreOpen: !fs.moreOpen });
     });
-    desc.append(more);
+    moreRow.append(more);
+    const hint = moreLayerHint(form, fs);
+    if (hint) moreRow.append(el("span", { class: "more-layer-hint" }, hint));
+    desc.append(moreRow);
   }
   col.append(desc);
 
@@ -2707,6 +2716,10 @@ function linkSection(
       if (linkHasAcceptedForm(fs, bag, link.item)) more.classList.add("on");
       if (!formForTopic(link.preCoordinated ?? link.concept)) more.disabled = true;
       row.append(more);
+      const preview = linkMorePreview(fs, bag, link.item);
+      if (preview) {
+        row.append(el("span", { class: "more-preview", title: preview }, preview));
+      }
     }
     sec.append(row);
   }
