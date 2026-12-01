@@ -16,6 +16,7 @@ import {
   type BodyMapData,
 } from "./knowledge-data.ts";
 import { searchIsActive, searchTopics, type LateralityToken } from "./selector/search.ts";
+import { moveSearchHighlight, previewBareTopicSentence, searchHasSite } from "./selector/preview.ts";
 import {
   commonTopicsForSex,
   isCustomCommonTopics,
@@ -659,7 +660,7 @@ function cancelExamPopupIfAllowed(): void {
 function gpWindow(): HTMLElement {
   const fill = el("div", { class: "win-gp-fill" });
   const tabs = el("div", { class: "win-tabs" });
-  const topics = btn(t("Topics"), () => { state.gpTab = "topics"; render(); });
+  const topics = btn(t("Topics"), () => { state.gpTab = "topics"; focusTopicSearch = true; render(); });
   if (state.gpTab === "topics") topics.classList.add("on");
   tabs.append(topics);
   if (state.form) {
@@ -1516,6 +1517,17 @@ function packListRow(item: PackListItem): HTMLElement {
   return row;
 }
 
+/** Focus the topic search box after the next render (opening the selector, or returning to Topics). */
+let focusTopicSearch = false;
+
+function focusTopicSearchField(): void {
+  const field = root.querySelector<HTMLInputElement>("input.topic-search");
+  if (!field) return;
+  field.focus();
+  const end = field.value.length;
+  field.setSelectionRange(end, end);
+}
+
 function openSelector(kind: SelectorKind): void {
   state.selectorKind = kind;
   state.system = DEFAULT_SYSTEM;
@@ -1529,6 +1541,7 @@ function openSelector(kind: SelectorKind): void {
   state.searchLocation = null;
   state.gpOpen = true;
   state.gpTab = "topics";
+  focusTopicSearch = true;
   render();
 }
 
@@ -1843,13 +1856,14 @@ function topicList(): HTMLElement {
   const pane = el("div", { class: "list-pane" });
   const search = document.createElement("input");
   search.type = "search";
+  search.className = "topic-search";
   search.placeholder = t("Search (e.g. lum r sho)");
   search.setAttribute("aria-label", t("Search topics (keyboard)"));
   search.value = state.topicQuery;
   search.addEventListener("input", () => {
     state.topicQuery = search.value;
     render();
-    const again = root.querySelector<HTMLInputElement>("input[type=search]");
+    const again = root.querySelector<HTMLInputElement>("input.topic-search");
     if (again) {
       again.focus();
       again.setSelectionRange(state.topicQuery.length, state.topicQuery.length);
@@ -1869,8 +1883,12 @@ function topicList(): HTMLElement {
   if (searching) {
     const hits = searchTopics(state.topicQuery, { include: (id) => topicAllowedForSex(id, sex) });
     rows = hits.map((h) => ({ id: h.id, kind: h.kind, location: h.location, laterality: h.laterality }));
-    state.searchLocation = hits[0]?.location ?? null;
-    state.searchLaterality = hits[0]?.laterality ?? null;
+    if (rows.length && !rows.some((r) => r.id === state.selectedTopic)) {
+      state.selectedTopic = rows[0].id;
+    }
+    const highlighted = rows.find((r) => r.id === state.selectedTopic) ?? rows[0];
+    state.searchLocation = highlighted?.location ?? null;
+    state.searchLaterality = highlighted?.laterality ?? null;
     if (!rows.length) hint = t("No topics match this location, system, or search.");
   } else if (state.selectorKind === "DIS" && isAllSystem(state.system)) {
     hint = t("Please select an organ system to filter and reduce the options");
@@ -1954,9 +1972,30 @@ function topicList(): HTMLElement {
     list.append(wrap);
   }
 
+  if (searching && searchHasSite(state.topicQuery) && state.selectedTopic) {
+    const sentence = previewBareTopicSentence(
+      state.selectedTopic,
+      openLocationFor(state.selectedTopic),
+      state.searchLaterality,
+    );
+    if (sentence) {
+      const preview = el("div", { class: "search-preview" });
+      preview.append(el("p", { class: "search-preview-sentence" }, sentence));
+      preview.append(el("span", { class: "search-preview-hint" }, t("⏎ accepts")));
+      pane.append(preview);
+    }
+  }
+
   const count = rows.filter((r) => !r.id.startsWith("__section:")).length;
   pane.append(el("p", { class: "note" }, state.location ? t("{n} topics at {place}", { n: count, place: cd(state.location) }) : t("{n} topics", { n: count })));
   pane.append(list);
+  if (focusTopicSearch) {
+    focusTopicSearch = false;
+    queueMicrotask(() => {
+      focusTopicSearchField();
+      list.querySelector(".topic-row .sel")?.scrollIntoView({ block: "nearest" });
+    });
+  }
   return pane;
 }
 
@@ -2854,7 +2893,7 @@ function helpWindowView(): { fill: HTMLElement; footer: HTMLElement } {
   panel.append(el("p", { class: "note" }, t("These notes describe features that are easy to miss. They follow the original data-entry tools, with the remake’s layout and language packs.")));
 
   const sections: Array<[string, string]> = [
-    [t("Word search"), t("Type in the topic search box to filter names. A plain word still matches any part of a name (cough, wheez). Shorthand uses short prefixes, a site, and optional side or history flags, and searches every list — not only the one on screen. Examples: “lum r sho” finds a lump on the right shoulder; “ras bac” finds a rash on the back; “hyp fh” finds a family-history topic; “ver ph” finds a past-history topic. r and l set laterality; fh and ph (or pmh) limit the search to family or past history. Opening or accepting a hit applies the site and side from the query.")],
+    [t("Word search"), t("Type in the topic search box to filter names. A plain word still matches any part of a name (cough, wheez). Shorthand uses short prefixes, a site, and optional side or history flags, and searches every list — not only the one on screen. Examples: “lum r sho” finds a lump on the right shoulder; “ras bac” finds a rash on the back; “hyp fh” finds a family-history topic; “ver ph” finds a past-history topic. r and l set laterality; fh and ph (or pmh) limit the search to family or past history. Opening or accepting a hit applies the site and side from the query. When the query names a site, a live preview of the note that would be written appears under the search box; the arrow keys move between hits, and Enter records the highlighted topic without opening its form.")],
     [t("Common topics"), t("Quick data entry lists a short set of commonly used topics. Some labels are locative phrases such as “lump in breast”; the remake resolves them to the catalogue topic and, where the list names a site, applies that site when you open or accept the item. Customise… (also available here) lets you add or remove topics for the current patient’s sex. The change is kept in this browser until you reset to the default list.")],
     [t("Two-step lists"), t("Family history, past history and interventions start with a general list. Choosing a heading that has more specific topics opens that second list (the general topic itself stays available at the top). Interventions are shown as two groups: actions above procedures. Search, or the Back button, returns you to the general list or to a flat result list.")],
     [t("Diseases under All"), t("Until you choose an organ system, the disease list stays empty and the start picture asks you to select a system to filter and reduce the options. Symptoms, health checks and common topics do not need a system first.")],
@@ -2862,7 +2901,7 @@ function helpWindowView(): { fill: HTMLElement; footer: HTMLElement } {
     [t("Accept without a form"), t("A single click still opens the form. To record the topic with its usual defaults and no further detail, press Accept on the row or Accept in the selector footer (with a topic selected).")],
     [t("Body map"), t("Hover highlights a region and shows its name. A click selects the smallest region under the pointer. If that region has a closer inset, the inset opens (body → arm → hand → thumb). Clicking empty space clears the location and closes the inset.")],
     [t("Image hitboxes"), t("Config → Show image hitboxes overlays every clickable region on the body map with its target name. Regions with a dashed border open a closer inset image; solid borders select that site directly.")],
-    [t("Keyboard"), t("Esc closes a menu, a confirmation, a popup, Help, Language, or the selector list, in that order. Enter accepts a changed popup, or opens the selected topic from the list. From the host, F4 opens common topics; S, D, C, F, P and I open the other selectors.")],
+    [t("Keyboard"), t("Esc closes a menu, a confirmation, a popup, Help, Language, or the selector list, in that order. Enter accepts a changed popup, or opens the selected topic from the list. In the topic search box, when a shorthand site preview is shown, Enter records that topic. The arrow keys move the highlighted search hit. From the host, F4 opens common topics; S, D, C, F, P and I open the other selectors. Opening a selector puts the caret in the search box.")],
     [t("Unsaved forms"), t("Closing a form or popup that you have changed asks you to confirm before the entries are discarded. Accept writes them to the record. Clear form wipes only the values on that form; Reset demo clears saved records for both patients in this browser.")],
     [t("Languages"), t("Language… sets the language of the screens and of the generated sentences. English is the default. You can upload a language pack, download an English template, and optionally stack extra languages under the summary. Anything a pack does not translate stays in English. Packs are stored in this browser.")],
   ];
@@ -3043,7 +3082,38 @@ function el(tag: string, attrs: Record<string, string> = {}, text?: string): HTM
   return node;
 }
 
+function handleTopicSearchKeys(ev: KeyboardEvent): boolean {
+  if (state.menu || state.confirm) return false;
+  if (!state.gpOpen || state.gpTab !== "topics") return false;
+  if (!searchIsActive(state.topicQuery)) return false;
+  const sex = patient().sex;
+  const hits = searchTopics(state.topicQuery, { include: (id) => topicAllowedForSex(id, sex) });
+  const ids = hits.map((h) => h.id);
+
+  if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+    ev.preventDefault();
+    const next = moveSearchHighlight(ids, state.selectedTopic, ev.key === "ArrowDown" ? 1 : -1);
+    if (next) {
+      state.selectedTopic = next;
+      const hit = hits.find((h) => h.id === next);
+      state.searchLocation = hit?.location ?? null;
+      state.searchLaterality = hit?.laterality ?? null;
+      focusTopicSearch = true;
+      render();
+    }
+    return true;
+  }
+
+  if (ev.key === "Enter" && searchHasSite(state.topicQuery) && state.selectedTopic) {
+    ev.preventDefault();
+    acceptBareTopic(state.selectedTopic);
+    return true;
+  }
+  return false;
+}
+
 function onKey(ev: KeyboardEvent): void {
+
   const typing = ev.target instanceof HTMLInputElement || ev.target instanceof HTMLTextAreaElement || ev.target instanceof HTMLSelectElement;
   if (ev.key === "Escape") {
     if (state.menu) { state.menu = null; render(); ev.preventDefault(); return; }
@@ -3059,6 +3129,7 @@ function onKey(ev: KeyboardEvent): void {
     if (state.gpOpen && state.gpTab === "topics") { closeGpWindow(); ev.preventDefault(); return; }
     return;
   }
+  if (handleTopicSearchKeys(ev)) return;
   if (ev.key === "Enter" && !typing && !state.menu && !state.confirm) {
     if (state.examPopup) {
       if (examPopupAcceptEnabled(state.examPopup)) { acceptExamPopup(); ev.preventDefault(); }
