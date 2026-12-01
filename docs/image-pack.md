@@ -255,7 +255,7 @@ default, change that one line to `nude`.
 | Pack | Labels |
 | --- | --- |
 | `cc0-clinical-vector` | Arm and leg arteries, veins and nerves and the neck (`Arm_art2`, `Armvein2`, `Armnrv2`, `Leg_art2`, `Legvein2`, `Legnrv2`, `Neckcvs2`) are text-free, with badges and leader lines drawn by the remake. The other pictures that still carry text are flagged `bakedLabels: true`. |
-| `cc0-davinci-2x` | Version 1.2.3 (115 pictures): the eleven labelled insets stay text-free, with 65 badges and leader lines drawn by the remake. Female variants of the shared overviews (`Endomain_F`, `Cvsmain_F`, `Digmain_F`, and unused `Endmain_F`) are linked with `variants`, as are the skinless muscle overviews and insets. `M_main` / `F_main` are clothed Renaissance plates used for SYM and the disease-selector "all" view (`defaultBody: draped`); the previous nudes are kept as `M_main_nude` / `F_main_nude` for skeletal and derm maps, and for a `defaultBody: nude` switch (which also covers Level1). The muscle filter uses the skinless full-body overviews (`Musmain` / `F_musmain`) and skinless insets for head, arm, chest, abdomen, back and pelvis. |
+| `cc0-davinci-2x` | Version 1.2.4 (116 pictures): the eleven labelled insets stay text-free, with 65 badges and leader lines drawn by the remake. Female variants of the shared overviews (`Endomain_F`, `Cvsmain_F`, `Digmain_F`, and unused `Endmain_F`) are linked with `variants`, as are the skinless muscle overviews and insets. The male cardiovascular overview (`Cvsmain`) is a left/right split-vessel plate (veins on the figure's right, arteries on the left); the previous combined plate is kept as `Cvsmain_combined`. `M_main` / `F_main` are clothed Renaissance plates used for SYM and the disease-selector "all" view (`defaultBody: draped`); the previous nudes are kept as `M_main_nude` / `F_main_nude` for skeletal and derm maps, and for a `defaultBody: nude` switch (which also covers Level1). The muscle filter uses the skinless full-body overviews (`Musmain` / `F_musmain`) and skinless insets for head, arm, chest, abdomen, back and pelvis. The system filter's All button is text-only (no icon art). |
 | `cc0-placeholders` | `bakedLabels: true`: the outlines carry only their own placeholder caption. |
 
 In 1.1.0 the hotspot boxes were redrawn together with the pictures: each badge
@@ -313,6 +313,36 @@ both figures). Psyche uses the surface map, so it inherits the new
 back zones. VisualAnatomy is unchanged: the original Eye3 concept list
 has no lacrimal concept, so the structure at the inner canthus / nasal
 root is left unclickable.
+
+In 1.2.4 the male cardiovascular overview is redrawn as a split-vessel plate
+(veins on one side, arteries on the other), matching the female overview;
+the previous combined male plate is kept as `Cvsmain_combined`. VisualAnatomy
+eye hitboxes and the five sublocation boxes on the skinless head-muscle
+insets (`Mus_m_head`, `Mus_f_head`) are recalibrated to the drawings. Several
+system-filter icons are updated, and the All filter is a text-only caption
+(the pack omits `buttonUp` / `buttonDown` for that option; the remake skips
+the `<img>` when no button id is present). The disease-selector Psyche filter
+uses `MaleLevel1` / `FemaleLevel1` (one `BodyAsAWhole` zone), as in the
+original and the other CC0 packs; 1.2.2–1.2.3 had pointed it at the surface
+map. The symptom-selector Psyche filter and both selectors' lymphoreticular
+filters already matched the original (surface map in SYM, Level1 in DIS) and
+are unchanged. The disease-selector All view keeps the `MaleSelectSystem` /
+`FemaleSelectSystem` maps, but those maps now have a single `BodyAsAWhole`
+zone (replacing the body-part zones added in 1.2.2–1.2.3). No other selector
+mode uses SelectSystem; SYM and the history selectors still use the surface
+map for All. The same BodyAsAWhole change is in the clinical-vector and
+placeholder packs, where SelectSystem had kept a `concept: "null"` region.
+The disease list under All stays empty until a body system is chosen. While
+that list is empty, a compact word-search cheat sheet sits under the
+organ-system hint, with clickable examples and site abbreviations generated
+from the search index and the surface maps. The sheet is shown only while
+the topic search box is empty; typing replaces it with search results, and
+clearing the box brings it back. Image hitbox overlays are outline-only
+(no fill) with a slightly thinner stroke. The
+1.2.3 back-view and body-part zone retunes on the surface, derm, skeletal,
+muscular and nervous maps are unchanged. Coordinates stay in pack.yaml /
+pack.json.
+
 
 ## How the remake uses a pack
 

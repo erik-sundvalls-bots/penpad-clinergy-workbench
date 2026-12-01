@@ -130,9 +130,9 @@ describe("Da Vinci pack sex variants and muscle maps", () => {
       expect(imageIdForSex(davinci, female, "male"), female).toBe(male);
       expect(imageIdForSex(davinci, female, "female"), female).toBe(female);
     }
-    expect(davinci.version).toBe("1.2.3");
+    expect(davinci.version).toBe("1.2.4");
     expect(davinci.defaultBody).toBe("draped");
-    expect(Object.keys(davinci.images)).toHaveLength(115);
+    expect(Object.keys(davinci.images)).toHaveLength(116);
   });
 
   it("uses draped plates for SYM and the DIS all-view, écorché for muscle, nude for skeletal/derm", () => {
