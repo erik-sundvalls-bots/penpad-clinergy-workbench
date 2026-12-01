@@ -221,6 +221,7 @@ button { cursor: pointer; }
 .sysbar .icon-btn { padding: 1px; width: 36px; height: 36px; display: grid; place-items: center; }
 .sysbar img { width: 32px; height: 32px; image-rendering: auto; }
 .sysbar .icon-btn.has-caption { width: auto; padding: 1px 7px 1px 2px; display: flex; align-items: center; gap: 4px; }
+.sysbar .icon-btn.has-caption:not(:has(img)) { padding: 1px 8px; }
 .sysbar .sys-caption { font-size: 0.8rem; font-weight: 600; }
 .graphic-wrap {
   position: relative;
@@ -315,19 +316,19 @@ button { cursor: pointer; }
 .hitbox-box {
   position: absolute;
   box-sizing: border-box;
-  border: 1px solid rgba(30, 82, 118, 0.58);
-  background: rgba(36, 108, 148, 0.08);
+  border: 0.75px solid rgba(30, 82, 118, 0.78);
+  background: transparent;
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
   overflow: hidden;
 }
 .hitbox-box.opens-inset {
-  border: 1px dashed rgba(154, 78, 14, 0.85);
-  background: rgba(218, 152, 42, 0.09);
+  border: 0.75px dashed rgba(154, 78, 14, 0.9);
+  background: transparent;
 }
 .hitbox-box.is-catchall {
-  border: 1px dotted rgba(30, 82, 118, 0.35);
+  border: 0.75px dotted rgba(30, 82, 118, 0.55);
   background: transparent;
   align-items: flex-end;
 }
@@ -361,8 +362,8 @@ button { cursor: pointer; }
 .hot-hl {
   position: absolute;
   pointer-events: none;
-  background: var(--hl);
-  outline: 1px solid #8a6a28;
+  background: transparent;
+  outline: 0.75px solid #8a6a28;
 }
 .hot-label {
   position: absolute;
@@ -866,3 +867,40 @@ body, #app { background: var(--desktop); }
 .customise-list { margin-top: 8px; max-height: 14rem; overflow: auto; }
 .customise-results { max-height: 10rem; min-height: 0; overflow: auto; }
 
+
+/* Compact word-search cheat sheet under the DIS All organ-system hint. */
+.topics .search-cheatsheet {
+  padding: 4px 8px 8px;
+  font: 0.78rem/1.35 "Segoe UI", "DejaVu Sans", system-ui, sans-serif;
+  color: #4a453c;
+  font-style: normal;
+}
+.topics .search-cheatsheet h3 {
+  margin: 4px 0 2px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #2f2b24;
+}
+.topics .search-cheatsheet p { margin: 0 0 5px; }
+.topics .search-cheatsheet .cheat-label {
+  font-weight: 700;
+  color: #2f2b24;
+}
+.topics .search-cheatsheet .cheat-label::after { content: ":"; }
+.topics .search-cheatsheet button.cheat-ex {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  border: 1px solid #c9c2b3;
+  border-bottom: 1px solid #c9c2b3;
+  border-radius: 3px;
+  padding: 1px 7px;
+  margin: 2px 5px 2px 0;
+  background: #fff;
+  color: #2f2b24;
+  font: inherit;
+  line-height: 1.3;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.topics .search-cheatsheet button.cheat-ex:hover { background: #f4efe3; }

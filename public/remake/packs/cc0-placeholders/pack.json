@@ -14218,7 +14218,7 @@
       ],
       "regions": [
         {
-          "concept": "null",
+          "concept": "BodyAsAWhole",
           "label": null,
           "hotspot": [
             30,
@@ -14247,7 +14247,7 @@
       ],
       "regions": [
         {
-          "concept": "null",
+          "concept": "BodyAsAWhole",
           "label": null,
           "hotspot": [
             30,

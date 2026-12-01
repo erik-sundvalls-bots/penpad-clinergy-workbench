@@ -203,7 +203,8 @@ describe("built-in CC0 Leonardo-style folio pack (default)", () => {
     expect(pack.id).toBe("cc0-davinci-2x");
     expect(pack.license.spdx).toBe("CC0-1.0");
     expect(pack.pixelRatio).toBe(2);
-    expect(Object.keys(pack.images)).toHaveLength(115);
+    expect(Object.keys(pack.images)).toHaveLength(116);
+    expect(pack.version).toBe("1.2.4");
     expect(pack.attribution).toMatch(/Google Antigravity/i);
     expect(pack.license.notice).toMatch(/Google Antigravity/i);
     const text = [
@@ -469,28 +470,27 @@ describe("Da Vinci 1.2.2 click zones and selector maps", () => {
   const pack = assertValidPack(parseYaml(readFileSync(join(DAVINCI, "pack.yaml"), "utf8")));
   const data = bodyMapFromPack(pack);
 
-  it("gives the DIS all-view the surface body-part zones, not a null concept", () => {
+  it("gives the DIS all-view one BodyAsAWhole zone, not body-part boxes or a null concept", () => {
     const male = regionsOf(data, "MaleSelectSystem");
     const female = regionsOf(data, "FemaleSelectSystem");
+    expect(male).toHaveLength(1);
+    expect(female).toHaveLength(1);
+    expect(male[0].concept).toBe("BodyAsAWhole");
+    expect(female[0].concept).toBe("BodyAsAWhole");
     expect(male.some((r) => r.concept === "null")).toBe(false);
-    expect(female.some((r) => r.concept === "null")).toBe(false);
-    for (const want of ["Head", "Abdomen", "Hand", "Foot", "Back", "LowerExtremity"]) {
-      expect(male.some((r) => r.concept === want), want).toBe(true);
-      expect(female.some((r) => r.concept === want), want).toBe(true);
-    }
-    // A click on the clothed figure is a real body-part, not the string "null".
-    const head = male.find((r) => r.concept === "Head")!;
-    const [t, b, l, r] = head.hotspot;
-    const hit = hitTest((l + r) / 2, (t + b) / 2, male, null);
-    expect(hit.concept).toBe("Head");
+    expect(hitTest(164, 60, male, null).concept).toBe("BodyAsAWhole");
+    expect(hitTest(164, 240, female, null).concept).toBe("BodyAsAWhole");
   });
 
-  it("uses the clothed surface map for the disease-selector Psyche filter", async () => {
+  it("uses Level1 (one BodyAsAWhole zone) for the disease-selector Psyche filter, as in the original", async () => {
     const { mapNameForSelector } = await import("../remake/src/selector/anatomy-map.ts");
-    expect(mapNameForSelector(data, "disease", "M", "Psyche")).toBe("MaleSurfaceAnatomy");
-    expect(mapNameForSelector(data, "disease", "F", "Psyche")).toBe("FemaleSurfaceAnatomy");
+    expect(mapNameForSelector(data, "disease", "M", "Psyche")).toBe("MaleLevel1");
+    expect(mapNameForSelector(data, "disease", "F", "Psyche")).toBe("FemaleLevel1");
     expect(data.mainGraphics.MaleLevel1.imageId).toBe("M_main");
     expect(data.mainGraphics.FemaleLevel1.imageId).toBe("F_main");
+    const level1 = regionsOf(data, "MaleLevel1");
+    expect(level1).toHaveLength(1);
+    expect(level1[0].concept).toBe("BodyAsAWhole");
   });
 
   it("places Eye3 clicks on the sagittal section and the frontal eyes", () => {
@@ -527,7 +527,7 @@ describe("Da Vinci 1.2.3 back-view zones", () => {
   const pack = assertValidPack(parseYaml(readFileSync(join(DAVINCI, "pack.yaml"), "utf8")));
   const data = bodyMapFromPack(pack);
 
-  it("clicks the posterior head and legs on the surface, All, and muscle maps", () => {
+  it("clicks the posterior head and legs on the surface and muscle maps; DIS All is BodyAsAWhole", () => {
     const male = regionsOf(data, "MaleSurfaceAnatomy");
     expect(hitTest(164, 60, male, null).concept).toBe("Head");
     expect(hitTest(164, 240, male, null).concept).toBe("LowerExtremity");
@@ -539,8 +539,8 @@ describe("Da Vinci 1.2.3 back-view zones", () => {
     expect(hitTest(180, 70, female, null).concept).toBe("Head"); // bun
     expect(hitTest(164, 240, female, null).concept).toBe("LowerExtremity");
     const all = regionsOf(data, "MaleSelectSystem");
-    expect(hitTest(164, 60, all, null).concept).toBe("Head");
-    expect(hitTest(164, 240, all, null).concept).toBe("LowerExtremity");
+    expect(hitTest(164, 60, all, null).concept).toBe("BodyAsAWhole");
+    expect(hitTest(164, 240, all, null).concept).toBe("BodyAsAWhole");
     const mus = regionsOf(data, "MaleMuscularAnatomy");
     expect(hitTest(164, 60, mus, null).concept).toBe("HeadMuscleGroup");
     expect(hitTest(164, 240, mus, null).concept).toBe("LowerExtremityMuscleGroup");
@@ -569,5 +569,93 @@ describe("Da Vinci 1.2.3 back-view zones", () => {
     const level1 = regionsOf(data, "MaleLevel1");
     expect(level1).toHaveLength(1);
     expect(hitTest(164, 60, level1, null).concept).toBe("BodyAsAWhole");
+  });
+});
+
+describe("Da Vinci 1.2.4 split-vessel plate, eye/head calibration, and text-only All", () => {
+  const pack = assertValidPack(parseYaml(readFileSync(join(DAVINCI, "pack.yaml"), "utf8")));
+  const data = bodyMapFromPack(pack);
+
+  it("gives DIS All a single BodyAsAWhole zone on SelectSystem, which no other selector mode uses", async () => {
+    const { mapNameForSelector, DEFAULT_SYSTEM } = await import("../remake/src/selector/anatomy-map.ts");
+    expect(mapNameForSelector(data, "disease", "M", DEFAULT_SYSTEM)).toBe("MaleSelectSystem");
+    expect(mapNameForSelector(data, "disease", "F", DEFAULT_SYSTEM)).toBe("FemaleSelectSystem");
+    expect(mapNameForSelector(data, "symptom", "M", DEFAULT_SYSTEM)).toBe("MaleSurfaceAnatomy");
+    expect(mapNameForSelector(data, "symptom", "F", DEFAULT_SYSTEM)).toBe("FemaleSurfaceAnatomy");
+    for (const sel of pack.selectors) {
+      if (sel.id === "disease") continue;
+      const all = sel.options.find((o) => o.label === "all" && o.sex === "M");
+      expect(all?.anatomyMap, sel.id).toBe("MaleSurfaceAnatomy");
+    }
+    const male = regionsOf(data, "MaleSelectSystem");
+    expect(male).toHaveLength(1);
+    expect(male[0].concept).toBe("BodyAsAWhole");
+    expect(hitTest(80, 160, male, null).concept).toBe("BodyAsAWhole");
+  });
+
+  it("keeps the previous combined male cardiovascular plate as Cvsmain_combined", () => {
+    expect(pack.images.Cvsmain_combined?.path).toBe("images/bodymap/Cvsmain_combined.webp");
+    expect(pack.maps.CardiovascularAnatomy.image).toBe("Cvsmain");
+  });
+
+  it("omits All-button art so the remake can render a text-only caption", () => {
+    for (const sel of pack.selectors) {
+      for (const opt of sel.options) {
+        if (opt.label !== "all") continue;
+        expect(opt.buttonUp, `${sel.id} ${opt.sex}`).toBeUndefined();
+        expect(opt.buttonDown, `${sel.id} ${opt.sex}`).toBeUndefined();
+      }
+    }
+    const symptom = data.selectors.find((s) => s.tsFlagType === "symptom")!;
+    const all = symptom.options.find((o) => o.system === "FunctionalSystem")!;
+    expect(all.buttonIds).toEqual([]);
+  });
+
+  it("still hits veins on the left of the split cardiovascular plate and arteries on the right", () => {
+    const cvs = regionsOf(data, "CardiovascularAnatomy");
+    expect(hitTest(70, 130, cvs, null).concept).toBe("ArmVein");
+    expect(hitTest(165, 130, cvs, null).concept).toBe("ArmArtery");
+    expect(hitTest(100, 240, cvs, null).concept).toBe("LegVein");
+    expect(hitTest(132, 240, cvs, null).concept).toBe("LegArtery");
+    expect(hitTest(120, 107, cvs, null).concept).toBe("Heart");
+  });
+
+  it("matches the original psyche and lymphoreticular maps in every selector mode", async () => {
+    const { mapNameForSelector } = await import("../remake/src/selector/anatomy-map.ts");
+    // DIS psyche and lymphoreticular use the Level1 overview (one BodyAsAWhole box).
+    expect(mapNameForSelector(data, "disease", "M", "Psyche")).toBe("MaleLevel1");
+    expect(mapNameForSelector(data, "disease", "F", "Psyche")).toBe("FemaleLevel1");
+    expect(mapNameForSelector(data, "disease", "M", "HematopoieticSystem")).toBe("MaleLevel1");
+    expect(mapNameForSelector(data, "disease", "F", "HematopoieticSystem")).toBe("FemaleLevel1");
+    // SYM still uses the surface map, as in the original and the other CC0 packs.
+    expect(mapNameForSelector(data, "symptom", "M", "Psyche")).toBe("MaleSurfaceAnatomy");
+    expect(mapNameForSelector(data, "symptom", "F", "Psyche")).toBe("FemaleSurfaceAnatomy");
+    expect(mapNameForSelector(data, "symptom", "M", "HematopoieticSystem")).toBe("MaleSurfaceAnatomy");
+    expect(mapNameForSelector(data, "symptom", "F", "HematopoieticSystem")).toBe("FemaleSurfaceAnatomy");
+  });
+
+  it("keeps the recalibrated frontal iris and sagittal lens clicks on VisualAnatomy", () => {
+    const eye = regionsOf(data, "VisualAnatomy");
+    expect(hitTest(30, 210, eye, null).concept).toBe("Cornea");
+    expect(hitTest(62, 205, eye, null).concept).toBe("Lens");
+    expect(hitTest(70, 60, eye, null).concept).toBe("Iris");
+    expect(hitTest(174, 60, eye, null).concept).toBe("Iris");
+  });
+});
+
+describe("CC0 packs: DIS All is one BodyAsAWhole zone", () => {
+  it.each([
+    ["cc0-davinci-2x", DAVINCI],
+    ["cc0-clinical-vector", CLINICAL],
+    ["cc0-placeholders", PLACEHOLDERS],
+  ] as const)("%s SelectSystem has a single BodyAsAWhole region and no null concept", (_id, dir) => {
+    const pack = assertValidPack(parseYaml(readFileSync(join(dir, "pack.yaml"), "utf8")));
+    const data = bodyMapFromPack(pack);
+    for (const name of ["MaleSelectSystem", "FemaleSelectSystem"] as const) {
+      const regs = regionsOf(data, name);
+      expect(regs, name).toHaveLength(1);
+      expect(regs[0].concept, name).toBe("BodyAsAWhole");
+      expect(hitTest(120, 160, regs, null).concept).toBe("BodyAsAWhole");
+    }
   });
 });

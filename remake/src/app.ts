@@ -16,6 +16,7 @@ import {
   type BodyMapData,
 } from "./knowledge-data.ts";
 import { searchIsActive, searchTopics, type LateralityToken } from "./selector/search.ts";
+import { searchCheatsheet, showSearchCheatsheet } from "./selector/cheatsheet.ts";
 import { moveSearchHighlight, previewBareTopicSentence, searchHasSite } from "./selector/preview.ts";
 import {
   commonTopicsForSex,
@@ -1648,12 +1649,15 @@ function systemBar(): HTMLElement {
     const caption = systemLabel(opt.label);
     const b = el("button", { class: "icon-btn", type: "button", title: caption }) as HTMLButtonElement;
     if (state.system === opt.system) b.classList.add("on");
-    const img = document.createElement("img");
-    img.alt = caption;
-    img.width = 32;
-    img.height = 32;
-    applySrc(img, id);
-    b.append(img);
+    // A pack may omit button art (the Da Vinci "All" filter is text-only).
+    if (id) {
+      const img = document.createElement("img");
+      img.alt = caption;
+      img.width = 32;
+      img.height = 32;
+      applySrc(img, id);
+      b.append(img);
+    }
     // The first button means "no body-system filter": say so in words, not only with an icon.
     if (opt.system === "FunctionalSystem") {
       b.classList.add("has-caption");
@@ -1935,6 +1939,17 @@ function topicList(): HTMLElement {
   }
 
   if (hint) list.append(el("p", { class: "empty" }, hint));
+  if (showSearchCheatsheet(state.selectorKind, state.system, state.topicQuery)) {
+    list.append(searchCheatsheet(t, (query) => {
+      state.topicQuery = query;
+      render();
+      const again = root.querySelector<HTMLInputElement>("input.topic-search");
+      if (again) {
+        again.focus();
+        again.setSelectionRange(query.length, query.length);
+      }
+    }));
+  }
   for (const row of rows) {
     if (row.id.startsWith("__section:")) {
       const title = row.section === "action" ? t("Actions") : t("Procedures");

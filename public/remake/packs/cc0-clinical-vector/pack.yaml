@@ -4939,7 +4939,7 @@ maps:
     hotspot: [30, 324, 3, 236]
     rect: [0, 0, 0, 0]
     regions:
-      - concept: "null"
+      - concept: BodyAsAWhole
         label: null
         hotspot: [30, 324, 3, 236]
         sublocations: []
@@ -4949,7 +4949,7 @@ maps:
     hotspot: [30, 324, 3, 236]
     rect: [0, 0, 0, 0]
     regions:
-      - concept: "null"
+      - concept: BodyAsAWhole
         label: null
         hotspot: [30, 324, 3, 236]
         sublocations: []
