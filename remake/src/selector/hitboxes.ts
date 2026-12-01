@@ -167,3 +167,40 @@ export function hitboxOverlay(
 
   return container;
 }
+
+/**
+ * Compact on/off switch placed on the right side of the body-map header bar
+ * (`Location: …`), with the toggle switch rendered directly in front of the
+ * localized "Hitboxes" label.
+ */
+export function hitboxSwitchButton(
+  t: (text: string) => string,
+  on: boolean,
+  onToggle: () => void,
+  doc: Document = document,
+): HTMLButtonElement {
+  const b = doc.createElement("button");
+  b.type = "button";
+  b.className = on ? "hitbox-switch on" : "hitbox-switch";
+  b.setAttribute("role", "switch");
+  b.setAttribute("aria-checked", on ? "true" : "false");
+  b.title = on ? t("Hide image hitboxes") : t("Show image hitboxes");
+
+  const track = doc.createElement("span");
+  track.className = "switch-track";
+  track.setAttribute("aria-hidden", "true");
+  const thumb = doc.createElement("span");
+  thumb.className = "switch-thumb";
+  track.append(thumb);
+
+  const label = doc.createElement("span");
+  label.className = "switch-label";
+  label.textContent = t("Hitboxes");
+
+  b.append(track, label);
+  b.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    onToggle();
+  });
+  return b;
+}

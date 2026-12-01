@@ -36,7 +36,7 @@ import {
 import { hierarchicalList, isHierarchicalKind } from "./selector/hierarchy.ts";
 import { topicAllowedForSex } from "./selector/sex.ts";
 import { hitTest, insetForConcept, regionsOf, type Hotspot } from "./selector/hit.ts";
-import { hitboxOverlay, rememberShowHitboxes, startupShowHitboxes, visibleHitboxes } from "./selector/hitboxes.ts";
+import { hitboxOverlay, hitboxSwitchButton, rememberShowHitboxes, startupShowHitboxes, visibleHitboxes } from "./selector/hitboxes.ts";
 import { DEFAULT_SYSTEM, mapNameForSelector, tsFlagForKind } from "./selector/anatomy-map.ts";
 import { getActivePack, imageSize, imageUrl, setActivePack } from "./images/source.ts";
 import { imageIdForSex } from "./images/variants.ts";
@@ -851,18 +851,6 @@ function menubar(): HTMLElement {
   );
 
   const right = el("div", { class: "menubar-right" });
-  if (state.showHitboxes) {
-    const pill = el("button", {
-      class: "menubar-pill",
-      type: "button",
-      title: t("Hide image hitboxes"),
-    }, t("Hitboxes")) as HTMLButtonElement;
-    pill.addEventListener("click", () => {
-      toggleShowHitboxes();
-      render();
-    });
-    right.append(pill);
-  }
   right.append(
     el("span", {
       class: "menubar-brand",
@@ -1776,11 +1764,24 @@ function graphic(): HTMLElement {
     hl.style.width = `${state.hover.box.width}px`;
     hl.style.height = `${state.hover.box.height}px`;
     plane.append(hl);
-    plane.append(el("div", { class: "hot-label" }, cd(state.hover.concept)));
-  } else {
-    plane.append(el("div", { class: "hot-label" }, state.location ? t("Location: {name}", { name: cd(state.location) }) : t("Location: none")));
   }
   wrap.append(plane);
+
+  const labelTextFor = (hover: Hover | null) =>
+    hover
+      ? cd(hover.concept)
+      : state.location
+        ? t("Location: {name}", { name: cd(state.location) })
+        : t("Location: none");
+  const hotLabel = el("div", { class: "hot-label" });
+  const hotLabelText = el("span", { class: "hot-label-text" }, labelTextFor(state.hover));
+  const hitSwitch = hitboxSwitchButton(t, state.showHitboxes, () => {
+    toggleShowHitboxes();
+    render();
+  });
+  hotLabel.append(hotLabelText, hitSwitch);
+  wrap.append(hotLabel);
+
   if (state.selectorKind === "DIS" && isAllSystem(state.system) && !state.openInset) {
     wrap.append(
       el(
@@ -1800,7 +1801,7 @@ function graphic(): HTMLElement {
   };
   const paintHover = (next: Hover | null) => {
     state.hover = next;
-    plane.querySelectorAll(".hot-hl, .hot-label").forEach((n) => n.remove());
+    plane.querySelectorAll(".hot-hl").forEach((n) => n.remove());
     if (next) {
       const hl = el("div", { class: "hot-hl" });
       hl.style.left = `${next.box.left}px`;
@@ -1808,12 +1809,14 @@ function graphic(): HTMLElement {
       hl.style.width = `${next.box.width}px`;
       hl.style.height = `${next.box.height}px`;
       plane.append(hl);
-      plane.append(el("div", { class: "hot-label" }, cd(next.concept)));
-    } else {
-      plane.append(el("div", { class: "hot-label" }, state.location ? t("Location: {name}", { name: cd(state.location) }) : t("Location: none")));
     }
+    hotLabelText.textContent = labelTextFor(next);
   };
   wrap.addEventListener("mousemove", (ev) => {
+    if ((ev.target as Element | null)?.closest(".hot-label")) {
+      if (state.hover) paintHover(null);
+      return;
+    }
     const { x, y } = toLocal(ev);
     const hit = hitTest(x, y, map, state.openInset);
     if (!hit.concept) {
@@ -1847,6 +1850,7 @@ function graphic(): HTMLElement {
     if (state.hover) paintHover(null);
   });
   wrap.addEventListener("click", (ev) => {
+    if ((ev.target as Element | null)?.closest(".hot-label")) return;
     const { x, y } = toLocal(ev);
     const hit = hitTest(x, y, map, state.openInset);
     if (hit.kind === "none" || !hit.concept) {

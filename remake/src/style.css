@@ -81,18 +81,6 @@ button { cursor: pointer; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.menubar-pill {
-  background: #fff3cc;
-  color: #7c3b08;
-  border: 1px dashed #9a4e0e;
-  border-radius: 2px;
-  padding: 1px 6px;
-  font-size: 0.74rem;
-  line-height: 1.2;
-  font-weight: 600;
-  flex: 0 0 auto;
-}
-.menubar-pill:hover { background: #ffe8a6; }
 @media (max-width: 520px) {
   .menubar-brand { display: none; }
 }
@@ -370,12 +358,86 @@ button { cursor: pointer; }
   left: 0;
   right: 0;
   top: 0;
-  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  min-height: 28px;
   background: #fff8dc;
   border-bottom: 1px solid var(--line);
-  font-size: 0.75rem;
-  pointer-events: none;
-  z-index: 2;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  color: var(--ink);
+  cursor: default;
+  z-index: 3;
+}
+.hot-label-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hitbox-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 1px 6px 1px 3px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #5c564c;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.hitbox-switch:hover {
+  background: #f5ebc4;
+  color: var(--ink);
+}
+.hitbox-switch.on {
+  border-color: #c9a259;
+  background: #fff1c2;
+  color: #6b3b06;
+}
+.hitbox-switch.on:hover {
+  background: #ffe8a6;
+}
+.hitbox-switch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.hitbox-switch .switch-track {
+  position: relative;
+  display: inline-block;
+  width: 26px;
+  height: 15px;
+  border-radius: 999px;
+  background: #c5beb0;
+  border: 1px solid #9b9384;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+  flex: 0 0 auto;
+}
+.hitbox-switch.on .switch-track {
+  background: var(--accent);
+  border-color: #1f392a;
+}
+.hitbox-switch .switch-thumb {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px #0004;
+  transition: transform 0.14s ease;
+}
+.hitbox-switch.on .switch-thumb {
+  transform: translateX(11px);
 }
 .loc-meta { font-size: 0.82rem; margin-top: 4px; line-height: 1.25; }
 .list-pane { display: flex; flex-direction: column; min-height: 14rem; }
