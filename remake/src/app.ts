@@ -16,7 +16,14 @@ import {
   type BodyMapData,
 } from "./knowledge-data.ts";
 import { searchIsActive, searchTopics, type LateralityToken } from "./selector/search.ts";
-import { searchCheatsheet, showSearchCheatsheet } from "./selector/cheatsheet.ts";
+import {
+  cheatsheetInfoButton,
+  hasSeenSymCheatsheet,
+  markSymCheatsheetSeen,
+  searchCheatsheet,
+  searchPlaceholder,
+  showSearchCheatsheet,
+} from "./selector/cheatsheet.ts";
 import { moveSearchHighlight, previewBareTopicSentence, searchHasSite } from "./selector/preview.ts";
 import {
   commonTopicsForSex,
@@ -179,6 +186,10 @@ interface AppState {
   /** Show all active body-map hitboxes simultaneously (Config menu toggle). */
   showHitboxes: boolean;
   topicQuery: string;
+  /** Explicitly show the word-search cheat sheet (first SYM visit or toggled via (i)). */
+  cheatsheetOpen: boolean;
+  /** Explicitly hidden via (i) on DIS All until selector re-opens or (i) is toggled again. */
+  cheatsheetDismissed: boolean;
   selectedTopic: string | null;
   /** Hierarchical list parent (FH / PMH / INT). */
   listParent: string | null;
@@ -275,6 +286,8 @@ export async function mountAsync(el: HTMLElement): Promise<void> {
     hover: null,
     showHitboxes: startupShowHitboxes(typeof location === "undefined" ? "" : location.search, typeof localStorage === "undefined" ? null : localStorage),
     topicQuery: "",
+    cheatsheetOpen: false,
+    cheatsheetDismissed: false,
     selectedTopic: null,
     listParent: null,
     helpOpen: false,
@@ -1536,6 +1549,13 @@ function openSelector(kind: SelectorKind): void {
   state.openInset = null;
   state.hover = null;
   state.topicQuery = "";
+  state.cheatsheetDismissed = false;
+  if (kind === "SYM" && !hasSeenSymCheatsheet()) {
+    markSymCheatsheetSeen();
+    state.cheatsheetOpen = true;
+  } else {
+    state.cheatsheetOpen = false;
+  }
   state.selectedTopic = null;
   state.listParent = null;
   state.searchLaterality = null;
@@ -1666,6 +1686,8 @@ function systemBar(): HTMLElement {
     b.addEventListener("click", () => {
       const prevMap = currentMapName();
       state.system = opt.system;
+      state.cheatsheetOpen = false;
+      state.cheatsheetDismissed = false;
       if (currentMapName() !== prevMap) {
         state.openInset = null;
         state.hover = null;
@@ -1830,10 +1852,12 @@ function graphic(): HTMLElement {
       state.location = null;
       state.openInset = null;
       state.hover = null;
+      state.cheatsheetOpen = false;
       render();
       return;
     }
     state.location = hit.concept;
+    state.cheatsheetOpen = false;
     const nextInset = insetForConcept(map, hit.concept, state.openInset?.insetImageId);
     if (hit.kind === "region" && nextInset && nextInset !== state.openInset) {
       state.openInset = nextInset;
@@ -1858,14 +1882,22 @@ function locationMeta(): HTMLElement {
 
 function topicList(): HTMLElement {
   const pane = el("div", { class: "list-pane" });
+  const cheatsheetVisible = showSearchCheatsheet(state.selectorKind, state.system, state.topicQuery, {
+    open: state.cheatsheetOpen,
+    dismissed: state.cheatsheetDismissed,
+  });
+
+  const searchBar = el("div", { class: "search-bar" });
   const search = document.createElement("input");
   search.type = "search";
   search.className = "topic-search";
-  search.placeholder = t("Search (e.g. lum r sho)");
+  search.placeholder = searchPlaceholder(t);
   search.setAttribute("aria-label", t("Search topics (keyboard)"));
   search.value = state.topicQuery;
   search.addEventListener("input", () => {
     state.topicQuery = search.value;
+    state.cheatsheetOpen = false;
+    state.cheatsheetDismissed = false;
     render();
     const again = root.querySelector<HTMLInputElement>("input.topic-search");
     if (again) {
@@ -1873,7 +1905,18 @@ function topicList(): HTMLElement {
       again.setSelectionRange(state.topicQuery.length, state.topicQuery.length);
     }
   });
-  pane.append(search);
+  const infoBtn = cheatsheetInfoButton(t, cheatsheetVisible, () => {
+    if (cheatsheetVisible) {
+      state.cheatsheetOpen = false;
+      state.cheatsheetDismissed = true;
+    } else {
+      state.cheatsheetOpen = true;
+      state.cheatsheetDismissed = false;
+    }
+    render();
+  });
+  searchBar.append(search, infoBtn);
+  pane.append(searchBar);
 
   const searching = searchIsActive(state.topicQuery);
   const sex = patient().sex;
@@ -1939,9 +1982,11 @@ function topicList(): HTMLElement {
   }
 
   if (hint) list.append(el("p", { class: "empty" }, hint));
-  if (showSearchCheatsheet(state.selectorKind, state.system, state.topicQuery)) {
+  if (cheatsheetVisible) {
     list.append(searchCheatsheet(t, (query) => {
       state.topicQuery = query;
+      state.cheatsheetOpen = false;
+      state.cheatsheetDismissed = false;
       render();
       const again = root.querySelector<HTMLInputElement>("input.topic-search");
       if (again) {
@@ -1963,12 +2008,17 @@ function topicList(): HTMLElement {
     const childMark = row.hasChildren && !searching ? "  ▸" : "";
     const label = td(row.id) + childMark + kindNote + (implemented ? "" : "  " + t("(stub)"));
     const wrap = el("div", { class: "topic-row" });
-    const b = el("button", { type: "button", class: "topic-name" }, label) as HTMLButtonElement;
+    const b = el("button", { type: "button", class: "topic-name" }) as HTMLButtonElement;
+    b.append(el("span", { class: "topic-label" }, label));
+    if (implemented && !(row.hasChildren && !searching)) {
+      b.append(el("span", { class: "topic-detail-cue" }, t("add detail")));
+    }
     if (!implemented) b.classList.add("stub");
     if (state.selectedTopic === row.id) b.classList.add("sel");
     if (row.hasChildren && !searching) b.classList.add("has-children");
     b.addEventListener("click", () => {
       state.selectedTopic = row.id;
+      state.cheatsheetOpen = false;
       if (searching) {
         state.searchLocation = row.location ?? state.searchLocation;
         state.searchLaterality = row.laterality ?? state.searchLaterality;
@@ -2955,7 +3005,7 @@ function customiseWindowView(): { fill: HTMLElement; footer: HTMLElement } {
   addBox.append(el("h3", {}, t("Add a topic")));
   const input = document.createElement("input");
   input.type = "search";
-  input.placeholder = t("Search (e.g. lum r sho)");
+  input.placeholder = searchPlaceholder(t);
   input.value = "";
   const results = el("div", { class: "topics customise-results" });
   const drawHits = () => {

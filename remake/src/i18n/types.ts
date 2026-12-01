@@ -139,6 +139,27 @@ export interface SentenceSection {
   };
 }
 
+export interface SearchExample {
+  query: string;
+  meaning: string;
+}
+
+/** Per-language word-search abbreviations, flags, examples, and placeholder. */
+export interface SearchSection {
+  /** Laterality tokens in this language (e.g. { h: "right", v: "left", höger: "right", vänster: "left" }). */
+  laterality?: Record<string, "left" | "right">;
+  /** History-mode tokens in this language (e.g. { her: "FH", tid: "PMH", ts: "PMH" }). */
+  history?: Record<string, "FH" | "PMH">;
+  /** Short display codes shown in the cheat sheet for Side flags. */
+  sideCodes?: { right: string[]; left: string[] };
+  /** Short display codes shown in the cheat sheet for History flags. */
+  historyCodes?: { FH: string[]; PMH: string[] };
+  /** Clickable example shorthand queries in this language. */
+  examples?: SearchExample[];
+  /** Search-box placeholder text in this language (e.g. "Sök (t.ex. knö h axe)"). */
+  placeholder?: string;
+}
+
 export interface LanguagePack {
   schema: LanguagePackSchema;
   /** Stable id, also the storage key (for example "sv"). */
@@ -162,6 +183,7 @@ export interface LanguagePack {
   /** Form, examination and finding vocabulary keyed by the English display text. */
   terms: Record<string, TermEntry>;
   sentence?: SentenceSection;
+  search?: SearchSection;
 }
 
 export interface LanguageIssue {

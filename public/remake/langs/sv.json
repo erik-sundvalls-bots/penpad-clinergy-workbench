@@ -3,7 +3,7 @@
   "id": "sv",
   "name": "Svenska",
   "language": "sv",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "license": {
     "name": "CC0 1.0 Universal (public domain dedication)",
     "spdx": "CC0-1.0",
@@ -23,6 +23,7 @@
     "Accept": "Journalför",
     "⏎ accepts": "⏎ journalför",
     "active": "aktivt",
+    "add detail": "detaljera",
     "All": "Alla",
     "Also show the generated summary and sentences in these languages, stacked under the main language and labelled with the language name. Off by default.": "Visa även den genererade sammanfattningen och meningarna på dessa språk, under huvudspråket och märkta med språkets namn. Av som standard.",
     "Artwork and click-area coordinates come from an image pack. The packs listed below stay in this browser until you remove them.": "Bilder och klickytornas koordinater kommer från ett bildpaket. Paketen nedan finns kvar i den här webbläsaren tills du tar bort dem.",
@@ -223,12 +224,13 @@
     "Procedures": "Procedurer",
     "Quick data entry lists a short set of commonly used topics. Some labels are locative phrases such as “lump in breast”; the remake resolves them to the catalogue topic and, where the list names a site, applies that site when you open or accept the item. Customise… (also available here) lets you add or remove topics for the current patient’s sex. The change is kept in this browser until you reset to the default list.": "Snabb datainmatning visar ett kort urval av vanliga ämnen. Vissa etiketter är lokativa fraser, till exempel ”knöl i bröstet”; återskapandet kopplar dem till ämnet i katalogen och, när listan anger en plats, använder den platsen när du öppnar eller journalför posten. Anpassa… (finns också här) låter dig lägga till eller ta bort ämnen för den aktuella patientens kön. Ändringen sparas i den här webbläsaren tills du återställer standardlistan.",
     "Reset to default": "Återställ till standard",
-    "Search (e.g. lum r sho)": "Sök (t.ex. lum r sho)",
+    "Search (e.g. lum r sho)": "Sök (t.ex. knö h axe)",
+    "Show or hide word-search cheat sheet": "Visa eller dölj lathund för ordsökning",
     "Until you choose an organ system, the disease list stays empty and the start picture asks you to select a system to filter and reduce the options. Symptoms, health checks and common topics do not need a system first.": "Tills du väljer ett organsystem förblir sjukdomslistan tom, och startbilden ber dig välja ett system för att filtrera och begränsa alternativen. Symtom, hälsokontroller och vanliga ämnen behöver inget system först.",
     "These notes describe features that are easy to miss. They follow the original data-entry tools, with the remake’s layout and language packs.": "De här anvisningarna beskriver funktioner som är lätta att missa. De följer de ursprungliga verktygen för datainmatning, med återskapandets layout och språkpaket.",
     "This list is kept for {sex} patients in this browser. Reset restores the default set.": "Den här listan sparas för {sex} patienter i den här webbläsaren. Återställ tar tillbaka standarduppsättningen.",
     "Two-step lists": "Tvåstegslistor",
-    "Type in the topic search box to filter names. A plain word still matches any part of a name (cough, wheez). Shorthand uses short prefixes, a site, and optional side or history flags, and searches every list — not only the one on screen. Examples: “lum r sho” finds a lump on the right shoulder; “ras bac” finds a rash on the back; “hyp fh” finds a family-history topic; “ver ph” finds a past-history topic. r and l set laterality; fh and ph (or pmh) limit the search to family or past history. Opening or accepting a hit applies the site and side from the query. When the query names a site, a live preview of the note that would be written appears under the search box; the arrow keys move between hits, and Enter records the highlighted topic without opening its form.": "Skriv i sökrutan för ämnen för att filtrera namn. Ett vanligt ord träffar fortfarande varje del av ett namn (hosta, pip). Kortnotationen använder korta prefix, en kroppsplats och valfria flaggor för sida eller anamnes, och söker i alla listor – inte bara den som visas. Exempel: ”lum r sho” hittar en knöl på höger skuldra; ”ras bac” hittar ett utslag på ryggen; ”hyp fh” hittar ett hereditet-ämne; ”ver ph” hittar ett ämne under tidigare sjukdomar. r och l anger sidighet; fh och ph (eller pmh) begränsar sökningen till hereditet respektive tidigare sjukdomar. När du öppnar eller journalför en träff tillämpas plats och sida från sökningen. När sökningen anger en plats visas under sökrutan en förhandsvisning av den anteckning som skulle skrivas; piltangenterna flyttar mellan träffarna, och Enter journalför det markerade ämnet utan att öppna formuläret.",
+    "Type in the topic search box to filter names. A plain word still matches any part of a name (cough, wheez). Shorthand uses short prefixes, a site, and optional side or history flags, and searches every list — not only the one on screen. Examples: “lum r sho” finds a lump on the right shoulder; “ras bac” finds a rash on the back; “hyp fh” finds a family-history topic; “ver ph” finds a past-history topic. r and l set laterality; fh and ph (or pmh) limit the search to family or past history. Opening or accepting a hit applies the site and side from the query. When the query names a site, a live preview of the note that would be written appears under the search box; the arrow keys move between hits, and Enter records the highlighted topic without opening its form.": "Skriv i sökrutan för ämnen för att filtrera namn. Ett vanligt ord träffar fortfarande varje del av ett namn (hosta, pip). Kortnotationen använder korta prefix, en kroppsplats och valfria flaggor för sida eller anamnes, och söker i alla listor – inte bara den som visas. Exempel: ”knö h axe” hittar en knöl på höger axel; ”uts ryg” hittar ett utslag på ryggen; ”hyp her” hittar ett hereditet-ämne; ”yrs tid” hittar ett ämne under tidigare sjukdomar. h och v anger sidighet; her och tid (eller ts) begränsar sökningen till hereditet respektive tidigare sjukdomar. När du öppnar eller journalför en träff tillämpas plats och sida från sökningen. När sökningen anger en plats visas under sökrutan en förhandsvisning av den anteckning som skulle skrivas; piltangenterna flyttar mellan träffarna, och Enter journalför det markerade ämnet utan att öppna formuläret.",
     "Unsaved forms": "Ej sparade formulär",
     "Word search": "Ordsökning",
     "Config": "Inställningar",
@@ -6252,5 +6254,39 @@
         "pl": "år"
       }
     }
+  },
+  "search": {
+    "laterality": {
+      "h": "right",
+      "hö": "right",
+      "höger": "right",
+      "v": "left",
+      "vä": "left",
+      "vänster": "left"
+    },
+    "history": {
+      "her": "FH",
+      "ärft": "FH",
+      "hereditet": "FH",
+      "tid": "PMH",
+      "ts": "PMH",
+      "tidigare": "PMH"
+    },
+    "sideCodes": {
+      "right": ["h"],
+      "left": ["v"]
+    },
+    "historyCodes": {
+      "FH": ["her"],
+      "PMH": ["tid", "ts"]
+    },
+    "placeholder": "Sök (t.ex. knö h axe)",
+    "examples": [
+      { "query": "knö h axe", "meaning": "knöl på höger axel" },
+      { "query": "uts ryg", "meaning": "utslag på ryggen" },
+      { "query": "hyp her", "meaning": "ett ämne under hereditet" },
+      { "query": "yrs tid", "meaning": "ett ämne under tidigare sjukdomar" },
+      { "query": "luftv", "meaning": "ett namn som innehåller luftv" }
+    ]
   }
 }

@@ -143,6 +143,20 @@ export function buildTemplatePack(): LanguagePack {
     ui,
     terms,
     sentence: { words, templates: {} },
+    search: {
+      laterality: { r: "right", l: "left", right: "right", left: "left" },
+      history: { fh: "FH", ph: "PMH", pmh: "PMH" },
+      sideCodes: { right: ["r"], left: ["l"] },
+      historyCodes: { FH: ["fh"], PMH: ["ph", "pmh"] },
+      placeholder: "Search (e.g. lum r sho)",
+      examples: [
+        { query: "lum r sho", meaning: "lump on the right shoulder" },
+        { query: "ras bac", meaning: "rash on the back" },
+        { query: "hyp fh", meaning: "a family-history topic" },
+        { query: "ver ph", meaning: "a past-history topic" },
+        { query: "urti", meaning: "a name that contains urti" },
+      ],
+    },
   };
 }
 
