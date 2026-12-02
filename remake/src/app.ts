@@ -726,7 +726,7 @@ function gpWindow(): HTMLElement {
     const formTab = btn(label, () => { state.gpTab = "form"; render(); });
     if (state.gpTab === "form") formTab.classList.add("on");
     tabs.append(formTab);
-  } else if (state.selectedTopic && formOf(state.selectedTopic)) {
+  } else if (state.selectedTopic && formForTopic(state.selectedTopic, state.location)) {
     const label = td(state.selectedTopic);
     const cap = label[0].toUpperCase() + label.slice(1);
     tabs.append(btn(cap, () => openSelectedForm()));

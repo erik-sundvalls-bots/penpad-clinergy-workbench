@@ -162,10 +162,13 @@ let generatedExams: Record<string, ExamDefinition> = {};
 let generatedSummaryTypes: GeneratedExamsCatalog["summaryTypes"] = {};
 
 let formLayoutCache: Record<string, RemakeForm> = {};
+let sidedLocationsCache: Set<string> | null = null;
+let inferredSystemsCache: { from: unknown; map: Map<string, string[]> } | null = null;
 
 export function setGeneratedForms(forms: Record<string, RemakeForm> | null): void {
   generatedForms = forms ?? {};
   formLayoutCache = {};
+  sidedLocationsCache = null;
 }
 
 export function setGeneratedExams(catalog: GeneratedExamsCatalog | null): void {
@@ -213,9 +216,51 @@ function categoryFromConceptLabel(label: string | null | undefined): string | un
   return undefined;
 }
 
+const PAIRED_LOCATION_ANCESTORS = new Set([
+  "ArmVein",
+  "ArmArtery",
+  "LegVein",
+  "LegArtery",
+  "SubclavianArtery",
+  "CarotidArtery",
+  "ExternalJugularVein",
+  "InternalJugularVein",
+  "VertebralArtery",
+  "LongBone",
+]);
+
+function locationHasLaterality(location: string): boolean {
+  if (!sidedLocationsCache) {
+    sidedLocationsCache = new Set<string>();
+    for (const f of Object.values(generatedForms)) {
+      if (!f.location) continue;
+      if ([...(f.firstLayer ?? []), ...(f.moreLayer ?? [])].some((r) => r.feature === "laterality")) {
+        sidedLocationsCache.add(f.location);
+      }
+    }
+  }
+  if (sidedLocationsCache.has(location)) return true;
+  if (PAIRED_LOCATION_ANCESTORS.has(location)) return true;
+  const concepts = getSentenceKnowledge().concepts;
+  const seen = new Set<string>([location]);
+  const stack = [location];
+  while (stack.length) {
+    const cur = stack.pop()!;
+    for (const sup of concepts[cur]?.supers ?? []) {
+      if (PAIRED_LOCATION_ANCESTORS.has(sup)) return true;
+      if (!seen.has(sup)) {
+        seen.add(sup);
+        stack.push(sup);
+      }
+    }
+  }
+  return false;
+}
+
 /**
  * A catalogue form, or a minimal form for a concept that has no generated
- * definition (incomplete findings used on Common Topics locative rows).
+ * definition (incomplete findings used on Common Topics locative rows and
+ * body-map site topic-selector links).
  */
 export function formForTopic(topic: string, location?: string | null): RemakeForm | null {
   const existing = formOf(topic);
@@ -227,13 +272,16 @@ export function formForTopic(topic: string, location?: string | null): RemakeFor
   const info = topics[topic];
   if (!concept && !info) return null;
   const category = info?.category ?? categoryFromConceptLabel(concept?.category) ?? undefined;
+  const firstLayer: FormRow[] = location && locationHasLaterality(location)
+    ? [{ feature: "laterality", values: ["left", "right"], multiple: true }]
+    : [];
   return {
     topic,
     display: topicDisplay(topic),
     category,
     summaryType: concept?.summaryType && concept.summaryType !== "No Summary" ? concept.summaryType : "AbsentPresent",
     location: location ?? null,
-    firstLayer: [],
+    firstLayer,
     moreLayer: [],
     associatedSymptomsAndSigns: [],
     diagnoses: [],
@@ -308,6 +356,63 @@ export function isHealthCheckSign(id: string): boolean {
   return /CheckSign$/.test(id);
 }
 
+const ANCESTOR_TO_SYSTEMS: Record<string, readonly string[]> = {
+  CardiovascularSystemDiagnosis: ["CardiovascularSystem"],
+  DermatologicalSystemDiagnosis: ["DermatologicalSystem"],
+  MusculoskeletalSystemDiagnosis: ["SkeletalSystem", "MuscularSystem"],
+  SprainStrainDiagnosis: ["GeneralSystem", "MuscularSystem", "SkeletalSystem"],
+  SecondarySyphilisOfSkin: ["GeneralSystem", "DermatologicalSystem"],
+  NervousSystemDiagnosis: ["NervousSystem"],
+  GeneralSystemDiagnosis: ["GeneralSystem"],
+  GenitourinarySystemDiagnosis: ["MaleGenitourinarySystem", "FemaleGenitourinarySystem"],
+  DigestiveSystemDiagnosis: ["DigestiveSystem"],
+  RespiratorySystemDiagnosis: ["RespiratorySystem"],
+  EndocrineSystemDiagnosis: ["EndocrineSystem"],
+  VisualSystemDiagnosis: ["VisualSystem"],
+  ENTSystemDiagnosis: ["ENTSystem"],
+  HematopoieticSystemDiagnosis: ["HematopoieticSystem"],
+  PsychiatricDiagnosis: ["Psyche"],
+  NonNormalPatchOfSkinSymptom: ["DermatologicalSystem"],
+  BurnSymptom: ["DermatologicalSystem"],
+  NonNormalExteroceptionSymptom: ["NervousSystem"],
+  NonNormalMovementSymptom: ["NervousSystem"],
+  MuscularSpasmSymptom: ["MuscularSystem"],
+  MuscularWeaknessSymptom: ["MuscularSystem"],
+  MuscularAtrophySymptom: ["MuscularSystem"],
+  MyalgiaSymptom: ["MuscularSystem"],
+  JointClickingSymptom: ["SkeletalSystem"],
+  JointLockingSymptom: ["SkeletalSystem"],
+  JointStiffnessSymptom: ["SkeletalSystem"],
+};
+
+function inferredTopicSystems(id: string): string[] {
+  const knowledge = getSentenceKnowledge();
+  if (!inferredSystemsCache || inferredSystemsCache.from !== knowledge) {
+    inferredSystemsCache = { from: knowledge, map: new Map() };
+  }
+  const cached = inferredSystemsCache.map.get(id);
+  if (cached) return cached;
+  const out = new Set<string>();
+  const seen = new Set<string>([id]);
+  const stack = [id];
+  while (stack.length) {
+    const cur = stack.pop()!;
+    const mapped = ANCESTOR_TO_SYSTEMS[cur];
+    if (mapped) {
+      for (const s of mapped) out.add(s);
+    }
+    for (const sup of knowledge.concepts[cur]?.supers ?? []) {
+      if (!seen.has(sup)) {
+        seen.add(sup);
+        stack.push(sup);
+      }
+    }
+  }
+  const result = [...out];
+  inferredSystemsCache.map.set(id, result);
+  return result;
+}
+
 export function topicsForSelector(
   kind: SelectorKind,
   location: string | null,
@@ -338,9 +443,32 @@ export function topicsForSelector(
       (opts.commonTopics ?? (kind === "QDE" ? commonTopicsForSex(opts.sex) : [])).map((r) => [r.id, r.location]),
     );
     pool = pool.filter((id) => topicAllowedAtLocation(id, location, qdeLoc.get(id)));
+
+    // Incomplete findings (e.g. VenousObstruction on BrachialVein, Arteriosclerosis
+    // on BrachialArtery, FractureDiagnosis on Radius, LumpSymptom on Shoulder) are
+    // absent from the standalone Complete topic catalogue, but become valid once a
+    // body-map site that links to them is selected.
+    const wantCat = kind === "DIS" ? "disease" : kind === "SYM" ? "symptom" : null;
+    if (wantCat) {
+      const seen = new Set(pool);
+      const concepts = getSentenceKnowledge().concepts;
+      for (const id of locationTopicIndex[location]?.tsLinks ?? []) {
+        if (seen.has(id)) continue;
+        const catLabel = concepts[id]?.category;
+        if (!catLabel || !/^Incomplete\s+/i.test(catLabel)) continue;
+        if (categoryFromConceptLabel(catLabel) !== wantCat) continue;
+        seen.add(id);
+        pool.push(id);
+      }
+    }
   }
   if (kind !== "QDE" && system && !isAllSystem(system)) {
-    pool = pool.filter((id) => (topicSystemIndex[id] ?? []).includes(system));
+    pool = pool.filter((id) => {
+      if (topics[id]) return (topicSystemIndex[id] ?? []).includes(system);
+      const inferred = inferredTopicSystems(id);
+      if (kind === "DIS") return inferred.length === 0 || inferred.includes(system);
+      return inferred.includes(system);
+    });
   }
   return filterTopicsBySex(pool, opts.sex);
 }
