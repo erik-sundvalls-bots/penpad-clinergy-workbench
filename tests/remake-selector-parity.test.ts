@@ -366,3 +366,69 @@ describe("health-check selector", () => {
     expect(formOf("AsthmaCheckSign")).toBeTruthy();
   });
 });
+
+describe("site-linked incomplete diseases and symptoms", () => {
+  it("shows sanctioned incomplete vascular diseases on arm and leg veins/arteries in Cardiovascular DIS", () => {
+    // Arm veins: previously 0 hits because VenousObstruction & SuperficialThrombophlebitisDiagnosis are Incomplete diseases.
+    expect(topicsForSelector("DIS", "BrachialVein", "CardiovascularSystem")).toEqual(["VenousObstruction"]);
+    expect(topicsForSelector("DIS", "CephalicVein", "CardiovascularSystem").sort()).toEqual([
+      "SuperficialThrombophlebitisDiagnosis",
+      "VenousObstruction",
+    ]);
+
+    // Arm arteries: ArmArtery has Raynaud's + arteriosclerosis + arterial thrombosis; individual arteries keep the two incomplete diseases.
+    expect(topicsForSelector("DIS", "ArmArtery", "CardiovascularSystem").sort()).toEqual([
+      "ArterialThrombosisDiagnosis",
+      "Arteriosclerosis",
+      "RaynaudsDisease",
+    ]);
+    expect(topicsForSelector("DIS", "BrachialArtery", "CardiovascularSystem").sort()).toEqual([
+      "ArterialThrombosisDiagnosis",
+      "Arteriosclerosis",
+    ]);
+    expect(topicsForSelector("DIS", "RadialArtery", "CardiovascularSystem").sort()).toEqual([
+      "ArterialThrombosisDiagnosis",
+      "Arteriosclerosis",
+    ]);
+
+    // Leg veins & arteries: complete + incomplete vascular diseases appear together.
+    expect(topicsForSelector("DIS", "FemoralVein", "CardiovascularSystem").sort()).toEqual([
+      "DeepVeinThrombosisDiagnosis",
+      "SaphenaVarix",
+      "VenousObstruction",
+    ]);
+    expect(topicsForSelector("DIS", "PoplitealVein", "CardiovascularSystem").sort()).toEqual([
+      "DeepVeinThrombosisDiagnosis",
+      "VenousObstruction",
+    ]);
+    expect(topicsForSelector("DIS", "FemoralArtery", "CardiovascularSystem").sort()).toEqual([
+      "ArterialThrombosisDiagnosis",
+      "Arteriosclerosis",
+      "FemoralAneurysm",
+    ]);
+
+    // System filtering still prevents dermatological incomplete diseases from leaking into Cardiovascular Head.
+    const cvsHead = topicsForSelector("DIS", "Head", "CardiovascularSystem");
+    expect(cvsHead).not.toContain("Vitiligo");
+    expect(cvsHead).not.toContain("Urticaria");
+  });
+
+  it("shows sanctioned incomplete diseases on bones/muscles and incomplete symptoms on surface sites", () => {
+    expect(topicsForSelector("DIS", "Radius", "SkeletalSystem")).toEqual(
+      expect.arrayContaining(["FractureDiagnosis", "BoneCyst", "Exostosis"]),
+    );
+    const shoulderSym = topicsForSelector("SYM", "Shoulder", "FunctionalSystem");
+    expect(shoulderSym).toEqual(expect.arrayContaining(["LumpSymptom", "RashSymptom", "SwellingSymptom"]));
+    // Without a body site, incomplete findings still stay out of the unfiltered list.
+    expect(topicsForSelector("SYM", null, null)).not.toContain("LumpSymptom");
+    expect(topicsForSelector("DIS", null, "CardiovascularSystem")).not.toContain("VenousObstruction");
+
+    // Opening a minimal form for an incomplete finding at a paired vessel offers left/right laterality.
+    const form = formForTopic("VenousObstruction", "BrachialVein");
+    expect(form?.topic).toBe("VenousObstruction");
+    expect(form?.location).toBe("BrachialVein");
+    expect(form?.firstLayer.some((r) => r.feature === "laterality")).toBe(true);
+    // Midline locations do not get a synthetic laterality row.
+    expect(formForTopic("CatarrhSymptom", "Chest")?.firstLayer.some((r) => r.feature === "laterality")).toBe(false);
+  });
+});
