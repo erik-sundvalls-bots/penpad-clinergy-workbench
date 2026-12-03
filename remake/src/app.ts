@@ -15,6 +15,7 @@ import {
   type MapRegion,
   type BodyMapData,
 } from "./knowledge-data.ts";
+import { handleSelectorShortcut } from "./shortcuts.ts";
 import { searchIsActive, searchTopics, type LateralityToken } from "./selector/search.ts";
 import {
   cheatsheetInfoButton,
@@ -3415,12 +3416,6 @@ function onKey(ev: KeyboardEvent): void {
   }
   if (typing) return;
   if (!state.gpOpen && !state.aboutOpen && !state.packWindowOpen && !state.langWindowOpen && !state.helpOpen && !state.customiseOpen && !state.allPicker) {
-    if (ev.key === "F4") { openSelector("QDE"); ev.preventDefault(); }
-    else if (ev.key === "s" || ev.key === "S") openSelector("SYM");
-    else if (ev.key === "d" || ev.key === "D") openSelector("DIS");
-    else if (ev.key === "c" || ev.key === "C") openSelector("CHK");
-    else if (ev.key === "f" || ev.key === "F") openSelector("FH");
-    else if (ev.key === "p" || ev.key === "P") openSelector("PMH");
-    else if (ev.key === "i" || ev.key === "I") openSelector("INT");
+    handleSelectorShortcut(ev, openSelector);
   }
 }

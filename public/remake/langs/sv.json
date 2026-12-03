@@ -3,7 +3,7 @@
   "id": "sv",
   "name": "Svenska",
   "language": "sv",
-  "version": "1.13.0",
+  "version": "1.13.1",
   "license": {
     "name": "CC0 1.0 Universal (public domain dedication)",
     "spdx": "CC0-1.0",
@@ -1426,7 +1426,7 @@
       "d": "kraniet",
       "g": "n"
     },
-    "cream": "grädde",
+    "cream": "krämfärgad",
     "creamy": "krämig",
     "cremasteric reflex": "cremasterreflex",
     "Crohn's disease": "Crohns sjukdom",
@@ -1831,7 +1831,7 @@
     },
     "expected Process Activity Level": "förväntad aktivitetsnivå",
     "expiratory": "exspiratorisk",
-    "expressive": "uttrycksfull",
+    "expressive": "expressiv",
     "extension": "extension",
     "external": "extern",
     "external jugular vein": {
@@ -3447,7 +3447,7 @@
     "middle phalanx": "mellanfalang",
     "midline": "mittlinje",
     "migraine": "migrän",
-    "mild": "lätt",
+    "mild": "mild",
     "mildly": "lätt",
     "milligrams": {
       "s": "milligram",
@@ -4492,7 +4492,7 @@
       "g": "n"
     },
     "rate": "frekvens",
-    "rattling": "skrammelande",
+    "rattling": "rosslande",
     "Raynaud's disease": "Raynauds sjukdom",
     "reaction to accommodation": "reaktion vid ackommodation",
     "reactive": "reaktiv",
@@ -5039,8 +5039,8 @@
     },
     "splenomegaly": "splenomegali",
     "splinter haemorrhage": "splinterblödning",
-    "splitting": "uppdelning",
-    "splitting of": "uppdelning av",
+    "splitting": "klyvning",
+    "splitting of": "klyvning av",
     "sponge": "svamp",
     "spontaneous": "spontan",
     "spontaneous abortion": "spontan abort",
@@ -5104,7 +5104,7 @@
       "s": "magsäck",
       "d": "magsäcken"
     },
-    "stony dull": "stendöv",
+    "stony dull": "mycket dov",
     "stool C+S": "avföringsodling",
     "stopping of medication": "utsättning av medicin",
     "straight": "rak",
@@ -5815,7 +5815,7 @@
     },
     "week": "vecka",
     "weeks": "veckor",
-    "weepy": "gråtmild",
+    "weepy": "vätskande",
     "weight gain": "viktuppgång",
     "weight loss": "viktnedgång",
     "well": "frisk",
@@ -6010,9 +6010,9 @@
         "adv": "i mittlinjen"
       },
       "mild": {
-        "c": "lätt",
-        "n": "lätt",
-        "p": "lätta",
+        "c": "mild",
+        "n": "milt",
+        "p": "milda",
         "adv": "lätt"
       },
       "moderate": {
