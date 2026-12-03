@@ -37,6 +37,7 @@ export function knowledgeFromExtract(rulesDoc: unknown, conceptsDoc: unknown, li
       category: typeof c.category === "string" ? c.category : null,
       summaryType: typeof c.summaryType === "string" ? c.summaryType : null,
       supers: stringList(c.supers),
+      ...(c.sided === true ? { sided: true as const } : {}),
     } satisfies ConceptFact;
   }
   const locatives: SentenceKnowledge["locatives"] = {};

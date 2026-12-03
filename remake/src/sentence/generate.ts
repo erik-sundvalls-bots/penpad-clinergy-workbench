@@ -20,7 +20,7 @@ export interface GeneratedSentenceKnowledge {
     summaryTypes: unknown;
     lexicon: unknown;
   };
-  concepts: Record<string, { display: string; category?: string | null; summaryType?: string | null; supers?: string[] }>;
+  concepts: Record<string, { display: string; category?: string | null; summaryType?: string | null; supers?: string[]; sided?: true }>;
   locatives: Record<string, { locativeLinks: string[] }>;
 }
 
@@ -52,6 +52,8 @@ export function generateSentenceKnowledge(input: SentenceExtractInput): Generate
     if (typeof c.summaryType === "string" && c.summaryType) rec.summaryType = c.summaryType;
     const supers = asStringList(c.supers);
     if (supers.length) rec.supers = supers;
+    // The original model sanctions left/right on 156 body locations (laterality visibility); keep that as a flag.
+    if (c.laterality && typeof c.laterality === "object") rec.sided = true;
     concepts[name] = rec;
   }
   const locatives: GeneratedSentenceKnowledge["locatives"] = {};

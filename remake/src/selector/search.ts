@@ -16,6 +16,7 @@ import {
 } from "../i18n/runtime.ts";
 import {
   conceptDisplay,
+  locationHasLaterality,
   displayedTopicName,
   formOf,
   getSentenceKnowledge,
@@ -387,7 +388,8 @@ export function searchTopics(query: string, opts: TopicSearchOpts = {}): SearchH
       id,
       kind: itemKind,
       location: parsed.location,
-      laterality: parsed.laterality,
+      // Left/right only applies where the original model sanctions it (not on the head, chest, abdomen ...).
+      laterality: parsed.location && !locationHasLaterality(parsed.location) ? null : parsed.laterality,
       score: scoreHit(id, parsed, words, siteSpecific),
     });
   }

@@ -229,7 +229,31 @@ const PAIRED_LOCATION_ANCESTORS = new Set([
   "LongBone",
 ]);
 
-function locationHasLaterality(location: string): boolean {
+/**
+ * Whether a body site may carry left/right. The original model sanctions
+ * laterality per body location (156 of them: limbs, eyes, ears, lungs, kidneys
+ * and so on; never the head, chest, abdomen or back), and a more specific site
+ * inherits it from its supertypes. The flag is generated from the extract as
+ * `sided` on sentence-knowledge concepts. Catalogues generated before that
+ * flag existed fall back to "some form at this site has a laterality row".
+ */
+export function locationHasLaterality(location: string): boolean {
+  const concepts = getSentenceKnowledge().concepts;
+  if (Object.values(concepts).some((c) => c.sided)) {
+    const seen = new Set<string>([location]);
+    const stack = [location];
+    while (stack.length) {
+      const cur = stack.pop()!;
+      if (concepts[cur]?.sided) return true;
+      for (const sup of concepts[cur]?.supers ?? []) {
+        if (!seen.has(sup)) {
+          seen.add(sup);
+          stack.push(sup);
+        }
+      }
+    }
+    return false;
+  }
   if (!sidedLocationsCache) {
     sidedLocationsCache = new Set<string>();
     for (const f of Object.values(generatedForms)) {
@@ -241,7 +265,6 @@ function locationHasLaterality(location: string): boolean {
   }
   if (sidedLocationsCache.has(location)) return true;
   if (PAIRED_LOCATION_ANCESTORS.has(location)) return true;
-  const concepts = getSentenceKnowledge().concepts;
   const seen = new Set<string>([location]);
   const stack = [location];
   while (stack.length) {

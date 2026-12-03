@@ -41,6 +41,8 @@ export interface ConceptFact {
   category?: string | null;
   summaryType?: string | null;
   supers?: string[];
+  /** The original model sanctions left/right laterality on this body location. */
+  sided?: true;
 }
 
 export interface LocativeLink {
