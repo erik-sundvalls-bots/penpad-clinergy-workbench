@@ -34,7 +34,7 @@ Entry: `renderSentence` / `renderSentenceReport` in `remake/src/sentence/render.
 - **Ordering:** qualifier phrases are built in `phraseOf`, split into before/after the head, sorted by descriptor then value precedence (`closerLast` / `closerFirst`).
 - **Head / locatives:** `headOf`, `grammaticalHead`, `shouldExpandHead`, `isInherentLocation`, `resolveLocation`. A unique usual site stays pre-coordinated (`thumb pain`); laterality, a non-unique site, or a sub-location switches to a prepositional head (`Pain in right hypochondrium`). Bare locative tokens are parsed in `remake/src/sentence/knowledge.ts` (`parseLocative`).
 - **Laterality:** `insertLaterality` and trailing-site insertion (`cold left lower leg`, `clicking of left knee`). Named complete diseases keep their default-site head (`sciatica`) and may prefer the first sanctioned site when laterality is set on a generic last link.
-- **Which sites take left/right:** the original model sanctions laterality only on 156 body locations (paired limbs, eyes, ears, lungs, kidneys, breasts and so on; not the head, chest, abdomen, back, neck or midline organs). Sub-sites inherit it from their supertypes. The extractor's `laterality` entry becomes a `sided` flag on sentence-knowledge concepts; `locationHasLaterality` (`remake/src/knowledge-data.ts`) reads it, and word search drops an `r`/`l` token when the named site is not sided (`pa he l` finds head pain without a side). Catalogues generated before the flag existed fall back to "a form at this site has a laterality row". Divergence from the original: not yet checked whether the original word search rejects, ignores or errors on a side token for an unsided site; the remake ignores it.
+- **Which sites take left/right:** the original model sanctions laterality only on 156 body locations (paired limbs, eyes, ears, lungs, kidneys, breasts and so on; not the head, chest, abdomen, back, neck or midline organs). Sub-sites inherit it from their supertypes. The extractor's `laterality` entry becomes a `sided` flag on sentence-knowledge concepts; `locationHasLaterality` (`remake/src/knowledge-data.ts`) reads it. Catalogues generated before the flag existed fall back to "a form at this site has a laterality row". See *Word search* below for how search uses it.
 - **Sublocation:** relative parts keep the parent site (`quadrant of breast`, `toe nail of fifth toe`); skip a parent already named in the sublocation; vague `temporal region` keeps `of head`, but `posterior ribs region` does not add `of back`.
 - **Presence / negation:** implicit default summaries are omitted (`presence` on PresentPossibleExcluded, `yesPMH`, `done`). `nonePresent` and several absence tokens render as `no`. Consequences use short phrases (`painless` / `non itching`); a lexicon adjective that already starts with `non`/`not` is not followed by a second `no`.
 - **Quantity phrasing:** numeric rules in `phraseOf` / `numericPhrase` — descriptor-first (`for 3 days`) vs value-first (`2 weeks ago`). Units via `unitWord` / `pluralizeEn`.
@@ -47,3 +47,28 @@ Entry: `renderSentence` / `renderSentenceReport` in `remake/src/sentence/render.
 - **What it compares:** structure (field order, captions, value lists, numeric rows, associated/diagnosis/intervention lists, exam trees) and sentence strings on a fixed case list.
 - **Oracle fixture in this repo:** `tests/fixtures/remake-sentence-match/oracle-engine.json` — derived expected strings and structured findings (public catalogue tokens only). Checked by `tests/remake-sentence-oracle.test.ts`.
 - **Raw runner** (original-program probe, full dumps, case generation) is kept **outside the repo**. See [form-difference harness](form-difference-harness.md). Do not commit binaries, dumps, or the probe.
+
+## Word search
+
+Behaviour of the original word search, observed by running the 1998 program headless (black-box: typing queries and reading the result; no code or binaries are reproduced here), plus the user manual. Implementation: `remake/src/selector/search.ts` (`parseTopicSearch`, `resolveSearch`, `searchTopics`), `remake/src/selector/preview.ts`.
+
+**Original behaviour**
+- Searches every mode at once; the result is a plain list, **alphabetical by display name**, with the first entry pre-highlighted. One match fills the box instead of opening a list.
+- Each token must be at least 3 characters (`pa he` finds nothing; `pai hea` finds Headache). Exceptions: the side tokens `r` / `l` and the history flags `fh` / `ph`.
+- Tokens are prefixes of words in the topic name, a curated synonym list, or the concept id (`urti`), **ANDed and order independent**: `low res` = `res low`, `r lum sho` = `sho lum r`, `hea pai` = `pai hea` (all give the same result).
+- A token can name a body site (`sho`, `kne`, `hea`). Site plus topic composes the topic for that site: `pai kne` gives *Knee pain*, `pai hea` gives *Headache*, `ras bac` gives *Rash on back*, `lum sho` gives *Lump on shoulder*. A bare site-specific topic such as *Knee pain* is not listed for the single token `kne`.
+- `r` / `l` give the side (`lum r sho` = *Lump on right shoulder*, `pai kne l` = *Pain in left knee*). Only the single letters count: `lef` is read as a topic prefix and finds nothing.
+- **Side on a site that cannot be sided gives no hit**: `pai hea l` and `ras bac l` find nothing. A side with no site (`pai l`, `lum r`, `low res l`) also finds nothing.
+- A site token that composes no topic (`inf lun`) finds nothing; there is no fallback reading.
+- `hyp fh` gives *FH of hypertension*; `hyp ph` lists the matching *PMH of ...* topics.
+- No hit: the text is highlighted and Return hands it back to the host.
+
+**Remake, and where it differs**
+- Same: AND of prefix tokens in any order across all modes; sites compose with topics; `r`/`l` (Swedish `h`/`v`) set the side; `fh`/`ph` history flags; sided sites come from the original model (see above).
+- Result order is **scored**, not alphabetical (best prefix density, site-specific forms first), with ties broken by name then id so the order is deterministic. Original: alphabetical.
+- Tokens may be 2 characters. Original: 3.
+- A side token on an unsided site is **ignored** (`pa he l` finds head pain with no side) instead of giving no hit. The same for a side token with no site, which stays attached to the hit.
+- A token that is both a site prefix and a topic word (`lu` = lung / luftväg-) is tried both ways; the reading with the best hit wins, and if no topic belongs to the site the tokens are read as topic words. So Swedish `n lu`, `lu n` and `l n` agree and `n lu` finds *Nedre luftvägsinfektion*. Original: no fallback reading.
+- A new query always highlights its own best hit; the highlight is kept only while the query is unchanged (arrow keys and clicks). Before this, the highlight stayed on whatever was selected for a shorter query, so the same text could highlight different hits depending on typing order.
+- Site-specific complete topics (*Knee pain*) are listed for a bare site token. Original: not listed.
+- The remake matches the displayed words of the active language and the English concept ids; the original index also holds curated synonyms (for example an alternative wording of a symptom), which the remake does not have.

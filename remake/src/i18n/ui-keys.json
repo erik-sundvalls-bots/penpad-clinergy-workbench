@@ -206,6 +206,7 @@
     "Working…",
     "absence",
     "absent",
+    "accepts",
     "active",
     "add detail",
     "built-in",
@@ -240,9 +241,7 @@
     "{sex} surface anatomy",
     "“{name}” is in the topic catalogue, but no form definition is loaded for it.",
     "“{name}” will be deleted from this browser’s storage. The built-in languages are not deleted.",
-    "“{name}” will be deleted from this browser’s storage. The built-in packs are not deleted.",
-    "⏎ accepts",
-    "⭾ add detail"
+    "“{name}” will be deleted from this browser’s storage. The built-in packs are not deleted."
   ],
   "terms": [
     "Left",
