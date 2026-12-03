@@ -7,11 +7,11 @@
 import { formForTopic, getSentenceKnowledge } from "../knowledge-data.ts";
 import { emptyFormState, findingsFromForm } from "../form/engine.ts";
 import { renderSentence } from "../sentence/render.ts";
-import { parseTopicSearch, type LateralityToken } from "./search.ts";
+import { resolveSearch, type LateralityToken } from "./search.ts";
 
 /** True when the query is shorthand that names a body site. */
 export function searchHasSite(query: string): boolean {
-  return parseTopicSearch(query).location != null;
+  return resolveSearch(query).parsed.location != null;
 }
 
 /** The sentence (or sentences) that accepting this topic would append to the record. */
@@ -30,6 +30,17 @@ export function previewBareTopicSentence(
   if (!findings.length) return null;
   const lines = findings.map((f) => renderSentence(f, getSentenceKnowledge())).filter(Boolean);
   return lines.length ? lines.join(" ") : null;
+}
+
+/**
+ * Which hit to highlight after a render. A changed query always highlights its
+ * best (first) hit, so the choice never depends on what was typed earlier; an
+ * unchanged query keeps the user's arrow-key or click choice while it is still listed.
+ */
+export function chooseHighlight(ids: string[], current: string | null, queryChanged: boolean): string | null {
+  if (!ids.length) return current;
+  if (queryChanged || !current || !ids.includes(current)) return ids[0];
+  return current;
 }
 
 /** Move the highlighted search hit; clamp to the list. */

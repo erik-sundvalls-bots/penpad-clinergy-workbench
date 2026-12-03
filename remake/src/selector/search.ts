@@ -42,6 +42,8 @@ export interface ParsedSearch {
   topicTokens: string[];
   /** Lowercased trimmed query for substring fallback. */
   substring: string;
+  /** Every non-reserved token (index into the remaining tokens) that names a body site, in query order. */
+  locationCandidates: Array<{ index: number; location: string }>;
 }
 
 export interface SearchHit {
@@ -136,12 +138,21 @@ export function siteDisplayInActiveLanguage(id: string): { display: string; word
   };
 }
 
-export function parseTopicSearch(query: string, locationIds: Iterable<string> = Object.keys(locationTopicIndex)): ParsedSearch {
+/**
+ * Parse shorthand. By default the last token that names a site is the site;
+ * `siteChoice` overrides that with the given candidate index (or `null` for no site)
+ * so the caller can try every reading and keep the best one.
+ */
+export function parseTopicSearch(
+  query: string,
+  locationIds: Iterable<string> = Object.keys(locationTopicIndex),
+  siteChoice?: number | null,
+): ParsedSearch {
   const raw = query;
   const substring = query.trim().toLowerCase();
   const tokens = substring.split(/\s+/).filter(Boolean);
   if (!tokens.length) {
-    return { raw, shorthand: false, laterality: null, history: null, location: null, topicTokens: [], substring: "" };
+    return { raw, shorthand: false, laterality: null, history: null, location: null, topicTokens: [], substring: "", locationCandidates: [] };
   }
 
   const lateralityMap = activeLateralityMap();
@@ -165,19 +176,26 @@ export function parseTopicSearch(query: string, locationIds: Iterable<string> = 
   const locIndex = locationPrefixIndex(locationIds);
   let location: string | null = null;
   const topicTokens: string[] = [];
-  // Prefer the last unmatched token as a location when several remain, so
-  // "lum sho" / "knö axe" still work. Tokens that prefix a site in the active
-  // language, and are not the only topic token, become the site.
+  // With two or more tokens, a token that prefixes a site in the active
+  // language (and is not the only topic token) may be the site: "lum sho" /
+  // "knö axe". Every such token is a candidate; the default reading takes the
+  // last one, and searchTopics tries the others and "no site" too.
+  const locationCandidates: ParsedSearch["locationCandidates"] = [];
   if (rest.length >= 2) {
-    for (let i = rest.length - 1; i >= 0; i--) {
+    for (let i = 0; i < rest.length; i++) {
       const tok = rest[i];
       if (tok.length < 2) continue;
       const hit = locIndex.match(tok);
-      if (hit) {
-        location = hit;
-        topicTokens.push(...rest.slice(0, i), ...rest.slice(i + 1));
-        break;
-      }
+      if (hit) locationCandidates.push({ index: i, location: hit });
+    }
+    const chosen = siteChoice === undefined
+      ? locationCandidates[locationCandidates.length - 1]
+      : siteChoice === null
+        ? undefined
+        : locationCandidates[siteChoice];
+    if (chosen) {
+      location = chosen.location;
+      topicTokens.push(...rest.slice(0, chosen.index), ...rest.slice(chosen.index + 1));
     }
   }
   if (!location) topicTokens.push(...rest);
@@ -191,6 +209,7 @@ export function parseTopicSearch(query: string, locationIds: Iterable<string> = 
     location,
     topicTokens: topicTokens.length ? topicTokens : rest,
     substring,
+    locationCandidates,
   };
 }
 
@@ -337,8 +356,11 @@ function scoreHit(id: string, parsed: ParsedSearch, words: string[], siteSpecifi
   const allowCompound = isLocalized() && siteSpecific;
   let score = prefixDensity(parsed.topicTokens, words, allowCompound);
   if (shown === parsed.substring || primary === parsed.substring) score += 50;
-  if (shown.startsWith(parsed.substring) || primary.startsWith(parsed.substring)) score += 10;
-  if (parsed.topicTokens[0] && nameWords(primary)[0]?.startsWith(parsed.topicTokens[0])) score += 5;
+  // Whole-string prefix bonuses only for a single typed word: with several
+  // tokens the result must not depend on the order they were typed in.
+  if (!parsed.shorthand && (shown.startsWith(parsed.substring) || primary.startsWith(parsed.substring))) score += 10;
+  const firstWord = nameWords(primary)[0];
+  if (firstWord && parsed.topicTokens.some((tok) => firstWord.startsWith(tok))) score += 5;
   if (parsed.location && topicAssociatedWithSite(id, parsed.location)) score += 20;
   // Prefer dedicated site-specific forms (e.g. EyeLumpSymptom over generic LumpSymptom)
   // because they offer site-tailored descriptors, diagnoses, and examinations.
@@ -357,14 +379,16 @@ export interface TopicSearchOpts {
   locationIds?: Iterable<string>;
 }
 
-/**
- * Search the catalogue in the active language. Shorthand uses per-language
- * prefix tokens across all modes; a plain one-word query also keeps substring matching.
- */
-export function searchTopics(query: string, opts: TopicSearchOpts = {}): SearchHit[] {
-  const parsed = parseTopicSearch(query, opts.locationIds ?? Object.keys(locationTopicIndex));
-  if (!parsed.substring) return [];
+function compareHits(a: SearchHit, b: SearchHit): number {
+  return (
+    b.score - a.score ||
+    displayedTopicName(a.id).localeCompare(displayedTopicName(b.id), undefined, { sensitivity: "base" }) ||
+    (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+  );
+}
 
+/** Run one reading of the query. `located` is true when at least one hit belongs to the named site. */
+function runReading(parsed: ParsedSearch, opts: TopicSearchOpts): { hits: SearchHit[]; located: boolean } {
   const kind = opts.kind ?? (parsed.history === "FH" ? "FH" : parsed.history === "PMH" ? "PMH" : null);
   const pool = opts.pool ?? defaultSearchPool(parsed.location);
   const hits: SearchHit[] = [];
@@ -394,12 +418,54 @@ export function searchTopics(query: string, opts: TopicSearchOpts = {}): SearchH
     });
   }
 
-  // When the query names a site, prefer findings that belong there. If none
-  // match, keep the unfiltered prefix hits so a typo still returns something.
+  // When the query names a site, prefer findings that belong there.
   const located = parsed.location ? hits.filter((h) => topicAssociatedWithSite(h.id, parsed.location!)) : hits;
   const ranked = located.length ? located : hits;
-  ranked.sort((a, b) => b.score - a.score || displayedTopicName(a.id).localeCompare(displayedTopicName(b.id), undefined, { sensitivity: "base" }));
-  return ranked;
+  ranked.sort(compareHits);
+  return { hits: ranked, located: Boolean(parsed.location) && located.length > 0 };
+}
+
+/**
+ * Parse and run a query, choosing the reading of its tokens deterministically.
+ *
+ * A short token can be both a site prefix and the start of a topic word
+ * ("lu" = lung / luftväg-). Every token that names a site is tried as the
+ * site; the reading whose best hit scores highest wins (ties: site id). If no
+ * topic belongs to any named site, all tokens are read as topic words
+ * instead, so "n lu" finds "Nedre luftvägsinfektion" whatever order the tokens
+ * are typed in. As in the original, tokens are ANDed prefixes in any order.
+ */
+export function resolveSearch(query: string, opts: TopicSearchOpts = {}): { parsed: ParsedSearch; hits: SearchHit[] } {
+  const locationIds = opts.locationIds ?? Object.keys(locationTopicIndex);
+  const base = parseTopicSearch(query, locationIds);
+  if (!base.substring) return { parsed: base, hits: [] };
+  if (!base.locationCandidates.length) return { parsed: base, hits: runReading(base, opts).hits };
+
+  let best: { parsed: ParsedSearch; hits: SearchHit[] } | null = null;
+  const ids = [...locationIds];
+  for (let i = 0; i < base.locationCandidates.length; i++) {
+    const parsed = parseTopicSearch(query, ids, i);
+    const run = runReading(parsed, opts);
+    if (!run.located) continue;
+    const better = !best
+      || run.hits[0].score > best.hits[0].score
+      || (run.hits[0].score === best.hits[0].score && (parsed.location ?? "") < (best.parsed.location ?? ""));
+    if (better) best = { parsed, hits: run.hits };
+  }
+  if (best) return best;
+
+  const plain = parseTopicSearch(query, ids, null);
+  const plainRun = runReading(plain, opts);
+  if (plainRun.hits.length) return { parsed: plain, hits: plainRun.hits };
+  return { parsed: base, hits: runReading(base, opts).hits };
+}
+
+/**
+ * Search the catalogue in the active language. Shorthand uses per-language
+ * prefix tokens across all modes; a plain one-word query also keeps substring matching.
+ */
+export function searchTopics(query: string, opts: TopicSearchOpts = {}): SearchHit[] {
+  return resolveSearch(query, opts).hits;
 }
 
 export function searchIsActive(query: string): boolean {

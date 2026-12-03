@@ -82,7 +82,8 @@ describe("language pack format", () => {
     expect(tForKind("Accept", "popup")).toBe("Accept");
     setLanguagePack(sv);
     expect(t("add detail")).toBe("detaljera");
-    expect(t("⭾ add detail")).toBe("⭾ detaljera");
+    expect(t("add detail")).toBe("detaljera");
+    expect(t("accepts")).toBe("journalför");
     expect(t("Accept")).toBe("Journalför");
     expect(tForKind("Accept", "popup")).toBe("Klar");
     expect(sv.search?.placeholder).toBe("Sök (t.ex. knö h axe)");

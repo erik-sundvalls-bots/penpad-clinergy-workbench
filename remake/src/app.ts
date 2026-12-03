@@ -25,7 +25,7 @@ import {
   searchPlaceholder,
   showSearchCheatsheet,
 } from "./selector/cheatsheet.ts";
-import { moveSearchHighlight, previewBareTopicSentence, searchHasSite } from "./selector/preview.ts";
+import { chooseHighlight, moveSearchHighlight, previewBareTopicSentence, searchHasSite } from "./selector/preview.ts";
 import {
   commonTopicsForSex,
   commonTopicsOrder,
@@ -194,6 +194,8 @@ interface AppState {
   /** Show all active body-map hitboxes simultaneously (Config menu toggle). */
   showHitboxes: boolean;
   topicQuery: string;
+  /** The query the highlighted search hit was chosen for; typing a new query re-highlights its best hit. */
+  searchQueryShown: string;
   /** Explicitly show the word-search cheat sheet (first SYM visit or toggled via (i)). */
   cheatsheetOpen: boolean;
   /** Explicitly hidden via (i) on DIS All until selector re-opens or (i) is toggled again. */
@@ -296,6 +298,7 @@ export async function mountAsync(el: HTMLElement): Promise<void> {
     hover: null,
     showHitboxes: startupShowHitboxes(typeof location === "undefined" ? "" : location.search, typeof localStorage === "undefined" ? null : localStorage),
     topicQuery: "",
+    searchQueryShown: "",
     cheatsheetOpen: false,
     cheatsheetDismissed: false,
     selectedTopic: null,
@@ -1595,6 +1598,7 @@ function openSelector(kind: SelectorKind): void {
   state.openInset = null;
   state.hover = null;
   state.topicQuery = "";
+  state.searchQueryShown = "";
   state.cheatsheetDismissed = false;
   if (kind === "SYM" && !hasSeenSymCheatsheet()) {
     markSymCheatsheetSeen();
@@ -1989,12 +1993,15 @@ function topicList(): HTMLElement {
   let rows: Row[] = [];
   let hint: string | null = null;
 
+  if (!searching) state.searchQueryShown = "";
   if (searching) {
     const hits = searchTopics(state.topicQuery, { include: (id) => topicAllowedForSex(id, sex) });
     rows = hits.map((h) => ({ id: h.id, kind: h.kind, location: h.location, laterality: h.laterality }));
-    if (rows.length && !rows.some((r) => r.id === state.selectedTopic)) {
-      state.selectedTopic = rows[0].id;
-    }
+    // A new query always highlights its own best hit; keeping the previous
+    // highlight made the result depend on the order the characters were typed in.
+    const queryChanged = state.topicQuery !== state.searchQueryShown;
+    state.searchQueryShown = state.topicQuery;
+    if (rows.length) state.selectedTopic = chooseHighlight(rows.map((r) => r.id), state.selectedTopic, queryChanged);
     const highlighted = rows.find((r) => r.id === state.selectedTopic) ?? rows[0];
     state.searchLocation = highlighted?.location ?? null;
     state.searchLaterality = highlighted?.laterality ?? null;
@@ -2110,7 +2117,12 @@ function topicList(): HTMLElement {
     if (sentence) {
       const preview = el("div", { class: "search-preview" });
       preview.append(el("p", { class: "search-preview-sentence" }, sentence));
-      preview.append(el("span", { class: "search-preview-hint" }, `${t("⭾ add detail")} · ${t("⏎ accepts")}`));
+      // Real keycaps (styled <kbd> text), not the U+2B7E / U+23CE glyphs, which iOS renders as tofu or stacked bars.
+      const hint = el("span", { class: "search-preview-hint" });
+      const addDetail = t("add detail");
+      const accepts = t("accepts");
+      hint.append(el("kbd", { class: "keycap" }, "Tab"), ` ${addDetail} · `, el("kbd", { class: "keycap" }, "Enter"), ` ${accepts}`);
+      preview.append(hint);
       pane.append(preview);
     }
   }
