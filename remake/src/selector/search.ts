@@ -1,9 +1,20 @@
 /**
- * Topic search: plain substring of a name, plus the original shorthand
- * (prefix tokens, a location token, r/l laterality, and fh/ph history modes).
+ * Topic search, modelled on the original Clinergy word search (verified by
+ * black-box runs of the original; see docs/remake-algorithm.md):
  *
- * The index is built from the remake catalogue (ids, English displays, and the
- * active language). The original compiled prefix table is not used or shipped.
+ * - every word needs at least 3 letters, except a single-letter side (r / l)
+ *   and the history flags (fh / ph / pmh);
+ * - words are ANDed word-prefixes, in any order;
+ * - results are alphabetical and the first is highlighted;
+ * - a site word plus a topic word composes the topic at that site; a side only
+ *   works on a site that has sides, and a side needs a site;
+ * - no fallback readings: if nothing composes, there is no hit.
+ *
+ * Addition that did NOT exist in Clinergy: a word of digits directly followed
+ * by a time code (3y, 2mo, 2mi) sets the form's main time choice.
+ *
+ * The index is built from the remake catalogue (English displays and the
+ * active language). The original compiled prefix table is not shipped.
  */
 
 import {
@@ -27,20 +38,45 @@ import {
   type SelectorKind,
 } from "../knowledge-data.ts";
 import { categoryOfKind, kindOfCategory } from "./hierarchy.ts";
+import { TEMPORAL_UNITS, type TemporalUnit } from "../form/quantities.ts";
+import SEARCHABLE_TOPIC_IDS from "../../data/searchable-topics.json";
+
+/**
+ * Symptoms, signs and diseases that the original's word-search index lists (concept ids
+ * only). Site-composed topics such as "Knee pain" are not in it: they are reached as
+ * pain + knee. Other categories (history, investigations, procedures, actions, health
+ * checks) are always searchable.
+ */
+const SEARCHABLE_TOPICS: ReadonlySet<string> = new Set(SEARCHABLE_TOPIC_IDS as string[]);
+const INDEXED_CATEGORIES = new Set(["symptom", "sign", "disease"]);
+
+function isIndexedTopic(id: string): boolean {
+  return SEARCHABLE_TOPICS.has(id) || !INDEXED_CATEGORIES.has(topics[id]?.category ?? "");
+}
 
 export type LateralityToken = "left" | "right";
 
+/** Main time choice typed as digits plus a time code, e.g. 3y. Not a Clinergy feature. */
+export interface SearchTime {
+  number: number;
+  unit: TemporalUnit;
+}
+
 export interface ParsedSearch {
   raw: string;
-  /** True when laterality, history mode, a location token, or several tokens are present. */
+  /** True when laterality, history mode, a location token, a time or several tokens are present. */
   shorthand: boolean;
+  /** Time shorthand (digits + time code), when typed. */
+  time: SearchTime | null;
+  /** True when a topic or site word has fewer than 3 letters. */
+  tooShort: boolean;
   laterality: LateralityToken | null;
   history: "FH" | "PMH" | null;
   /** Best-matching body-site concept, when a token names a location. */
   location: string | null;
-  /** Tokens used to match topic names (prefixes in shorthand, or the substring). */
+  /** Word prefixes (ANDed) that must each start a word of the topic name. */
   topicTokens: string[];
-  /** Lowercased trimmed query for substring fallback. */
+  /** Lowercased trimmed query. */
   substring: string;
   /** Every non-reserved token (index into the remaining tokens) that names a body site, in query order. */
   locationCandidates: Array<{ index: number; location: string }>;
@@ -51,14 +87,25 @@ export interface SearchHit {
   kind: SelectorKind | null;
   location: string | null;
   laterality: LateralityToken | null;
-  score: number;
+  time: SearchTime | null;
 }
+
+/** Words of at least this many letters are searched; only side and history flags are shorter. */
+export const MIN_SEARCH_WORD = 3;
 
 const DEFAULT_LATERALITY: Record<string, LateralityToken> = {
   r: "right",
   l: "left",
-  right: "right",
-  left: "left",
+};
+
+const DEFAULT_TIME_CODES: Record<TemporalUnit, string[]> = {
+  second: ["s", "sec"],
+  minute: ["mi", "min"],
+  hour: ["h", "hr"],
+  day: ["d"],
+  week: ["w", "wk"],
+  month: ["mo"],
+  year: ["y", "yr"],
 };
 
 const DEFAULT_HISTORY: Record<string, "FH" | "PMH"> = {
@@ -71,26 +118,64 @@ function isLocalized(): boolean {
   return activeLanguagePack() !== null;
 }
 
-/** Per-language laterality shorthand map (active language only; never mixes English into another language). */
+/**
+ * Per-language side flags (active language only; never mixes English into
+ * another language). As in the original, a side is a single letter (r / l);
+ * whole words such as "right" are ordinary words, not sides.
+ */
 export function activeLateralityMap(): Record<string, LateralityToken> {
+  const out: Record<string, LateralityToken> = {};
   const configured = activeSearch()?.laterality;
   if (configured && Object.keys(configured).length) {
-    const out: Record<string, LateralityToken> = {};
-    for (const [k, v] of Object.entries(configured)) out[k.toLowerCase()] = v;
-    return out;
+    for (const [k, v] of Object.entries(configured)) {
+      const key = k.toLowerCase();
+      if ([...key].length === 1) out[key] = v;
+    }
+    if (Object.keys(out).length) return out;
   }
   if (!isLocalized()) return DEFAULT_LATERALITY;
-  // Fallback for language packs without an explicit search.laterality block: derive from localized right/left words.
+  // Fallback for language packs without an explicit search.laterality block: first letters of the localized right/left words.
   const rWord = t("right").trim().toLowerCase();
   const lWord = t("left").trim().toLowerCase();
-  const out: Record<string, LateralityToken> = {};
-  if (rWord) out[rWord] = "right";
-  if (lWord) out[lWord] = "left";
   if (rWord && lWord && rWord[0] !== lWord[0]) {
     out[rWord[0]] = "right";
     out[lWord[0]] = "left";
   }
   return Object.keys(out).length ? out : DEFAULT_LATERALITY;
+}
+
+/** Time codes per unit in the active language; the first code of each unit is the one shown on the unit buttons. */
+export function activeTimeCodes(): Record<TemporalUnit, string[]> {
+  const configured = activeSearch()?.timeCodes;
+  if (!configured) {
+    // A pack without time codes has no time shorthand (English codes never leak into another language).
+    if (!isLocalized()) return DEFAULT_TIME_CODES;
+    return { second: [], minute: [], hour: [], day: [], week: [], month: [], year: [] };
+  }
+  const out = {} as Record<TemporalUnit, string[]>;
+  for (const unit of TEMPORAL_UNITS) {
+    const codes = configured[unit];
+    out[unit] = codes && codes.length ? codes.map((c) => c.toLowerCase()) : (isLocalized() ? [] : DEFAULT_TIME_CODES[unit]);
+  }
+  return out;
+}
+
+/** Short label for a time unit (first code), used on the unit buttons. */
+export function timeUnitCode(unit: TemporalUnit): string {
+  return activeTimeCodes()[unit]?.[0] ?? DEFAULT_TIME_CODES[unit][0];
+}
+
+/** Resolve a typed time word such as "3y" or "2mi"; null when it is not number + known code. */
+export function parseTimeToken(tok: string): SearchTime | null {
+  const m = /^(\d{1,4})(\p{L}+)$/u.exec(tok);
+  if (!m) return null;
+  const number = Number(m[1]);
+  if (!(number > 0)) return null;
+  const codes = activeTimeCodes();
+  for (const unit of TEMPORAL_UNITS) {
+    if (codes[unit].includes(m[2])) return { number, unit };
+  }
+  return null;
 }
 
 /** Per-language history-mode shorthand map (active language only). */
@@ -152,7 +237,7 @@ export function parseTopicSearch(
   const substring = query.trim().toLowerCase();
   const tokens = substring.split(/\s+/).filter(Boolean);
   if (!tokens.length) {
-    return { raw, shorthand: false, laterality: null, history: null, location: null, topicTokens: [], substring: "", locationCandidates: [] };
+    return { raw, shorthand: false, time: null, tooShort: false, laterality: null, history: null, location: null, topicTokens: [], substring: "", locationCandidates: [] };
   }
 
   const lateralityMap = activeLateralityMap();
@@ -160,8 +245,14 @@ export function parseTopicSearch(
 
   let laterality: LateralityToken | null = null;
   let history: "FH" | "PMH" | null = null;
+  let time: SearchTime | null = null;
   const rest: string[] = [];
   for (const tok of tokens) {
+    const timed = parseTimeToken(tok);
+    if (timed) {
+      time = timed;
+      continue;
+    }
     if (lateralityMap[tok]) {
       laterality = lateralityMap[tok];
       continue;
@@ -184,7 +275,7 @@ export function parseTopicSearch(
   if (rest.length >= 2) {
     for (let i = 0; i < rest.length; i++) {
       const tok = rest[i];
-      if (tok.length < 2) continue;
+      if ([...tok].length < MIN_SEARCH_WORD) continue;
       const hit = locIndex.match(tok);
       if (hit) locationCandidates.push({ index: i, location: hit });
     }
@@ -200,10 +291,13 @@ export function parseTopicSearch(
   }
   if (!location) topicTokens.push(...rest);
 
-  const shorthand = Boolean(laterality || history || location || topicTokens.length > 1);
+  const shorthand = Boolean(laterality || history || location || time || topicTokens.length > 1);
+  const tooShort = rest.some((tok) => [...tok].length < MIN_SEARCH_WORD);
   return {
     raw,
     shorthand,
+    time,
+    tooShort,
     laterality,
     history,
     location,
@@ -245,7 +339,7 @@ function locationPrefixIndex(locationIds: Iterable<string>): LocIndex {
   const index: LocIndex = {
     match(token: string): string | null {
       const tLower = token.toLowerCase();
-      if (tLower.length < 2) return null;
+      if ([...tLower].length < MIN_SEARCH_WORD) return null;
       const hits = entries.filter(
         (e) =>
           e.words.some((w) => w.startsWith(tLower)) ||
@@ -270,6 +364,22 @@ function topicKind(id: string): SelectorKind | null {
   return kindOfCategory(cat || null);
 }
 
+/**
+ * True when the topic's own name names the site: every word of the site's
+ * display name (allowing inflected endings, e.g. Swedish "knä" / "knät") is in
+ * the topic's words. "Lower respiratory tract infection" does not name the
+ * site "Lower extremity".
+ */
+function nameCoversSite(id: string, site: string): boolean {
+  const display = nameWords(siteDisplayInActiveLanguage(site).display);
+  if (!display.length) return false;
+  const topicWords = wordsOfTopic(id);
+  return display.every((dw) => {
+    const stem = dw.slice(0, Math.max(3, dw.length - 2));
+    return topicWords.some((w) => w === dw || w.startsWith(stem));
+  });
+}
+
 /** True when `id` is a dedicated, complete topic anchored to `site` (e.g. EyeLumpSymptom at Eye). */
 function isSiteSpecificForm(id: string, site: string): boolean {
   const form = formOf(id);
@@ -279,8 +389,7 @@ function isSiteSpecificForm(id: string, site: string): boolean {
   if (!complete) return false;
   const locs = getSentenceKnowledge().locatives[id] ?? [];
   if (locs.some((l) => l.location === site)) return true;
-  const siteWords = new Set(siteDisplayInActiveLanguage(site).words);
-  return wordsOfTopic(id).some((w) => siteWords.has(w));
+  return nameCoversSite(id, site);
 }
 
 /** Whether this topic belongs at the shorthand site (link, form location, or name). */
@@ -288,17 +397,22 @@ function topicAssociatedWithSite(id: string, site: string): boolean {
   const links = locationTopicIndex[site]?.tsLinks ?? [];
   if (links.includes(id)) return true;
   if (isSiteSpecificForm(id, site)) return true;
-  const siteWords = new Set(siteDisplayInActiveLanguage(site).words);
-  return wordsOfTopic(id).some((w) => siteWords.has(w));
+  return nameCoversSite(id, site);
 }
 
-function defaultSearchPool(location: string | null): string[] {
-  const ids = new Set(Object.keys(topics).filter((id) => !isHealthCheckSign(id)));
+function defaultSearchPool(location: string | null, historyKind: boolean): string[] {
+  // Without a site the original lists only the topics in its word index (it has
+  // no "Knee pain" under "kne"; that is reached as pain + knee). A named site
+  // also reaches the topics linked to that site.
+  const all = Object.keys(topics).filter((id) => !isHealthCheckSign(id));
+  const ids = new Set(location || historyKind ? all : all.filter(isIndexedTopic));
   if (location) {
     for (const id of locationTopicIndex[location]?.tsLinks ?? []) ids.add(id);
   }
   return [...ids];
 }
+
+const ID_TYPE_WORDS = new Set(["symptom", "sign", "diagnosis", "finding"]);
 
 function wordsOfTopic(id: string): string[] {
   const en = topicDisplay(id);
@@ -311,62 +425,16 @@ function wordsOfTopic(id: string): string[] {
     return [...new Set([...nameWords(shown), ...nameWords(en)])];
   }
   const extra = conceptDisplay(id);
-  return [...new Set([...nameWords(id), ...nameWords(en), ...nameWords(shown), ...nameWords(extra)])];
+  // Id words carry acronyms the display spells out (URTI); the type suffix is not a searchable word.
+  const idWords = nameWords(id).filter((w) => !ID_TYPE_WORDS.has(w));
+  return [...new Set([...idWords, ...nameWords(en), ...nameWords(shown), ...nameWords(extra)])];
 }
 
-function tokenMatchesWord(tok: string, w: string, allowCompound: boolean): boolean {
-  if (w.startsWith(tok)) return true;
-  if (tok.startsWith(w) && w.length >= 3) return true;
-  // Support localized compound nouns at a named site (e.g. Swedish "smä h knä" → "knäsmärta").
-  if (allowCompound && tok.length >= 3 && w.includes(tok)) return true;
-  return false;
-}
-
-function prefixMatches(tokens: string[], words: string[], allowCompound = false): boolean {
-  return tokens.every((tok) => words.some((w) => tokenMatchesWord(tok, w, allowCompound)));
-}
-
-function substringMatches(q: string, id: string): boolean {
-  if (!q) return true;
-  const en = topicDisplay(id).toLowerCase();
-  const shown = displayedTopicName(id).toLowerCase();
-  if (isLocalized()) {
-    return shown.includes(q) || (shown === en && en.includes(q));
-  }
-  return shown.includes(q) || en.includes(q) || id.toLowerCase().includes(q);
-}
-
-function prefixDensity(tokens: string[], words: string[], allowCompound = false): number {
-  let score = 0;
-  for (const tok of tokens) {
-    let best = 0;
-    for (const w of words) {
-      if (w.startsWith(tok)) best = Math.max(best, (tok.length / Math.max(w.length, 1)) * 8);
-      else if (tok.startsWith(w) && w.length >= 3) best = Math.max(best, (w.length / Math.max(tok.length, 1)) * 4);
-      else if (allowCompound && tok.length >= 3 && w.includes(tok)) best = Math.max(best, (tok.length / Math.max(w.length, 1)) * 6);
-    }
-    score += best;
-  }
-  return score;
-}
-
-function scoreHit(id: string, parsed: ParsedSearch, words: string[], siteSpecific: boolean): number {
-  const shown = displayedTopicName(id).toLowerCase();
-  const primary = isLocalized() ? shown : topicDisplay(id).toLowerCase();
-  const allowCompound = isLocalized() && siteSpecific;
-  let score = prefixDensity(parsed.topicTokens, words, allowCompound);
-  if (shown === parsed.substring || primary === parsed.substring) score += 50;
-  // Whole-string prefix bonuses only for a single typed word: with several
-  // tokens the result must not depend on the order they were typed in.
-  if (!parsed.shorthand && (shown.startsWith(parsed.substring) || primary.startsWith(parsed.substring))) score += 10;
-  const firstWord = nameWords(primary)[0];
-  if (firstWord && parsed.topicTokens.some((tok) => firstWord.startsWith(tok))) score += 5;
-  if (parsed.location && topicAssociatedWithSite(id, parsed.location)) score += 20;
-  // Prefer dedicated site-specific forms (e.g. EyeLumpSymptom over generic LumpSymptom)
-  // because they offer site-tailored descriptors, diagnoses, and examinations.
-  if (siteSpecific) score += 15;
-  score -= Math.min(primary.length, 40) / 40;
-  return score;
+/** Strict word-prefix: the token must be the start of a word of the name (like the original's index). */
+function prefixMatches(tokens: string[], words: string[], compound = false): boolean {
+  // `compound`: a dedicated site topic in a compounding language ("knäsmärta") also matches a word that
+  // is inside the compound ("smä" + site "knä"). Not an original behaviour; see docs/remake-algorithm.md.
+  return tokens.every((tok) => words.some((w) => w.startsWith(tok) || (compound && w.includes(tok))));
 }
 
 export interface TopicSearchOpts {
@@ -379,85 +447,79 @@ export interface TopicSearchOpts {
   locationIds?: Iterable<string>;
 }
 
-function compareHits(a: SearchHit, b: SearchHit): number {
+function byName(a: string, b: string): number {
   return (
-    b.score - a.score ||
-    displayedTopicName(a.id).localeCompare(displayedTopicName(b.id), undefined, { sensitivity: "base" }) ||
-    (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+    displayedTopicName(a).localeCompare(displayedTopicName(b), undefined, { sensitivity: "base" }) ||
+    (a < b ? -1 : a > b ? 1 : 0)
   );
 }
 
 /** Run one reading of the query. `located` is true when at least one hit belongs to the named site. */
 function runReading(parsed: ParsedSearch, opts: TopicSearchOpts): { hits: SearchHit[]; located: boolean } {
   const kind = opts.kind ?? (parsed.history === "FH" ? "FH" : parsed.history === "PMH" ? "PMH" : null);
-  const pool = opts.pool ?? defaultSearchPool(parsed.location);
-  const hits: SearchHit[] = [];
+  const pool = opts.pool ?? defaultSearchPool(parsed.location, Boolean(kind));
+  const found: Array<{ hit: SearchHit; siteSpecific: boolean }> = [];
 
   for (const id of pool) {
     if (opts.include && !opts.include(id)) continue;
     const itemKind = topicKind(id);
     if (kind && itemKind !== kind && categoryOfKind(kind) !== topics[id]?.category) continue;
-
-    const words = wordsOfTopic(id);
     const siteSpecific = Boolean(parsed.location && isSiteSpecificForm(id, parsed.location));
-    const allowCompound = isLocalized() && siteSpecific;
-    let ok: boolean;
-    if (parsed.shorthand) {
-      ok = prefixMatches(parsed.topicTokens, words, allowCompound);
-    } else {
-      ok = substringMatches(parsed.substring, id) || prefixMatches(parsed.topicTokens, words, allowCompound);
-    }
-    if (!ok) continue;
-    hits.push({
-      id,
-      kind: itemKind,
-      location: parsed.location,
-      // Left/right only applies where the original model sanctions it (not on the head, chest, abdomen ...).
-      laterality: parsed.location && !locationHasLaterality(parsed.location) ? null : parsed.laterality,
-      score: scoreHit(id, parsed, words, siteSpecific),
+    if (!prefixMatches(parsed.topicTokens, wordsOfTopic(id), siteSpecific && isLocalized())) continue;
+    found.push({
+      hit: {
+        id,
+        kind: itemKind,
+        location: parsed.location,
+        laterality: parsed.laterality,
+        time: parsed.time,
+      },
+      siteSpecific,
     });
   }
 
-  // When the query names a site, prefer findings that belong there.
-  const located = parsed.location ? hits.filter((h) => topicAssociatedWithSite(h.id, parsed.location!)) : hits;
-  const ranked = located.length ? located : hits;
-  ranked.sort(compareHits);
-  return { hits: ranked, located: Boolean(parsed.location) && located.length > 0 };
+  // A named site keeps only the findings that belong there.
+  const located = parsed.location ? found.filter((f) => topicAssociatedWithSite(f.hit.id, parsed.location!)) : found;
+  // Alphabetical like the original.
+  // When a dedicated form exists ("Knee pain"), the generic topic composed with the site is redundant.
+  const dedicated = located.filter((f) => f.siteSpecific);
+  const shown = dedicated.length ? dedicated : located;
+  shown.sort((a, b) => byName(a.hit.id, b.hit.id));
+  return { hits: shown.map((f) => f.hit), located: Boolean(parsed.location) && located.length > 0 };
 }
 
+const NO_HITS = (parsed: ParsedSearch): { parsed: ParsedSearch; hits: SearchHit[] } => ({ parsed, hits: [] });
+
 /**
- * Parse and run a query, choosing the reading of its tokens deterministically.
+ * Parse and run a query the way the original does.
  *
- * A short token can be both a site prefix and the start of a topic word
- * ("lu" = lung / luftväg-). Every token that names a site is tried as the
- * site; the reading whose best hit scores highest wins (ties: site id). If no
- * topic belongs to any named site, all tokens are read as topic words
- * instead, so "n lu" finds "Nedre luftvägsinfektion" whatever order the tokens
- * are typed in. As in the original, tokens are ANDed prefixes in any order.
+ * Every word needs 3+ letters (side letters, history flags and a time word are
+ * exempt). A word that names a site is tried as the site, composing the other
+ * words as the topic at that site; the first site (by site id) that composes a
+ * topic wins. A side letter only applies when the site has sides; a side with no
+ * site, or on a site without sides, gives no hit. If no site composes anything
+ * the words are plain ANDed word-prefixes of topic names, but a side letter then
+ * has nothing to attach to, so it gives no hit either.
  */
 export function resolveSearch(query: string, opts: TopicSearchOpts = {}): { parsed: ParsedSearch; hits: SearchHit[] } {
   const locationIds = opts.locationIds ?? Object.keys(locationTopicIndex);
   const base = parseTopicSearch(query, locationIds);
-  if (!base.substring) return { parsed: base, hits: [] };
-  if (!base.locationCandidates.length) return { parsed: base, hits: runReading(base, opts).hits };
+  if (!base.substring || base.tooShort) return NO_HITS(base);
 
-  let best: { parsed: ParsedSearch; hits: SearchHit[] } | null = null;
   const ids = [...locationIds];
+  let best: { parsed: ParsedSearch; hits: SearchHit[] } | null = null;
   for (let i = 0; i < base.locationCandidates.length; i++) {
     const parsed = parseTopicSearch(query, ids, i);
+    if (parsed.laterality && !locationHasLaterality(parsed.location!)) continue;
     const run = runReading(parsed, opts);
     if (!run.located) continue;
-    const better = !best
-      || run.hits[0].score > best.hits[0].score
-      || (run.hits[0].score === best.hits[0].score && (parsed.location ?? "") < (best.parsed.location ?? ""));
-    if (better) best = { parsed, hits: run.hits };
+    if (!best || (parsed.location ?? "") < (best.parsed.location ?? "")) best = { parsed, hits: run.hits };
   }
   if (best) return best;
 
   const plain = parseTopicSearch(query, ids, null);
-  const plainRun = runReading(plain, opts);
-  if (plainRun.hits.length) return { parsed: plain, hits: plainRun.hits };
-  return { parsed: base, hits: runReading(base, opts).hits };
+  if (plain.laterality || !plain.topicTokens.length) return NO_HITS(plain);
+  return { parsed: plain, hits: runReading(plain, opts).hits };
 }
 
 /**

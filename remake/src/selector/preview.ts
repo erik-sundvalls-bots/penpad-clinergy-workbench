@@ -5,13 +5,14 @@
  */
 
 import { formForTopic, getSentenceKnowledge } from "../knowledge-data.ts";
-import { emptyFormState, findingsFromForm } from "../form/engine.ts";
+import { applyMainTime, emptyFormState, findingsFromForm } from "../form/engine.ts";
 import { renderSentence } from "../sentence/render.ts";
-import { resolveSearch, type LateralityToken } from "./search.ts";
+import { resolveSearch, type LateralityToken, type SearchTime } from "./search.ts";
 
-/** True when the query is shorthand that names a body site. */
+/** True when the query is shorthand that names a body site or a time (so Enter can accept the topic). */
 export function searchHasSite(query: string): boolean {
-  return resolveSearch(query).parsed.location != null;
+  const { parsed, hits } = resolveSearch(query);
+  return hits.length > 0 && (parsed.location != null || parsed.time != null);
 }
 
 /** The sentence (or sentences) that accepting this topic would append to the record. */
@@ -19,13 +20,14 @@ export function previewBareTopicSentence(
   id: string,
   location?: string | null,
   laterality?: LateralityToken | null,
+  time?: SearchTime | null,
 ): string | null {
   const form = formForTopic(id, location ?? undefined);
   if (!form) return null;
-  const state = emptyFormState(form, {
+  const state = applyMainTime(form, emptyFormState(form, {
     location: location ?? form.location,
     laterality: laterality ? [laterality] : [],
-  });
+  }), time);
   const findings = findingsFromForm(form, state);
   if (!findings.length) return null;
   const lines = findings.map((f) => renderSentence(f, getSentenceKnowledge())).filter(Boolean);

@@ -144,17 +144,21 @@ export function buildTemplatePack(): LanguagePack {
     terms,
     sentence: { words, templates: {} },
     search: {
-      laterality: { r: "right", l: "left", right: "right", left: "left" },
+      laterality: { r: "right", l: "left" },
       history: { fh: "FH", ph: "PMH", pmh: "PMH" },
       sideCodes: { right: ["r"], left: ["l"] },
       historyCodes: { FH: ["fh"], PMH: ["ph", "pmh"] },
+      timeCodes: {
+        second: ["s"], minute: ["mi"], hour: ["h"], day: ["d"], week: ["w"], month: ["mo"], year: ["y"],
+      },
       placeholder: "Search (e.g. lum r sho)",
       examples: [
         { query: "lum r sho", meaning: "lump on the right shoulder" },
-        { query: "ras bac", meaning: "rash on the back" },
+        { query: "pai kne l", meaning: "pain in the left knee" },
+        { query: "ras bac 3d", meaning: "rash on the back for 3 days" },
         { query: "hyp fh", meaning: "a family-history topic" },
         { query: "ver ph", meaning: "a past-history topic" },
-        { query: "urti", meaning: "a name that contains urti" },
+        { query: "urti", meaning: "a word that starts with urti" },
       ],
     },
   };

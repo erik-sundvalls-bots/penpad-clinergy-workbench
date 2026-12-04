@@ -1,7 +1,7 @@
 import type { Finding, Qualifier } from "../sentence/types.ts";
 import type { FormExam, FormLink, FormRow, RemakeForm } from "../knowledge-data.ts";
 import { conceptDisplay, examOf, formOf, sentenceKnowledge, topicDisplay } from "../knowledge-data.ts";
-import { FEATURE_CAPTIONS, featureCaption } from "./quantities.ts";
+import { FEATURE_CAPTIONS, featureCaption, isManyValuedQuantity, quantitySpec, quantityTokens } from "./quantities.ts";
 
 export const DURATION_UNITS = ["second", "minute", "hour", "day", "week", "month", "year"] as const;
 
@@ -236,6 +236,36 @@ export function setQuantity(
     unit: unit || undefined,
   };
   return { ...state, features: { ...state.features, [feature]: next } };
+}
+
+/**
+ * The form's main time choice: its duration row (QuantityDuration, or the first
+ * single-valued temporal quantity row). Null when the form has none.
+ */
+export function mainTimeRow(form: RemakeForm): FormRow | null {
+  const rows = [...(form.firstLayer ?? []), ...(form.moreLayer ?? [])];
+  const temporal = rows.filter((row) => {
+    if (isManyValuedQuantity(row)) return false;
+    const key = rowKey(row);
+    if (!key) return false;
+    if (key !== "QuantityDuration" && !(row.values ?? []).includes("TemporalValue")) return false;
+    return quantitySpec(row.feature, row.values ?? []).temporal;
+  });
+  return temporal.find((row) => rowKey(row) === "QuantityDuration") ?? temporal[0] ?? null;
+}
+
+/**
+ * Set the main time choice from search shorthand (3y, 2mi). Does nothing when
+ * the form has no duration row or the row does not offer that unit.
+ */
+export function applyMainTime(form: RemakeForm, state: FormState, time: { number: number; unit: string } | null | undefined): FormState {
+  if (!time) return state;
+  const row = mainTimeRow(form);
+  if (!row) return state;
+  const spec = quantitySpec(row.feature, row.values ?? []);
+  if (!spec.units.some((u) => u.id === time.unit)) return state;
+  const token = quantityTokens(row)[0] ?? "TemporalValue";
+  return setQuantity(state, rowKey(row), token, time.number, time.unit);
 }
 
 export function setQuantityPart(

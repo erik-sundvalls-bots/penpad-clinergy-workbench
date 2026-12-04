@@ -216,8 +216,9 @@ Optional. Per-language shorthand tokens and cheat-sheet configuration for topic
 search so abbreviations stay native to the active language instead of mixing
 English codes into other languages:
 
-- `laterality`: map from lowercase shorthand tokens to `"right"` or `"left"` (e.g. `{ "h": "right", "höger": "right", "v": "left", "vänster": "left" }`).
+- `laterality`: map from single-letter shorthand tokens to `"right"` or `"left"` (e.g. `{ "h": "right", "v": "left" }`). As in the original, a side is one letter; longer keys are ignored. Every other search word needs at least 3 letters.
 - `history`: map from lowercase shorthand tokens to `"FH"` or `"PMH"` (e.g. `{ "her": "FH", "tid": "PMH", "ts": "PMH" }`).
+- `timeCodes`: time shorthand (digits directly followed by a code, e.g. `3y`; an addition that the original lacks). Per unit (`second`, `minute`, `hour`, `day`, `week`, `month`, `year`) a list of letter-only codes; the first labels the one-click unit buttons on duration rows. A code must not be used for two units (the validator rejects it). Swedish: `{ "year": ["å"], "month": ["m", "mån"], "week": ["v"], "day": ["d"], "hour": ["t", "tim"], "minute": ["min"], "second": ["s", "sek"] }`. English defaults apply only when no pack is active.
 - `sideCodes` / `historyCodes`: concise display tokens shown in the word-search cheat sheet.
 - `placeholder`: localized search-box placeholder (e.g. `"Sök (t.ex. knö h axe)"`).
 - `examples`: clickable `{ "query", "meaning" }` chips shown in the cheat sheet.

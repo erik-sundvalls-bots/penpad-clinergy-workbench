@@ -138,8 +138,14 @@ describe("per-language search examples and isolation", () => {
     expect(searchTopics("ver ph")[0]?.kind).toBe("PMH");
     expect(searchTopics("urti").length).toBeGreaterThan(0);
     expect(SEARCH_CHEATSHEET_EXAMPLES.map((e) => e.query)).toEqual([
-      "lum r sho", "ras bac", "hyp fh", "ver ph", "urti",
+      "lum r sho", "pai kne l", "ras bac 3d", "hyp fh", "ver ph", "urti",
     ]);
+    // Every example answers.
+    for (const ex of SEARCH_CHEATSHEET_EXAMPLES) expect(searchTopics(ex.query).length, ex.query).toBeGreaterThan(0);
+    const knee = searchTopics("pai kne l");
+    expect(knee.map((h) => h.id)).toEqual(["KneePainSymptom"]);
+    expect(knee[0]?.location).toBe("Knee");
+    expect(knee[0]?.laterality).toBe("left");
     expect(searchPlaceholder(t)).toBe("Search (e.g. lum r sho)");
     expect(searchSideCodes()).toEqual({ right: ["r"], left: ["l"] });
     expect(searchHistoryCodes()).toEqual({ FH: ["fh"], PMH: ["ph", "pmh"] });
@@ -155,8 +161,9 @@ describe("per-language search examples and isolation", () => {
     expect(searchSideCodes()).toEqual({ right: ["h"], left: ["v"] });
     expect(searchHistoryCodes()).toEqual({ FH: ["her"], PMH: ["tid", "ts"] });
     expect(searchCheatsheetExamples().map((e) => e.query)).toEqual([
-      "knö h axe", "uts ryg", "hyp her", "yrs tid", "luftv",
+      "knö h axe", "smä v knä", "uts ryg 3d", "hyp her", "yrs tid", "luftv",
     ]);
+    for (const ex of searchCheatsheetExamples()) expect(searchTopics(ex.query).length, ex.query).toBeGreaterThan(0);
 
     const lump = searchTopics("knö h axe");
     expect(lump[0]?.id).toBe("LumpSymptom");
@@ -172,9 +179,10 @@ describe("per-language search examples and isolation", () => {
     expect(searchTopics("yrs ts")[0]?.kind).toBe("PMH");
     expect(searchTopics("luftv").length).toBeGreaterThan(0);
 
-    // Full Swedish laterality words also work.
-    expect(parseTopicSearch("knö vänster axel").laterality).toBe("left");
-    expect(parseTopicSearch("knö höger axel").laterality).toBe("right");
+    // As in the original, only a single letter is a side; whole words are ordinary words.
+    expect(parseTopicSearch("knö vänster axel").laterality).toBeNull();
+    expect(parseTopicSearch("knö höger axel").laterality).toBeNull();
+    expect(searchTopics("knö vänster axel")).toHaveLength(0);
 
     // English shorthand flags and sites do not leak into Swedish.
     const enLump = parseTopicSearch("lum r sho");
@@ -191,7 +199,8 @@ describe("per-language search examples and isolation", () => {
     expect(eyeLump[0]?.id).toBe("EyeLumpSymptom");
     expect(eyeLump[0]?.location).toBe("Eye");
     expect(eyeLump[0]?.laterality).toBe("right");
-    expect(eyeLump.some((h) => h.id === "LumpSymptom")).toBe(true);
+    // The dedicated form replaces the generic topic composed with the site.
+    expect(eyeLump.some((h) => h.id === "LumpSymptom")).toBe(false);
 
     expect(searchTopics("lum r eye")[0]?.id).toBe("EyeLumpSymptom");
     expect(searchTopics("lump eye")[0]?.id).toBe("EyeLumpSymptom");
@@ -250,7 +259,7 @@ describe("searchCheatsheet and cheatsheetInfoButton DOM", () => {
     expect(node.textContent).toContain("Exempel");
     expect(node.textContent).toContain("Platser");
     expect(node.textContent).toContain("knö h axe — knöl på höger axel");
-    expect(node.textContent).toContain("uts ryg — utslag på ryggen");
+    expect(node.textContent).toContain("uts ryg 3d — utslag på ryggen i 3 dagar");
     expect(node.textContent).toContain("h höger, v vänster");
     expect(node.textContent).toContain("her hereditet, tid / ts tidigare sjukdomar");
     expect(node.textContent).toContain("axe axel");

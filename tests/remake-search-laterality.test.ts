@@ -15,15 +15,24 @@ describe("laterality is only offered where the original model sanctions it", () 
     }
   });
 
-  it("'pa he l' ignores the l on the head, but keeps the head site", () => {
-    const hit = searchTopics("pa he l")[0];
-    expect(hit.location).toBe("Head");
-    expect(hit.laterality).toBeNull();
+  it("'pai hea l' gives no hit: a side on a site without sides", () => {
+    expect(searchTopics("pai hea l")).toHaveLength(0);
+    expect(searchTopics("ras bac l")).toHaveLength(0);
+    // The same words without the side still work.
+    expect(searchTopics("pai hea")[0]?.location).toBe("Head");
   });
 
-  it("'pa kn l' still selects left knee", () => {
-    const hit = searchTopics("pa kn l")[0];
+  it("'pai kne l' selects left knee", () => {
+    const hit = searchTopics("pai kne l")[0];
     expect(hit.location).toBe("Knee");
     expect(hit.laterality).toBe("left");
+  });
+
+  it("a side with no site gives no hit; only single r / l are sides", () => {
+    expect(searchTopics("pai l")).toHaveLength(0);
+    expect(searchTopics("lum r")).toHaveLength(0);
+    expect(searchTopics("low res l")).toHaveLength(0);
+    expect(searchTopics("pai kne left")).toHaveLength(0);
+    expect(searchTopics("pai kne lef")).toHaveLength(0);
   });
 });

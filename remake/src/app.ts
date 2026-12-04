@@ -16,7 +16,7 @@ import {
   type BodyMapData,
 } from "./knowledge-data.ts";
 import { handleSelectorShortcut } from "./shortcuts.ts";
-import { searchIsActive, searchTopics, type LateralityToken } from "./selector/search.ts";
+import { resolveSearch, searchIsActive, searchTopics, type LateralityToken, type SearchTime } from "./selector/search.ts";
 import {
   cheatsheetInfoButton,
   hasSeenSymCheatsheet,
@@ -73,6 +73,7 @@ import { captureScrollPositions, restoreScrollPositions, shouldAutofocusDialog }
 import {
   DURATION_UNITS,
   emptyExamSideState,
+  applyMainTime,
   emptyFormState,
   examSignKey,
   inheritSanctionedLocation,
@@ -111,6 +112,7 @@ import {
 } from "./form/engine.ts";
 import { isQuantityRow } from "./form/generate.ts";
 import { isManyValuedQuantity, quantitySpec, quantityTokenCaption, quantityTokens } from "./form/quantities.ts";
+import { timeUnitButtons, type UnitControl } from "./form/unit-buttons.ts";
 import { loadGeneratedCatalogs } from "./form/catalog.ts";
 import {
   acceptTopPopup,
@@ -209,6 +211,7 @@ interface AppState {
   qdeOrder: CommonTopicsOrder;
   allPicker: { kind: ExtraLinkBag | "exams"; query: string } | null;
   searchLaterality: LateralityToken | null;
+  searchTime: SearchTime | null;
   searchLocation: string | null;
   form: RemakeForm | null;
   formState: FormState | null;
@@ -308,6 +311,7 @@ export async function mountAsync(el: HTMLElement): Promise<void> {
     qdeOrder: commonTopicsOrder(),
     allPicker: null,
     searchLaterality: null,
+    searchTime: null,
     searchLocation: null,
     form: null,
     formState: null,
@@ -547,6 +551,13 @@ function render(): void {
   clampWindowsToStage(stage);
   restoreScrollPositions(root, scrollSnap);
   lastTopDialogKey = curDialogKey;
+  if (pendingUnitFocus) {
+    const wanted = pendingUnitFocus;
+    pendingUnitFocus = null;
+    for (const b of root.querySelectorAll<HTMLElement>("[data-unit-key]")) {
+      if (b.dataset.unitKey === wanted) { b.focus({ preventScroll: true }); break; }
+    }
+  }
 }
 
 interface WindowOpts {
@@ -1609,6 +1620,7 @@ function openSelector(kind: SelectorKind): void {
   state.selectedTopic = null;
   state.listParent = null;
   state.searchLaterality = null;
+  state.searchTime = null;
   state.searchLocation = null;
   state.gpOpen = true;
   state.gpTab = "topics";
@@ -1989,14 +2001,14 @@ function topicList(): HTMLElement {
   const system = isAllSystem(state.system) ? null : state.system;
   const list = el("div", { class: "topics", "data-scroll-key": `gp-topics:${state.selectorKind}:list` });
 
-  type Row = { id: string; hasChildren?: boolean; section?: string; kind?: SelectorKind | null; location?: string | null; laterality?: LateralityToken | null };
+  type Row = { id: string; hasChildren?: boolean; section?: string; kind?: SelectorKind | null; location?: string | null; laterality?: LateralityToken | null; time?: SearchTime | null };
   let rows: Row[] = [];
   let hint: string | null = null;
 
   if (!searching) state.searchQueryShown = "";
   if (searching) {
     const hits = searchTopics(state.topicQuery, { include: (id) => topicAllowedForSex(id, sex) });
-    rows = hits.map((h) => ({ id: h.id, kind: h.kind, location: h.location, laterality: h.laterality }));
+    rows = hits.map((h) => ({ id: h.id, kind: h.kind, location: h.location, laterality: h.laterality, time: h.time }));
     // A new query always highlights its own best hit; keeping the previous
     // highlight made the result depend on the order the characters were typed in.
     const queryChanged = state.topicQuery !== state.searchQueryShown;
@@ -2005,14 +2017,21 @@ function topicList(): HTMLElement {
     const highlighted = rows.find((r) => r.id === state.selectedTopic) ?? rows[0];
     state.searchLocation = highlighted?.location ?? null;
     state.searchLaterality = highlighted?.laterality ?? null;
-    if (!rows.length) hint = t("No topics match this location, system, or search.");
+    state.searchTime = highlighted?.time ?? null;
+    if (!rows.length) {
+      hint = resolveSearch(state.topicQuery).parsed.tooShort
+        ? t("Each word needs at least 3 letters. Only a side letter (r / l) and fh / ph are shorter.")
+        : t("No topics match this location, system, or search.");
+    }
   } else if (state.selectorKind === "DIS" && isAllSystem(state.system)) {
     hint = t("Please select an organ system to filter and reduce the options");
     state.searchLocation = null;
     state.searchLaterality = null;
+    state.searchTime = null;
   } else if (isHierarchicalKind(state.selectorKind)) {
     state.searchLocation = null;
     state.searchLaterality = null;
+    state.searchTime = null;
     const entries = hierarchicalList(state.selectorKind, state.listParent);
     const sexFiltered = entries.filter((e) => topicAllowedForSex(e.id, sex));
     rows = sexFiltered.map((e) => ({ id: e.id, hasChildren: e.hasChildren, section: e.section }));
@@ -2020,6 +2039,7 @@ function topicList(): HTMLElement {
   } else {
     state.searchLocation = null;
     state.searchLaterality = null;
+    state.searchTime = null;
     let ids = topicsForSelector(state.selectorKind, state.location, system, { sex });
     if (state.selectorKind !== "QDE" || state.qdeOrder === "alphabetical") {
       ids = sortTopicsByDisplayedName(ids);
@@ -2093,6 +2113,7 @@ function topicList(): HTMLElement {
       if (searching) {
         state.searchLocation = row.location ?? state.searchLocation;
         state.searchLaterality = row.laterality ?? state.searchLaterality;
+        state.searchTime = row.time ?? state.searchTime;
       }
       if (row.hasChildren && !searching) {
         state.listParent = row.id;
@@ -2113,6 +2134,7 @@ function topicList(): HTMLElement {
       state.selectedTopic,
       openLocationFor(state.selectedTopic),
       state.searchLaterality,
+      state.searchTime,
     );
     if (sentence) {
       const preview = el("div", { class: "search-preview" });
@@ -2190,10 +2212,10 @@ function openSelectedForm(): void {
     return;
   }
   state.form = form;
-  state.formState = emptyFormState(form, {
+  state.formState = applyMainTime(form, emptyFormState(form, {
     location,
     laterality: openLaterality(),
-  });
+  }), state.searchTime);
   state.popups = []; state.examPopup = null;
   state.gpOpen = true;
   state.gpTab = "form";
@@ -2215,10 +2237,10 @@ function acceptBareTopic(id: string): void {
     return;
   }
   state.form = form;
-  state.formState = emptyFormState(form, {
+  state.formState = applyMainTime(form, emptyFormState(form, {
     location,
     laterality: openLaterality(),
-  });
+  }), state.searchTime);
   state.popups = [];
   state.examPopup = null;
   acceptForm();
@@ -2652,6 +2674,8 @@ function formFields(form: RemakeForm, fs: FormState, commit: (next: FormState) =
   return col;
 }
 
+let pendingUnitFocus: string | null = null;
+
 function featureRow(form: RemakeForm, fs: FormState, row: FormRow, commit: (next: FormState) => void): HTMLElement {
   const feature = rowKey(row);
   const multiple = row.multiple === true;
@@ -2701,11 +2725,22 @@ function featureRow(form: RemakeForm, fs: FormState, row: FormRow, commit: (next
     const many = isManyValuedQuantity(row) && tokens.length > 1;
     const box = el("div", { class: many ? "duration many-qty" : "duration" });
 
-    const unitSelect = (current: string | undefined, onChange: (unit: string) => void) => {
+    /**
+     * Unit control for a quantity. Time units get one-click buttons after the
+     * current unit label ([ 3 ] days  [y] [mo] [d] [h] [mi] [s]); other units keep a dropdown.
+     */
+    const unitSelect = (current: string | undefined, onChange: (unit: string) => void): UnitControl => {
+      const selected = current || defaultUnit;
+      const options = units.length ? units : [{ id: defaultUnit, display: defaultUnit }];
+      if (spec.temporal) {
+        return timeUnitButtons(options, selected, `${feature}`, (unit) => {
+          pendingUnitFocus = `${feature}:${unit}`;
+          onChange(unit);
+        });
+      }
       const unit = document.createElement("select");
       unit.className = "qty-unit";
-      const selected = current || defaultUnit;
-      for (const u of units.length ? units : [{ id: defaultUnit, display: defaultUnit }]) {
+      for (const u of options) {
         const opt = document.createElement("option");
         opt.value = u.id;
         opt.textContent = tr(u.display);
@@ -2713,7 +2748,7 @@ function featureRow(form: RemakeForm, fs: FormState, row: FormRow, commit: (next
         unit.append(opt);
       }
       unit.addEventListener("change", () => { onChange(unit.value); });
-      return unit;
+      return { node: unit, value: () => unit.value };
     };
 
     if (many) {
@@ -2732,9 +2767,9 @@ function featureRow(form: RemakeForm, fs: FormState, row: FormRow, commit: (next
           commit(setQuantityPart(fs, feature, token, Number.isFinite(n as number) ? n : undefined, unit, tokens));
         };
         const unit = units.length ? unitSelect(part?.unit ?? sel?.unit, apply) : null;
-        num.addEventListener("change", () => { apply(unit?.value ?? ""); });
+        num.addEventListener("change", () => { apply(unit?.value() ?? ""); });
         line.append(num);
-        if (unit) line.append(unit);
+        if (unit) line.append(unit.node);
         box.append(line);
       }
       wrap.append(box);
@@ -2753,9 +2788,9 @@ function featureRow(form: RemakeForm, fs: FormState, row: FormRow, commit: (next
       commit(setQuantity(fs, feature, token, Number.isFinite(n as number) ? n : undefined, unit));
     };
     const unit = units.length ? unitSelect(sel?.unit, apply) : null;
-    num.addEventListener("change", () => { apply(unit?.value ?? ""); });
+    num.addEventListener("change", () => { apply(unit?.value() ?? ""); });
     box.append(num);
-    if (unit) box.append(unit);
+    if (unit) box.append(unit.node);
     wrap.append(box);
     return wrap;
   }
@@ -3088,7 +3123,8 @@ function helpWindowView(): { fill: HTMLElement; footer: HTMLElement } {
   panel.append(el("p", { class: "note" }, t("These notes describe features that are easy to miss. They follow the original data-entry tools, with the remake’s layout and language packs.")));
 
   const sections: Array<[string, string]> = [
-    [t("Word search"), t("Type in the topic search box to filter names. A plain word still matches any part of a name (cough, wheez). Shorthand uses short prefixes, a site, and optional side or history flags, and searches every list — not only the one on screen. Examples: “lum r sho” finds a lump on the right shoulder; “ras bac” finds a rash on the back; “hyp fh” finds a family-history topic; “ver ph” finds a past-history topic. r and l set laterality; fh and ph (or pmh) limit the search to family or past history. Opening or accepting a hit applies the site and side from the query. When the query names a site, a live preview of the note that would be written appears under the search box; the arrow keys move between hits, and Enter records the highlighted topic without opening its form.")],
+    [t("Word search"), t("Type in the topic search box to find topics, as in the original program. Each word needs at least 3 letters (only a side letter, r or l, and the flags fh, ph and pmh are shorter). Words are matched as word starts and in any order: “low res” and “res low” find the same topics. Results are alphabetical and the first is selected. Combine a site word with a topic word to get the topic at that site: “pai kne l” finds pain in the left knee; “lum r sho” a lump on the right shoulder; “ras bac” a rash on the back. A side (r or l) needs a site that has sides, so it does nothing on the head, chest, abdomen or back; a side without a site, or a site word that combines with no topic, gives no hit. fh and ph (or pmh) limit the search to family or past history: “hyp fh”, “ver ph”. Opening or accepting a hit applies the site and side from the query. When the query names a site or a time, a live preview of the note that would be written appears under the search box; the arrow keys move between hits, and Enter records the highlighted topic without opening its form.")],
+    [t("Time shorthand"), t("This is an addition to the original program: it has no time shorthand. Digits directly followed by a unit code, with no space, set the main time choice (the duration) of the form, for example “cou 3d” (cough for 3 days) or “pai kne l 2mo” (pain in the left knee for 2 months). Codes: y years, mo months, w weeks, d days, h hours, mi minutes, s seconds (m alone is not a code, so months and minutes stay apart). The preview and Enter include the time; a topic whose form has no duration row ignores it. The cheat sheet lists the codes of the current language. On a form, the unit of a duration is chosen with one click on the buttons after the number.")],
     [t("Common topics"), t("Quick data entry lists a short set of commonly used topics. Some labels are locative phrases such as “lump in breast”; the remake resolves them to the catalogue topic and, where the list names a site, applies that site when you open or accept the item. Customise… (also available here) lets you add or remove topics for the current patient’s sex. The change is kept in this browser until you reset to the default list.")],
     [t("Two-step lists"), t("Family history, past history and interventions start with a general list. Choosing a heading that has more specific topics opens that second list (the general topic itself stays available at the top). Interventions are shown as two groups: actions above procedures. Search, or the Back button, returns you to the general list or to a flat result list.")],
     [t("Diseases under All"), t("Until you choose an organ system, the disease list stays empty and the start picture asks you to select a system to filter and reduce the options. Symptoms, health checks and common topics do not need a system first.")],
@@ -3372,6 +3408,7 @@ function handleTopicSearchKeys(ev: KeyboardEvent): boolean {
       const hit = hits.find((h) => h.id === next);
       state.searchLocation = hit?.location ?? null;
       state.searchLaterality = hit?.laterality ?? null;
+      state.searchTime = hit?.time ?? null;
       focusTopicSearch = true;
       render();
     }

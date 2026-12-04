@@ -146,7 +146,7 @@ export interface SearchExample {
 
 /** Per-language word-search abbreviations, flags, examples, and placeholder. */
 export interface SearchSection {
-  /** Laterality tokens in this language (e.g. { h: "right", v: "left", höger: "right", vänster: "left" }). */
+  /** Side tokens in this language: single letters only, as in the original (e.g. { h: "right", v: "left" }). */
   laterality?: Record<string, "left" | "right">;
   /** History-mode tokens in this language (e.g. { her: "FH", tid: "PMH", ts: "PMH" }). */
   history?: Record<string, "FH" | "PMH">;
@@ -154,6 +154,12 @@ export interface SearchSection {
   sideCodes?: { right: string[]; left: string[] };
   /** Short display codes shown in the cheat sheet for History flags. */
   historyCodes?: { FH: string[]; PMH: string[] };
+  /**
+   * Time shorthand (digits directly followed by a code: 3y, 2mo). Per unit, a list of
+   * codes; the first is the label on the unit buttons. Codes must not repeat across units.
+   * Not a Clinergy feature.
+   */
+  timeCodes?: Partial<Record<"second" | "minute" | "hour" | "day" | "week" | "month" | "year", string[]>>;
   /** Clickable example shorthand queries in this language. */
   examples?: SearchExample[];
   /** Search-box placeholder text in this language (e.g. "Sök (t.ex. knö h axe)"). */

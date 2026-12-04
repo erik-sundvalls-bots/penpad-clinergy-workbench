@@ -7,13 +7,16 @@
 import { activeSearch, tr } from "../i18n/runtime.ts";
 import type { SearchExample } from "../i18n/types.ts";
 import { bodyMap, conceptDisplay, isAllSystem, locationTopicIndex, type SelectorKind } from "../knowledge-data.ts";
+import { TEMPORAL_UNITS, TEMPORAL_UNIT_LABEL } from "../form/quantities.ts";
 import {
   activeHistoryMap,
   activeLateralityMap,
   activeReservedTokens,
+  activeTimeCodes,
   parseTopicSearch,
   searchIsActive,
   siteDisplayInActiveLanguage,
+  timeUnitCode,
 } from "./search.ts";
 
 export interface SiteCode {
@@ -23,10 +26,11 @@ export interface SiteCode {
 
 export const SEARCH_CHEATSHEET_EXAMPLES: readonly SearchExample[] = [
   { query: "lum r sho", meaning: "lump on the right shoulder" },
-  { query: "ras bac", meaning: "rash on the back" },
+  { query: "pai kne l", meaning: "pain in the left knee" },
+  { query: "ras bac 3d", meaning: "rash on the back for 3 days" },
   { query: "hyp fh", meaning: "a family-history topic" },
   { query: "ver ph", meaning: "a past-history topic" },
-  { query: "urti", meaning: "a name that contains urti" },
+  { query: "urti", meaning: "a word that starts with urti" },
 ];
 
 export const SYM_CHEATSHEET_SEEN_KEY = "penpad-remake:sym-cheatsheet-seen";
@@ -305,8 +309,16 @@ export function searchCheatsheet(
 
   const blurb = doc.createElement("p");
   blurb.className = "cheat-blurb";
-  blurb.textContent = t("Type a word to filter names (cough, wheez). Shorthand combines a short prefix, a site, and optional side or history flags, and searches every list — not only the one on screen.");
+  blurb.textContent = t("Type the start of a word (cough, wheez), or combine a topic word, a site word and an optional side or history flag, in any order. It searches every list, not only the one on screen.");
   box.append(blurb);
+
+  const rules = doc.createElement("p");
+  rules.className = "cheat-rules";
+  const rulesLabel = doc.createElement("span");
+  rulesLabel.className = "cheat-label";
+  rulesLabel.textContent = t("Rules");
+  rules.append(rulesLabel, doc.createTextNode(` ${t("Each word needs at least 3 letters (only a side letter and the history flags are shorter). Words are matched as word starts, in any order. Results are alphabetical and the first is selected. A side needs a site that has sides (not head, chest, abdomen or back); a side with no site, or a site word that combines with no topic, gives no hit.")}`));
+  box.append(rules);
 
   const examples = doc.createElement("p");
   examples.className = "cheat-examples";
@@ -360,6 +372,25 @@ export function searchCheatsheet(
     doc.createTextNode(` ${hist.FH.join(" / ")} ${t("family history")}, ${hist.PMH.join(" / ")} ${t("past history")}.`),
   );
   box.append(flags);
+
+  const unitCodes = activeTimeCodes();
+  const hasTimeCodes = TEMPORAL_UNITS.some((u) => unitCodes[u].length);
+  const time = doc.createElement("p");
+  time.className = "cheat-time";
+  const timeLabel = doc.createElement("span");
+  timeLabel.className = "cheat-label";
+  timeLabel.textContent = t("Time");
+  const timeCodes = TEMPORAL_UNITS.filter((u) => unitCodes[u].length).slice().reverse()
+    .map((u) => `${timeUnitCode(u)} ${tr(TEMPORAL_UNIT_LABEL[u] ?? u)}`).join(", ");
+  time.append(
+    timeLabel,
+    doc.createTextNode(` ${t("Digits directly followed by a unit code set the form's duration, e.g. {a} or {b}. Codes: {codes}.", { a: `3${timeUnitCode("day")}`, b: `2${timeUnitCode("hour")}`, codes: timeCodes })} `),
+  );
+  const note = doc.createElement("span");
+  note.className = "cheat-note";
+  note.textContent = t("This time shorthand is an addition: it did not exist in the original program.");
+  time.append(note);
+  if (hasTimeCodes) box.append(time);
 
   return box;
 }
