@@ -63,12 +63,20 @@ Behaviour of the original word search, observed by running the 1998 program head
 - `hyp fh` gives *FH of hypertension*; `hyp ph` lists the matching *PMH of ...* topics.
 - No hit: the text is highlighted and Return hands it back to the host.
 
-**Remake, and where it differs**
-- Same: AND of prefix tokens in any order across all modes; sites compose with topics; `r`/`l` (Swedish `h`/`v`) set the side; `fh`/`ph` history flags; sided sites come from the original model (see above).
-- Result order is **scored**, not alphabetical (best prefix density, site-specific forms first), with ties broken by name then id so the order is deterministic. Original: alphabetical.
-- Tokens may be 2 characters. Original: 3.
-- A side token on an unsided site is **ignored** (`pa he l` finds head pain with no side) instead of giving no hit. The same for a side token with no site, which stays attached to the hit.
-- A token that is both a site prefix and a topic word (`lu` = lung / luftväg-) is tried both ways; the reading with the best hit wins, and if no topic belongs to the site the tokens are read as topic words. So Swedish `n lu`, `lu n` and `l n` agree and `n lu` finds *Nedre luftvägsinfektion*. Original: no fallback reading.
-- A new query always highlights its own best hit; the highlight is kept only while the query is unchanged (arrow keys and clicks). Before this, the highlight stayed on whatever was selected for a shorter query, so the same text could highlight different hits depending on typing order.
-- Site-specific complete topics (*Knee pain*) are listed for a bare site token. Original: not listed.
-- The remake matches the displayed words of the active language and the English concept ids; the original index also holds curated synonyms (for example an alternative wording of a symptom), which the remake does not have.
+**Remake: now mirrors the original**
+- Strict mode, as above: 3+ character words (single `r`/`l` side letters and `fh`/`ph`/`pmh` excepted), ANDed word-prefixes in any order, alphabetical results with the first pre-highlighted, one hit still listed (not auto-filled).
+- Site word + topic word composes the topic at that site; the first site (by id) that composes something wins. If no site composes anything the words are read as plain topic prefixes (so `low res` finds *Lower respiratory tract infection*, although `low` also starts *Lower extremity*).
+- A side applies only on a site that has sides; a side on an unsided site, a side with no site, and a side spelled as a word (`left`, Swedish `höger`/`vänster`) give no hit. A site word that composes no topic and is no topic word either gives no hit.
+- Bare site words do not list site-composed topics: the plain pool holds only the symptoms, signs and diseases that appear in the original's search index (a list of concept ids in `remake/data/searchable-topics.json`, matched by id with the type suffix ignored), so `kne` does not list *Knee pain*; `pai kne` does. Other categories are always searchable. Where a dedicated site form exists (*Knee pain*) it replaces the generic topic composed with the site (the original shows one composed topic as well).
+- Matching is on word starts only; there is no substring search.
+- A new query highlights its own first hit; the highlight is kept only while the query is unchanged (arrow keys and clicks).
+
+**Remaining differences from the original**
+- **Time shorthand (addition).** A word of digits directly followed by a time code (`3y`, `2mo`, `2mi`; Swedish `3å`, `2m`, `2min`) sets the form's main time choice (its duration row: `QuantityDuration`, else the first single-valued temporal row). The original has no such feature: its manual states only the 3-character rule, the compiled index has no digit-led keys except finger and toe names, and the search errors only mention the 3-character minimum. English codes: `y` year, `mo` month, `w` week, `d` day, `h` hour, `mi` minute, `s` second (also `yr`, `wk`, `hr`, `min`, `sec`); `m` alone is not a code. Swedish codes: `å` år, `m` månad, `v` vecka, `d` dag, `t` timme, `min` minut, `s` sekund (also `mån`, `tim`, `sek`). Codes live in the language pack (`search.timeCodes`), must not repeat across units, and the first code of each unit labels the unit buttons. A form without a duration row, or one whose row does not offer the unit, ignores the time. The preview and Enter include it.
+- **Time-unit buttons.** A time quantity chooses its unit with one-click buttons after the number and current unit label (`[ 3 ] days  [s] [mi] [h] [d] [w] [mo] [y]`), not a dropdown. Other units (mmHg, cm, per minute) keep a dropdown.
+- No curated synonyms (the original index maps extra wordings to concepts, e.g. `hea` also offers *Menorrhagia*); the remake matches displayed words of the active language and the English concept ids (acronyms such as `urti`).
+- The index filter above is keyed on English concept ids and ignores the type suffix. It only drops site-composed symptom, sign and disease forms, so a bare `kne` still lists other topics that mention the knee (*Knee joint*, *Clicking of knee*) that the original may not; and a few topics the original lists may be missing from plain results. Unverified beyond the examples above.
+- At a named site in a compounding language, a dedicated form also matches a word inside its compound name (Swedish `smä h knä` finds *knäsmärta*). Not an original behaviour.
+- The list label of a composed hit is the topic name (*pain*), not the composed phrase (*pain in left knee*) the original shows; the preview under the search box shows the composed note.
+- Side flags and history flags are per language (Swedish `h`/`v`; `her`, `tid`, `ts`), not the English `r`/`l`/`fh`/`ph`; a result is the same topic whatever the language.
+- **Scoring removed.** The earlier remake ranked by prefix density and relevance; results are now alphabetical as in the original (only a dedicated site form replaces its generic topic).

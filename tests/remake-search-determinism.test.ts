@@ -13,25 +13,18 @@ afterEach(() => setLanguagePack(null));
 const names = (q: string) => searchTopics(q).map((h) => displayedTopicName(h.id));
 
 describe("word search is deterministic and independent of token order", () => {
-  it("Swedish 'n lu', 'lu n' and 'l n' agree and put Nedre luftvägsinfektion first (n lu, lu n)", () => {
+  it("Swedish words under 3 letters give no hit, so 'n lu', 'lu n' and 'l n' are consistently empty", () => {
     setLanguagePack(sv);
-    const a = searchTopics("n lu");
-    const b = searchTopics("lu n");
-    expect(displayedTopicName(a[0].id)).toBe("nedre luftvägsinfektion");
-    expect(a.map((h) => h.id)).toEqual(b.map((h) => h.id));
-    // 'lu' is only read as the lung site when a topic belongs there.
-    expect(a[0].location).toBeNull();
+    for (const q of ["n lu", "lu n", "l n", "n l"]) expect(searchTopics(q), q).toHaveLength(0);
   });
 
-  it("Swedish 'l n' equals 'n l' (same hits, same order)", () => {
+  it("Swedish 3-letter words are ANDed prefixes in any order", () => {
     setLanguagePack(sv);
-    const a = searchTopics("l n");
-    const b = searchTopics("n l");
-    expect(a.length).toBeGreaterThan(1);
+    const a = searchTopics("ned luf");
+    const b = searchTopics("luf ned");
+    expect(displayedTopicName(a[0].id)).toBe("nedre luftvägsinfektion");
     expect(a.map((h) => h.id)).toEqual(b.map((h) => h.id));
-    const shown = a.map((h) => displayedTopicName(h.id));
-    expect(shown).toContain("non-Hodgkin-lymfom");
-    expect(shown).toContain("nedre luftvägsinfektion");
+    expect(a[0].location).toBeNull();
   });
 
   it("English token order does not matter, as in the original", () => {
@@ -39,14 +32,16 @@ describe("word search is deterministic and independent of token order", () => {
       expect(searchTopics(x).map((h) => h.id), `${x} vs ${y}`).toEqual(searchTopics(y).map((h) => h.id));
     }
     expect(names("low res")[0]).toMatch(/lower respiratory tract infection/i);
+    // "low" is also a site prefix (lower extremity), but nothing there composes with "res".
+    expect(searchTopics("low res")[0].location).toBeNull();
   });
 
   it("repeating a query gives identical results", () => {
     setLanguagePack(sv);
-    const first = searchTopics("n lu").map((h) => h.id);
-    searchTopics("l n");
-    searchTopics("lu");
-    expect(searchTopics("n lu").map((h) => h.id)).toEqual(first);
+    const first = searchTopics("ned luf").map((h) => h.id);
+    searchTopics("luf ned");
+    searchTopics("luf");
+    expect(searchTopics("ned luf").map((h) => h.id)).toEqual(first);
   });
 
   it("a real site token is still read as a site", () => {

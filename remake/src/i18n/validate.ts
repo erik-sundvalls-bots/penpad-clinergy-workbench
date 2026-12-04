@@ -115,6 +115,27 @@ export function validateLanguagePack(raw: unknown): LanguageIssue[] {
           }
         }
       }
+      if (s.timeCodes !== undefined) {
+        if (!isRecord(s.timeCodes)) add("search.timeCodes", "must be an object");
+        else {
+          const seen = new Map<string, string>();
+          for (const [unit, codes] of Object.entries(s.timeCodes)) {
+            if (!["second", "minute", "hour", "day", "week", "month", "year"].includes(unit)) {
+              add(`search.timeCodes.${unit}`, "unknown time unit");
+              continue;
+            }
+            if (!Array.isArray(codes) || !codes.length || !codes.every((v) => typeof v === "string" && /^\p{L}+$/u.test(v))) {
+              add(`search.timeCodes.${unit}`, "must be a non-empty list of letter-only codes");
+              continue;
+            }
+            for (const code of codes as string[]) {
+              const other = seen.get(code.toLowerCase());
+              if (other && other !== unit) add(`search.timeCodes.${unit}`, `code "${code}" is also used for ${other}`);
+              seen.set(code.toLowerCase(), unit);
+            }
+          }
+        }
+      }
       if (s.examples !== undefined) {
         if (!Array.isArray(s.examples)) add("search.examples", "must be a list of { query, meaning } objects");
         else {

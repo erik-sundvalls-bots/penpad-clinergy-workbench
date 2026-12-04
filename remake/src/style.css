@@ -518,13 +518,23 @@ button { cursor: pointer; }
 .section { margin: 8px 0; }
 .section:first-child { margin-top: 0; }
 .section h3 { margin: 0 0 5px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-.feat { margin: 5px 0; }
-.feat .name { font-size: 0.8rem; color: var(--muted); margin-bottom: 2px; }
+/* A sub-label and its own buttons are one unit: the label sits directly above its
+   buttons, and only whole units wrap (even inside a flex or inline parent). */
+.feat { margin: 5px 0; display: flex; flex-direction: column; align-items: flex-start; max-width: 100%; min-width: 0; break-inside: avoid; }
+.feat .name { font-size: 0.8rem; color: var(--muted); margin-bottom: 2px; flex: 0 0 auto; }
+.feat > .chips, .feat > .duration { max-width: 100%; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .chips button { padding: 3px 8px; border: 1px solid var(--line); background: var(--btn); border-radius: 3px; }
 .chips button.on { background: var(--btn-on); outline: 2px solid var(--accent); }
 .duration { display: flex; gap: 6px; align-items: center; }
 .duration input[type="number"] { width: 4.5rem; padding: 3px 4px; }
+.duration { flex-wrap: wrap; }
+.qty-unit-wrap { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.qty-unit-label { min-width: 4.2rem; }
+.qty-unit-buttons { display: inline-flex; flex-wrap: wrap; gap: 3px; }
+.qty-unit-btn { min-width: 2rem; padding: 3px 6px; border: 1px solid var(--line); background: var(--btn); border-radius: 3px; cursor: pointer; }
+.qty-unit-btn.on { background: var(--btn-on); outline: 2px solid var(--accent); font-weight: 600; }
+.qty-unit-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .summary-pane {
   background: #fffdf8;
   border: 1px inset #b7b1a4;
@@ -1144,6 +1154,7 @@ body, #app { background: var(--desktop); }
   color: #2f2b24;
 }
 .topics .search-cheatsheet .cheat-label::after { content: ":"; }
+.topics .search-cheatsheet .cheat-note { font-style: italic; color: #6a6354; }
 .topics .search-cheatsheet button.cheat-ex {
   display: inline-block;
   width: auto;

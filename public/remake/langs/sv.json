@@ -3,7 +3,7 @@
   "id": "sv",
   "name": "Svenska",
   "language": "sv",
-  "version": "1.13.2",
+  "version": "1.13.3",
   "license": {
     "name": "CC0 1.0 Universal (public domain dedication)",
     "spdx": "CC0-1.0",
@@ -233,8 +233,18 @@
     "These notes describe features that are easy to miss. They follow the original data-entry tools, with the remake’s layout and language packs.": "De här anvisningarna beskriver funktioner som är lätta att missa. De följer de ursprungliga verktygen för datainmatning, med återskapandets layout och språkpaket.",
     "This list is kept for {sex} patients in this browser. Reset restores the default set.": "Den här listan sparas för {sex} patienter i den här webbläsaren. Återställ tar tillbaka standarduppsättningen.",
     "Two-step lists": "Tvåstegslistor",
-    "Type in the topic search box to filter names. A plain word still matches any part of a name (cough, wheez). Shorthand uses short prefixes, a site, and optional side or history flags, and searches every list — not only the one on screen. Examples: “lum r sho” finds a lump on the right shoulder; “ras bac” finds a rash on the back; “hyp fh” finds a family-history topic; “ver ph” finds a past-history topic. r and l set laterality; fh and ph (or pmh) limit the search to family or past history. Opening or accepting a hit applies the site and side from the query. When the query names a site, a live preview of the note that would be written appears under the search box; the arrow keys move between hits, and Enter records the highlighted topic without opening its form.": "Skriv i sökrutan för ämnen för att filtrera namn. Ett vanligt ord träffar fortfarande varje del av ett namn (hosta, pip). Kortnotationen använder korta prefix, en kroppsplats och valfria flaggor för sida eller anamnes, och söker i alla listor – inte bara den som visas. Exempel: ”knö h axe” hittar en knöl på höger axel; ”uts ryg” hittar ett utslag på ryggen; ”hyp her” hittar ett hereditet-ämne; ”yrs tid” hittar ett ämne under tidigare sjukdomar. h och v anger sidighet; her och tid (eller ts) begränsar sökningen till hereditet respektive tidigare sjukdomar. När du öppnar eller journalför en träff tillämpas plats och sida från sökningen. När sökningen anger en plats visas under sökrutan en förhandsvisning av den anteckning som skulle skrivas; piltangenterna flyttar mellan träffarna, och Enter journalför det markerade ämnet utan att öppna formuläret.",
     "Unsaved forms": "Ej sparade formulär",
+    "Digits directly followed by a unit code set the form's duration, e.g. {a} or {b}. Codes: {codes}.": "Siffror direkt följda av en enhetskod anger formulärets varaktighet, t.ex. {a} eller {b}. Koder: {codes}.",
+    "Each word needs at least 3 letters (only a side letter and the history flags are shorter). Words are matched as word starts, in any order. Results are alphabetical and the first is selected. A side needs a site that has sides (not head, chest, abdomen or back); a side with no site, or a site word that combines with no topic, gives no hit.": "Varje ord måste ha minst 3 bokstäver (bara en sidobokstav är kortare). Orden matchas som ordbörjan, i valfri ordning. Resultaten är alfabetiska och det första är markerat. En sida kräver en plats som har sidor (inte huvud, bröstkorg, buk eller rygg); en sida utan plats, eller ett platsord som inte går ihop med något ämne, ger ingen träff.",
+    "Each word needs at least 3 letters. Only a side letter (r / l) and fh / ph are shorter.": "Varje ord måste ha minst 3 bokstäver. Bara en sidobokstav (h / v) är kortare.",
+    "Rules": "Regler",
+    "This is an addition to the original program: it has no time shorthand. Digits directly followed by a unit code, with no space, set the main time choice (the duration) of the form, for example “cou 3d” (cough for 3 days) or “pai kne l 2mo” (pain in the left knee for 2 months). Codes: y years, mo months, w weeks, d days, h hours, mi minutes, s seconds (m alone is not a code, so months and minutes stay apart). The preview and Enter include the time; a topic whose form has no duration row ignores it. The cheat sheet lists the codes of the current language. On a form, the unit of a duration is chosen with one click on the buttons after the number.": "Detta är ett tillägg till originalet: originalprogrammet har ingen tidsgenväg. Siffror direkt följda av en enhetskod, utan mellanslag, anger formulärets huvudsakliga tidsval (varaktigheten), till exempel ”uts ryg 3d” (utslag på ryggen i 3 dagar) eller ”smä v knä 2m” (smärta i vänster knä i 2 månader). Koder: å år, m månader, v veckor, d dagar, t timmar, min minuter, s sekunder (även mån, tim och sek). Bara m räcker alltså för månader, men minuter kräver min. Förhandsvisningen och Enter tar med tiden; ett ämne vars formulär saknar varaktighetsrad ignorerar den. Fusklappen visar koderna för aktuellt språk. I ett formulär väljer du enhet för en varaktighet med ett klick på knapparna efter siffran.",
+    "This time shorthand is an addition: it did not exist in the original program.": "Den här tidsgenvägen är ett tillägg: den fanns inte i originalprogrammet.",
+    "Time": "Tid",
+    "Time shorthand": "Tidsgenväg",
+    "Type in the topic search box to find topics, as in the original program. Each word needs at least 3 letters (only a side letter, r or l, and the flags fh, ph and pmh are shorter). Words are matched as word starts and in any order: “low res” and “res low” find the same topics. Results are alphabetical and the first is selected. Combine a site word with a topic word to get the topic at that site: “pai kne l” finds pain in the left knee; “lum r sho” a lump on the right shoulder; “ras bac” a rash on the back. A side (r or l) needs a site that has sides, so it does nothing on the head, chest, abdomen or back; a side without a site, or a site word that combines with no topic, gives no hit. fh and ph (or pmh) limit the search to family or past history: “hyp fh”, “ver ph”. Opening or accepting a hit applies the site and side from the query. When the query names a site or a time, a live preview of the note that would be written appears under the search box; the arrow keys move between hits, and Enter records the highlighted topic without opening its form.": "Skriv i sökrutan för ämnen för att hitta ämnen, som i originalprogrammet. Varje ord måste ha minst 3 bokstäver (bara en sidobokstav, h eller v, och flaggorna är kortare). Orden matchas som ordbörjan och i valfri ordning: ”ned luf” och ”luf ned” hittar samma ämnen. Resultaten är alfabetiska och det första är markerat. Kombinera ett platsord med ett ämnesord för att få ämnet på den platsen: ”smä v knä” hittar smärta i vänster knä; ”knö h axe” en knöl på höger axel; ”uts ryg” ett utslag på ryggen. En sida (h eller v) kräver en plats som har sidor, så den gör inget på huvud, bröstkorg, buk eller rygg; en sida utan plats, eller ett platsord som inte går ihop med något ämne, ger ingen träff. her och tid (eller ts) begränsar sökningen till hereditet respektive tidigare sjukdomar: ”hyp her”, ”yrs tid”. När du öppnar eller journalför en träff tillämpas plats och sida från sökningen. När sökningen anger en plats eller en tid visas under sökrutan en förhandsvisning av den anteckning som skulle skrivas; piltangenterna flyttar mellan träffarna, och Enter journalför det markerade ämnet utan att öppna formuläret.",
+    "Type the start of a word (cough, wheez), or combine a topic word, a site word and an optional side or history flag, in any order. It searches every list, not only the one on screen.": "Skriv början på ett ord (hosta, pip), eller kombinera ett ämnesord, ett platsord och en valfri sida eller anamnesflagga, i valfri ordning. Sökningen gäller alla listor, inte bara den som visas.",
+    "Unit of time": "Tidsenhet",
     "Word search": "Ordsökning",
     "Config": "Inställningar",
     "Config → Show image hitboxes overlays every clickable region on the body map with its target name. Regions with a dashed border open a closer inset image; solid borders select that site directly.": "Inställningar → Visa klickytor i bilder lägger en markering över varje klickbar region på kroppskartan med målets namn. Regioner med streckad ram öppnar en mer detaljerad detaljbild; heldragen ram väljer platsen direkt.",
@@ -243,7 +253,6 @@
     "Image hitboxes": "Klickytor i bilder",
     "Menu bar": "Menyrad",
     "Show image hitboxes": "Visa klickytor i bilder",
-    "Type a word to filter names (cough, wheez). Shorthand combines a short prefix, a site, and optional side or history flags, and searches every list — not only the one on screen.": "Skriv ett ord för att filtrera namn (hosta, pip). Kortnotationen kombinerar ett kort prefix, en kroppsplats och valfria flaggor för sida eller anamnes, och söker i alla listor – inte bara den som visas.",
     "Examples": "Exempel",
     "Fill the search box with {query}": "Fyll sökrutan med {query}",
     "lump on the right shoulder": "knöl på höger axel",
@@ -6272,11 +6281,7 @@
   "search": {
     "laterality": {
       "h": "right",
-      "hö": "right",
-      "höger": "right",
-      "v": "left",
-      "vä": "left",
-      "vänster": "left"
+      "v": "left"
     },
     "history": {
       "her": "FH",
@@ -6294,13 +6299,23 @@
       "FH": ["her"],
       "PMH": ["tid", "ts"]
     },
+    "timeCodes": {
+      "second": ["s", "sek"],
+      "minute": ["min"],
+      "hour": ["t", "tim"],
+      "day": ["d"],
+      "week": ["v"],
+      "month": ["m", "mån"],
+      "year": ["å"]
+    },
     "placeholder": "Sök (t.ex. knö h axe)",
     "examples": [
       { "query": "knö h axe", "meaning": "knöl på höger axel" },
-      { "query": "uts ryg", "meaning": "utslag på ryggen" },
+      { "query": "smä v knä", "meaning": "smärta i vänster knä" },
+      { "query": "uts ryg 3d", "meaning": "utslag på ryggen i 3 dagar" },
       { "query": "hyp her", "meaning": "ett ämne under hereditet" },
       { "query": "yrs tid", "meaning": "ett ämne under tidigare sjukdomar" },
-      { "query": "luftv", "meaning": "ett namn som innehåller luftv" }
+      { "query": "luftv", "meaning": "ett ord som börjar med luftv" }
     ]
   }
 }
