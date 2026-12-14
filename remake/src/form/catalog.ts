@@ -2,6 +2,8 @@ import {
   applyGeneratedSentenceKnowledge,
   setGeneratedExams,
   setGeneratedForms,
+  setGeneratedGenericTopics,
+  setGeneratedLocationSublocations,
   type RemakeForm,
 } from "../knowledge-data.ts";
 import { GENERATED_FORMS_SCHEMA, type GeneratedCatalog } from "./generate.ts";
@@ -43,9 +45,13 @@ export async function loadGeneratedForms(): Promise<number> {
   const data = (await fetchJson(generatedFormsUrl())) as GeneratedCatalog | null;
   if (!data || data.schema !== GENERATED_FORMS_SCHEMA || !data.forms || typeof data.forms !== "object") {
     setGeneratedForms(null);
+    setGeneratedGenericTopics(null);
+    setGeneratedLocationSublocations(null);
     return 0;
   }
   setGeneratedForms(data.forms as Record<string, RemakeForm>);
+  setGeneratedGenericTopics(data.genericTopics ?? null);
+  setGeneratedLocationSublocations(data.locationSublocations ?? null);
   return Object.keys(data.forms).length;
 }
 

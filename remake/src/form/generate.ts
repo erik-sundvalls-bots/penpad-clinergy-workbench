@@ -1,3 +1,4 @@
+import type { GenericTopicForm } from "./generic-topics.ts";
 /**
  * Deterministic generator: extractor form YAML → remake form definitions.
  *
@@ -64,6 +65,17 @@ export interface ExtractInput {
 export interface GeneratedCatalog {
   schema: typeof GENERATED_FORMS_SCHEMA;
   forms: Record<string, RemakeForm>;
+  /**
+   * Form parts of generic ("incomplete") topics, which have no form YAML.
+   * Added so the remake (and other implementations) can build the full generic
+   * form and combine it with a body site. See generic-topics.ts.
+   */
+  genericTopics?: Record<string, GenericTopicForm>;
+  /**
+   * Sublocation lists of body sites, keyed by location concept (from the
+   * location concept's own `sublocations`). See generic-topics.ts.
+   */
+  locationSublocations?: Record<string, string[]>;
 }
 
 export type RenderLevel = "full" | "partial" | "none";

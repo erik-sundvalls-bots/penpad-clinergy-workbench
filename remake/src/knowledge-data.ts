@@ -13,6 +13,8 @@ import type { SentenceKnowledge } from "./sentence/types.ts";
 import type { ExamDefinition, GeneratedExamsCatalog } from "./form/exams.ts";
 import { applyFormFieldLayout, VACCINATION_STATUS_OPTIONS, VACCINATION_STATUS_SUMMARY } from "./form/form-layout.ts";
 import examSignForms from "./form/exam-sign-forms.json";
+import { genericTopicForm } from "./selector/generic-forms.ts";
+import type { GenericTopicForm } from "./form/generic-topics.ts";
 
 import { sentenceKnowledgeFromGenerated, type GeneratedSentenceKnowledge } from "./sentence/generate.ts";
 import { languageCode, t, tr } from "./i18n/runtime.ts";
@@ -158,12 +160,34 @@ export const imageManifest = manifest as {
 /** Every remake form comes from the generated catalogue (loaded at startup). Hand-built YAML in data/ is for the separate thumb-pain demo only. */
 let generatedForms: Record<string, RemakeForm> = {};
 let generatedSignForms: Record<string, RemakeForm> = {};
+let generatedGenericTopics: Record<string, GenericTopicForm> = {};
 let generatedExams: Record<string, ExamDefinition> = {};
 let generatedSummaryTypes: GeneratedExamsCatalog["summaryTypes"] = {};
 
 let formLayoutCache: Record<string, RemakeForm> = {};
 let sidedLocationsCache: Set<string> | null = null;
 let inferredSystemsCache: { from: unknown; map: Map<string, string[]> } | null = null;
+
+let generatedLocationSublocations: Record<string, string[]> = {};
+
+export function setGeneratedLocationSublocations(map: Record<string, string[]> | null): void {
+  generatedLocationSublocations = map ?? {};
+}
+
+/** Sublocation list of a body site, from the location concept itself. */
+export function locationSublocationsOf(location: string): string[] | null {
+  const values = generatedLocationSublocations[location];
+  return values?.length ? values : null;
+}
+
+export function setGeneratedGenericTopics(topics: Record<string, GenericTopicForm> | null): void {
+  generatedGenericTopics = topics ?? {};
+}
+
+/** Form parts of a generic ("incomplete") topic that has no form of its own. */
+export function genericTopicFormOf(topic: string): GenericTopicForm | null {
+  return generatedGenericTopics[topic] ?? null;
+}
 
 export function setGeneratedForms(forms: Record<string, RemakeForm> | null): void {
   generatedForms = forms ?? {};
@@ -291,6 +315,8 @@ export function formForTopic(topic: string, location?: string | null): RemakeFor
     if (location && !existing.location) return { ...existing, location };
     return existing;
   }
+  const generic = genericTopicForm(topic, location);
+  if (generic) return generic;
   const concept = getSentenceKnowledge().concepts[topic];
   const info = topics[topic];
   if (!concept && !info) return null;

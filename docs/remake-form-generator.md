@@ -8,7 +8,7 @@ The end-to-end pipeline (extraction, form/exam layout, sentence rendering, and t
 
 The generated catalogues are committed under `public/remake/generated/`:
 
-- `forms.json` — every complete-topic form
+- `forms.json` — every complete-topic form, plus the form parts of generic topics (`genericTopics`) and the sublocation lists of body sites (`locationSublocations`), see below
 - `exams.json` — the examination tree, plus incomplete-sign forms built from concept features (signs that have no complete-topic form YAML)
 - `sentences.json` — compact sentence knowledge (rule tables, concept display / summary type / supers, locative links)
 
@@ -36,6 +36,28 @@ The generic parts of a form:
 - Findings used by the sentence generator, plus an "On Examination" block whose layout and wording follow the public thumb-pain walkthrough.
 
 Read codes and provenance timestamps are stripped and never written. The remake UI does not use the name of the 1998 program. Patients remain Lars Nyström and Eva Holmgren.
+
+## Generic topics at a body site
+
+The extractor writes a form only for complete topics. Generic ("incomplete") topics such as `RashSymptom`, `ParaesthesiaSymptom` or `ItchingSymptom` have no form file, yet the original program opens a full form for them, with or without a body site. The observed rule, checked by asking the original engine for the form of a topic plus a location and in the running program:
+
+1. If the site has a site-specific complete topic for the generic topic (thumb + pain → thumb pain, eye + lump → eye lump), that topic's form is used.
+2. Otherwise the generic topic keeps its own identity and the form is assembled:
+   - the title is the topic located at the site ("Rash on thumb", "Paraesthesia in thumb", "Itching of eye");
+   - descriptors are the topic's own visible features and criterial-link summaries, split into the first layer and the `>> more` layer;
+   - a laterality row is added first when the site is sided, and a Sublocation row when the site has sublocations. This depends only on the site, not on the topic: rash and paraesthesia have `showSubLocations: false`, but their forms still show the thumb's sublocations;
+   - associated symptoms/signs and diagnoses come from the topic's form links. A linked incomplete concept that can be located at the site is qualified by it ("numbness of thumb", "eczema on thumb"). A linked incomplete concept that has locative links but none to this site is left out ("acne" on the rash form at the thumb, "peripheral nerve lesion" on the paraesthesia form at the thumb, "erythema" on the itching form at the anus or lip). Complete concepts stay as they are ("pyrexia", "measles");
+   - examinations are the site's examination(s), split into left/right when the site is lateral, with the topic's associated signs added, followed by the topic's own examinations (skin and general inspection for rash).
+3. Without a site, the same form is built without the site-dependent rows, qualifications and examinations.
+
+To make this possible, `forms.json` now carries two extra sections (both optional, so older catalogues still load):
+
+- `genericTopics` — for every incomplete concept without a complete form: `firstLayer` / `moreLayer` from its `visibleFeatures` and `criterialLinkSummaries`, its form links split into `associatedSymptomsAndSigns`, `diagnoses` and `otherLinks`, its `examinations`, and `associatedSigns` (the signs the original adds to the site examination for this topic). Same row and link shapes as `forms`.
+- `locationSublocations` — sublocation lists keyed by location concept, from each location concept's own `sublocations`. The examination harvest `remake/src/form/exam-sublocations.json` keeps only sites that some examination maps to, so sites such as Lip, Finger and Toe are missing there, although the original shows their Sublocation row ("Paraesthesia in lip").
+
+The other inputs are already in the committed data: whether a site is sided (`sided` in `sentences.json`), the locative links and their prepositions (`locatives` in `sentences.json`), and each site's examinations (`exams` in `remake/data/location-topics.json`). The assembly is in `remake/src/selector/generic-forms.ts`.
+
+Differences from the original's representation: the original keeps no pre-built form for generic topics and builds the form at runtime from the concept model and its links. The remake stores the generic topic's parts explicitly and does the same combination at runtime, so another implementation can read the parts without re-deriving them from concept features. The hand-built YAML under `data/` is only the small thumb-pain demo extract; it contains no generic-topic forms and is not loaded by the remake, so it was not changed.
 
 ## Sentences
 
