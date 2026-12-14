@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { applyGeneratedSentenceKnowledge, setGeneratedExams, setGeneratedForms } from "../remake/src/knowledge-data.ts";
+import { applyGeneratedSentenceKnowledge, setGeneratedExams, setGeneratedForms, setGeneratedGenericTopics, setGeneratedLocationSublocations } from "../remake/src/knowledge-data.ts";
 import { GENERATED_FORMS_SCHEMA, type GeneratedCatalog } from "../remake/src/form/generate.ts";
 import { GENERATED_EXAMS_SCHEMA, type GeneratedExamsCatalog } from "../remake/src/form/exams.ts";
 import { GENERATED_SENTENCES_SCHEMA, type GeneratedSentenceKnowledge } from "../remake/src/sentence/generate.ts";
@@ -16,6 +16,8 @@ if (existsSync(catalogPath)) {
     throw new Error(`invalid generated catalogue at ${catalogPath}`);
   }
   setGeneratedForms(catalog.forms);
+  setGeneratedGenericTopics(catalog.genericTopics ?? null);
+  setGeneratedLocationSublocations(catalog.locationSublocations ?? null);
 }
 
 const examsPath = resolve(root, "../public/remake/generated/exams.json");

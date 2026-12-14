@@ -18,6 +18,7 @@ import {
   type DirReader,
   type CoverageReport,
 } from "../remake/src/form/generate.ts";
+import { generateGenericTopicForms, generateLocationSublocations } from "../remake/src/form/generic-topics.ts";
 import { generateRemakeExams } from "../remake/src/form/exams.ts";
 import { generateSentenceKnowledge } from "../remake/src/sentence/generate.ts";
 
@@ -70,6 +71,13 @@ function main(): number {
   }
   const extract = loadExtractFromDir(input, nodeReader(), (text) => parse(text));
   const catalog = generateRemakeForms(extract);
+  catalog.genericTopics = generateGenericTopicForms({
+    concepts: extract.concepts ?? {},
+    conceptLinks: extract.conceptLinks ?? {},
+    exams: extract.exams ?? {},
+    completeForms: catalog.forms,
+  });
+  catalog.locationSublocations = generateLocationSublocations(extract.concepts ?? {});
   const exams = generateRemakeExams({
     exams: extract.exams ?? {},
     concepts: extract.concepts ?? {},
@@ -96,7 +104,7 @@ function main(): number {
     console.log(`wrote ${sentencesPath} (${Object.keys(sentences.concepts).length} concepts)`);
   }
   writeFileSync(coveragePath, stableStringify(coverage));
-  console.log(`wrote ${formsPath} (${Object.keys(catalog.forms).length} forms)`);
+  console.log(`wrote ${formsPath} (${Object.keys(catalog.forms).length} forms, ${Object.keys(catalog.genericTopics ?? {}).length} generic topics)`);
   console.log(`wrote ${examsPath} (${Object.keys(exams.exams).length} exams, ${Object.keys(exams.signs).length} sign forms)`);
   console.log(`wrote ${coveragePath}`);
   console.log(JSON.stringify(slimCoverage(coverage), null, 2));
