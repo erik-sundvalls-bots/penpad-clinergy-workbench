@@ -26,6 +26,7 @@ import {
   showSearchCheatsheet,
 } from "./selector/cheatsheet.ts";
 import { chooseHighlight, moveSearchHighlight, previewBareTopicSentence, searchHasSite } from "./selector/preview.ts";
+import { specialisedTopicAtLocation } from "./selector/site-forms.ts";
 import {
   commonTopicsForSex,
   commonTopicsOrder,
@@ -2192,14 +2193,26 @@ function openLocationFor(id: string): string | null {
   return inheritSanctionedLocation(id, state.location, state.searchLocation, qde, form?.location) ?? null;
 }
 
+/**
+ * Topic and location a form opens with. A generic topic picked at a body-map
+ * site (e.g. "pain" at the thumb) becomes the site-specialised topic ("thumb
+ * pain") when the model has one; otherwise the generic topic stays.
+ */
+function openTargetFor(id: string): { id: string; location: string | null } {
+  const location = openLocationFor(id);
+  const specialised = specialisedTopicAtLocation(id, location ?? state.location);
+  if (specialised) return { id: specialised, location: location ?? state.location };
+  return { id, location };
+}
+
 function openLaterality(): LateralityChoice[] {
   return state.searchLaterality ? [state.searchLaterality] : [];
 }
 
 function openSelectedForm(): void {
-  const id = state.selectedTopic;
-  if (!id) return;
-  const location = openLocationFor(id);
+  const selected = state.selectedTopic;
+  if (!selected) return;
+  const { id, location } = openTargetFor(selected);
   const form = formForTopic(id, location);
   if (!form) {
     state.confirm = {
@@ -2222,9 +2235,9 @@ function openSelectedForm(): void {
   render();
 }
 
-function acceptBareTopic(id: string): void {
-  state.selectedTopic = id;
-  const location = openLocationFor(id);
+function acceptBareTopic(selected: string): void {
+  state.selectedTopic = selected;
+  const { id, location } = openTargetFor(selected);
   const form = formForTopic(id, location);
   if (!form) {
     state.confirm = {
